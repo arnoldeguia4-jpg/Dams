@@ -130,7 +130,7 @@ export const actorsAt = (f) => {
       break;
     case 'thumb':
       add(ch('gg', OUT.george, 9000, [-0.25, 0, 0.3], { expr: 'shock', armR: ARM.up, armL: ARM.shrug, still: true, noBlink: true }));
-      A.push(dog('dg', 9000, 0.55, 0, 0.7, 0.8, { burrs: true }));
+      A.push(dog('dg', 9000, 0.3, 0, 1.15, 1.0, { burrs: true }));
       break;
   }
   return A;
