@@ -58,7 +58,7 @@ export const SHOTS = [
   { id: 'final', a: 1539, b: TOTAL - 1, light: 'stage', at: [0, 4, 0], span: 26, fx: DUSK,
     cam: [C(1539, [6, 1.6, 17], [0.9, 8.2, 0], 50, { roll: 2 }), C(TOTAL, [9, 4.0, 23], [1.0, 8.4, 0], 50, { roll: 3 })], dof: noDof },
   { id: 'thumb', a: 9000, b: 9000, light: 'golden', at: [0, 2, 3], span: 24, fx: SUN,
-    cam: [C(9000, [3.0, 1.2, 21], [1.2, 7.6, 0], 52)], dof: noDof },
+    cam: [C(9000, [3.0, 1.0, 24], [1.4, 9.8, 0], 52)], dof: noDof },
 ];
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 2];
 
@@ -191,7 +191,7 @@ export const actorsAt = (f) => {
       add(burst('fb', f, 1541, onLine(S, f, 0.47, 2.2), 4.6, '#ffe066', 18));
       break;
     case 'thumb':
-      add(ch('m1', OUT.mason, 9000, [3.3, 0, 13.5], { expr: 'shock', armR: ARM.point, armL: ARM.up, flipX: true, still: true, noBlink: true }));
+      add(ch('m1', OUT.mason, 9000, [3.6, 0, 17.0], { expr: 'shock', armR: ARM.point, armL: ARM.up, flipX: true, still: true, noBlink: true }));
       break;
   }
   return A;

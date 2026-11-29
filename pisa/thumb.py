@@ -17,9 +17,9 @@ def arrow(d, pts, col=(232, 48, 44), w=26):
 
 # ---- vertical 1080x1920 (Shorts) ----
 V = src.copy(); d = ImageDraw.Draw(V)
-text(d, (540, 165), "THEY PAID FOR", 112, (255, 255, 255))
-text(d, (540, 320), "RAT TAILS...", 140, (255, 214, 64))
-text(d, (540, 1720), "IT BACKFIRED", 104, (255, 255, 255))
+text(d, (540, 150), "WHY HASN'T IT", 112, (255, 255, 255))
+text(d, (540, 320), "FALLEN?", 180, (255, 214, 64))
+text(d, (540, 1810), "850 YEARS LEANING", 74, (255, 255, 255), stroke=10)
 V.save('out/thumbnail_vertical.jpg', quality=93)
 
 # ---- landscape 1280x720 (YouTube) ----
@@ -29,8 +29,8 @@ L = bg.copy()
 fg = src.crop((0, 380, 1080, 1700)).resize((int(1080 * 720 / 1320 * 1.05), int(720 * 1.05)))
 L.paste(fg, (1280 - fg.width, -10))
 d = ImageDraw.Draw(L)
-text(d, (40, 140), "THEY PAID", 110, (255, 255, 255), anchor='lm', stroke=10)
-text(d, (40, 270), "FOR RAT TAILS", 92, (255, 255, 255), anchor='lm', stroke=10)
-text(d, (40, 420), "IT BACKFIRED", 104, (255, 214, 64), anchor='lm', stroke=12)
+text(d, (40, 150), "WHY HASN'T", 104, (255, 255, 255), anchor='lm', stroke=10)
+text(d, (40, 285), "IT FALLEN?", 112, (255, 214, 64), anchor='lm', stroke=12)
+text(d, (40, 430), "850 YEARS LEANING", 62, (255, 255, 255), anchor='lm', stroke=8)
 L.save('out/thumbnail_youtube.jpg', quality=93)
 print('ok')
