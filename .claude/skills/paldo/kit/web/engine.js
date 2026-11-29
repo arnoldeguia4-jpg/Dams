@@ -110,7 +110,7 @@ export const LIGHTS = {
   museum: { az: 20, el: 60, sun: '#ffe6c0', si: 1.8, sky: '#c9b8a0', gnd: '#3a3030', hi: 1.1, top: '#2a2a34', hor: '#4a4450', fog: [60, 400], card: [1.0, 0.95, 0.88], sat: 1.05, gain: 1.0 },
   stage: { az: 10, el: 40, sun: '#ffd9a0', si: 3.0, sky: '#8a6a7a', gnd: '#3a2430', hi: 0.7, top: '#2a1622', hor: '#5a2a38', fog: [40, 300], card: [1.08, 0.97, 0.86], sat: 1.12, gain: 1.0 },
 };
-export const look = { sat: 1.08, gain: 1, card: [1, 1, 1], flash: 0, cInf: 0, focus: 5, vig: 0.28, fade: 0, inkR: 2.4, zoomB: 0, whip: [0, 0], iris: 2 };
+export const look = { sat: 1.08, gain: 1, card: [1, 1, 1], flash: 0, cInf: 0, focus: 5, vig: 0.28, fade: 0, inkR: 2.4, zoomB: 0, whip: [0, 0], iris: 2, bloom: 0, rays: 0, sunUV: [0.75, 0.9], dust: 0, time: 0, warm: 0 };
 const cTmp = new THREE.Color(), cTmp2 = new THREE.Color();
 const mixHex = (a, b, t) => '#' + cTmp.set(a).lerp(cTmp2.set(b), t).getHexString();
 /** apply a preset (or a blend of two presets with t) around an action point `at` */
@@ -203,9 +203,11 @@ const N_TAPS = 48;
 const finalMat = new THREE.ShaderMaterial({
   uniforms: { tC: { value: rtInk.texture }, tN: { value: rtND.texture }, res: { value: new THREE.Vector2(W, H) }, cInf: { value: 0 }, focus: { value: 5 }, maxC: { value: 26 },
     sat: { value: 1.08 }, gain: { value: 1 }, vig: { value: 0.28 }, flash: { value: 0 }, fade: { value: 0 },
-    zoomB: { value: 0 }, whip: { value: new THREE.Vector2() }, iris: { value: 2 }, irisC: { value: new THREE.Vector2(0.5, 0.55) } },
+    zoomB: { value: 0 }, whip: { value: new THREE.Vector2() }, iris: { value: 2 }, irisC: { value: new THREE.Vector2(0.5, 0.55) },
+    bloom: { value: 0 }, rays: { value: 0 }, sunUV: { value: new THREE.Vector2(0.75, 0.9) }, dust: { value: 0 }, time: { value: 0 }, warm: { value: 0 } },
   vertexShader: QV,
-  fragmentShader: `uniform sampler2D tC; uniform sampler2D tN; uniform vec2 res; uniform float cInf, focus, maxC, sat, gain, vig, flash, fade, zoomB, iris; uniform vec2 whip, irisC; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tC; uniform sampler2D tN; uniform vec2 res; uniform float cInf, focus, maxC, sat, gain, vig, flash, fade, zoomB, iris, bloom, rays, dust, time, warm; uniform vec2 whip, irisC, sunUV; varying vec2 vUv;
+    float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
     float depthAt(vec2 uv){ float a = texture2D(tN, uv).a; return a == 0. ? 1e4 : abs(a); }
     float coc(float d){ return clamp(cInf*abs(1.-focus/d), 0., maxC); }
     void main(){
@@ -227,9 +229,26 @@ const finalMat = new THREE.ShaderMaterial({
       }
       if (zoomB > 0.001 || length(whip) > 0.0005) {   // transition blurs: radial zoom + directional whip
         vec3 acc2 = vec3(0.); vec2 dz = (vUv - vec2(.5)) * zoomB;
-        for (int i = 0; i < 16; i++) { float t = float(i) / 15. - .5; acc2 += texture2D(tC, vUv - dz * (t + .5) + whip * t).rgb; }
-        col = mix(col, acc2 / 16., 1.);
+        for (int i = 0; i < 28; i++) { float t = float(i) / 27. - .5 + (h21(vUv * 913. + float(i)) - .5) / 27.; acc2 += texture2D(tC, vUv - dz * (t + .5) + whip * t).rgb; }
+        col = mix(col, acc2 / 28., 1.);
       }
+      if (bloom > 0.001) {   // soft bloom: blurred bright parts added back
+        vec3 b = vec3(0.);
+        for (int i = 0; i < 12; i++) { float a = float(i) * 0.5236; for (int r = 1; r < 4; r++) { vec2 o = vec2(cos(a), sin(a)) * float(r) * 9. / res; vec3 c = texture2D(tC, vUv + o).rgb; b += max(c - 0.62, 0.); } }
+        col += b / 36. * bloom * 2.2;
+      }
+      if (rays > 0.001) {    // god rays: march toward the sun position, accumulating bright sky/light
+        vec2 d = (sunUV - vUv) / 32.; vec2 uv = vUv; float il = 1.; vec3 acc3 = vec3(0.);
+        for (int i = 0; i < 32; i++) { uv += d; float sky = step(5e3, depthAt(uv)); vec3 c = texture2D(tC, uv).rgb; float br = max(dot(c, vec3(.33)) - 0.45, 0.) * sky; acc3 += c * br * il; il *= 0.95; }
+        col += acc3 * rays * 0.2 * vec3(1.0, 0.92, 0.75);
+      }
+      if (dust > 0.001) {    // floating dust motes catching the light
+        vec2 g = vUv * vec2(1., res.y / res.x) * 22.; g.y -= time * 0.35; g.x += sin(time * 0.3 + g.y * 0.2) * 0.4;
+        vec2 id = floor(g), f = fract(g) - 0.5; float rnd = h21(id); vec2 off = vec2(h21(id + 3.1), h21(id + 7.7)) - 0.5;
+        float m = smoothstep(0.08, 0.0, length(f - off * 0.6)) * step(0.82, rnd) * (0.5 + 0.5 * sin(time * 2. + rnd * 30.));
+        col += vec3(1.0, 0.93, 0.78) * m * dust;
+      }
+      if (warm > 0.001) col *= mix(vec3(1.), vec3(1.08, 0.98, 0.86), warm);
       col *= gain;
       float l = dot(col, vec3(.2126,.7152,.0722)); col = mix(vec3(l), col, sat);
       col = col/(1.+max(col-0.85,0.)*0.6);
@@ -264,7 +283,7 @@ export const renderAll = () => {
   inkMat.uniforms.r.value = look.inkR;
   quad.material = inkMat; renderer.setRenderTarget(rtInk); renderer.render(quadScene, quadCam);
   const u = finalMat.uniforms;
-  u.cInf.value = look.cInf; u.focus.value = look.focus; u.sat.value = look.sat; u.gain.value = look.gain; u.vig.value = look.vig; u.flash.value = look.flash; u.fade.value = look.fade; u.zoomB.value = look.zoomB || 0; u.whip.value.set(...(look.whip || [0, 0])); u.iris.value = look.iris ?? 2;
+  u.cInf.value = look.cInf; u.focus.value = look.focus; u.sat.value = look.sat; u.gain.value = look.gain; u.vig.value = look.vig; u.flash.value = look.flash; u.fade.value = look.fade; u.zoomB.value = look.zoomB || 0; u.whip.value.set(...(look.whip || [0, 0])); u.iris.value = look.iris ?? 2; u.bloom.value = look.bloom || 0; u.rays.value = look.rays || 0; u.sunUV.value.set(...(look.sunUV || [0.75, 0.9])); u.dust.value = look.dust || 0; u.time.value = look.time || 0; u.warm.value = look.warm || 0;
   quad.material = finalMat; renderer.setRenderTarget(null); renderer.render(quadScene, quadCam);
 };
 

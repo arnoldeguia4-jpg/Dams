@@ -55,13 +55,40 @@ When the user asks for it ("ibigay mo muna ang script"), stop after Stage 3: sen
 - **`whip`:** directional smear, ±5 frames. Use it on most cuts inside the same era or place.
 - **`zoom`:** radial zoom-blur and an FOV punch. Use it for reveals and time jumps. Don't put a zoom on the same frame as a FLASH, because together they wash out to white.
 - **`iris`:** cartoon iris-out and iris-in to black, ±9 frames. Use **1–2 per video at most**, for example the big mid-story jump, or going into the "That's why" ending.
-- **`punch`:** a quick 8% punch-in with a tiny shake. Put it on 3–5 key words: the twist word, a number, "REJECTED".
+- **`dive`:** fly-through. The camera dives into the frame, with the fov squeezed, a zoom blur and a roll, then bursts out into the next shot (±8 frames). This is the main one-take transition (see Cinematic look).\n- **`punch`:** a quick 8% punch-in with a tiny shake. Put it on 3–5 key words: the twist word, a number, "REJECTED".
 - **Keep the existing tools:** FLASHES for place or time jumps, `kicks` on hits, burst and puff fx on every reveal, and pop-in easing (`back`) on every mark.
 - **Camera:** it always moves slowly. No static frame longer than about 2 s.
 - **Sound:** give every whip and zoom a `whoosh` 2–4 frames before the cut, and every punch a `pop` or `thunk`.
 - **Check transitions** with `node render.mjs stills/t "<cut-2>,<cut>,<cut+2>"` on 2–3 cuts before the full render.
 
-## Stage 1: Intake
+
+## Cinematic look: what the user wants copied from top-performing shorts (2026-11-29)
+I studied 2 reference shorts the user supplied ("The Planes That Never Came Back", 2.09M views; "What Happens If You Fall Into a Grain Silo?", 65K). These rules copy **techniques only**. Never copy another creator's characters, art style or scenes.
+- **"One-take" feel:** almost no hard cuts (2 in 64 s). Scenes connect by the camera **flying through** something: a bullet hole, a hatch, a door, a window, a gauge face. Use transition `dive`. Aim the shot's last camera key *into* an opening, and start the next shot close, then pull out. Use `whip` and `zoom` for the rest. Use `iris` sparingly.
+- **The camera never rests:**
+  - slow push-ins on every line
+  - low hero angles looking up at characters
+  - overhead "god's-eye" shots of a set
+  - orbits around a character (2–3 camera keys around them)
+  - a crane down from high to low on reveals
+  - dutch roll of ±3–8° on tension
+  - wide lenses (fov 50–60) for big spaces, and fov 30–35 for close-ups
+- **Light and atmosphere:** set per-shot `fx: { bloom, rays, sunUV, dust, warm }` in `story.js` (the engine supports these, and `main_template.js` wires them in).
+  - Defaults: bloom 0.5, warm 0.3.
+  - Use `rays` 0.6–1.0 only where sky is visible, with `sunUV` set to the sun's screen position.
+  - Use `dust` 0.5–0.8 in interiors (floating motes in the light).
+  - Shift the time-of-day grade for mood: `golden` for nostalgia, purple dusk (`night`/`stage`) for the ending reflection, and `fog` for danger.
+- **In-world infographics instead of plain text:**
+  - number counters ticking up (000 → 489) on a wall board
+  - pins or dots accumulating on a diagram
+  - a gauge needle swinging into a red LIMIT zone
+  - tally marks
+  - a **cutaway/x-ray diagram** shot on a dark backdrop (for example, a silo cross-section)
+  - Build these as canvas textures that redraw per frame from `worldAt(f)`.
+- **Particles and props:** falling grain, sparks, dust and debris on impacts. Characters always hold or use a prop that relates to the line being spoken.
+- **Pacing:** one visual change every 1–2 s (a camera move, a prop action, a counter tick or a reveal). The hook question lands in the first 2 s, over the most dramatic image.
+- **Titles in this style** (optional second format, use it when the user asks): "The [Person/Thing] That/Who [paradox]", ending on a counter-intuitive lesson (survivorship bias, bad incentives, observer effect). Don't reveal the answer in the title.
+\n## Stage 1: Intake
 Ask one AskUserQuestion: **"Where are you starting from?"** The options are: need ideas + script / have a script / voiceover ready. Also ask the length: 20–30 s or 45–60 s. This user chose **45–60 s**.
 
 ## Story format: "WHY …? → THAT'S WHY …" (the user's standing choice, 2026-11-25)

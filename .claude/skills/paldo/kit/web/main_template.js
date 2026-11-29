@@ -10,7 +10,7 @@ const H = build();
 
 window.renderFrame = (f) => {
   const S = shotAt(f), w = worldAt(f), T = transAt(f, TRANSITIONS);
-  const st0 = camFromKeys(S.cam, f), st = { ...st0, fov: st0.fov * T.fov };
+  const st0 = camFromKeys(S.cam, f), st = { ...st0, fov: st0.fov * T.fov, roll: (st0.roll || 0) + (T.roll || 0) };
   let sh = T.shake ? [T.shake * Math.sin(f * 3.1), T.shake * Math.cos(f * 2.3)] : [0, 0];
   for (const [at, amp] of S.kicks || []) { const k = kick(f, at, amp); sh = [sh[0] + k * 0.6, sh[1] + k]; }
   setCam(st, sh);
@@ -19,6 +19,8 @@ window.renderFrame = (f) => {
   const d = S.dof(f), L = lookAt(f);
   look.cInf = d.c; look.focus = d.pt ? camera.position.distanceTo(new THREE.Vector3(...d.pt)) : 10;
   look.flash = L.flash; Object.assign(look, T.look);
+  // cinematic look (see SKILL.md 'Cinematic look'): per-shot S.fx = { bloom, rays, sunUV, dust, warm }
+  Object.assign(look, { bloom: 0.5, rays: 0, dust: 0, warm: 0.3, time: f / 30 }, S.fx || {});
   beginCards(); for (const a of actorsAt(f)) putCard(a); endCards();
   renderAll();
   return true;
