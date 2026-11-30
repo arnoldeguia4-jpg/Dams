@@ -60,7 +60,7 @@ export const SHOTS = [
   SH('namerica', 3297, 3473, 'lab', [CX, 1, 0], IN, [C(3297, [CX - 4, 1.8, 6.5], [CX, 1.5, 0.4], 45), C(3473, [CX + 3, 1.8, 6.2], [CX, 1.5, 0.4], 45)]),
   SH('chicago', 3474, 3728, 'lab', [CX, 1, 0], IN, [C(3474, [CX, 3.6, 8.5], [CX, 2.2, -1], 45), C(3728, [CX, 2.6, 6.4], [CX, 2.5, -2], 45)]),
   SH('zones', 3729, 3837, 'lab', [CX, 1, 0], IN, board(3729, 3837, ...BC, 4.4, 4.0)),
-  SH('nov18', 3838, 3943, 'day', [0, 2, 0], DAY, [C(3838, [-4, 2, 14], [0, 5, -3], 45), C(3943, [-1.5, 2.6, 11.5], [0, 5.8, -3], 45)], { span: 24 }),
+  SH('nov18', 3838, 3943, 'day', [0, 2, 0], DAY, [C(3838, [-1.5, 2.0, 9.2], [0, 5.2, -3], 45), C(3943, [-0.5, 2.5, 7.6], [0, 5.8, -3], 45)], { span: 24 }),
   SH('noon2', 3944, 4093, 'day', [0, 5, -2], DAY, [C(3944, [1.6, 5.2, 5.0], [0, 6.4, -3.35], 42), C(4093, [0.9, 5.6, 4.2], [0, 6.5, -3.35], 42)], { span: 16 }),
   SH('bells', 4094, 4182, 'day', [0, 6, -4], DAY, [C(4094, [0, 7.2, 3.2], [0, 8.2, -5], 42, { roll: -3 }), C(4182, [0.4, 7.4, 2.6], [0, 8.2, -5], 42, { roll: 3 })], { span: 16 }),
   SH('twonoons', 4183, 4267, 'day', [0, 1, 2], DAY, [C(4183, [0, 1.4, 10], [0, 2.4, 1], 45), C(4267, [0, 1.6, 9], [0, 2.5, 1], 45)], { span: 18 }),
@@ -192,7 +192,7 @@ export const actorsAt = (f) => {
       add(ch('c2', OUT.conductor, f, [LX + 1.2, 0, 1.6], { expr: 'stern', armR: ARM.point, armL: ARM.hip, facing: -1, flipX: true }));
       add(title(S, f, 'my', 'MY RIGHT OF WAY!', 2160, 2228, '#ffffff', 1.25));
       break;
-    case 'ireland': add(title(S, f, 'ir', 'IRELAND', 2244, 2322, '#ffffff', 1.25)); add(title(S, f, 'i7', '1876', 2270, 2322, '#ffe066', 0.7)); break;
+    case 'ireland': add(title(S, f, 'ir', 'IRELAND', 2244, 2322, '#ffffff', 0.85)); add(title(S, f, 'i7', '1876', 2270, 2322, '#ffe066', 0.1)); break;
     case 'fleming':
       add(ch('fl', OUT.fleming, f, [IX + 0.2, 0.6, -0.6], { expr: 'smile', armR: ARM.hold, propR: 'suitcase', armL: ARM.hip, facing: 0 }));
       add(title(S, f, 'sf', 'SANDFORD FLEMING', 2345, 2441, '#ffe066', 1.25));
@@ -260,7 +260,7 @@ export const actorsAt = (f) => {
     case 'modern':
       add(ch('mo', OUT.modern, f, [AX + 2.6, 0.11, -1.4], { expr: 'smile', armR: ARM.holdHi, propR: 'phone', armL: ARM.hip, facing: -1 }));
       break;
-    case 'sun': add(title(S, f, 'sf', "IT'S NOT THE SUN'S FAULT", 5660, 5701, '#ffffff', -1.1)); break;
+    case 'sun': add(title(S, f, 'sf', "IT'S NOT THE SUN'S FAULT", 5660, 5701, '#ffffff', 0.95)); break;
     case 'rail': add(title(S, f, 'ir', "IT'S THE RAILROADS!", 5705, 5746, '#ffe066', 1.2)); break;
     case 'ending': add(title(S, f, 'tw', "THAT'S WHY", 5752, 5804, '#ffffff', 1.25)); break;
     case 'final': add(title(S, f, 'fs', 'FASTER THAN THE SUN', 5807, TOTAL, '#ffe066', 1.2)); add(burst('fb', f, 5807, onLine(S, f, 0.5, 2.0), 6, '#ffe066', 18)); break;
