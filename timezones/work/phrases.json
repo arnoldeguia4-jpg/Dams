@@ -1,0 +1,471 @@
+{
+ "duration": 196.440813,
+ "frames": 5893,
+ "phrases": [
+  {
+   "text": "Why do we have time zones?",
+   "start": 0.0,
+   "end": 1.585
+  },
+  {
+   "text": "Why can it be noon in one city,",
+   "start": 2.067,
+   "end": 3.709
+  },
+  {
+   "text": "and three in the afternoon in another?",
+   "start": 3.709,
+   "end": 5.716
+  },
+  {
+   "text": "The answer involves trains,",
+   "start": 6.357,
+   "end": 7.992
+  },
+  {
+   "text": "a printing mistake,",
+   "start": 7.992,
+   "end": 9.16
+  },
+  {
+   "text": "and one very grumpy engineer.",
+   "start": 9.16,
+   "end": 11.262
+  },
+  {
+   "text": "Let's go back to the early eighteen hundreds.",
+   "start": 12.093,
+   "end": 14.203
+  },
+  {
+   "text": "Back then,",
+   "start": 14.669,
+   "end": 15.135
+  },
+  {
+   "text": "there was no official time.",
+   "start": 15.135,
+   "end": 16.766
+  },
+  {
+   "text": "Every town set its own clocks by the sun.",
+   "start": 17.211,
+   "end": 19.578
+  },
+  {
+   "text": "When the sun was highest in the sky,",
+   "start": 20.064,
+   "end": 21.683
+  },
+  {
+   "text": "that was noon.",
+   "start": 21.99,
+   "end": 22.67
+  },
+  {
+   "text": "Simple.",
+   "start": 23.066,
+   "end": 23.365
+  },
+  {
+   "text": "The problem?",
+   "start": 23.952,
+   "end": 24.478
+  },
+  {
+   "text": "The sun reaches its highest point at a slightly different moment in every town.",
+   "start": 24.979,
+   "end": 29.214
+  },
+  {
+   "text": "So when it was noon in New York,",
+   "start": 29.643,
+   "end": 31.249
+  },
+  {
+   "text": "it was still a few minutes before noon in Philadelphia,",
+   "start": 31.249,
+   "end": 34.462
+  },
+  {
+   "text": "and already past noon in Boston.",
+   "start": 34.708,
+   "end": 36.526
+  },
+  {
+   "text": "For hundreds of years,",
+   "start": 37.12,
+   "end": 38.406
+  },
+  {
+   "text": "nobody cared.",
+   "start": 38.624,
+   "end": 39.37
+  },
+  {
+   "text": "Nobody could travel fast enough to notice.",
+   "start": 39.838,
+   "end": 41.831
+  },
+  {
+   "text": "Then came the railroads.",
+   "start": 42.431,
+   "end": 43.544
+  },
+  {
+   "text": "Suddenly,",
+   "start": 43.544,
+   "end": 44.213
+  },
+  {
+   "text": "people could travel hundreds of miles in a single day.",
+   "start": 44.626,
+   "end": 48.177
+  },
+  {
+   "text": "And every station along the way had its own time.",
+   "start": 48.635,
+   "end": 51.493
+  },
+  {
+   "text": "One trip could pass through dozens of different noons.",
+   "start": 51.941,
+   "end": 54.724
+  },
+  {
+   "text": "By the eighteen eighties,",
+   "start": 55.247,
+   "end": 56.422
+  },
+  {
+   "text": "American railroads were using around fifty different time standards.",
+   "start": 56.422,
+   "end": 60.143
+  },
+  {
+   "text": "Big stations had a whole wall of clocks,",
+   "start": 60.567,
+   "end": 62.816
+  },
+  {
+   "text": "one for each railroad.",
+   "start": 62.999,
+   "end": 64.311
+  },
+  {
+   "text": "Passengers missed trains.",
+   "start": 64.776,
+   "end": 66.332
+  },
+  {
+   "text": "Schedules made no sense.",
+   "start": 66.332,
+   "end": 67.887
+  },
+  {
+   "text": "And two trains could end up on the same track at the same time,",
+   "start": 68.202,
+   "end": 71.471
+  },
+  {
+   "text": "each one sure it had the right of way.",
+   "start": 71.843,
+   "end": 73.637
+  },
+  {
+   "text": "Meanwhile,",
+   "start": 74.313,
+   "end": 74.746
+  },
+  {
+   "text": "in Ireland,",
+   "start": 74.746,
+   "end": 75.612
+  },
+  {
+   "text": "in eighteen seventy-six,",
+   "start": 75.612,
+   "end": 77.128
+  },
+  {
+   "text": "a railway engineer named Sandford Fleming was waiting for a train.",
+   "start": 77.423,
+   "end": 80.85
+  },
+  {
+   "text": "He waited.",
+   "start": 81.411,
+   "end": 81.887
+  },
+  {
+   "text": "And waited.",
+   "start": 82.413,
+   "end": 83.109
+  },
+  {
+   "text": "The train never came.",
+   "start": 83.622,
+   "end": 84.692
+  },
+  {
+   "text": "His timetable said p.m.",
+   "start": 85.15,
+   "end": 86.923
+  },
+  {
+   "text": "It should have said a.m.",
+   "start": 87.421,
+   "end": 88.88
+  },
+  {
+   "text": "The train had already left that morning.",
+   "start": 89.382,
+   "end": 91.216
+  },
+  {
+   "text": "Fleming was stuck at the station for hours.",
+   "start": 91.723,
+   "end": 94.111
+  },
+  {
+   "text": "Most people would just complain.",
+   "start": 94.567,
+   "end": 95.989
+  },
+  {
+   "text": "Fleming started designing a new system for the entire planet.",
+   "start": 96.414,
+   "end": 100.118
+  },
+  {
+   "text": "His idea: divide the world into twenty-four slices,",
+   "start": 100.582,
+   "end": 103.85
+  },
+  {
+   "text": "one for each hour of the day.",
+   "start": 104.109,
+   "end": 105.696
+  },
+  {
+   "text": "Inside each slice,",
+   "start": 106.172,
+   "end": 107.297
+  },
+  {
+   "text": "every clock shows the same time.",
+   "start": 107.494,
+   "end": 109.328
+  },
+  {
+   "text": "In North America,",
+   "start": 109.904,
+   "end": 110.969
+  },
+  {
+   "text": "the railroads were thinking the same way.",
+   "start": 110.969,
+   "end": 112.566
+  },
+  {
+   "text": "And they were tired of waiting for governments to fix it.",
+   "start": 112.964,
+   "end": 115.346
+  },
+  {
+   "text": "So in October eighteen eighty-three,",
+   "start": 115.795,
+   "end": 117.793
+  },
+  {
+   "text": "railroad bosses met in Chicago and made their own decision: four time zones across the United States.",
+   "start": 118.028,
+   "end": 123.887
+  },
+  {
+   "text": "Eastern.",
+   "start": 124.316,
+   "end": 124.772
+  },
+  {
+   "text": "Central.",
+   "start": 125.106,
+   "end": 125.635
+  },
+  {
+   "text": "Mountain.",
+   "start": 126.007,
+   "end": 126.514
+  },
+  {
+   "text": "Pacific.",
+   "start": 126.892,
+   "end": 127.404
+  },
+  {
+   "text": "The switch happened on November eighteenth,",
+   "start": 127.947,
+   "end": 130.141
+  },
+  {
+   "text": "eighteen eighty-three.",
+   "start": 130.141,
+   "end": 130.939
+  },
+  {
+   "text": "At noon,",
+   "start": 131.453,
+   "end": 131.863
+  },
+  {
+   "text": "in city after city,",
+   "start": 131.863,
+   "end": 133.299
+  },
+  {
+   "text": "clocks were stopped,",
+   "start": 133.585,
+   "end": 134.546
+  },
+  {
+   "text": "moved,",
+   "start": 134.733,
+   "end": 135.159
+  },
+  {
+   "text": "and restarted.",
+   "start": 135.159,
+   "end": 136.011
+  },
+  {
+   "text": "In some towns,",
+   "start": 136.471,
+   "end": 137.19
+  },
+  {
+   "text": "the bells rang noon twice.",
+   "start": 137.397,
+   "end": 139.047
+  },
+  {
+   "text": "People called it the Day of Two Noons.",
+   "start": 139.448,
+   "end": 141.801
+  },
+  {
+   "text": "Not everyone was happy.",
+   "start": 142.255,
+   "end": 143.572
+  },
+  {
+   "text": "One newspaper complained that people would now have to marry by railroad time,",
+   "start": 144.031,
+   "end": 147.784
+  },
+  {
+   "text": "and die by railroad time.",
+   "start": 147.994,
+   "end": 149.571
+  },
+  {
+   "text": "Some towns flat out refused and kept their sun time for years.",
+   "start": 150.02,
+   "end": 153.687
+  },
+  {
+   "text": "A year later,",
+   "start": 154.192,
+   "end": 154.954
+  },
+  {
+   "text": "in eighteen eighty-four,",
+   "start": 154.954,
+   "end": 156.097
+  },
+  {
+   "text": "delegates from around the world met in Washington.",
+   "start": 156.329,
+   "end": 158.676
+  },
+  {
+   "text": "They voted to make Greenwich,",
+   "start": 159.113,
+   "end": 160.722
+  },
+  {
+   "text": "in London,",
+   "start": 160.722,
+   "end": 161.412
+  },
+  {
+   "text": "the starting line for the world's maps and clocks.",
+   "start": 161.651,
+   "end": 164.289
+  },
+  {
+   "text": "Twenty-two countries said yes.",
+   "start": 164.894,
+   "end": 166.715
+  },
+  {
+   "text": "One said no.",
+   "start": 167.138,
+   "end": 168.254
+  },
+  {
+   "text": "France refused to vote,",
+   "start": 168.803,
+   "end": 170.29
+  },
+  {
+   "text": "and kept using Paris time for years.",
+   "start": 170.29,
+   "end": 172.521
+  },
+  {
+   "text": "And the United States government?",
+   "start": 173.08,
+   "end": 174.43
+  },
+  {
+   "text": "It didn't make time zones official law until nineteen eighteen.",
+   "start": 174.941,
+   "end": 178.696
+  },
+  {
+   "text": "Thirty-five years after the trains had already done it.",
+   "start": 179.073,
+   "end": 182.346
+  },
+  {
+   "text": "So the next time you change your watch on a trip,",
+   "start": 182.942,
+   "end": 185.103
+  },
+  {
+   "text": "or call someone on the other side of the world,",
+   "start": 185.325,
+   "end": 188.136
+  },
+  {
+   "text": "remember: it's not the sun's fault.",
+   "start": 188.555,
+   "end": 189.737
+  },
+  {
+   "text": "It's the railroads.",
+   "start": 190.058,
+   "end": 191.167
+  },
+  {
+   "text": "That's why we have time zones.",
+   "start": 191.576,
+   "end": 193.095
+  },
+  {
+   "text": "The trains were simply moving faster than the sun.",
+   "start": 193.484,
+   "end": 196.166
+  }
+ ]
+}
