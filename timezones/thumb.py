@@ -1,36 +1,18 @@
+# 16:9 long-form thumbnail (1280x720) + vertical crop (1080x1920) from the 1920x1080 thumb still.
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 F = '/usr/share/fonts/opentype/inter/InterDisplay-Black.otf'
 src = Image.open('stills/thumb/f9000.jpg').convert('RGB')
-src = ImageEnhance.Color(src).enhance(1.15); src = ImageEnhance.Contrast(src).enhance(1.05)
-
-def text(d, xy, s, size, fill, anchor='mm', stroke=14):
+src = ImageEnhance.Color(src).enhance(1.2); src = ImageEnhance.Contrast(src).enhance(1.08)
+def text(d, xy, s, size, fill, anchor='lm', stroke=12):
     f = ImageFont.truetype(F, size)
     d.text((xy[0] + 8, xy[1] + 10), s, font=f, fill=(0, 0, 0), anchor=anchor, stroke_width=stroke, stroke_fill=(0, 0, 0))
     d.text(xy, s, font=f, fill=fill, anchor=anchor, stroke_width=stroke, stroke_fill=(20, 14, 24))
-
-def arrow(d, pts, col=(232, 48, 44), w=26):
-    d.line(pts, fill=(20, 14, 24), width=w + 16, joint='curve'); d.line(pts, fill=col, width=w, joint='curve')
-    (x0, y0), (x1, y1) = pts[-2], pts[-1]
-    import math; a = math.atan2(y1 - y0, x1 - x0); L = 70
-    tri = [(x1 + 20 * math.cos(a), y1 + 20 * math.sin(a)), (x1 - L * math.cos(a - 0.55), y1 - L * math.sin(a - 0.55)), (x1 - L * math.cos(a + 0.55), y1 - L * math.sin(a + 0.55))]
-    d.polygon(tri, fill=col, outline=(20, 14, 24), width=8)
-
-# ---- vertical 1080x1920 (Shorts) ----
-V = src.copy(); d = ImageDraw.Draw(V)
-text(d, (540, 150), "THIS SIGN", 130, (255, 255, 255))
-text(d, (540, 310), "GAVE IT AWAY", 112, (255, 214, 64))
-text(d, (540, 1790), "WORST LIE EVER?", 96, (255, 255, 255))
-V.save('out/thumbnail_vertical.jpg', quality=93)
-
-# ---- landscape 1280x720 (YouTube) ----
-bg = src.resize((1280, int(1920 * 1280 / 1080))).crop((0, 600, 1280, 1320)).filter(ImageFilter.GaussianBlur(14))
-bg = ImageEnhance.Brightness(bg).enhance(0.55)
-L = bg.copy()
-fg = src.crop((0, 380, 1080, 1700)).resize((int(1080 * 720 / 1320 * 1.05), int(720 * 1.05)))
-L.paste(fg, (1280 - fg.width, -10))
-d = ImageDraw.Draw(L)
-text(d, (40, 150), "THIS SIGN", 110, (255, 255, 255), anchor='lm', stroke=10)
-text(d, (40, 285), "GAVE IT", 110, (255, 214, 64), anchor='lm', stroke=12)
-text(d, (40, 420), "AWAY", 110, (255, 214, 64), anchor='lm', stroke=12)
+L = src.resize((1280, 720)); d = ImageDraw.Draw(L)
+text(d, (44, 470), "WHY DO WE HAVE", 70, (255, 255, 255), stroke=10)
+text(d, (44, 590), "TIME ZONES?", 120, (255, 214, 64))
 L.save('out/thumbnail_youtube.jpg', quality=93)
+V = src.crop((1920 // 2 - 304, 0, 1920 // 2 + 304, 1080)).resize((1080, 1920)); d = ImageDraw.Draw(V)
+text(d, (540, 1500), "WHY DO WE HAVE", 88, (255, 255, 255), anchor='mm')
+text(d, (540, 1660), "TIME ZONES?", 130, (255, 214, 64), anchor='mm')
+V.save('out/thumbnail_vertical.jpg', quality=90)
 print('ok')

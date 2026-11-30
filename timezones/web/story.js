@@ -78,7 +78,7 @@ export const SHOTS = [
   SH('rail', 5702, 5746, 'day', [LX, 1, 0], DAY, [C(5702, [LX + 6, 0.8, 7], [LX, 1.6, 0], 45), C(5746, [LX + 5, 0.9, 6.4], [LX, 1.7, 0], 45)], { span: 24 }),
   SH('ending', 5747, 5804, 'stage', [LX, 1, 0], DUSK, [C(5747, [LX - 78, 1.6, 12], [LX - 70, 2.0, 0], 45), C(5804, [LX - 60, 2.0, 12], [LX - 52, 2.2, 0], 45, LIN)], { span: 30 }),
   SH('final', 5805, TOTAL - 1, 'stage', [LX, 1, 0], DUSK, [C(5805, [LX - 60, 2.0, 12], [LX - 52, 2.2, 0], 45), C(TOTAL, [LX - 44, 7, 20], [LX - 30, 2.8, 0], 45)], { span: 30 }),
-  SH('thumb', 9000, 9000, 'lab', [HX, 1, -1], IN, [C(9000, [HX + 0.4, 1.7, 2.6], [HX + 0.2, 2.5, -2.8], 50)]),
+  SH('thumb', 9000, 9000, 'lab', [HX, 1, -1], IN, [C(9000, [HX + 0.2, 1.9, 3.6], [HX, 2.6, -2.8], 50)]),
 ];
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 2];
 
@@ -265,7 +265,7 @@ export const actorsAt = (f) => {
     case 'ending': add(title(S, f, 'tw', "THAT'S WHY", 5752, 5804, '#ffffff', 1.25)); break;
     case 'final': add(title(S, f, 'fs', 'FASTER THAN THE SUN', 5807, TOTAL, '#ffe066', 1.2)); add(burst('fb', f, 5807, onLine(S, f, 0.5, 2.0), 6, '#ffe066', 18)); break;
     case 'thumb':
-      add(ch('fl', OUT.fleming, 9000, [HX + 1.7, 0.1, -0.9], { expr: 'shock', armR: ARM.up, armL: ARM.up, facing: 0, still: true, noBlink: true }));
+      add(ch('fl', OUT.fleming, 9000, [HX + 2.3, 0.1, -0.2], { expr: 'shock', armR: ARM.up, armL: ARM.up, facing: 0, still: true, noBlink: true }));
       break;
   }
   return A;
