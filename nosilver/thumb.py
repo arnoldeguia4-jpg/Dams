@@ -17,9 +17,9 @@ def arrow(d, pts, col=(232, 48, 44), w=26):
 
 # ---- vertical 1080x1920 (Shorts) ----
 V = src.copy(); d = ImageDraw.Draw(V)
-text(d, (540, 150), "IT WAS MEANT", 112, (255, 255, 255))
-text(d, (540, 300), "TO BE TORN DOWN", 96, (255, 255, 255))
-text(d, (540, 1790), "IN 1909!", 150, (255, 214, 64))
+text(d, (540, 150), "THIS SIGN", 130, (255, 255, 255))
+text(d, (540, 310), "GAVE IT AWAY", 112, (255, 214, 64))
+text(d, (540, 1790), "WORST LIE EVER?", 96, (255, 255, 255))
 V.save('out/thumbnail_vertical.jpg', quality=93)
 
 # ---- landscape 1280x720 (YouTube) ----
@@ -29,8 +29,8 @@ L = bg.copy()
 fg = src.crop((0, 380, 1080, 1700)).resize((int(1080 * 720 / 1320 * 1.05), int(720 * 1.05)))
 L.paste(fg, (1280 - fg.width, -10))
 d = ImageDraw.Draw(L)
-text(d, (40, 150), "MEANT TO BE", 96, (255, 255, 255), anchor='lm', stroke=10)
-text(d, (40, 280), "TORN DOWN", 104, (255, 255, 255), anchor='lm', stroke=10)
-text(d, (40, 430), "IN 1909!", 120, (255, 214, 64), anchor='lm', stroke=12)
+text(d, (40, 150), "THIS SIGN", 110, (255, 255, 255), anchor='lm', stroke=10)
+text(d, (40, 285), "GAVE IT", 110, (255, 214, 64), anchor='lm', stroke=12)
+text(d, (40, 420), "AWAY", 110, (255, 214, 64), anchor='lm', stroke=12)
 L.save('out/thumbnail_youtube.jpg', quality=93)
 print('ok')
