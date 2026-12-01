@@ -15,7 +15,7 @@ Then gravity flips. Past the center it pulls you back and slows you down, until 
 
 The strange part: dig a straight tunnel between any two cities, and the trip still takes the same 42 minutes. It's exactly half the time a satellite takes to circle the Earth just above the ground. So astronauts aren't floating. They're falling too. They just keep missing the ground.
 
-📚 Based on real physics; numbers are estimates. This is the classic "gravity train" thought experiment: it assumes no air, no heat and a uniform Earth. With Earth's real density the trip is closer to 38 minutes, and with air resistance it would take much longer. The bullet comparison and the New York to London time are our own calculations. Sources: HyperPhysics (Georgia State University), Wikipedia "Gravity train", A. Klotz "The Gravity Tunnel in a Non-Uniform Earth" (2015).
+📚 Based on real physics; numbers are estimates. This is the classic "gravity train" thought experiment: it assumes no air, no heat and a uniform Earth. With Earth's real density the trip is closer to 38 minutes, and with air resistance it would take much longer. The bullet comparison and the New York to London time are our own calculations. Sources: HyperPhysics (Georgia State University), Wikipedia "Gravity train", A. Klotz "Gravity Tunnel Drag" (arXiv 1606.01852).
 🎬 Original animated short. Characters, sets and story are original.
 🎙️ Voiceover generated with ElevenLabs.
 ```
