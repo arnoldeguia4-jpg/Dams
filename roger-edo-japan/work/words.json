@@ -1,0 +1,732 @@
+[
+{
+"word": "Hey,",
+"start": 0.092,
+"end": 0.386
+},
+{
+"word": "dumbass!",
+"start": 0.538,
+"end": 1.174
+},
+{
+"word": "You",
+"start": 1.517,
+"end": 1.788
+},
+{
+"word": "think",
+"start": 1.788,
+"end": 2.059
+},
+{
+"word": "you'd",
+"start": 2.059,
+"end": 2.33
+},
+{
+"word": "be",
+"start": 2.33,
+"end": 2.601
+},
+{
+"word": "a",
+"start": 2.601,
+"end": 2.872
+},
+{
+"word": "samurai",
+"start": 2.872,
+"end": 3.685
+},
+{
+"word": "in",
+"start": 4.107,
+"end": 4.273
+},
+{
+"word": "old",
+"start": 4.273,
+"end": 4.438
+},
+{
+"word": "Japan?",
+"start": 4.438,
+"end": 4.769
+},
+{
+"word": "Edo",
+"start": 5.058,
+"end": 5.576
+},
+{
+"word": "Japan,",
+"start": 5.576,
+"end": 6.095
+},
+{
+"word": "the",
+"start": 6.323,
+"end": 6.501
+},
+{
+"word": "1600s.",
+"start": 6.501,
+"end": 7.213
+},
+{
+"word": "Four",
+"start": 7.506,
+"end": 7.707
+},
+{
+"word": "classes.",
+"start": 7.707,
+"end": 8.108
+},
+{
+"word": "You're",
+"start": 8.539,
+"end": 8.668
+},
+{
+"word": "one",
+"start": 8.668,
+"end": 8.796
+},
+{
+"word": "of",
+"start": 8.796,
+"end": 8.924
+},
+{
+"word": "them.",
+"start": 8.924,
+"end": 9.053
+},
+{
+"word": "Guess!",
+"start": 9.482,
+"end": 10.009
+},
+{
+"word": "Samurai?",
+"start": 10.28,
+"end": 10.755
+},
+{
+"word": "Farmer?",
+"start": 11.03,
+"end": 11.535
+},
+{
+"word": "Artisan?",
+"start": 11.877,
+"end": 12.482
+},
+{
+"word": "Or…",
+"start": 12.657,
+"end": 12.816
+},
+{
+"word": "merchant?",
+"start": 12.816,
+"end": 13.133
+},
+{
+"word": "Number",
+"start": 13.524,
+"end": 13.996
+},
+{
+"word": "one:",
+"start": 13.996,
+"end": 14.232
+},
+{
+"word": "samurai!",
+"start": 14.485,
+"end": 15.19
+},
+{
+"word": "Two",
+"start": 15.599,
+"end": 15.953
+},
+{
+"word": "swords,",
+"start": 15.953,
+"end": 16.308
+},
+{
+"word": "paid",
+"start": 16.484,
+"end": 16.737
+},
+{
+"word": "in",
+"start": 16.737,
+"end": 16.991
+},
+{
+"word": "rice,",
+"start": 16.991,
+"end": 17.245
+},
+{
+"word": "less",
+"start": 17.424,
+"end": 17.622
+},
+{
+"word": "than",
+"start": 17.622,
+"end": 17.819
+},
+{
+"word": "one",
+"start": 17.819,
+"end": 18.017
+},
+{
+"word": "in",
+"start": 18.017,
+"end": 18.215
+},
+{
+"word": "ten",
+"start": 18.215,
+"end": 18.412
+},
+{
+"word": "people.",
+"start": 18.412,
+"end": 18.807
+},
+{
+"word": "You?",
+"start": 19.195,
+"end": 19.579
+},
+{
+"word": "You",
+"start": 19.879,
+"end": 20.065
+},
+{
+"word": "can't",
+"start": 20.065,
+"end": 20.252
+},
+{
+"word": "even",
+"start": 20.252,
+"end": 20.625
+},
+{
+"word": "cut",
+"start": 20.625,
+"end": 20.812
+},
+{
+"word": "an",
+"start": 20.918,
+"end": 21.031
+},
+{
+"word": "onion.",
+"start": 21.031,
+"end": 21.258
+},
+{
+"word": "Idiot.",
+"start": 21.588,
+"end": 22.053
+},
+{
+"word": "Number",
+"start": 22.419,
+"end": 22.85
+},
+{
+"word": "two:",
+"start": 22.85,
+"end": 23.065
+},
+{
+"word": "farmers!",
+"start": 23.298,
+"end": 23.978
+},
+{
+"word": "Ranked",
+"start": 24.325,
+"end": 24.757
+},
+{
+"word": "high",
+"start": 24.757,
+"end": 24.974
+},
+{
+"word": "because",
+"start": 24.974,
+"end": 25.406
+},
+{
+"word": "they",
+"start": 25.406,
+"end": 25.622
+},
+{
+"word": "grew",
+"start": 25.622,
+"end": 25.838
+},
+{
+"word": "the",
+"start": 25.838,
+"end": 26.055
+},
+{
+"word": "rice…",
+"start": 26.055,
+"end": 26.271
+},
+{
+"word": "then",
+"start": 26.39,
+"end": 26.608
+},
+{
+"word": "handed",
+"start": 26.608,
+"end": 27.042
+},
+{
+"word": "up",
+"start": 27.042,
+"end": 27.259
+},
+{
+"word": "to",
+"start": 27.259,
+"end": 27.476
+},
+{
+"word": "half",
+"start": 27.476,
+"end": 27.693
+},
+{
+"word": "of",
+"start": 27.693,
+"end": 27.91
+},
+{
+"word": "it",
+"start": 27.91,
+"end": 28.127
+},
+{
+"word": "to",
+"start": 28.127,
+"end": 28.345
+},
+{
+"word": "their",
+"start": 28.345,
+"end": 28.562
+},
+{
+"word": "lord",
+"start": 28.659,
+"end": 28.787
+},
+{
+"word": "as",
+"start": 28.787,
+"end": 29.016
+},
+{
+"word": "tax.",
+"start": 29.016,
+"end": 29.144
+},
+{
+"word": "Damn.",
+"start": 29.399,
+"end": 29.728
+},
+{
+"word": "Number",
+"start": 30.241,
+"end": 30.661
+},
+{
+"word": "three:",
+"start": 30.661,
+"end": 30.871
+},
+{
+"word": "artisans!",
+"start": 31.165,
+"end": 31.868
+},
+{
+"word": "Swordsmiths,",
+"start": 32.194,
+"end": 32.965
+},
+{
+"word": "carpenters,",
+"start": 33.109,
+"end": 33.752
+},
+{
+"word": "potters.",
+"start": 33.916,
+"end": 34.434
+},
+{
+"word": "You",
+"start": 34.749,
+"end": 35.018
+},
+{
+"word": "built",
+"start": 35.018,
+"end": 35.287
+},
+{
+"word": "one",
+"start": 35.287,
+"end": 35.556
+},
+{
+"word": "shelf",
+"start": 35.556,
+"end": 35.826
+},
+{
+"word": "and",
+"start": 35.826,
+"end": 36.095
+},
+{
+"word": "it",
+"start": 36.095,
+"end": 36.364
+},
+{
+"word": "fell.",
+"start": 36.364,
+"end": 36.633
+},
+{
+"word": "Useless.",
+"start": 36.948,
+"end": 37.653
+},
+{
+"word": "And",
+"start": 38.04,
+"end": 38.438
+},
+{
+"word": "the",
+"start": 38.438,
+"end": 38.632
+},
+{
+"word": "worst…",
+"start": 38.632,
+"end": 38.826
+},
+{
+"word": "Number",
+"start": 39.181,
+"end": 39.65
+},
+{
+"word": "four:",
+"start": 39.65,
+"end": 39.884
+},
+{
+"word": "merchant!",
+"start": 40.086,
+"end": 40.751
+},
+{
+"word": "That's",
+"start": 40.961,
+"end": 41.502
+},
+{
+"word": "you!",
+"start": 41.502,
+"end": 42.043
+},
+{
+"word": "You",
+"start": 42.251,
+"end": 42.524
+},
+{
+"word": "sell",
+"start": 42.524,
+"end": 42.798
+},
+{
+"word": "stuff",
+"start": 42.798,
+"end": 43.072
+},
+{
+"word": "online!",
+"start": 43.072,
+"end": 43.619
+},
+{
+"word": "Confucian",
+"start": 43.994,
+"end": 44.643
+},
+{
+"word": "scholars",
+"start": 44.643,
+"end": 45.076
+},
+{
+"word": "said",
+"start": 45.076,
+"end": 45.292
+},
+{
+"word": "merchants",
+"start": 45.292,
+"end": 45.725
+},
+{
+"word": "make",
+"start": 45.725,
+"end": 45.941
+},
+{
+"word": "nothing…",
+"start": 45.941,
+"end": 46.374
+},
+{
+"word": "so",
+"start": 46.586,
+"end": 46.779
+},
+{
+"word": "on",
+"start": 46.779,
+"end": 46.973
+},
+{
+"word": "paper,",
+"start": 46.973,
+"end": 47.361
+},
+{
+"word": "they",
+"start": 47.492,
+"end": 47.638
+},
+{
+"word": "sat",
+"start": 47.638,
+"end": 47.785
+},
+{
+"word": "at",
+"start": 47.785,
+"end": 47.931
+},
+{
+"word": "the",
+"start": 47.931,
+"end": 48.078
+},
+{
+"word": "bottom.",
+"start": 48.078,
+"end": 48.37
+},
+{
+"word": "But",
+"start": 48.649,
+"end": 48.967
+},
+{
+"word": "plot",
+"start": 49.072,
+"end": 49.294
+},
+{
+"word": "twist…",
+"start": 49.402,
+"end": 49.773
+},
+{
+"word": "merchants",
+"start": 50.053,
+"end": 50.61
+},
+{
+"word": "got",
+"start": 50.61,
+"end": 50.889
+},
+{
+"word": "rich,",
+"start": 50.889,
+"end": 51.167
+},
+{
+"word": "and",
+"start": 51.278,
+"end": 51.444
+},
+{
+"word": "samurai",
+"start": 51.444,
+"end": 51.944
+},
+{
+"word": "borrowed",
+"start": 51.944,
+"end": 52.444
+},
+{
+"word": "money",
+"start": 52.444,
+"end": 52.777
+},
+{
+"word": "from",
+"start": 52.777,
+"end": 52.943
+},
+{
+"word": "them!",
+"start": 52.943,
+"end": 53.11
+},
+{
+"word": "The",
+"start": 53.438,
+"end": 53.673
+},
+{
+"word": "bottom",
+"start": 53.673,
+"end": 54.143
+},
+{
+"word": "held",
+"start": 54.143,
+"end": 54.378
+},
+{
+"word": "the",
+"start": 54.378,
+"end": 54.613
+},
+{
+"word": "debt",
+"start": 54.613,
+"end": 54.848
+},
+{
+"word": "list.",
+"start": 54.848,
+"end": 55.083
+},
+{
+"word": "Holy",
+"start": 55.283,
+"end": 55.951
+},
+{
+"word": "shit!",
+"start": 55.951,
+"end": 56.285
+},
+{
+"word": "So,",
+"start": 56.597,
+"end": 56.918
+},
+{
+"word": "what",
+"start": 57.158,
+"end": 57.322
+},
+{
+"word": "would",
+"start": 57.322,
+"end": 57.486
+},
+{
+"word": "you",
+"start": 57.486,
+"end": 57.65
+},
+{
+"word": "be?",
+"start": 57.65,
+"end": 57.815
+},
+{
+"word": "A,",
+"start": 58.143,
+"end": 58.452
+},
+{
+"word": "B,",
+"start": 58.663,
+"end": 59.047
+},
+{
+"word": "C,",
+"start": 59.178,
+"end": 59.605
+},
+{
+"word": "or",
+"start": 59.735,
+"end": 59.942
+},
+{
+"word": "D?",
+"start": 59.942,
+"end": 60.15
+},
+{
+"word": "Comment,",
+"start": 60.51,
+"end": 60.931
+},
+{
+"word": "you",
+"start": 60.931,
+"end": 61.142
+},
+{
+"word": "lazy",
+"start": 61.142,
+"end": 61.564
+},
+{
+"word": "bastard!",
+"start": 61.669,
+"end": 62.158
+}
+]

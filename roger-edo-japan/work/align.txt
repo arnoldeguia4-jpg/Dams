@@ -1,0 +1,48 @@
+rate 0.229 segments 62 groups 47
+3 12 Hey,
+16 35 dumbass!
+46 111 You think you'd be a samurai in old Japan?
+123 183 Edo Japan, the 1600s.
+190 216 Four classes.
+225 243 You're one of them.
+256 272 Guess!
+284 323 Samurai? Farmer?
+331 346 Artisan?
+356 374 Or…
+380 394 merchant?
+406 427 Number one:
+435 456 samurai!
+468 489 Two swords,
+495 517 paid in rice,
+523 587 less than one in ten people. You?
+596 638 You can't even cut an onion.
+648 662 Idiot.
+673 692 Number two:
+699 788 farmers! Ranked high because they grew the rice… then
+792 857 handed up to half of it to their lord
+860 874 as tax.
+882 892 Damn.
+907 926 Number three:
+935 956 artisans!
+966 1013 Swordsmiths, carpenters,
+1017 1033 potters.
+1042 1099 You built one shelf and it fell.
+1108 1130 Useless.
+1141 1165 And the worst…
+1175 1197 Number four:
+1203 1223 merchant!
+1229 1261 That's you! You sell
+1268 1391 stuff online! Confucian scholars said merchants make nothing…
+1398 1451 so on paper, they sat at the bottom.
+1459 1469 But
+1472 1479 plot
+1482 1493 twist…
+1502 1593 merchants got rich, and samurai borrowed money from them!
+1603 1652 The bottom held the debt list.
+1658 1689 Holy shit!
+1698 1734 So, what would you be?
+1744 1754 A,
+1760 1771 B,
+1775 1788 C,
+1792 1804 or D?
+1815 1865 Comment, you lazy bastard!
