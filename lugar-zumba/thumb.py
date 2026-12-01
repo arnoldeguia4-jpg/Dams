@@ -21,7 +21,7 @@ grad = Image.new('L', (1, 1920)); [grad.putpixel((0, y), int(170 * max(0, 1 - y 
 V.paste(Image.new('RGB', V.size, (18, 12, 26)), (0, 0), grad.resize(V.size))
 d = ImageDraw.Draw(V)
 text(d, (540, 165), "ZUMBA SA SILONG!", 104, (255, 255, 255))
-text(d, (540, 300), "NINYA & ROGER", 96, (255, 255, 255))
+text(d, (540, 300), "MAE & ROGER", 96, (255, 255, 255))
 text(d, (540, 1640), "SINO ANG DUMAAN", 96, (255, 214, 64))
 text(d, (540, 1790), "SA LIKOD?!", 130, (255, 214, 64))
 arrow(d, [(880, 1560), (1000, 1300), (960, 1060)])
