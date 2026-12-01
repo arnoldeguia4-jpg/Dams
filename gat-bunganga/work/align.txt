@@ -1,0 +1,90 @@
+rate 0.169 segments 106 groups 89
+3 12 Hoy,
+18 32 ulol!
+44 104 Akala mo, Pilipino ka na noon pa?
+119 201 Hindi pa uso 'yang Pilipino, bago dumating ang Kastila!
+218 244 Ang meron lang…
+256 274 barangay.
+295 335 Ilang dosenang pamilya,
+342 371 may isang pinuno.
+391 430 At sa bawat barangay…
+450 459 apat
+463 484 na uri
+486 497 ng tao.
+513 532 Isa ka doon.
+544 561 Hulaan mo!
+576 588 Datu?
+598 616 Maharlika?
+626 641 Timawa?
+658 675 O…
+682 697 alipin?
+714 740 Di mo alam,
+765 771 no?
+778 821 Sige, mabait ako ngayon.
+838 887 Isa-isahin natin, hayop ka.
+900 919 Number one:
+929 948 ang datu!
+956 969 Nasa
+974 981 tuktok!
+993 1020 Siya ang batas,
+1028 1084 siya ang hukom, siya ang heneral.
+1098 1167 Isang salita lang niya, tapos ang usapan.
+1180 1227 Galing pa sa angkan ng maginoo.
+1238 1251 Ikaw?
+1263 1326 Galing ka sa angkan ng mga tamad bumangon.
+1335 1356 Punyeta.
+1366 1389 Number two:
+1395 1419 maharlika!
+1428 1470 Mga malayang mandirigma.
+1482 1503 Walang buwis,
+1512 1585 pero pag may gera, kasama sila ng datu…
+1593 1640 gastos nila ang sarili nila!
+1652 1677 Walang sweldo,
+1683 1709 walang reklamo.
+1720 1733 Ikaw,
+1739 1774 na-late lang ang sweldo,
+1777 1804 nag-resign ka na.
+1814 1834 Inutil.
+1843 1865 Number three:
+1874 1894 timawa!
+1904 1924 Malaya rin,
+1935 1963 karaniwang tao.
+1979 2017 Pero may ambag ka sa datu:
+2029 2063 trabaho sa bukid niya.
+2077 2104 Pag tinawag ka,
+2110 2133 tutulong ka.
+2143 2194 Hindi pwedeng "seen" lang, gago!
+2205 2242 At ang pinakamasakit…
+2260 2286 Number four: alipin!
+2291 2311 Ikaw 'yan!
+2322 2334 Sabi
+2337 2366 ko sa'yo eh!
+2373 2402 Dalawa pa ang klase.
+2410 2443 Aliping namamahay:
+2457 2493 may sariling bahay,
+2503 2621 pero kalahati ng ani mo, sa amo mo napupunta.
+2638 2672 Aliping sagigilid:
+2685 2738 nakatira sa bahay ng amo…
+2742 2775 at pwede kang ibenta!
+2785 2831 Putang ina, parang kalabaw!
+2840 2877 At paano ka naging alipin?
+2894 2936 Isa sa pinakakaraniwan…
+2948 2964 utang!
+2978 3006 Hindi ka nakabayad?
+3013 3035 Alipin ka.
+3042 3083 Pati anak mo, damay!
+3093 3127 Pero alam mo ang maganda?
+3142 3187 Pag nabayaran mo ang utang mo…
+3196 3220 malaya ka ulit!
+3235 3297 Kaya tingnan mo 'yang listahan mo sa tindahan.
+3311 3353 Tingnan mo 'yang mga hulugan mo.
+3366 3392 Kung noon pa 'yan…
+3398 3443 alipin ka na, letse!
+3452 3470 Kaya ikaw,
+3482 3499 ano ka noon?
+3516 3530 Datu,
+3541 3560 maharlika,
+3572 3587 timawa,
+3596 3613 o alipin?
+3626 3651 I-comment mo!
+3661 3737 At bayaran mo na 'yang utang mo, gago!
