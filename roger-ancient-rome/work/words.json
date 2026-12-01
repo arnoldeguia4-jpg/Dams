@@ -1,0 +1,752 @@
+[
+{
+"word": "Hey,",
+"start": 0.096,
+"end": 0.403
+},
+{
+"word": "genius!",
+"start": 0.523,
+"end": 1.213
+},
+{
+"word": "You",
+"start": 1.505,
+"end": 1.763
+},
+{
+"word": "think",
+"start": 1.763,
+"end": 2.021
+},
+{
+"word": "you'd",
+"start": 2.021,
+"end": 2.279
+},
+{
+"word": "be",
+"start": 2.279,
+"end": 2.537
+},
+{
+"word": "a",
+"start": 2.537,
+"end": 2.795
+},
+{
+"word": "Roman",
+"start": 2.795,
+"end": 3.311
+},
+{
+"word": "senator?",
+"start": 3.666,
+"end": 4.487
+},
+{
+"word": "Ancient",
+"start": 4.83,
+"end": 5.255
+},
+{
+"word": "Rome.",
+"start": 5.255,
+"end": 5.468
+},
+{
+"word": "Four",
+"start": 5.563,
+"end": 5.783
+},
+{
+"word": "kinds",
+"start": 5.783,
+"end": 6.391
+},
+{
+"word": "of",
+"start": 6.391,
+"end": 6.61
+},
+{
+"word": "people.",
+"start": 6.61,
+"end": 7.05
+},
+{
+"word": "You're",
+"start": 7.374,
+"end": 7.512
+},
+{
+"word": "one",
+"start": 7.512,
+"end": 7.65
+},
+{
+"word": "of",
+"start": 7.65,
+"end": 7.788
+},
+{
+"word": "them.",
+"start": 7.788,
+"end": 7.927
+},
+{
+"word": "Guess!",
+"start": 8.265,
+"end": 8.793
+},
+{
+"word": "Senator?",
+"start": 9.076,
+"end": 9.499
+},
+{
+"word": "Knight?",
+"start": 9.777,
+"end": 10.267
+},
+{
+"word": "Plebeian?",
+"start": 10.626,
+"end": 11.244
+},
+{
+"word": "Or…",
+"start": 11.474,
+"end": 12.019
+},
+{
+"word": "slave?",
+"start": 12.414,
+"end": 13.034
+},
+{
+"word": "Number",
+"start": 13.31,
+"end": 13.704
+},
+{
+"word": "one:",
+"start": 13.704,
+"end": 13.901
+},
+{
+"word": "senator!",
+"start": 14.336,
+"end": 14.859
+},
+{
+"word": "Under",
+"start": 14.859,
+"end": 15.208
+},
+{
+"word": "Augustus,",
+"start": 15.208,
+"end": 15.732
+},
+{
+"word": "you",
+"start": 15.732,
+"end": 15.906
+},
+{
+"word": "needed",
+"start": 15.906,
+"end": 16.256
+},
+{
+"word": "a",
+"start": 16.256,
+"end": 16.43
+},
+{
+"word": "million",
+"start": 16.43,
+"end": 16.779
+},
+{
+"word": "sesterces",
+"start": 16.779,
+"end": 17.303
+},
+{
+"word": "just",
+"start": 17.303,
+"end": 17.477
+},
+{
+"word": "to",
+"start": 17.477,
+"end": 17.652
+},
+{
+"word": "get",
+"start": 17.652,
+"end": 17.826
+},
+{
+"word": "in.",
+"start": 17.826,
+"end": 18.001
+},
+{
+"word": "You?",
+"start": 18.322,
+"end": 18.698
+},
+{
+"word": "You've",
+"start": 18.952,
+"end": 19.17
+},
+{
+"word": "got",
+"start": 19.17,
+"end": 19.388
+},
+{
+"word": "eleven",
+"start": 19.388,
+"end": 20.042
+},
+{
+"word": "bucks",
+"start": 20.042,
+"end": 20.261
+},
+{
+"word": "and",
+"start": 20.355,
+"end": 20.483
+},
+{
+"word": "a",
+"start": 20.483,
+"end": 20.61
+},
+{
+"word": "coupon.",
+"start": 20.61,
+"end": 20.864
+},
+{
+"word": "Broke-ass.",
+"start": 21.07,
+"end": 21.991
+},
+{
+"word": "Number",
+"start": 22.334,
+"end": 22.807
+},
+{
+"word": "two:",
+"start": 22.807,
+"end": 23.043
+},
+{
+"word": "knights!",
+"start": 23.236,
+"end": 23.885
+},
+{
+"word": "Not",
+"start": 24.165,
+"end": 24.358
+},
+{
+"word": "horse",
+"start": 24.358,
+"end": 24.55
+},
+{
+"word": "guys",
+"start": 24.55,
+"end": 24.743
+},
+{
+"word": "anymore…",
+"start": 24.743,
+"end": 25.322
+},
+{
+"word": "rich",
+"start": 25.601,
+"end": 25.802
+},
+{
+"word": "businessmen.",
+"start": 25.802,
+"end": 26.607
+},
+{
+"word": "Four",
+"start": 26.874,
+"end": 27.088
+},
+{
+"word": "hundred",
+"start": 27.088,
+"end": 27.516
+},
+{
+"word": "thousand",
+"start": 27.69,
+"end": 28.137
+},
+{
+"word": "sesterces.",
+"start": 28.137,
+"end": 28.807
+},
+{
+"word": "You",
+"start": 29.08,
+"end": 29.255
+},
+{
+"word": "can't",
+"start": 29.255,
+"end": 29.431
+},
+{
+"word": "even",
+"start": 29.431,
+"end": 29.782
+},
+{
+"word": "run",
+"start": 29.782,
+"end": 29.958
+},
+{
+"word": "a",
+"start": 29.958,
+"end": 30.133
+},
+{
+"word": "lemonade",
+"start": 30.133,
+"end": 30.66
+},
+{
+"word": "stand.",
+"start": 30.66,
+"end": 30.836
+},
+{
+"word": "Damn.",
+"start": 31.134,
+"end": 31.63
+},
+{
+"word": "Number",
+"start": 32.099,
+"end": 32.576
+},
+{
+"word": "three:",
+"start": 32.576,
+"end": 32.815
+},
+{
+"word": "plebeians!",
+"start": 33.039,
+"end": 33.859
+},
+{
+"word": "Regular",
+"start": 34.092,
+"end": 34.606
+},
+{
+"word": "citizens.",
+"start": 34.606,
+"end": 35.121
+},
+{
+"word": "Under",
+"start": 35.371,
+"end": 35.819
+},
+{
+"word": "Augustus,",
+"start": 35.819,
+"end": 36.492
+},
+{
+"word": "about",
+"start": 36.625,
+"end": 36.954
+},
+{
+"word": "two",
+"start": 36.954,
+"end": 37.235
+},
+{
+"word": "hundred",
+"start": 37.235,
+"end": 37.563
+},
+{
+"word": "thousand",
+"start": 37.563,
+"end": 37.891
+},
+{
+"word": "of",
+"start": 37.891,
+"end": 38.055
+},
+{
+"word": "them",
+"start": 38.055,
+"end": 38.219
+},
+{
+"word": "got",
+"start": 38.219,
+"end": 38.383
+},
+{
+"word": "free",
+"start": 38.383,
+"end": 38.547
+},
+{
+"word": "grain.",
+"start": 38.547,
+"end": 38.712
+},
+{
+"word": "Free",
+"start": 39.031,
+"end": 39.364
+},
+{
+"word": "food?",
+"start": 39.364,
+"end": 39.697
+},
+{
+"word": "Oh,",
+"start": 40.035,
+"end": 40.247
+},
+{
+"word": "now",
+"start": 40.247,
+"end": 40.458
+},
+{
+"word": "you're",
+"start": 40.458,
+"end": 40.669
+},
+{
+"word": "listening.",
+"start": 40.669,
+"end": 41.304
+},
+{
+"word": "Typical.",
+"start": 41.542,
+"end": 42.137
+},
+{
+"word": "And",
+"start": 42.52,
+"end": 42.938
+},
+{
+"word": "the",
+"start": 42.938,
+"end": 43.144
+},
+{
+"word": "worst…",
+"start": 43.144,
+"end": 43.351
+},
+{
+"word": "Number",
+"start": 43.696,
+"end": 44.185
+},
+{
+"word": "four:",
+"start": 44.185,
+"end": 44.43
+},
+{
+"word": "slave!",
+"start": 44.634,
+"end": 45.214
+},
+{
+"word": "That's",
+"start": 45.56,
+"end": 46.27
+},
+{
+"word": "you!",
+"start": 46.27,
+"end": 46.877
+},
+{
+"word": "In",
+"start": 47.155,
+"end": 47.37
+},
+{
+"word": "early",
+"start": 47.37,
+"end": 47.798
+},
+{
+"word": "Rome,",
+"start": 47.798,
+"end": 48.013
+},
+{
+"word": "even",
+"start": 48.128,
+"end": 48.559
+},
+{
+"word": "free",
+"start": 48.559,
+"end": 48.775
+},
+{
+"word": "citizens",
+"start": 48.775,
+"end": 49.422
+},
+{
+"word": "could",
+"start": 49.422,
+"end": 49.638
+},
+{
+"word": "be",
+"start": 49.638,
+"end": 49.854
+},
+{
+"word": "bound",
+"start": 49.854,
+"end": 50.07
+},
+{
+"word": "for",
+"start": 50.07,
+"end": 50.285
+},
+{
+"word": "unpaid",
+"start": 50.285,
+"end": 50.717
+},
+{
+"word": "debts…",
+"start": 50.717,
+"end": 50.933
+},
+{
+"word": "until",
+"start": 51.188,
+"end": 51.505
+},
+{
+"word": "a",
+"start": 51.505,
+"end": 51.663
+},
+{
+"word": "law",
+"start": 51.663,
+"end": 51.822
+},
+{
+"word": "around",
+"start": 51.822,
+"end": 52.139
+},
+{
+"word": "326",
+"start": 52.139,
+"end": 53.091
+},
+{
+"word": "BC",
+"start": 53.091,
+"end": 53.408
+},
+{
+"word": "banned",
+"start": 53.408,
+"end": 53.725
+},
+{
+"word": "it.",
+"start": 53.725,
+"end": 53.884
+},
+{
+"word": "But",
+"start": 54.142,
+"end": 54.341
+},
+{
+"word": "plot",
+"start": 54.432,
+"end": 54.674
+},
+{
+"word": "twist…",
+"start": 54.785,
+"end": 55.309
+},
+{
+"word": "slaves",
+"start": 55.513,
+"end": 55.963
+},
+{
+"word": "could",
+"start": 55.963,
+"end": 56.188
+},
+{
+"word": "save",
+"start": 56.188,
+"end": 56.412
+},
+{
+"word": "money",
+"start": 56.412,
+"end": 56.862
+},
+{
+"word": "and",
+"start": 56.862,
+"end": 57.087
+},
+{
+"word": "buy",
+"start": 57.087,
+"end": 57.312
+},
+{
+"word": "their",
+"start": 57.312,
+"end": 57.537
+},
+{
+"word": "freedom!",
+"start": 57.537,
+"end": 57.986
+},
+{
+"word": "So",
+"start": 58.247,
+"end": 58.482
+},
+{
+"word": "check",
+"start": 58.482,
+"end": 58.718
+},
+{
+"word": "your",
+"start": 58.718,
+"end": 58.953
+},
+{
+"word": "debt",
+"start": 58.953,
+"end": 59.188
+},
+{
+"word": "list,",
+"start": 59.188,
+"end": 59.423
+},
+{
+"word": "you",
+"start": 59.423,
+"end": 59.658
+},
+{
+"word": "lazy",
+"start": 59.658,
+"end": 60.128
+},
+{
+"word": "bastard!",
+"start": 60.257,
+"end": 60.765
+},
+{
+"word": "What",
+"start": 61.118,
+"end": 61.279
+},
+{
+"word": "would",
+"start": 61.279,
+"end": 61.44
+},
+{
+"word": "you",
+"start": 61.44,
+"end": 61.6
+},
+{
+"word": "be?",
+"start": 61.6,
+"end": 61.761
+},
+{
+"word": "A,",
+"start": 62.145,
+"end": 62.471
+},
+{
+"word": "B,",
+"start": 62.658,
+"end": 63.045
+},
+{
+"word": "C,",
+"start": 63.189,
+"end": 63.589
+},
+{
+"word": "or",
+"start": 63.737,
+"end": 63.932
+},
+{
+"word": "D?",
+"start": 63.932,
+"end": 64.126
+},
+{
+"word": "Comment,",
+"start": 64.462,
+"end": 64.945
+},
+{
+"word": "dumbass!",
+"start": 65.046,
+"end": 65.613
+}
+]
