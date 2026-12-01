@@ -1,24 +1,31 @@
 # Ano Ka Noon? (Bago ang Kastila): publishing pack  🔞
 
 ## Title
-Ikaw, Ano Ka Bago Dumating ang Kastila? Datu o Alipin?! 😤 | Mga Fact ni Roger (18+)
+Ano Ka Noon Bago ang Kastila? Datu o Alipin?! 😤 (18+ | Hindi Pambata)
 
 ## YouTube description
-Akala mo Pilipino ka na noon pa? 😤 Bago dumating ang Kastila, barangay lang ang meron, at apat ang uri ng tao: DATU, MAHARLIKA, TIMAWA… o ALIPIN. Hulaan mo kung saan ka. 👀
+⚠️ BABALA: HINDI ITO PAMBATA. 🔞
+Ang video na ito ay para sa 18 pataas lang. Mahilig magmura si Roger, kaya maraming mura at matatapang na salita dito. Kung bata ka, o ayaw mo ng mura, i-skip mo na ito. Comedy rant lang ang mga mura, walang personalan. 😅
 
-1️⃣ Datu: siya ang batas, hukom at heneral ng barangay.
-2️⃣ Maharlika: malayang mandirigma. Walang buwis, pero sumasama sa gera ng datu sa sarili nilang gastos.
-3️⃣ Timawa: malaya, karaniwang tao, pero may ambag na trabaho sa bukid ng datu.
-4️⃣ Alipin: namamahay (may sariling bahay, pero kalahati ng ani sa amo) o sagigilid (nakatira sa bahay ng amo, at pwedeng ibenta). Isa sa pinakakaraniwang dahilan? UTANG. Pero pag nabayaran mo, malaya ka ulit.
+📜 TUNGKOL SA VIDEO
+Akala mo Pilipino ka na noon pa? Bago dumating ang mga Kastila, wala pang "Pilipino". Barangay lang ang meron, at sa bawat barangay, apat ang uri ng tao. Sa video na ito, pagagalitan ka ni Roger habang isa-isa niyang ipinapaliwanag kung ano ka sana noon:
 
-Kaya ikaw, ano ka noon? I-comment mo: A, B, C o D! 👇 (At bayaran mo na 'yang utang mo. 😅)
+1️⃣ DATU: siya ang batas, ang hukom at ang heneral ng barangay.
+2️⃣ MAHARLIKA: malalayang mandirigma. Walang buwis, pero sumasama sa gera ng datu sa sarili nilang gastos.
+3️⃣ TIMAWA: malaya, karaniwang tao, pero may ambag na trabaho sa bukid ng datu.
+4️⃣ ALIPIN: namamahay (may sariling bahay, pero kalahati ng ani ay sa amo) o sagigilid (nakatira sa bahay ng amo, at pwedeng ibenta).
+
+At ang pinakamasakit: isa sa pinakakaraniwang dahilan ng pagiging alipin ay UTANG. Pero pag nabayaran mo, malaya ka ulit. Kaya tingnan mo na 'yang listahan mo sa tindahan. 😅
+
+👇 Ikaw, ano ka noon? I-comment mo: A) Datu, B) Maharlika, C) Timawa, o D) Alipin!
 
 📚 Mga sanggunian: Juan de Plasencia, "Customs of the Tagalogs" (1589); William Henry Scott, "Barangay: Sixteenth-Century Philippine Culture and Society" (1994). Iba-iba ang detalye sa bawat rehiyon at bersyon ng mga tala.
-⚠️ 18+ ang lenggwahe. Comedy rant lang ang mga mura, para sa matatanda.
+
 🎨 Orihinal na animation. Si Roger ay karakter ng LUGAR.
 🎙️ Voiceover generated with ElevenLabs.
+🔞 This content is NOT made for kids. Strong language throughout, for adults (18+) only.
 
-#kasaysayan #precolonial #pinoyhistory
+#kasaysayan #precolonial #pinoyhistory #18plus
 
 ## Shorts / Reels / TikTok caption
 Bago dumating ang Kastila: Datu, Maharlika, Timawa o Alipin? Ikaw 'yan sa #4, gago! 😤 I-comment mo! 👇 #kasaysayan #pinoy #shorts
