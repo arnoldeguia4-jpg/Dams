@@ -1,0 +1,982 @@
+[
+{
+"word": "Dito",
+"start": 0.0,
+"end": 0.368
+},
+{
+"word": "sa",
+"start": 0.368,
+"end": 0.552
+},
+{
+"word": "tindahan",
+"start": 0.552,
+"end": 1.103
+},
+{
+"word": "namin,",
+"start": 1.103,
+"end": 1.626
+},
+{
+"word": "tatlo",
+"start": 1.626,
+"end": 2.085
+},
+{
+"word": "ang",
+"start": 2.085,
+"end": 2.269
+},
+{
+"word": "tindera…",
+"start": 2.269,
+"end": 2.82
+},
+{
+"word": "pero",
+"start": 3.254,
+"end": 3.63
+},
+{
+"word": "walang",
+"start": 3.63,
+"end": 4.157
+},
+{
+"word": "nagtitinda.",
+"start": 4.157,
+"end": 4.909
+},
+{
+"word": "Si",
+"start": 5.406,
+"end": 5.638
+},
+{
+"word": "Messy,",
+"start": 5.638,
+"end": 6.101
+},
+{
+"word": "maputi,",
+"start": 6.265,
+"end": 6.766
+},
+{
+"word": "medyo",
+"start": 6.992,
+"end": 7.359
+},
+{
+"word": "chinita.",
+"start": 7.359,
+"end": 7.908
+},
+{
+"word": "Pag",
+"start": 8.207,
+"end": 8.412
+},
+{
+"word": "tumawa,",
+"start": 8.412,
+"end": 9.029
+},
+{
+"word": "nawawala",
+"start": 9.029,
+"end": 10.006
+},
+{
+"word": "ang",
+"start": 10.006,
+"end": 10.212
+},
+{
+"word": "mata.",
+"start": 10.212,
+"end": 10.623
+},
+{
+"word": "Si",
+"start": 11.036,
+"end": 11.253
+},
+{
+"word": "Jenny",
+"start": 11.253,
+"end": 11.687
+},
+{
+"word": "Rose,",
+"start": 11.687,
+"end": 11.905
+},
+{
+"word": "may",
+"start": 12.027,
+"end": 12.287
+},
+{
+"word": "braces.",
+"start": 12.287,
+"end": 12.805
+},
+{
+"word": "Pag",
+"start": 13.116,
+"end": 13.271
+},
+{
+"word": "ngumiti,",
+"start": 13.271,
+"end": 13.966
+},
+{
+"word": "kumikislap.",
+"start": 13.966,
+"end": 14.756
+},
+{
+"word": "Si",
+"start": 15.001,
+"end": 15.243
+},
+{
+"word": "Tintin,",
+"start": 15.243,
+"end": 15.727
+},
+{
+"word": "may",
+"start": 15.896,
+"end": 16.068
+},
+{
+"word": "bungi.",
+"start": 16.068,
+"end": 16.413
+},
+{
+"word": "Pag",
+"start": 16.773,
+"end": 17.043
+},
+{
+"word": "nag-chismis,",
+"start": 17.043,
+"end": 17.853
+},
+{
+"word": "may",
+"start": 17.992,
+"end": 18.194
+},
+{
+"word": "kasamang",
+"start": 18.194,
+"end": 18.803
+},
+{
+"word": "hangin.",
+"start": 18.803,
+"end": 19.208
+},
+{
+"word": "Buong",
+"start": 19.603,
+"end": 19.993
+},
+{
+"word": "araw,",
+"start": 19.993,
+"end": 20.774
+},
+{
+"word": "chismis",
+"start": 20.774,
+"end": 21.554
+},
+{
+"word": "lang.",
+"start": 21.554,
+"end": 21.944
+},
+{
+"word": "Sino",
+"start": 22.333,
+"end": 22.697
+},
+{
+"word": "ang",
+"start": 22.697,
+"end": 22.88
+},
+{
+"word": "may",
+"start": 22.88,
+"end": 23.062
+},
+{
+"word": "bagong",
+"start": 23.062,
+"end": 23.426
+},
+{
+"word": "jowa.",
+"start": 23.426,
+"end": 23.791
+},
+{
+"word": "Sino",
+"start": 24.173,
+"end": 24.525
+},
+{
+"word": "ang",
+"start": 24.525,
+"end": 24.702
+},
+{
+"word": "may",
+"start": 24.702,
+"end": 24.878
+},
+{
+"word": "utang.",
+"start": 24.878,
+"end": 25.231
+},
+{
+"word": "Sino",
+"start": 25.663,
+"end": 26.111
+},
+{
+"word": "ang",
+"start": 26.111,
+"end": 26.334
+},
+{
+"word": "nag-text",
+"start": 26.334,
+"end": 26.782
+},
+{
+"word": "sa",
+"start": 26.782,
+"end": 27.005
+},
+{
+"word": "ex.",
+"start": 27.134,
+"end": 27.333
+},
+{
+"word": "\"Pabili",
+"start": 27.654,
+"end": 28.254
+},
+{
+"word": "po!\"",
+"start": 28.254,
+"end": 28.454
+},
+{
+"word": "Walang",
+"start": 28.794,
+"end": 29.146
+},
+{
+"word": "pumapansin.",
+"start": 29.146,
+"end": 29.849
+},
+{
+"word": "\"Pabili",
+"start": 30.134,
+"end": 30.878
+},
+{
+"word": "po!!\"",
+"start": 30.878,
+"end": 31.126
+},
+{
+"word": "Wala",
+"start": 31.442,
+"end": 32.137
+},
+{
+"word": "pa",
+"start": 32.137,
+"end": 32.426
+},
+{
+"word": "rin.",
+"start": 32.426,
+"end": 32.715
+},
+{
+"word": "Sa",
+"start": 33.223,
+"end": 33.461
+},
+{
+"word": "gilid,",
+"start": 33.461,
+"end": 34.066
+},
+{
+"word": "si",
+"start": 34.066,
+"end": 34.304
+},
+{
+"word": "Paul.",
+"start": 34.304,
+"end": 34.541
+},
+{
+"word": "Taga-paypay",
+"start": 34.925,
+"end": 35.628
+},
+{
+"word": "ng",
+"start": 35.628,
+"end": 35.804
+},
+{
+"word": "barbeque.",
+"start": 35.804,
+"end": 36.155
+},
+{
+"word": "Medyo",
+"start": 36.583,
+"end": 36.899
+},
+{
+"word": "chinito,",
+"start": 36.899,
+"end": 37.371
+},
+{
+"word": "labas",
+"start": 37.371,
+"end": 37.963
+},
+{
+"word": "ang",
+"start": 37.963,
+"end": 38.121
+},
+{
+"word": "nguso.",
+"start": 38.121,
+"end": 38.436
+},
+{
+"word": "Hindi",
+"start": 38.85,
+"end": 39.089
+},
+{
+"word": "nagsasalita.",
+"start": 39.089,
+"end": 39.687
+},
+{
+"word": "Nagpapaypay",
+"start": 40.045,
+"end": 40.766
+},
+{
+"word": "lang.",
+"start": 40.766,
+"end": 40.947
+},
+{
+"word": "Pero",
+"start": 41.24,
+"end": 41.6
+},
+{
+"word": "pag",
+"start": 41.6,
+"end": 41.779
+},
+{
+"word": "dumating",
+"start": 41.779,
+"end": 42.318
+},
+{
+"word": "na",
+"start": 42.318,
+"end": 42.497
+},
+{
+"word": "ang",
+"start": 42.497,
+"end": 42.677
+},
+{
+"word": "amo",
+"start": 42.677,
+"end": 43.036
+},
+{
+"word": "nilang",
+"start": 43.036,
+"end": 43.395
+},
+{
+"word": "si",
+"start": 43.395,
+"end": 43.575
+},
+{
+"word": "Julie",
+"start": 43.918,
+"end": 44.053
+},
+{
+"word": "Ann…",
+"start": 44.053,
+"end": 44.188
+},
+{
+"word": "biglang",
+"start": 44.188,
+"end": 44.458
+},
+{
+"word": "tahimik.",
+"start": 44.458,
+"end": 45.006
+},
+{
+"word": "Ayos",
+"start": 45.395,
+"end": 45.597
+},
+{
+"word": "ang",
+"start": 45.597,
+"end": 45.8
+},
+{
+"word": "paninda.",
+"start": 45.8,
+"end": 46.406
+},
+{
+"word": "Ngiti",
+"start": 46.752,
+"end": 47.09
+},
+{
+"word": "sa",
+"start": 47.09,
+"end": 47.26
+},
+{
+"word": "customer.",
+"start": 47.26,
+"end": 47.767
+},
+{
+"word": "Parang",
+"start": 48.11,
+"end": 48.509
+},
+{
+"word": "mga",
+"start": 48.509,
+"end": 48.709
+},
+{
+"word": "anghel.",
+"start": 48.709,
+"end": 49.108
+},
+{
+"word": "Paano",
+"start": 49.4,
+"end": 49.947
+},
+{
+"word": "nila",
+"start": 49.947,
+"end": 50.493
+},
+{
+"word": "nalalaman?",
+"start": 50.493,
+"end": 52.06
+},
+{
+"word": "Ang",
+"start": 52.416,
+"end": 52.55
+},
+{
+"word": "nguso",
+"start": 52.55,
+"end": 52.819
+},
+{
+"word": "ni",
+"start": 52.819,
+"end": 52.953
+},
+{
+"word": "Paul.",
+"start": 52.953,
+"end": 53.087
+},
+{
+"word": "Pag",
+"start": 53.182,
+"end": 53.354
+},
+{
+"word": "tumuro",
+"start": 53.354,
+"end": 53.869
+},
+{
+"word": "ang",
+"start": 53.869,
+"end": 54.159
+},
+{
+"word": "nguso",
+"start": 54.159,
+"end": 54.802
+},
+{
+"word": "niya",
+"start": 54.802,
+"end": 54.974
+},
+{
+"word": "sa",
+"start": 54.974,
+"end": 55.146
+},
+{
+"word": "kanto…",
+"start": 55.146,
+"end": 55.489
+},
+{
+"word": "andyan",
+"start": 55.821,
+"end": 56.222
+},
+{
+"word": "na",
+"start": 56.222,
+"end": 56.423
+},
+{
+"word": "si",
+"start": 56.423,
+"end": 56.623
+},
+{
+"word": "boss.",
+"start": 56.623,
+"end": 56.824
+},
+{
+"word": "Nagtaka",
+"start": 57.124,
+"end": 57.584
+},
+{
+"word": "si",
+"start": 57.584,
+"end": 57.737
+},
+{
+"word": "Julie",
+"start": 57.737,
+"end": 57.891
+},
+{
+"word": "Ann.",
+"start": 57.891,
+"end": 58.044
+},
+{
+"word": "Dumaan",
+"start": 58.36,
+"end": 58.65
+},
+{
+"word": "siya",
+"start": 58.65,
+"end": 58.922
+},
+{
+"word": "sa",
+"start": 58.922,
+"end": 59.389
+},
+{
+"word": "likod.",
+"start": 59.389,
+"end": 59.679
+},
+{
+"word": "Tahimik.",
+"start": 59.679,
+"end": 60.113
+},
+{
+"word": "Nag-disguise",
+"start": 60.427,
+"end": 61.054
+},
+{
+"word": "siya.",
+"start": 61.054,
+"end": 61.216
+},
+{
+"word": "Tahimik",
+"start": 61.595,
+"end": 62.088
+},
+{
+"word": "pa",
+"start": 62.088,
+"end": 62.252
+},
+{
+"word": "rin.",
+"start": 62.252,
+"end": 62.417
+},
+{
+"word": "Kaya",
+"start": 62.417,
+"end": 62.581
+},
+{
+"word": "naglagay",
+"start": 62.581,
+"end": 63.074
+},
+{
+"word": "siya",
+"start": 63.074,
+"end": 63.239
+},
+{
+"word": "ng",
+"start": 63.239,
+"end": 63.403
+},
+{
+"word": "CCTV.",
+"start": 63.403,
+"end": 63.567
+},
+{
+"word": "At",
+"start": 63.895,
+"end": 64.08
+},
+{
+"word": "doon",
+"start": 64.08,
+"end": 64.265
+},
+{
+"word": "niya",
+"start": 64.265,
+"end": 64.449
+},
+{
+"word": "nakita…",
+"start": 64.449,
+"end": 65.003
+},
+{
+"word": "ang",
+"start": 65.327,
+"end": 65.542
+},
+{
+"word": "nguso",
+"start": 65.542,
+"end": 65.97
+},
+{
+"word": "ni",
+"start": 65.97,
+"end": 66.185
+},
+{
+"word": "Paul.",
+"start": 66.185,
+"end": 66.399
+},
+{
+"word": "Kinabukasan,",
+"start": 66.674,
+"end": 67.748
+},
+{
+"word": "sumugod",
+"start": 67.748,
+"end": 68.287
+},
+{
+"word": "si",
+"start": 68.287,
+"end": 68.467
+},
+{
+"word": "Julie",
+"start": 68.467,
+"end": 68.646
+},
+{
+"word": "Ann.",
+"start": 68.646,
+"end": 68.826
+},
+{
+"word": "Tumuro",
+"start": 69.081,
+"end": 69.547
+},
+{
+"word": "ang",
+"start": 69.547,
+"end": 69.703
+},
+{
+"word": "nguso",
+"start": 69.703,
+"end": 70.014
+},
+{
+"word": "ni",
+"start": 70.014,
+"end": 70.169
+},
+{
+"word": "Paul.",
+"start": 70.169,
+"end": 70.325
+},
+{
+"word": "Pero",
+"start": 70.676,
+"end": 71.009
+},
+{
+"word": "hindi",
+"start": 71.009,
+"end": 71.342
+},
+{
+"word": "nagalit",
+"start": 71.342,
+"end": 71.841
+},
+{
+"word": "si",
+"start": 71.841,
+"end": 72.008
+},
+{
+"word": "Julie",
+"start": 72.008,
+"end": 72.495
+},
+{
+"word": "Ann.",
+"start": 72.495,
+"end": 72.662
+},
+{
+"word": "Umupo",
+"start": 72.662,
+"end": 73.464
+},
+{
+"word": "siya.",
+"start": 73.464,
+"end": 73.63
+},
+{
+"word": "\"O,",
+"start": 73.826,
+"end": 74.025
+},
+{
+"word": "ano'ng",
+"start": 74.025,
+"end": 74.425
+},
+{
+"word": "chismis?\"",
+"start": 74.425,
+"end": 75.135
+},
+{
+"word": "Kasi",
+"start": 75.263,
+"end": 75.765
+},
+{
+"word": "pala…",
+"start": 75.765,
+"end": 76.176
+},
+{
+"word": "siya",
+"start": 76.41,
+"end": 76.572
+},
+{
+"word": "ang",
+"start": 76.572,
+"end": 76.733
+},
+{
+"word": "pinakamalaking",
+"start": 76.733,
+"end": 77.861
+},
+{
+"word": "chismosa",
+"start": 77.861,
+"end": 78.345
+},
+{
+"word": "sa",
+"start": 78.345,
+"end": 78.507
+},
+{
+"word": "barangay.",
+"start": 78.507,
+"end": 78.991
+},
+{
+"word": "Kaya",
+"start": 79.268,
+"end": 79.474
+},
+{
+"word": "ngayon,",
+"start": 79.474,
+"end": 79.68
+},
+{
+"word": "apat",
+"start": 79.68,
+"end": 80.296
+},
+{
+"word": "na",
+"start": 80.296,
+"end": 80.502
+},
+{
+"word": "silang",
+"start": 80.502,
+"end": 80.914
+},
+{
+"word": "nagchichismis…",
+"start": 80.914,
+"end": 81.739
+},
+{
+"word": "at",
+"start": 81.958,
+"end": 82.107
+},
+{
+"word": "si",
+"start": 82.107,
+"end": 82.257
+},
+{
+"word": "Paul",
+"start": 82.257,
+"end": 82.406
+},
+{
+"word": "na",
+"start": 82.406,
+"end": 82.555
+},
+{
+"word": "lang",
+"start": 82.555,
+"end": 82.705
+},
+{
+"word": "ang",
+"start": 82.705,
+"end": 82.854
+},
+{
+"word": "nagtitinda.",
+"start": 82.854,
+"end": 83.452
+},
+{
+"word": "Ubos",
+"start": 83.716,
+"end": 84.209
+},
+{
+"word": "ang",
+"start": 84.209,
+"end": 84.455
+},
+{
+"word": "barbeque.",
+"start": 84.455,
+"end": 84.948
+},
+{
+"word": "Anong",
+"start": 85.233,
+"end": 85.502
+},
+{
+"word": "meron",
+"start": 85.502,
+"end": 85.77
+},
+{
+"word": "sa",
+"start": 85.77,
+"end": 85.904
+},
+{
+"word": "tindahan",
+"start": 85.904,
+"end": 86.307
+},
+{
+"word": "n'yo?",
+"start": 86.307,
+"end": 86.442
+}
+]
