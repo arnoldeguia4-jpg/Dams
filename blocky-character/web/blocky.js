@@ -82,6 +82,8 @@ const drawFace = (expr, o) => {
     default: eyes('dot'); mouth('smile');
   }
   if (o.glasses) { g.strokeStyle = ink; g.lineWidth = 6; for (const s of [-1, 1]) { g.beginPath(); g.arc(128 + s * ex, ey, 30, 0, 7); g.stroke(); } g.beginPath(); g.moveTo(128 - ex + 30, ey); g.lineTo(128 + ex - 30, ey); g.stroke(); }
+  if (o.shades) { g.fillStyle = '#141418'; for (const s2 of [-1, 1]) { g.beginPath(); g.roundRect(128 + s2 * 62 - 42, 92, 84, 56, 16); g.fill(); } g.fillRect(118, 104, 20, 8);
+    g.fillStyle = 'rgba(255,255,255,0.35)'; for (const s2 of [-1, 1]) { g.beginPath(); g.moveTo(128 + s2 * 62 - 24, 102); g.lineTo(128 + s2 * 62 - 6, 102); g.lineTo(128 + s2 * 62 - 22, 128); g.closePath(); g.fill(); } }
   if (o.bungi && ['grin', 'laugh', 'love', 'wow', 'talk', 'kwento'].includes(expr)) { // front teeth with one missing (bungi)
     const my = 182, top = expr === 'talk' ? my - 10 : my - 12; g.fillStyle = '#ffffff'; g.fillRect(108, top - 1, 40, 11); g.fillStyle = '#3a1218'; g.fillRect(125, top - 1, 9, 12); }
   if (o.cheekMole) { g.fillStyle = '#2a1a14'; g.beginPath(); g.arc(104, 150, 5.5, 0, 7); g.fill(); }
@@ -90,7 +92,7 @@ const drawFace = (expr, o) => {
   if (o.moustache) { g.fillStyle = o.moustache; g.beginPath(); g.ellipse(112, 162, 20, 8, 0.2, 0, 7); g.ellipse(144, 162, 20, 8, -0.2, 0, 7); g.fill(); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 };
-const faceTex = (expr, o) => { const k = expr + (o.glasses ? 'g' : '') + (o.moustache || '') + (o.mole ? 'm' : '') + (o.cheekMole ? 'c' : '') + (o.bungi ? 'b' : '') + (o.thinStache ? 's' : ''); if (!faceCache.has(k)) faceCache.set(k, drawFace(expr, o)); return faceCache.get(k); };
+const faceTex = (expr, o) => { const k = expr + (o.glasses ? 'g' : '') + (o.moustache || '') + (o.mole ? 'm' : '') + (o.cheekMole ? 'c' : '') + (o.bungi ? 'b' : '') + (o.shades ? 'S' : '') + (o.thinStache ? 's' : ''); if (!faceCache.has(k)) faceCache.set(k, drawFace(expr, o)); return faceCache.get(k); };
 
 // ---------- hair / hats ----------
 const hair = (head, s, H) => {

@@ -138,12 +138,12 @@ const lastCap = (f) => { let c = null; for (const k of CAPS) if (k.a <= f) c = k
 const MOODS = [[0, 'shout'], [41, 'smirk'], [113, 'shout'], [172, 'talk'], [303, 'shout'], [332, 'talk'], [484, 'smirk'], [562, 'talk'], [663, 'shout'], [729, 'smirk'], [842, 'angry'], [884, 'talk'], [1105, 'smirk'],
   [1208, 'shout'], [1288, 'talk'], [1423, 'smirk'], [1538, 'shout'], [1608, 'talk'], [1748, 'smirk'], [1786, 'whisper'], [1871, 'shout'], [1953, 'angry'], [2110, 'laugh'], [2157, 'angry'], [2539, 'talk'], [2766, 'smirk'], [3010, 'smile'], [3093, 'shout'], [3171, 'talk'], [3309, 'shout'], [3340, 'laugh']];
 const moodAt = (f) => { let m = 'talk'; for (const [a, k] of MOODS) if (f >= a) m = k; return m; };
-// ---- narrator presets (bago = the new narrator from the user's photo; roger = the original striped-tee Roger)
+// ---- narrator presets (dennis = Dennis Caps, the default narrator from the user's photo; roger = the original striped-tee Roger)
 export const NARRATORS = {
-  bago: { skin: '#d39a6e', shirt: 'vneck', shirtCol: '#1e2028', sleeve: '#1e2028', pants: '#2a2c38', hair: 'messy', hairCol: '#2a1c16', mole: false, bungi: true, stache: true },
+  dennis: { name: 'Dennis Caps', skin: '#d39a6e', shirt: 'vneck', shirtCol: '#1e2028', sleeve: '#1e2028', pants: '#2a2c38', hair: 'messy', hairCol: '#2a1c16', mole: false, bungi: true, stache: true, shades: true },
   roger: { skin: '#b8794f', shirt: 'stripes', shirtCol: '#dcdcd8', sleeve: '#dcdcd8', pants: '#1e2440', hair: 'chunky', hairCol: '#1a1414', mole: true, bungi: false, stache: false },
 };
-const NARR = NARRATORS[window.NARRATOR || 'bago'];
+const NARR = NARRATORS[window.NARRATOR || 'dennis'];
 const roger = (f, cx, base, sc) => {
   const env = ENV[f] || 0, mood = moodAt(f), c = capAt(f), curse = c && c.red;
   const m = curse ? 'shout' : mood, open = clamp(env * 1.3) * (m === 'whisper' ? 0.4 : 1);
@@ -177,10 +177,14 @@ const roger = (f, cx, base, sc) => {
   const bA = { shout: 0.45, angry: 0.35, talk: 0.22, smirk: 0.1, laugh: -0.1, smile: -0.12, whisper: 0.15 }[m] ?? 0.2;
   for (const sx of [-1, 1]) { g.save(); g.translate(sx * 80, m === 'laugh' || m === 'smile' ? -40 : -16 + 10 * Math.max(0, bA)); g.rotate(-sx * bA); rr(-60, -20, 120, 40, 16); fillStroke('#1a1414', 0); g.restore(); }
   if (m === 'smirk') { g.save(); g.translate(80, -58); g.rotate(0.25); rr(-55, -15, 110, 30, 14); fillStroke('#1a1414', 0); g.restore(); }
-  // eyes
-  for (const sx of [-1, 1]) { if (m === 'laugh') { g.strokeStyle = INK; g.lineWidth = 12; g.beginPath(); g.arc(sx * 80, 30, 30, Math.PI * 1.15, Math.PI * 1.85); g.stroke(); continue; }
+  // eyes (hidden behind the shades when the narrator wears them)
+  if (!NARR.shades) for (const sx of [-1, 1]) { if (m === 'laugh') { g.strokeStyle = INK; g.lineWidth = 12; g.beginPath(); g.arc(sx * 80, 30, 30, Math.PI * 1.15, Math.PI * 1.85); g.stroke(); continue; }
     g.beginPath(); g.ellipse(sx * 80, 26, 40, m === 'shout' ? 44 : 34, 0, 0, 7); fillStroke('#ffffff', 8); g.fillStyle = INK; g.beginPath(); g.arc(sx * 80 - sx * 6, 34, m === 'shout' ? 12 : 15, 0, 7); g.fill();
     if (m === 'smirk' && sx < 0) { g.fillStyle = skin; g.fillRect(sx * 80 - 44, -14, 88, 26); g.strokeStyle = INK; g.lineWidth = 8; g.beginPath(); g.moveTo(sx * 80 - 42, 12); g.lineTo(sx * 80 + 42, 12); g.stroke(); } }
+  // shades (Dennis Caps): two dark lenses with a shine; they bounce up a little when he shouts
+  if (N.shades) { const sy = 24 - (m === 'shout' ? 6 : 0), tilt = m === 'shout' ? -0.04 : m === 'smirk' ? 0.06 : 0; g.save(); g.rotate(tilt);
+    for (const sx of [-1, 1]) { rr(sx * 82 - 66, sy - 40, 132, 80, 26); fillStroke('#141418', 9); g.fillStyle = 'rgba(255,255,255,0.35)'; g.beginPath(); g.moveTo(sx * 82 - 44, sy - 28); g.lineTo(sx * 82 - 14, sy - 28); g.lineTo(sx * 82 - 40, sy + 10); g.closePath(); g.fill(); }
+    rr(-20, sy - 22, 40, 14, 6); fillStroke('#141418', 5); for (const sx of [-1, 1]) { rr(sx * 148 - (sx > 0 ? 0 : 34), sy - 30, 34, 12, 5); fillStroke('#141418', 4); } g.restore(); }
   // mouth
   const my = 112;
   if (m === 'smile' && open < 0.25) { g.strokeStyle = INK; g.lineWidth = 12; g.beginPath(); g.arc(0, my - 30, 50, 0.2 * Math.PI, 0.8 * Math.PI); g.stroke(); }
