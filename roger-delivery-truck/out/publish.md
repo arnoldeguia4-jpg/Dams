@@ -21,7 +21,7 @@ Ang harsh truth: sa batas natin, kapag empleyado ang nagnakaw gamit ang tiwala n
 
 📚 Mga sanggunian: Revised Penal Code, Arts. 309–310 (qualified theft; tingnan din ang R.A. 10951 para sa kasalukuyang halaga); Labor Code of the Philippines, Art. 297 (dating Art. 282) at ang DOLE implementing rules. Pangkalahatang impormasyon lang ito at hindi legal advice.
 
-🎨 Orihinal na animation. Si Dennis Caps ang narrator ng Roger's Harsh Truths.
+🎨 Orihinal na animation. Si Dennis Caps ang narrator ng Dennis Caps Harsh Truth.
 🎙️ Voiceover generated with ElevenLabs.
 🔞 This content is NOT made for kids. Strong language throughout, for adults (18+) only.
 
@@ -31,7 +31,7 @@ Ang harsh truth: sa batas natin, kapag empleyado ang nagnakaw gamit ang tiwala n
 Driver, helper, third man o manager… sino ka dito? 🚚 Busy buong araw… sa sideline! 😤 A, B, C o D? 👇 #sinokadito #delivery #pinoy
 
 ## YouTube tags
-sino ka dito, delivery truck, driver helper, third man, manager, diesel, sideline, qualified theft, labor code, pinoy work humor, tagalog comedy, harsh truths, dennis caps, roger's harsh truths, tagalog rant, pinoy shorts
+sino ka dito, delivery truck, driver helper, third man, manager, diesel, sideline, qualified theft, labor code, pinoy work humor, tagalog comedy, dennis caps harsh truth, dennis caps, tagalog rant, pinoy shorts
 
 ## Hashtags
 #sinokadito #deliverytruck #driver #helper #manager #diesel #sideline #pinoy #tagalog #harshtruths #dennisCaps #shorts #reels #fyp #18plus

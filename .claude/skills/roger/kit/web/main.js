@@ -209,7 +209,7 @@ window.renderFrame = (f) => {
     const NM = ['YES-MAN', 'TAGA-KAPE', 'SUMBUNGERO', 'OVERTIME HERO']; let x = 140; g.save(); g.font = `900 26px ${FONT}`;
     const parts = NM.map((n, i) => [n, g.measureText(n).width]); const total = parts.reduce((s, p) => s + p[1], 0) + 3 * 44; x = 540 - total / 2; g.restore();
     parts.forEach(([n, w], i) => { text(n, x + w / 2, 36, 26, cd.hl === i ? '#f7c51e' : '#ffffff', { lw: 6, shadow: false }); x += w; if (i < 3) { text('·', x + 22, 36, 26, '#ffffff', { lw: 5, shadow: false }); x += 44; } });
-    text("ROGER'S HARSH TRUTHS · 18+ LANG", 540, 78, 22, '#ffffff', { lw: 5, shadow: false });
+    text("DENNIS CAPS HARSH TRUTH · 18+ LANG", 540, 78, 22, '#ffffff', { lw: 5, shadow: false });
     if (cd.title) { const ty = cd.titleY || 175, s = back(win(f, ca, ca + 8)); g.save(); g.translate(540, ty); g.scale(s, s); text(cd.title, 0, 0, cd.title.length > 18 ? 66 : 84, '#ffffff', { lw: 16, max: 1000 }); g.restore(); }
   }
   g.save(); g.globalAlpha = 1; cd.draw(f, ca); g.restore();
