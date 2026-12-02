@@ -1,0 +1,45 @@
+rate 0.192 segments 64 groups 44
+0 73 Dito sa lugar namin, pag may inuman…
+77 168 lahat may ambag. Bawal ang walang dala.
+179 249 Si Don Francis, dalawang case ng beer.
+256 280 Si Mang Jhano,
+283 324 isang box ng ice cream.
+330 354 Si Kimberly,
+359 403 isang kaldero ng sisig.
+410 484 Si Kuya Steban, tatlong supot ng yelo.
+490 545 Si Mang Torres, ang videoke.
+552 572 Si Ninya,
+578 621 chicharon at chismis.
+628 712 Si Biboy at Jenny, taga-bili sa tindahan.
+716 741 Si Wangbu?
+748 783 Taga-ubos ng buto.
+794 877 At si Dennis Caps, naka-shades kahit gabi,
+884 935 hawak ang listahan ng ambag.
+961 974 Ako?
+989 1037 Wala akong ambag.
+1048 1083 Ang ambag ko lang…
+1091 1112 presensya ko.
+1124 1134 "Pre,
+1140 1166 walang ambag,
+1169 1240 walang tagay," sabi ni Dennis Caps.
+1249 1278 Kaya sinubukan ko.
+1286 1361 Nagdala ako ng yelo, natunaw sa daan.
+1371 1452 Kumanta ako sa videoke, labindalawa ang score.
+1461 1547 Nagluto ako ng pulutan, inubos ni Wangbu.
+1556 1622 Kaya isang gabi, hindi na ako pumunta.
+1631 1686 Mag-isa ako sa bahay.
+1699 1744 Bakit ako lang ang walang ambag?
+1772 1804 Pero sa inuman…
+1814 1846 walang tumatawa.
+1855 1894 Tahimik ang videoke.
+1904 1948 Hindi maubos ang beer.
+1979 2018 Kumatok si Dennis Caps.
+2025 2051 "Pre, tara na.
+2057 2092 Walang saya pag wala ka."
+2100 2139 Binuksan niya ang listahan.
+2146 2183 Sa dulo, nakasulat:
+2194 2212 "Dams:
+2218 2237 presensya.
+2244 2277 Pinakamahal na ambag."
+2290 2394 Ngayon, pag may inuman… ako na ang sinusundo. Anong
+2401 2434 meron sa lugar n'yo?
