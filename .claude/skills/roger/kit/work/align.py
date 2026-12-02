@@ -10,10 +10,21 @@ for a, b in zip(st, en + [dur] * (len(st) - len(en))):
 if t < dur - 0.05: seg.append([t, dur])
 gap_after = [seg[j + 1][0] - seg[j][1] if j + 1 < len(seg) else 9 for j in range(len(seg))]
 words = open('script.txt').read().split()
-syl = [max(1, len(re.findall(r'[aeiouAEIOU]+', w))) for w in words]
+SPECIAL = {'1600s': 4}
+def _syl(w):
+    k = re.sub(r"[^\w']", '', w)
+    if k in SPECIAL: return SPECIAL[k]
+    lw = k.lower(); n = len(re.findall(r'[aeiouy]+', lw))
+    if lw.endswith('e') and not lw.endswith(('le', 'ee')) and n > 1: n -= 1
+    if lw.endswith(("'d", "'s")): pass
+    return max(1, n)
+syl = [_syl(w) for w in words]
 strong = [1 if re.search(r'[.!?…:]["\']?$', w) else 0.6 if re.search(r',$', w) else 0 for w in words]
 N, S = len(words), len(seg)
 rate = sum(b - a for a, b in seg) / sum(syl)
+import os, bisect
+NUC = json.load(open('work/nuclei.json')) if os.path.exists('work/nuclei.json') else None   # syllable nuclei (run work/nuclei.py first)
+ncount = (lambda t0, t1: bisect.bisect_right(NUC, t1 + 0.03) - bisect.bisect_left(NUC, t0 - 0.03)) if NUC else None
 INF = 1e18
 best = [[INF] * (S + 1) for _ in range(N + 1)]; back = [[None] * (S + 1) for _ in range(N + 1)]
 best[0][0] = 0
@@ -27,6 +38,7 @@ for i in range(N):
                 if j + dj > S: break
                 d = seg[j + dj - 1][1] - seg[j][0]
                 c = (d - sy * rate) ** 2 / (sy * rate + 0.3) * 4
+                if ncount: nn = ncount(seg[j][0], seg[j + dj - 1][1]); c = c * 0.4 + 1.6 * (nn - sy) ** 2 / (sy + 1)
                 g = gap_after[j + dj - 1]; pe = strong[i + di - 1]
                 if pe == 0 and g > 0.25: c += 1.5 * min(g, 1)      # long pause after a non-punctuated word
                 if pe >= 1 and g < 0.12 and i + di < N: c += 0.6   # sentence end without a pause

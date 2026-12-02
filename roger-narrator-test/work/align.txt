@@ -1,0 +1,72 @@
+rate 0.192 segments 94 groups 71
+0 12 Hoy,
+15 29 ulol!
+41 104 Akala mo, sa galing ka mapo-promote?
+113 128 Hindi!
+137 156 Sa sipsip!
+172 260 Sa bawat opisina, may apat na uri ng sipsip.
+276 291 Isa ka doon.
+303 322 Hulaan mo!
+332 349 Yes-man?
+359 376 Taga-kape?
+385 405 Sumbungero?
+424 438 O…
+448 473 overtime hero?
+484 512 Di mo alam,
+533 540 no?
+543 588 Sige, mabait ako ngayon.
+599 642 Isa-isahin natin, hayop
+648 653 ka.
+663 682 Number one:
+693 719 ang yes-man!
+729 804 Lahat ng sabihin ng boss: "Tama po, sir!
+808 837 Ang galing n'yo po!"
+842 875 At gumagana 'yan!
+884 933 Sa isang pag-aaral sa Amerika,
+939 1008 ang pambobola ang pinakamalakas na predictor
+1011 1096 kung sino ang napipili sa board ng mga kumpanya.
+1105 1118 Ikaw?
+1128 1205 Hindi ka nga makabati ng good morning.
+1208 1245 Punyeta. Number two:
+1252 1280 ang taga-kape!
+1288 1312 Kape ni boss, payong
+1319 1415 ni boss, pati aso ni boss, siya ang naglalakad.
+1423 1499 Ikaw, sarili mong kape, hindi mo pa matimpla.
+1508 1530 Inutil.
+1538 1561 Number three:
+1569 1601 ang sumbungero!
+1608 1614 Late
+1617 1685 ka ng isang minuto, alam na agad ni boss.
+1692 1741 May CCTV siya sa mata. Kaya ingat
+1748 1783 ka sa group chat, gago!
+1786 1793 At
+1799 1857 ang pinakamasakit…
+1871 1896 Number four:
+1901 1907 ang
+1910 1946 overtime hero!
+1953 2004 Unang dumating, huling umuwi.
+2014 2030 Weekend?
+2037 2051 Trabaho.
+2059 2072 Lagnat?
+2081 2099 Trabaho.
+2110 2117 Ikaw 'yan!
+2122 2188 Sabi ko sa'yo eh! Pero heto
+2195 2238 ang harsh truth: ayon sa WHO
+2251 2318 at ILO, ang limampu't limang
+2325 2419 oras o higit na trabaho kada linggo ay may
+2424 2528 tatlumpu't limang porsyentong mas mataas na tsansa ng stroke.
+2539 2626 Noong 2016, mga pitong daan at apatnapu't limang libo
+2629 2758 ang namatay dahil sa sobrang habang oras ng trabaho.
+2766 2806 At kapag na-promote ka pa?
+2813 2941 Ayon sa isang pag-aaral, madalas, ang pinakamagaling na salesperson…
+2948 3002 nagiging mas pangit na manager.
+3010 3055 Kaya umuwi ka sa oras.
+3063 3085 Matulog ka.
+3093 3163 Walang promotion sa sementeryo, letse!
+3171 3217 Ikaw, anong klaseng sipsip
+3220 3225 ka?
+3236 3245 A,
+3254 3264 B,
+3274 3284 C
+3290 3300 o D?
+3309 3351 I-comment mo, gago!

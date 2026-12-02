@@ -34,15 +34,15 @@ js = open('web/main.js').read()
 cards = [int(x) for x in re.findall(r"^\s*K\((\d+),", js, re.M)]
 F = lambda f: f / 30
 for a in cards[1:]: put(sfx, whoosh(), F(a) - 0.12, 0.25); put(sfx, pop(), F(a), 0.4)
-for a in (900, 1366, 1843, 2260): put(sfx, hit(), F(a), 0.7)
-for a in (126, 1490, 1690, 2150, 2742, 2952, 3398): put(sfx, buzz(), F(a), 0.5)
-for a in (1935, 3196): put(sfx, ding(), F(a), 0.4)
-for a in range(576, 716, 30): put(sfx, tock(), F(a), 0.35)
-for a in (576, 598, 626, 682, 3516, 3541, 3572, 3596): put(sfx, pop(), F(a), 0.4)
-put(sfx, ding(), F(2326), 0.5); put(sfx, hit(), F(2291), 0.5); put(sfx, pop(), F(3700), 0.5)
+for a in (663, 1208, 1538, 1871): put(sfx, hit(), F(a), 0.7)
+for a in (113, 1192, 1508, 2424, 3093): put(sfx, buzz(), F(a), 0.5)
+for a in (939, 3063): put(sfx, ding(), F(a), 0.4)
+for a in range(332, 484, 30): put(sfx, tock(), F(a), 0.35)
+for a in (332, 359, 385, 448, 3236, 3254, 3274, 3290, 779, 808, 1319, 1348, 2014, 2059, 137): put(sfx, pop(), F(a), 0.4)
+put(sfx, hit(), F(2110), 0.5); put(sfx, ding(), F(2116), 0.4); put(sfx, pop(), F(3340), 0.5)
 # music ducks out on the hook and at "ang pinakamasakit…"
 def duck(a, b, lvl): i, j = int(F(a) * SR), int(F(b) * SR); music[i:j] *= lvl
-duck(2205, 2260, 0.2)
+duck(1786, 1871, 0.2)
 f = int(1.0 * SR); music[int(dur * SR) - f:int(dur * SR)] *= np.linspace(1, 0, f); music[int(dur * SR):] = 0
 def wr(name, x):
     x = x / (np.abs(x).max() + 1e-9) * 0.8

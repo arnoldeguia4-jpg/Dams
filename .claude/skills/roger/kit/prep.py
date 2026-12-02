@@ -1,6 +1,6 @@
 # prep.py: after work/align.py has written work/words.json -> web/data.json (lip-sync envelope per frame + 1-2 word caption chunks; curse words flagged red)
 import numpy as np, subprocess, json, re
-CURSE = {'ulol', 'gago', 'hayop', 'punyeta', 'inutil', 'putang', 'ina', 'letse', 'tangina', 'bobo', 'tanga', 'pucha', 'leche', 'peste', 'buwisit', 'lintik', 'tarantado', 'gaga'}
+CURSE = {'broke-ass', 'genius', 'typical', 'dumbass', 'idiot', 'damn', 'useless', 'shit', 'bastard', 'lazy', 'ulol', 'gago', 'hayop', 'punyeta', 'inutil', 'putang', 'ina', 'letse', 'tangina', 'bobo', 'tanga', 'pucha', 'leche', 'peste', 'buwisit', 'lintik', 'tarantado', 'gaga'}
 x = np.frombuffer(subprocess.check_output(['ffmpeg', '-v', 'error', '-i', 'voice.mp3', '-ac', '1', '-ar', '16000', '-f', 's16le', '-']), np.int16).astype(float) / 32768
 n = 16000 // 30; F = len(x) // n
 r = np.array([np.sqrt(np.mean(x[i * n:(i + 1) * n] ** 2)) for i in range(F)]); r = np.clip(r / np.percentile(r, 97), 0, 1)
