@@ -1,0 +1,34 @@
+rate 0.165 segments 46 groups 33
+0 87 Alam mo ba kung bakit kumukulog kapag umuulan?
+98 129 Ayon sa alamat…
+144 195 may isang diyos na umiiyak.
+216 299 Noong unang panahon, ayon sa mga taga-Panay,
+308 344 wala pang araw,
+348 382 buwan o bituin.
+404 473 Sa itaas nakatira ang mag-asawang diyos:
+488 572 si Tungkung Langit, ang masipag na haligi ng langit…
+588 615 at si Alunsina,
+625 656 ang magandang diyosa.
+682 726 Pero selosa si Alunsina.
+746 789 Tuwing umaalis si Tungkung Langit,
+800 847 pinasusundan niya ito sa hangin.
+866 908 Nahuli ito ni Tungkung Langit.
+927 973 "Bakit mo ako pinababantayan?!"
+991 1015 Nag-away sila…
+1031 1068 at umalis si Alunsina.
+1093 1155 Naging madilim at malungkot ang langit. Kaya
+1179 1264 kinuha ni Tungkung Langit ang mga alahas ng asawa.
+1285 1340 Ang kuwintas, isinabog niya…
+1356 1385 naging mga bituin.
+1403 1424 Ang suklay,
+1436 1457 naging buwan.
+1475 1495 Ang korona,
+1507 1529 naging araw.
+1553 1616 Umaasa siyang makikita ito ni Alunsina…
+1626 1651 at babalik siya.
+1677 1713 Pero hindi na siya bumalik.
+1735 1788 Kaya raw, tuwing kumukulog…
+1807 1842 si Tungkung Langit 'yon,
+1857 1946 umiiyak, tinatawag pa rin si Alunsina.
+1969 2015 Anong alamat ang gusto n'yo next?
+2024 2051 I-comment n'yo sa baba!
