@@ -1,0 +1,68 @@
+rate 0.19 segments 82 groups 67
+3 13 Hoy,
+17 30 ulol!
+41 62 Akala mo, puro
+65 133 deliver lang ang trabaho sa truck ng ice cream?
+139 146 Ha!
+155 188 May sideline 'yan!
+197 270 Sa isang delivery truck, apat ang bida.
+285 302 Isa ka doon.
+313 339 Sino ka dito?
+344 358 Driver?
+368 382 Helper?
+390 405 Third man?
+419 428 O…
+439 453 manager?
+469 494 Di mo alam,
+511 520 no?
+525 568 Sige, mabait ako ngayon.
+580 632 Isa-isahin natin, hayop ka.
+641 659 Number one:
+669 691 ang driver!
+700 768 Hawak niya ang manibela… at ang tangke.
+778 833 Nakaparada lang ang truck buong hapon,
+841 917 pero ang diesel, bumababa nang bumababa.
+928 954 Sumisingaw daw.
+961 983 Punyeta!
+991 1014 Number two:
+1020 1042 ang helper!
+1048 1080 Taga-buhat ng kahon.
+1093 1188 Pero ang ibang kahon, hindi napupunta sa tamang tindahan.
+1197 1230 Puslit na paninda,
+1235 1265 benta sa kanto,
+1271 1296 cash sa bulsa,
+1303 1331 walang resibo.
+1336 1355 Gago.
+1359 1383 Number three:
+1389 1414 ang third man!
+1424 1446 Ang trabaho niya?
+1459 1476 Bantay.
+1487 1522 "Pare, may paparating!"
+1530 1623 Ikaw nga, binantayan mo lang ang sinaing, nasunog pa.
+1631 1650 Inutil.
+1660 1735 At ang pinakamasakit…
+1739 1766 Number four:
+1776 1817 ang manager! Ikaw 'yan!
+1822 1851 Sabi ko sa'yo eh!
+1859 1913 Pinagtrabaho mo sila buong araw.
+1918 1950 Bilib na bilib ka pa:
+1959 2017 "Ang sisipag naman ng mga bata ko!"
+2024 2071 Busy nga sila buong araw…
+2074 2098 sa sideline!
+2106 2158 Pero heto ang harsh truth.
+2168 2196 Sa batas natin, kapag
+2203 2298 ang empleyado ang nagnakaw gamit ang tiwala ng amo,
+2306 2354 pwede itong qualified theft.
+2364 2429 Dalawang antas na mas mabigat ang parusa.
+2438 2469 At sa Labor Code,
+2474 2501 ang pandaraya at
+2504 2588 pagsira ng tiwala ay dahilan para sibakin ka.
+2596 2625 Kaya mga sir,
+2633 2739 i-check n'yo ang logbook ng diesel. Bilangin n'yo ang
+2742 2823 kahon. At kayong tatlo, mag-deliver kayo nang maayos,
+2832 2845 letse!
+2855 2898 Ikaw, sino ka dito?
+2905 2916 A, B,
+2922 2933 C
+2940 2952 o D?
+2961 3003 I-comment mo, gago!
