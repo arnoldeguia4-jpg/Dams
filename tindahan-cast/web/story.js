@@ -1,0 +1,23 @@
+// TINDAHAN cast sheet: frames 0..5 = Messy, Jenny Rose, Tintin, Julie Ann, Paul (MCU, talking/smiling) + group at the store.
+import { THREE, scene, clamp } from './engine.js';
+import { makeBlocky, pose } from './blocky.js';
+import { ground, road, street, store, grill, lamp } from './props.js';
+import { pill } from './cast.js';
+import { CAST } from './castSpecs.js';
+export const TOTAL = 6; export const FLASHES = [];
+const k = (f, pos, look, fov = 40) => ({ f, pos, look, fov });
+const Z = -2.2, X = [-2.4, -1.2, 0, 1.2, 2.6];
+const mcu = (i) => { const x = X[i]; return [[x + 0.1, 1.85, Z + 2.6], [x, 1.7, Z], 40]; };
+const cams = [mcu(0), mcu(1), mcu(2), mcu(3), mcu(4), [[0.1, 2.0, Z + 10.5], [0.1, 1.3, Z], 40]];
+export const SHOTS = cams.map(([p, l, fov], i) => ({ id: 's' + i, a: i, b: i, light: 'lugar', at: [0, 1, Z], span: 12, cam: [k(i, p, l, fov), k(i + 1, p, l, fov)], dof: () => ({ c: 0 }) }));
+export const shotAt = (f) => SHOTS[clamp(Math.round(f), 0, SHOTS.length - 1)];
+export const setup = () => { const H = {}, R = {};
+  ground(); road({ len: 200, alongX: true, z: 3 }); street({ z: -9, seed: 5 }); store({ x: 0, z: -4.2, name: 'TINDAHAN NI JULIE ANN', signBg: '#c2453c' }); H.grill = grill({ x: 2.9, z: -1.6 }); lamp({ x: -5, z: -4 });
+  for (const n of ['messy', 'jennyRose', 'tintin', 'julieAnn', 'paul']) R[n] = makeBlocky(CAST[n]); return { H, R }; };
+const NM = ['MESSY', 'JENNY ROSE', 'TINTIN', 'JULIE ANN (AMO)', 'PAUL (TAGA-PAYPAY)'];
+export const frameAt = (f, H, R) => { const i = clamp(Math.round(f), 0, 5), A = [];
+  const P = [['messy', 'laugh', 'idle'], ['jennyRose', 'grin', 'idle'], ['tintin', 'grin', 'idle'], ['julieAnn', 'smug', 'idle'], ['paul', 'neutral', 'idle']];
+  P.forEach(([n, ex, po], j) => pose(R[n], 30, { pos: [X[j], 0, Z], yaw: j === 4 ? -20 : 0, pose: i === 5 && j < 3 ? 'think' : po, expr: i === 5 ? (j < 3 ? 'kwento' : j === 3 ? 'angry' : 'neutral') : ex, blink: false }));
+  if (i < 5) A.push(pill('n', 30, 0, 99, [X[i], 2.55, Z], NM[i], i === 3 ? 'red' : 'white', 0.28));
+  return A; };
+export const lookAt = () => ({ flash: 0 });
