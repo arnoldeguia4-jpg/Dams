@@ -34,7 +34,7 @@ export const setup = () => {
   // a little plastic table + warm string-light glow at the right
   tbox(1.2, 0.06, 0.8, soft('#e8e6e0'), { x: 2.6, y: 0.75, z: -2.2 }); for (const [x, z] of [[2.1, -2.5], [3.1, -2.5], [2.1, -1.9], [3.1, -1.9]]) tbox(0.05, 0.75, 0.05, soft('#e8e6e0'), { x, y: 0.37, z });
   const lamp = new THREE.PointLight(0xffd9a0, 6, 12); lamp.position.set(2.5, 3, 0.5); scene.add(lamp);
-  R.guy = makeBlocky({ name: 'Bagong Karakter', skin: '#d39a6e', shirt: '#1e2028', sleeves: '#1e2028', vneck: true, pants: '#2a2c38', hair: 'messy', hairColor: '#2a1c16', cheekMole: true, thinStache: true, seed: 21 });
+  R.guy = makeBlocky({ name: 'Bagong Karakter', skin: '#d39a6e', shirt: '#1e2028', sleeves: '#1e2028', vneck: true, pants: '#2a2c38', hair: 'messy', hairColor: '#2a1c16', bungi: true, thinStache: true, seed: 21 });
   return { H, R };
 };
 
@@ -42,7 +42,7 @@ export const frameAt = (f, H, R) => {
   const i = clamp(Math.round(f), 0, 5), D = Math.PI / 180;
   const P = [
     { pose: 'idle', expr: 'talk', armR: [-75, 0, -20], armL: [-60, 0, 25], look: [0, 4] },
-    { pose: 'idle', expr: 'smile' },
+    { pose: 'idle', expr: 'grin' },
     { pose: 'wave', expr: 'grin', yaw: 20 },
     { pose: 'idle', expr: 'smile', yaw: 0 },
     { pose: 'idle', expr: 'laugh', armR: [-60, 0, -30], armL: [-60, 0, 30] },

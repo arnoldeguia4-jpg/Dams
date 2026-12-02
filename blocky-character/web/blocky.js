@@ -73,7 +73,7 @@ const drawFace = (expr, o) => {
     case 'smug': eyes('half'); brows(0, -6); mouth('smirk'); break;
     case 'worried': eyes('big'); brows(-12, 6); mouth('wave'); sweat(); break;
     case 'neutral': eyes('dot'); mouth('flat'); break;
-    case 'talk': eyes('half'); brows(4, -4, 7); mouth('o'); break;
+    case 'talk': eyes('half'); brows(4, -4, 7); { g.fillStyle = '#5a1e28'; g.strokeStyle = '#2a1d1a'; g.lineWidth = 7; g.beginPath(); g.ellipse(128, 176, 26, 14, 0, 0, 7); g.fill(); g.stroke(); } break;
     case 'kwento': eyes('half'); brows(-4, 4, 7); mouth('open'); break;
     case 'blink': eyes('line'); mouth('smile'); break;
     case 'sleepy': eyes('line'); mouth('o'); break;
@@ -82,13 +82,15 @@ const drawFace = (expr, o) => {
     default: eyes('dot'); mouth('smile');
   }
   if (o.glasses) { g.strokeStyle = ink; g.lineWidth = 6; for (const s of [-1, 1]) { g.beginPath(); g.arc(128 + s * ex, ey, 30, 0, 7); g.stroke(); } g.beginPath(); g.moveTo(128 - ex + 30, ey); g.lineTo(128 + ex - 30, ey); g.stroke(); }
+  if (o.bungi && ['grin', 'laugh', 'love', 'wow', 'talk', 'kwento'].includes(expr)) { // front teeth with one missing (bungi)
+    const my = 182, top = expr === 'talk' ? my - 10 : my - 12; g.fillStyle = '#ffffff'; g.fillRect(108, top - 1, 40, 11); g.fillStyle = '#3a1218'; g.fillRect(125, top - 1, 9, 12); }
   if (o.cheekMole) { g.fillStyle = '#2a1a14'; g.beginPath(); g.arc(104, 150, 5.5, 0, 7); g.fill(); }
-  if (o.thinStache) { g.strokeStyle = 'rgba(42,26,20,0.75)'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(104, 166); g.quadraticCurveTo(128, 158, 152, 166); g.stroke(); }
+  if (o.thinStache) { g.strokeStyle = 'rgba(42,26,20,0.75)'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(106, 157); g.quadraticCurveTo(128, 150, 150, 157); g.stroke(); }
   if (o.mole) { g.fillStyle = '#2a1a14'; g.beginPath(); g.arc(128, 228, 7, 0, 7); g.fill(); }
   if (o.moustache) { g.fillStyle = o.moustache; g.beginPath(); g.ellipse(112, 162, 20, 8, 0.2, 0, 7); g.ellipse(144, 162, 20, 8, -0.2, 0, 7); g.fill(); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 };
-const faceTex = (expr, o) => { const k = expr + (o.glasses ? 'g' : '') + (o.moustache || '') + (o.mole ? 'm' : '') + (o.cheekMole ? 'c' : '') + (o.thinStache ? 's' : ''); if (!faceCache.has(k)) faceCache.set(k, drawFace(expr, o)); return faceCache.get(k); };
+const faceTex = (expr, o) => { const k = expr + (o.glasses ? 'g' : '') + (o.moustache || '') + (o.mole ? 'm' : '') + (o.cheekMole ? 'c' : '') + (o.bungi ? 'b' : '') + (o.thinStache ? 's' : ''); if (!faceCache.has(k)) faceCache.set(k, drawFace(expr, o)); return faceCache.get(k); };
 
 // ---------- hair / hats ----------
 const hair = (head, s, H) => {
