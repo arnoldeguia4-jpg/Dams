@@ -73,6 +73,8 @@ const drawFace = (expr, o) => {
     case 'smug': eyes('half'); brows(0, -6); mouth('smirk'); break;
     case 'worried': eyes('big'); brows(-12, 6); mouth('wave'); sweat(); break;
     case 'neutral': eyes('dot'); mouth('flat'); break;
+    case 'talk': eyes('half'); brows(4, -4, 7); { g.fillStyle = '#5a1e28'; g.strokeStyle = '#2a1d1a'; g.lineWidth = 7; g.beginPath(); g.ellipse(128, 176, 26, 14, 0, 0, 7); g.fill(); g.stroke(); } break;
+    case 'kwento': eyes('half'); brows(-4, 4, 7); mouth('open'); break;
     case 'blink': eyes('line'); mouth('smile'); break;
     case 'sleepy': eyes('line'); mouth('o'); break;
     case 'dizzy': eyes('spiral'); mouth('wave'); break;
@@ -80,16 +82,31 @@ const drawFace = (expr, o) => {
     default: eyes('dot'); mouth('smile');
   }
   if (o.glasses) { g.strokeStyle = ink; g.lineWidth = 6; for (const s of [-1, 1]) { g.beginPath(); g.arc(128 + s * ex, ey, 30, 0, 7); g.stroke(); } g.beginPath(); g.moveTo(128 - ex + 30, ey); g.lineTo(128 + ex - 30, ey); g.stroke(); }
+  if (o.shades) { g.fillStyle = '#141418'; for (const s2 of [-1, 1]) { g.beginPath(); g.roundRect(128 + s2 * 62 - 42, 92, 84, 56, 16); g.fill(); } g.fillRect(118, 104, 20, 8);
+    g.fillStyle = 'rgba(255,255,255,0.35)'; for (const s2 of [-1, 1]) { g.beginPath(); g.moveTo(128 + s2 * 62 - 24, 102); g.lineTo(128 + s2 * 62 - 6, 102); g.lineTo(128 + s2 * 62 - 22, 128); g.closePath(); g.fill(); } }
+  if (o.bungi && ['grin', 'laugh', 'love', 'wow', 'talk', 'kwento'].includes(expr)) { // front teeth with one missing (bungi)
+    const my = 182, top = expr === 'talk' ? my - 10 : my - 12; g.fillStyle = '#ffffff'; g.fillRect(108, top - 1, 40, 11); g.fillStyle = '#3a1218'; g.fillRect(125, top - 1, 9, 12); }
+  if (o.cheekMole) { g.fillStyle = '#2a1a14'; g.beginPath(); g.arc(104, 150, 5.5, 0, 7); g.fill(); }
+  if (o.thinStache) { g.strokeStyle = 'rgba(42,26,20,0.75)'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(106, 157); g.quadraticCurveTo(128, 150, 150, 157); g.stroke(); }
+  if (o.mole) { g.fillStyle = '#2a1a14'; g.beginPath(); g.arc(128, 228, 7, 0, 7); g.fill(); }
   if (o.moustache) { g.fillStyle = o.moustache; g.beginPath(); g.ellipse(112, 162, 20, 8, 0.2, 0, 7); g.ellipse(144, 162, 20, 8, -0.2, 0, 7); g.fill(); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 };
-const faceTex = (expr, o) => { const k = expr + (o.glasses ? 'g' : '') + (o.moustache || ''); if (!faceCache.has(k)) faceCache.set(k, drawFace(expr, o)); return faceCache.get(k); };
+const faceTex = (expr, o) => { const k = expr + (o.glasses ? 'g' : '') + (o.moustache || '') + (o.mole ? 'm' : '') + (o.cheekMole ? 'c' : '') + (o.bungi ? 'b' : '') + (o.shades ? 'S' : '') + (o.thinStache ? 's' : ''); if (!faceCache.has(k)) faceCache.set(k, drawFace(expr, o)); return faceCache.get(k); };
 
 // ---------- hair / hats ----------
 const hair = (head, s, H) => {
   const col = soft(s.hairColor || '#1e1612'), w = H * 1.04, top = H / 2;
   switch (s.hair || 'blocky') {
     case 'none': break;
+    case 'messy': { // shaggy cut: slab, spiky tufts tilted every which way, fringe over the forehead, side locks
+      mesh(roundedBox(w * 1.02, H * 0.3, w * 1.02, 0.05), col, head, 0, top - H * 0.08, -0.01);
+      const R = [[-0.3, 0.12, -0.2, 0.5], [-0.05, 0.16, -0.25, -0.3], [0.22, 0.13, -0.1, 0.6], [-0.2, 0.15, 0.1, -0.5], [0.1, 0.18, 0.12, 0.25], [0.33, 0.1, 0.18, -0.6], [-0.36, 0.1, 0.2, 0.7], [0.0, 0.2, -0.02, 0.1]];
+      for (const [x, y, z, r] of R) { const t = mesh(roundedBox(H * 0.2, H * 0.3, H * 0.2, 0.04), col, head, x * H * 1.1, top + y * H, z * H * 1.2); t.rotation.set(z * 1.5, r, r * 0.8); }
+      for (const [x, r, l] of [[-0.3, 0.25, 0.22], [-0.08, -0.1, 0.26], [0.14, 0.15, 0.24], [0.33, -0.25, 0.2]]) { const fr = mesh(roundedBox(H * 0.2, H * l, H * 0.08, 0.03), col, head, x * H, top - H * 0.12, H * 0.5); fr.rotation.z = r; }
+      for (const sx of [-1, 1]) mesh(roundedBox(H * 0.1, H * 0.5, H * 0.45, 0.03), col, head, sx * H * 0.51, top - H * 0.3, -H * 0.05);
+      mesh(roundedBox(w, H * 0.55, H * 0.16, 0.04), col, head, 0, top - H * 0.22, -H * 0.46);
+      break; }
     case 'blocky': { // flat top slab + chunky tufts (the default "boy" cut)
       mesh(roundedBox(w, H * 0.3, w, 0.05), col, head, 0, top - H * 0.08, -0.01);
       for (let i = 0; i < 4; i++) for (let k = 0; k < 3; k++) mesh(roundedBox(H * 0.26, H * 0.16, H * 0.3, 0.04), col, head, -H * 0.36 + i * H * 0.24, top + H * 0.1, -H * 0.3 + k * H * 0.28);
@@ -99,7 +116,7 @@ const hair = (head, s, H) => {
       for (let i = 0; i < 5; i++) for (let k = 0; k < 4; k++) { const b = mesh(new THREE.SphereGeometry(H * 0.12, 10, 8), col, head, -H * 0.42 + i * H * 0.21, top + H * 0.1, -H * 0.4 + k * H * 0.25); b.scale.y = 0.8; }
       break; }
     case 'bun': { mesh(roundedBox(w, H * 0.3, w, 0.05), col, head, 0, top - H * 0.06, -0.01); mesh(new THREE.SphereGeometry(H * 0.22, 16, 12), col, head, 0, top + H * 0.22, -H * 0.05); mesh(roundedBox(w, H * 0.6, H * 0.14, 0.04), col, head, 0, top - H * 0.25, -H * 0.47); break; }
-    case 'long': { mesh(roundedBox(w, H * 0.3, w, 0.05), col, head, 0, top - H * 0.06, -0.01); mesh(roundedBox(w * 1.02, H * 1.15, H * 0.2, 0.05), col, head, 0, -H * 0.12, -H * 0.46); for (const sx of [-1, 1]) mesh(roundedBox(H * 0.14, H * 0.95, H * 0.5, 0.04), col, head, sx * H * 0.5, -H * 0.05, -H * 0.2); break; }
+    case 'long': { mesh(roundedBox(w, H * 0.3, w, 0.05), col, head, 0, top - H * 0.06, -0.01); mesh(roundedBox(w * 1.02, H * 1.15, H * 0.2, 0.05), col, head, 0, -H * 0.12, -H * 0.46); for (const sx of [-1, 1]) { mesh(roundedBox(H * 0.16, H * 1.25, H * 0.62, 0.05), col, head, sx * H * 0.56, -H * 0.2, -H * 0.08); mesh(roundedBox(H * 0.3, H * 0.16, H * 0.12, 0.04), col, head, sx * H * 0.3, H * 0.36, H * 0.48); } break; }
     case 'cap': { const cc = soft(s.capColor || '#2b4c9a'); mesh(roundedBox(w, H * 0.3, w, 0.06), cc, head, 0, top, 0); mesh(roundedBox(w * 0.9, H * 0.05, H * 0.45, 0.02), cc, head, 0, top - H * 0.1, H * 0.62); break; }
     case 'bald': { if (s.hairColor) for (const sx of [-1, 1]) mesh(roundedBox(H * 0.08, H * 0.3, H * 0.6, 0.03), col, head, sx * H * 0.51, H * 0.05, -H * 0.1); break; }
     case 'grey': { mesh(roundedBox(w, H * 0.22, w, 0.05), soft('#b8b2aa'), head, 0, top - H * 0.04, -0.01); mesh(new THREE.SphereGeometry(H * 0.18, 14, 10), soft('#b8b2aa'), head, 0, top + H * 0.12, -H * 0.2); break; }
@@ -110,6 +127,10 @@ const hair = (head, s, H) => {
   if (s.hat === 'headband') mesh(roundedBox(w * 1.02, H * 0.1, w * 1.02, 0.02), soft(s.bandColor || '#e2453c'), head, 0, top - H * 0.2, 0);
 };
 
+/** striped shirt material: stripes = [colorA, colorB, count] (horizontal bands) */
+const stripeMat = ([a, b, n = 7]) => { const c = document.createElement('canvas'); c.width = 64; c.height = 256; const g = c.getContext('2d');
+  for (let i = 0; i < n * 2; i++) { g.fillStyle = i % 2 ? b : a; g.fillRect(0, i * 256 / (n * 2), 64, 256 / (n * 2) + 1); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return new THREE.MeshStandardMaterial({ map: t, roughness: 0.8 }); };
 // ---------- build ----------
 /** spec: { skin, shirt, sleeves?, pants, shoes, hair, hairColor, hat, glasses, moustache, skirt, kid, scale, belly, item } */
 export const makeBlocky = (spec = {}, parent = scene) => {
@@ -119,7 +140,9 @@ export const makeBlocky = (spec = {}, parent = scene) => {
   const legH = s.kid ? 0.62 : 0.72, torsoH = 0.7, torsoW = 0.72 * (s.belly || 1), torsoD = 0.4 * (s.belly || 1), H = 0.62, armW = 0.26, armH = 0.68;
   const hips = piv(root, 0, legH, 0);
   const body = piv(hips, 0, 0, 0);
-  mesh(roundedBox(torsoW, torsoH, torsoD, 0.07), soft(s.shirt), body, 0, torsoH / 2, 0);
+  const shirtM = s.stripes ? stripeMat(s.stripes) : soft(s.shirt);
+  mesh(roundedBox(torsoW, torsoH, torsoD, 0.07), shirtM, body, 0, torsoH / 2, 0);
+  if (s.vneck) { const v = new THREE.Shape(); v.moveTo(-0.13, 0); v.lineTo(0.13, 0); v.lineTo(0, -0.2); v.closePath(); const vm = new THREE.Mesh(new THREE.ShapeGeometry(v), soft(s.skin)); vm.position.set(0, torsoH - 0.005, torsoD / 2 + 0.004); body.add(vm); }
   if (s.skirt) { const sk = new THREE.Mesh(new THREE.CylinderGeometry(torsoW * 0.5, torsoW * 0.72, 0.42, 16), soft(s.skirt)); sk.position.set(0, -0.12, 0); sk.castShadow = true; body.add(sk); }
   if (s.vest) mesh(roundedBox(torsoW * 1.02, torsoH * 0.9, torsoD * 1.02, 0.06), soft(s.vest), body, 0, torsoH * 0.5, 0.005).scale.set(1, 1, 1);
   if (s.sash) { const b = mesh(roundedBox(0.12, 0.9, torsoD + 0.03, 0.02), soft(s.sash), body, 0, torsoH / 2, 0); b.rotation.z = 0.7; }
@@ -132,13 +155,14 @@ export const makeBlocky = (spec = {}, parent = scene) => {
   hair(head, s, H);
   const arm = (side) => {
     const sh = piv(body, side * (torsoW / 2 + armW / 2 + 0.005), torsoH - 0.06, 0);
-    mesh(roundedBox(armW, armH * 0.55, armW, 0.06), soft(s.sleeves || s.shirt), sh, 0, -armH * 0.25, 0);
+    mesh(roundedBox(armW, armH * 0.55, armW, 0.06), s.sleeves ? soft(s.sleeves) : shirtM, sh, 0, -armH * 0.25, 0);
     mesh(roundedBox(armW * 0.96, armH * 0.5, armW * 0.96, 0.07), soft(s.skin), sh, 0, -armH * 0.72, 0);
     const hand = piv(sh, 0, -armH, 0); return { sh, hand };
   };
   const leg = (side) => {
     const hp = piv(hips, side * torsoW * 0.25, 0, 0);
-    mesh(roundedBox(torsoW * 0.47, legH * 0.92, torsoD * 0.9, 0.06), soft(s.pants), hp, 0, -legH * 0.46, 0);
+    if (s.shorts) { const L = legH * 0.92, up = L * s.shorts; mesh(roundedBox(torsoW * 0.49, up, torsoD * 0.94, 0.06), soft(s.pants), hp, 0, -up / 2, 0); mesh(roundedBox(torsoW * 0.36, L - up + 0.04, torsoD * 0.62, 0.05), soft(s.skin), hp, 0, -up - (L - up) / 2 + 0.02, 0); }
+    else mesh(roundedBox(torsoW * 0.47, legH * 0.92, torsoD * 0.9, 0.06), soft(s.pants), hp, 0, -legH * 0.46, 0);
     mesh(roundedBox(torsoW * 0.5, 0.12, torsoD * 1.15, 0.05), soft(s.shoes), hp, 0, -legH + 0.06, 0.04);
     return hp;
   };
