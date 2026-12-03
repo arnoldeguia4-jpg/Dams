@@ -1,0 +1,37 @@
+rate 0.166 segments 44 groups 36
+0 55 Libo-libong maliliit na ilaw…
+59 119 sa gitna ng madilim na gubat.
+141 171 Saan sila galing?
+182 238 At bakit sila kumikislap tuwing gabi?
+260 314 Ito ang isang bagong alamat. Noong
+340 434 unang panahon, sa isang nayon sa tabi ng gubat,
+452 504 may batang ang pangalan ay Lira.
+521 547 Mahirap lang sila.
+566 626 Isang maliit na lampara lang ang meron siya.
+647 666 Isang gabi,
+678 694 bumagyo.
+715 774 Naligaw sa gubat ang mga mangangahoy,
+785 817 pati ang ama ni Lira.
+834 870 Walang gustong lumabas.
+882 905 "Delikado!
+911 949 Ang liit ng ilaw mo!"
+960 1003 sabi ng mga kapitbahay.
+1025 1059 Pero lumabas si Lira.
+1078 1122 Sa bawat taong nakita niya,
+1132 1184 hinati niya ang apoy ng lampara…
+1200 1270 hanggang isang kislap na lang ang natira sa kanya.
+1290 1371 Isa-isang nakauwi ang lahat, pati ang kanyang ama.
+1394 1417 Pero si Lira…
+1435 1462 hindi na nakita.
+1483 1553 Kinagabihan, may nakita sila sa gubat:
+1571 1632 libo-libong maliliit na ilaw,
+1643 1707 palipad-lipad, papunta sa nayon.
+1725 1747 Ito ang sagot:
+1764 1830 ang bawat apoy na ibinigay ni Lira…
+1840 1874 naging alitaptap.
+1889 1913 Kaya tandaan:
+1928 1976 kahit maliit ang liwanag mo,
+1987 2022 kapag ibinahagi mo,
+2036 2090 kaya nitong iuwi ang marami.
+2113 2156 Anong alamat ang gusto n'yo next?
+2163 2193 I-comment n'yo sa baba!

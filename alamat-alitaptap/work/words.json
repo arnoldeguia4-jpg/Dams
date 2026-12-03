@@ -1,0 +1,837 @@
+[
+{
+"word": "Libo-libong",
+"start": 0.0,
+"end": 0.739
+},
+{
+"word": "maliliit",
+"start": 0.739,
+"end": 1.293
+},
+{
+"word": "na",
+"start": 1.293,
+"end": 1.478
+},
+{
+"word": "ilaw…",
+"start": 1.478,
+"end": 1.847
+},
+{
+"word": "sa",
+"start": 1.979,
+"end": 2.324
+},
+{
+"word": "gitna",
+"start": 2.324,
+"end": 2.69
+},
+{
+"word": "ng",
+"start": 2.69,
+"end": 2.873
+},
+{
+"word": "madilim",
+"start": 2.873,
+"end": 3.422
+},
+{
+"word": "na",
+"start": 3.422,
+"end": 3.605
+},
+{
+"word": "gubat.",
+"start": 3.605,
+"end": 3.971
+},
+{
+"word": "Saan",
+"start": 4.699,
+"end": 4.897
+},
+{
+"word": "sila",
+"start": 4.897,
+"end": 5.292
+},
+{
+"word": "galing?",
+"start": 5.292,
+"end": 5.687
+},
+{
+"word": "At",
+"start": 6.076,
+"end": 6.22
+},
+{
+"word": "bakit",
+"start": 6.22,
+"end": 6.508
+},
+{
+"word": "sila",
+"start": 6.508,
+"end": 6.797
+},
+{
+"word": "kumikislap",
+"start": 6.797,
+"end": 7.373
+},
+{
+"word": "tuwing",
+"start": 7.373,
+"end": 7.661
+},
+{
+"word": "gabi?",
+"start": 7.661,
+"end": 7.949
+},
+{
+"word": "Ito",
+"start": 8.651,
+"end": 9.058
+},
+{
+"word": "ang",
+"start": 9.058,
+"end": 9.213
+},
+{
+"word": "isang",
+"start": 9.213,
+"end": 9.523
+},
+{
+"word": "bagong",
+"start": 9.523,
+"end": 9.833
+},
+{
+"word": "alamat.",
+"start": 9.833,
+"end": 10.298
+},
+{
+"word": "Noong",
+"start": 10.298,
+"end": 10.453
+},
+{
+"word": "unang",
+"start": 11.346,
+"end": 11.763
+},
+{
+"word": "panahon,",
+"start": 11.763,
+"end": 12.389
+},
+{
+"word": "sa",
+"start": 12.389,
+"end": 12.598
+},
+{
+"word": "isang",
+"start": 12.598,
+"end": 13.015
+},
+{
+"word": "nayon",
+"start": 13.015,
+"end": 13.224
+},
+{
+"word": "sa",
+"start": 13.224,
+"end": 13.432
+},
+{
+"word": "tabi",
+"start": 13.432,
+"end": 13.85
+},
+{
+"word": "ng",
+"start": 13.85,
+"end": 14.058
+},
+{
+"word": "gubat,",
+"start": 14.058,
+"end": 14.476
+},
+{
+"word": "may",
+"start": 15.052,
+"end": 15.226
+},
+{
+"word": "batang",
+"start": 15.226,
+"end": 15.575
+},
+{
+"word": "ang",
+"start": 15.575,
+"end": 15.749
+},
+{
+"word": "pangalan",
+"start": 15.749,
+"end": 16.272
+},
+{
+"word": "ay",
+"start": 16.272,
+"end": 16.447
+},
+{
+"word": "Lira.",
+"start": 16.447,
+"end": 16.795
+},
+{
+"word": "Mahirap",
+"start": 17.353,
+"end": 17.797
+},
+{
+"word": "lang",
+"start": 17.797,
+"end": 17.945
+},
+{
+"word": "sila.",
+"start": 17.945,
+"end": 18.24
+},
+{
+"word": "Isang",
+"start": 18.86,
+"end": 19.17
+},
+{
+"word": "maliit",
+"start": 19.17,
+"end": 19.479
+},
+{
+"word": "na",
+"start": 19.479,
+"end": 19.634
+},
+{
+"word": "lampara",
+"start": 19.634,
+"end": 20.098
+},
+{
+"word": "lang",
+"start": 20.098,
+"end": 20.253
+},
+{
+"word": "ang",
+"start": 20.253,
+"end": 20.408
+},
+{
+"word": "meron",
+"start": 20.408,
+"end": 20.717
+},
+{
+"word": "siya.",
+"start": 20.717,
+"end": 20.872
+},
+{
+"word": "Isang",
+"start": 21.574,
+"end": 21.893
+},
+{
+"word": "gabi,",
+"start": 21.893,
+"end": 22.213
+},
+{
+"word": "bumagyo.",
+"start": 22.591,
+"end": 23.13
+},
+{
+"word": "Naligaw",
+"start": 23.84,
+"end": 24.334
+},
+{
+"word": "sa",
+"start": 24.334,
+"end": 24.498
+},
+{
+"word": "gubat",
+"start": 24.498,
+"end": 24.827
+},
+{
+"word": "ang",
+"start": 24.827,
+"end": 24.992
+},
+{
+"word": "mga",
+"start": 24.992,
+"end": 25.156
+},
+{
+"word": "mangangahoy,",
+"start": 25.156,
+"end": 25.814
+},
+{
+"word": "pati",
+"start": 26.158,
+"end": 26.424
+},
+{
+"word": "ang",
+"start": 26.424,
+"end": 26.558
+},
+{
+"word": "ama",
+"start": 26.558,
+"end": 26.824
+},
+{
+"word": "ni",
+"start": 26.824,
+"end": 26.958
+},
+{
+"word": "Lira.",
+"start": 26.958,
+"end": 27.224
+},
+{
+"word": "Walang",
+"start": 27.811,
+"end": 28.154
+},
+{
+"word": "gustong",
+"start": 28.154,
+"end": 28.497
+},
+{
+"word": "lumabas.",
+"start": 28.497,
+"end": 29.011
+},
+{
+"word": "\"Delikado!",
+"start": 29.397,
+"end": 30.173
+},
+{
+"word": "Ang",
+"start": 30.365,
+"end": 30.574
+},
+{
+"word": "liit",
+"start": 30.574,
+"end": 30.783
+},
+{
+"word": "ng",
+"start": 30.783,
+"end": 30.992
+},
+{
+"word": "ilaw",
+"start": 30.992,
+"end": 31.41
+},
+{
+"word": "mo!\"",
+"start": 31.41,
+"end": 31.619
+},
+{
+"word": "sabi",
+"start": 32.009,
+"end": 32.366
+},
+{
+"word": "ng",
+"start": 32.366,
+"end": 32.544
+},
+{
+"word": "mga",
+"start": 32.544,
+"end": 32.722
+},
+{
+"word": "kapitbahay.",
+"start": 32.722,
+"end": 33.434
+},
+{
+"word": "Pero",
+"start": 34.158,
+"end": 34.444
+},
+{
+"word": "lumabas",
+"start": 34.444,
+"end": 34.872
+},
+{
+"word": "si",
+"start": 34.872,
+"end": 35.015
+},
+{
+"word": "Lira.",
+"start": 35.015,
+"end": 35.301
+},
+{
+"word": "Sa",
+"start": 35.936,
+"end": 36.117
+},
+{
+"word": "bawat",
+"start": 36.117,
+"end": 36.481
+},
+{
+"word": "taong",
+"start": 36.481,
+"end": 36.662
+},
+{
+"word": "nakita",
+"start": 36.662,
+"end": 37.207
+},
+{
+"word": "niya,",
+"start": 37.207,
+"end": 37.389
+},
+{
+"word": "hinati",
+"start": 37.743,
+"end": 38.215
+},
+{
+"word": "niya",
+"start": 38.215,
+"end": 38.373
+},
+{
+"word": "ang",
+"start": 38.373,
+"end": 38.531
+},
+{
+"word": "apoy",
+"start": 38.531,
+"end": 38.846
+},
+{
+"word": "ng",
+"start": 38.846,
+"end": 39.003
+},
+{
+"word": "lampara…",
+"start": 39.003,
+"end": 39.476
+},
+{
+"word": "hanggang",
+"start": 40.008,
+"end": 40.317
+},
+{
+"word": "isang",
+"start": 40.317,
+"end": 40.626
+},
+{
+"word": "kislap",
+"start": 40.626,
+"end": 40.934
+},
+{
+"word": "na",
+"start": 40.934,
+"end": 41.088
+},
+{
+"word": "lang",
+"start": 41.088,
+"end": 41.243
+},
+{
+"word": "ang",
+"start": 41.243,
+"end": 41.397
+},
+{
+"word": "natira",
+"start": 41.397,
+"end": 41.86
+},
+{
+"word": "sa",
+"start": 41.86,
+"end": 42.014
+},
+{
+"word": "kanya.",
+"start": 42.014,
+"end": 42.322
+},
+{
+"word": "Isa-isang",
+"start": 43.013,
+"end": 43.425
+},
+{
+"word": "nakauwi",
+"start": 43.425,
+"end": 43.837
+},
+{
+"word": "ang",
+"start": 43.837,
+"end": 43.974
+},
+{
+"word": "lahat,",
+"start": 43.974,
+"end": 44.248
+},
+{
+"word": "pati",
+"start": 44.248,
+"end": 45.014
+},
+{
+"word": "ang",
+"start": 45.014,
+"end": 45.151
+},
+{
+"word": "kanyang",
+"start": 45.151,
+"end": 45.426
+},
+{
+"word": "ama.",
+"start": 45.426,
+"end": 45.7
+},
+{
+"word": "Pero",
+"start": 46.451,
+"end": 46.76
+},
+{
+"word": "si",
+"start": 46.76,
+"end": 46.915
+},
+{
+"word": "Lira…",
+"start": 46.915,
+"end": 47.224
+},
+{
+"word": "hindi",
+"start": 47.839,
+"end": 48.135
+},
+{
+"word": "na",
+"start": 48.135,
+"end": 48.283
+},
+{
+"word": "nakita.",
+"start": 48.283,
+"end": 48.726
+},
+{
+"word": "Kinagabihan,",
+"start": 49.426,
+"end": 50.184
+},
+{
+"word": "may",
+"start": 50.184,
+"end": 50.336
+},
+{
+"word": "nakita",
+"start": 50.336,
+"end": 51.021
+},
+{
+"word": "sila",
+"start": 51.021,
+"end": 51.324
+},
+{
+"word": "sa",
+"start": 51.324,
+"end": 51.476
+},
+{
+"word": "gubat:",
+"start": 51.476,
+"end": 51.779
+},
+{
+"word": "libo-libong",
+"start": 52.365,
+"end": 53.174
+},
+{
+"word": "maliliit",
+"start": 53.174,
+"end": 53.781
+},
+{
+"word": "na",
+"start": 53.781,
+"end": 53.983
+},
+{
+"word": "ilaw,",
+"start": 53.983,
+"end": 54.388
+},
+{
+"word": "palipad-lipad,",
+"start": 54.771,
+"end": 55.941
+},
+{
+"word": "papunta",
+"start": 55.941,
+"end": 56.516
+},
+{
+"word": "sa",
+"start": 56.516,
+"end": 56.708
+},
+{
+"word": "nayon.",
+"start": 56.708,
+"end": 56.9
+},
+{
+"word": "Ito",
+"start": 57.494,
+"end": 57.785
+},
+{
+"word": "ang",
+"start": 57.785,
+"end": 57.931
+},
+{
+"word": "sagot:",
+"start": 57.931,
+"end": 58.222
+},
+{
+"word": "ang",
+"start": 58.805,
+"end": 58.973
+},
+{
+"word": "bawat",
+"start": 58.973,
+"end": 59.309
+},
+{
+"word": "apoy",
+"start": 59.309,
+"end": 59.645
+},
+{
+"word": "na",
+"start": 59.645,
+"end": 59.812
+},
+{
+"word": "ibinigay",
+"start": 59.812,
+"end": 60.484
+},
+{
+"word": "ni",
+"start": 60.484,
+"end": 60.652
+},
+{
+"word": "Lira…",
+"start": 60.652,
+"end": 60.988
+},
+{
+"word": "naging",
+"start": 61.345,
+"end": 61.627
+},
+{
+"word": "alitaptap.",
+"start": 61.627,
+"end": 62.456
+},
+{
+"word": "Kaya",
+"start": 62.962,
+"end": 63.231
+},
+{
+"word": "tandaan:",
+"start": 63.231,
+"end": 63.771
+},
+{
+"word": "kahit",
+"start": 64.264,
+"end": 64.616
+},
+{
+"word": "maliit",
+"start": 64.616,
+"end": 64.969
+},
+{
+"word": "ang",
+"start": 64.969,
+"end": 65.145
+},
+{
+"word": "liwanag",
+"start": 65.145,
+"end": 65.675
+},
+{
+"word": "mo,",
+"start": 65.675,
+"end": 65.851
+},
+{
+"word": "kapag",
+"start": 66.22,
+"end": 66.512
+},
+{
+"word": "ibinahagi",
+"start": 66.512,
+"end": 67.243
+},
+{
+"word": "mo,",
+"start": 67.243,
+"end": 67.389
+},
+{
+"word": "kaya",
+"start": 67.857,
+"end": 68.04
+},
+{
+"word": "nitong",
+"start": 68.04,
+"end": 68.405
+},
+{
+"word": "iuwi",
+"start": 68.405,
+"end": 68.77
+},
+{
+"word": "ang",
+"start": 68.77,
+"end": 69.109
+},
+{
+"word": "marami.",
+"start": 69.109,
+"end": 69.657
+},
+{
+"word": "Anong",
+"start": 70.431,
+"end": 70.721
+},
+{
+"word": "alamat",
+"start": 70.721,
+"end": 71.156
+},
+{
+"word": "ang",
+"start": 71.156,
+"end": 71.301
+},
+{
+"word": "gusto",
+"start": 71.301,
+"end": 71.591
+},
+{
+"word": "n'yo",
+"start": 71.591,
+"end": 71.736
+},
+{
+"word": "next?",
+"start": 71.736,
+"end": 71.881
+},
+{
+"word": "I-comment",
+"start": 72.109,
+"end": 72.531
+},
+{
+"word": "n'yo",
+"start": 72.531,
+"end": 72.671
+},
+{
+"word": "sa",
+"start": 72.671,
+"end": 72.812
+},
+{
+"word": "baba!",
+"start": 72.812,
+"end": 73.093
+}
+]
