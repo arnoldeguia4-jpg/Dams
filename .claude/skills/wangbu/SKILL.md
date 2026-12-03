@@ -3,6 +3,8 @@ name: wangbu
 description: WANGBU — the full "Why…? / That's why…" cartoon explainer short pipeline, start to finish. Same machine as PALDO and PALDONT, but every video answers one curious WHY question (why do flamingos stand on one leg, why is a stop sign red, why do we say "OK"…) with a true story or real science. The narration always OPENS with "Why …?" and ENDS with "That's why …". In English, voiced by ElevenLabs' Nick. It offers 10 verified why-questions, writes the script, generates the voiceover, animates it as a vertical 3D-cartoon MP4 with music and SFX, makes a thumbnail (Shorts + YouTube), and writes the title, description, tags and hashtags. Use this whenever the user says "WANGBU", "wangbu", "why video", "why short", "gawa tayo ng why", "that's why video", or asks for a short that explains why something is the way it is, even if they only ask for one stage. For plain history stories use PALDO; for alamat/myths use PALDONT.
 ---
 
+> **Mix levels (user rule, Dec 2026):** the user said the music/SFX covered the narrator. `kit/mix.py` now puts music at **−14 dB** and SFX at **−12 dB** vs the voice (peaks ≤ 0.5×). Expect it to print `music -14.0 dB` / `sfx -12.0 dB`; wherever this file says −6 dB, use these instead. Override only with `MUSIC_DB=… SFX_DB=…` if the user asks.
+
 # WANGBU: why-question → "Why…? … That's why…" script → Nick voiceover → animated short → thumbnail → title, description, tags
 
 WANGBU is the third sister of PALDO and PALDONT. The engine, render, mix, thumbnail and publishing steps are **identical**. What changes:

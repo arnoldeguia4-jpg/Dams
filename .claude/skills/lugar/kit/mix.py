@@ -11,8 +11,10 @@ def grms(x, gate_db=-40):
     w = int(0.4 * SR); k = len(x) // w; b = x[:k * w].reshape(k, w); r = np.sqrt((b ** 2).mean(1))
     r = r[r > 10 ** (gate_db / 20) * r.max()]; return np.sqrt((r ** 2).mean())
 db = lambda x: 20 * np.log10(x)
-V = grms(v); m *= 0.5 * V / grms(m); s *= 0.5 * V / grms(s)
-cap = 0.7 * np.abs(v).max(); pk = np.abs(s).max()
+import os
+MDB = float(os.environ.get('MUSIC_DB', -14)); SDB = float(os.environ.get('SFX_DB', -12))  # user asked for a quieter bed so the narrator is never covered
+V = grms(v); m *= 10 ** (MDB / 20) * V / grms(m); s *= 10 ** (SDB / 20) * V / grms(s)
+cap = 0.5 * np.abs(v).max(); pk = np.abs(s).max()
 if pk > cap: s *= cap / pk
 print(f'voice gated RMS {db(V):.1f} dBFS | music {db(grms(m)) - db(V):+.1f} dB vs voice | sfx {db(grms(s)) - db(V):+.1f} dB vs voice, peak {np.abs(s).max() / np.abs(v).max():.2f}x voice peak')
 mix = v + m + s

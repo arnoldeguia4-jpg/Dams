@@ -3,6 +3,8 @@ name: tindahan
 description: TINDAHAN — sister of LUGAR: Tagalog story shorts set in "the store" (a sari-sari store with a barbecue grill), same 3D Roblox-style blocky world, word-by-word Nunito Black captions and pill labels. Fixed cast: the three chismosa tinderas Messy (maputi, chinita), Jenny Rose (braces) and Tintin (bungi), their strict amo Julie Ann, and Paul the taga-paypay of the barbeque (chinito, nakalabas ang nguso). The USER gives the story; you add the escalation and the twist. Pipeline: story + twist → script (plain + tagged) → user records the voice → word timing → 3D animation → captions → music/SFX → thumbnail → publishing pack. Use this whenever the user says "TINDAHAN", "tindahan", "/tindahan <story>", "dito sa tindahan namin", or asks for a story with Messy, Jenny Rose, Tintin, Julie Ann or Paul, even for a single stage.
 ---
 
+> **Mix levels (user rule, Dec 2026):** the user said the music/SFX covered the narrator. `kit/mix.py` now puts music at **−14 dB** and SFX at **−12 dB** vs the voice (peaks ≤ 0.5×). Expect it to print `music -14.0 dB` / `sfx -12.0 dB`; wherever this file says −6 dB, use these instead. Override only with `MUSIC_DB=… SFX_DB=…` if the user asks.
+
 # TINDAHAN: user's store story → twist → Tagalog voice → 3D blocky short with word-by-word captions
 
 **TINDAHAN is a copy of LUGAR** (same kit, engine, captions, sound and render). Everything below that says LUGAR applies, with these changes:

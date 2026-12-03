@@ -3,6 +3,8 @@ name: lugar
 description: LUGAR — Tagalog first-person story shorts in a 3D Roblox-style blocky world (cube-head characters, pastel barangay, soft lighting) with word-by-word captions in Nunito Black that pop in as the narrator speaks, and pill labels like "10 TASA!". The USER gives the topic or premise; you write the story and add the twist/ending that makes people watch to the very end. Pipeline: premise → story with twist → Tagalog voiceover (ElevenLabs) → 3D blocky animation → burned-in word captions → music/SFX → thumbnail → title, description, tags. Use this whenever the user says "LUGAR", "lugar", "/lugar <topic>", "roblox style", "blocky story", "gawan mo ng twist", or gives a story premise for this style, even if they only ask for one stage.
 ---
 
+> **Mix levels (user rule, Dec 2026):** the user said the music/SFX covered the narrator. `kit/mix.py` now puts music at **−14 dB** and SFX at **−12 dB** vs the voice (peaks ≤ 0.5×). Expect it to print `music -14.0 dB` / `sfx -12.0 dB`; wherever this file says −6 dB, use these instead. Override only with `MUSIC_DB=… SFX_DB=…` if the user asks.
+
 # LUGAR: user's premise → story + twist → Tagalog voice → 3D blocky short with word-by-word captions
 
 LUGAR is the fourth sister of PALDO / PALDONT / WANGBU, but with its own look:

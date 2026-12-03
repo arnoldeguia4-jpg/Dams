@@ -3,6 +3,8 @@ name: paldo
 description: PALDO — the full "viral cartoon history short" pipeline, start to finish. It picks an interesting true story (10 verified ideas), writes the narration, generates the voiceover with ElevenLabs using Nick's voice, animates it as a vertical 3D-cartoon MP4 with music and SFX, makes a thumbnail (Shorts + YouTube), and writes the title, description, tags and hashtags. Use this whenever the user says "PALDO", "paldo", "gawa tayo ng bagong video/short", "cartoon short", "animated history short", "like the penicillin video", asks for video ideas + script + voice + video, or wants a thumbnail/description/tags for a short made this way, even if they only ask for one stage.
 ---
 
+> **Mix levels (user rule, Dec 2026):** the user said the music/SFX covered the narrator. `kit/mix.py` now puts music at **−14 dB** and SFX at **−12 dB** vs the voice (peaks ≤ 0.5×). Expect it to print `music -14.0 dB` / `sfx -12.0 dB`; wherever this file says −6 dB, use these instead. Override only with `MUSIC_DB=… SFX_DB=…` if the user asks.
+
 # PALDO: idea → script → Nick voiceover → animated short → thumbnail → title, description, tags
 
 PALDO is the workflow proven on **"The Messy Desk That Saved Millions"** (penicillin, 77 s, 2026-11-24). The output is a 1080×1920, 30 fps vertical MP4: flat 2D bean-head cartoon cards in a toon-shaded 3D world with black ink outlines, depth of field and gliding cameras. It comes with a voiceover in ElevenLabs' **Nick** voice, a synthesized march-style score and SFX at 50 % of the voice level, two thumbnails, and a copy-paste publishing pack.
