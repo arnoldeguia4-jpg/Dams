@@ -1,0 +1,41 @@
+rate 0.172 segments 47 groups 40
+0 67 Nilamon siya ng isang higanteng isda.
+72 116 Buto na lang ang natira.
+134 172 Pero ilang araw lang…
+186 212 nabuhay siyang muli.
+230 243 Paano?
+260 287 Ito ang alamat
+290 373 ni Lam-ang, ayon sa epiko ng mga Ilokano.
+389 471 Sanggol pa lang si Lam-ang, nakakapagsalita na.
+483 545 Lumaki siyang malakas at matapang,
+549 612 kasama ang dalawang kakaibang alaga:
+626 659 isang puting tandang…
+669 705 at isang abuhing aso.
+719 792 Niligawan niya ang magandang si Ines Kannoyan.
+806 845 Tumilaok ang tandang…
+851 897 at gumuho ang isang kubo!
+911 942 Tumahol ang aso…
+952 986 at tumayo itong muli!
+1001 1039 Napa-oo si Ines.
+1053 1082 Pero isang araw,
+1092 1188 kailangang sumisid ni Lam-ang para manghuli ng isdang rarang.
+1204 1230 Bago umalis,
+1236 1273 nagbilin siya kay Ines:
+1283 1328 "Kapag yumanig ang hagdan…
+1336 1356 patay na ako."
+1371 1403 Sa ilalim ng dagat,
+1413 1483 nilamon siya ng higanteng isdang berkakan.
+1498 1534 At yumanig ang hagdan.
+1548 1581 Umiyak si Ines.
+1590 1648 Pinasisid niya ang mga maninisid,
+1651 1710 at naiahon ang mga buto ni Lam-ang.
+1723 1758 At dito ang sagot.
+1772 1852 Binalot ni Ines ang mga buto sa kanyang tapis.
+1862 1898 Tumilaok ang tandang…
+1910 1942 tumahol ang aso…
+1954 2028 at bumangon si Lam-ang, buhay na buhay!
+2038 2076 Kaya sabi ng matatanda:
+2088 2134 huwag maliitin ang alaga mo.
+2146 2191 Baka siya pa ang magligtas sa'yo.
+2207 2250 Anong alamat ang gusto n'yo next?
+2258 2285 I-comment n'yo sa baba!
