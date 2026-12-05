@@ -1,243 +1,220 @@
-// The sets: Fleming's lab (origin), London street (x -120), macro dish (x 60), Oxford lab (x 150), factory (x 200),
-// cutaway building (x 260), Nobel stage (x 320). Returns handles to the animated parts.
-import { THREE, scene, toon, unlit, tbox, cyl, sph, cone, plane, group, place } from './engine.js';
+// "Rice Terraces: 2,000 Taon Nga Ba?" sets. Terraces bowl (x 0), growing terraces (x 120), classroom (x -120),
+// dig site (x 220), lowland + bay (x -240), museum (x 330).
+import { THREE, scene, toon, unlit, tbox, cyl, sph, cone, plane, group } from './engine.js';
 import * as P from './paint.js';
 
-const T = {
-  floor: P.planks('#9c6a3c', 1, 5), plaster: P.plaster('#ecdcbc', 2), tiles: P.tiles('#d8e6df', '#8fa39a', 3, 6), bench: P.planks('#7a5232', 4, 3),
-  brick: P.brick('#a4553c', 4), brick2: P.brick('#8f5a44', 9), cream: P.plaster('#e8d9b0', 6), ochre: P.plaster('#d6a85a', 7), roof: P.roofTiles('#5d6470', 5),
-  cobble: P.cobble('#8d877c', 6), grass: P.grass('#6f9a45', 7), metal: P.metal('#9aa3a8', 8), steel: P.metal('#b8c0c6', 12), curtain: P.curtain('#9b2232', 9),
-  door: P.planks('#5d3a22', 10, 5), stageFloor: P.planks('#8a5a34', 11, 8), cab: P.planks('#5f7366', 13, 4),
-};
-const M = {
-  floor: toon('#ffffff', T.floor), wall: toon('#ffffff', T.plaster), tiles: toon('#ffffff', T.tiles), bench: toon('#ffffff', T.bench), cab: toon('#ffffff', T.cab),
-  glass: toon('#cfe9ef'), agar: toon('#ecd78e'), white: toon('#f4f1ea'), ink: toon('#2a2430'), brass: toon('#c9a040'), dark: toon('#3a3640'),
-  steel: toon('#ffffff', T.steel), metal: toon('#ffffff', T.metal), wood: toon('#8a5a34'), door: toon('#ffffff', T.door), frame: toon('#efe8d8'),
-  brick: toon('#ffffff', T.brick), brick2: toon('#ffffff', T.brick2), cream: toon('#ffffff', T.cream), ochre: toon('#ffffff', T.ochre), roof: toon('#ffffff', T.roof),
-  cobble: toon('#ffffff', T.cobble), grass: toon('#ffffff', T.grass), curtain: toon('#ffffff', T.curtain), stage: toon('#ffffff', T.stageFloor),
-  juice: toon('#f0c93a'), mould: toon('#4fae8c'), red: toon('#c9373a'), green: toon('#3f7a52'), blue: toon('#3f6fb5'),
-};
+export const TR = 0, CN = 120, CL = -120, DG = 220, LW = -240, MU = 330;
+const cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
+const R = (s) => { let x = s >>> 0 || 1; return () => ((x = (x * 1664525 + 1013904223) >>> 0) / 4294967296); };
 
-// dish stack: a cylinder with painted glass / agar stripes, one stripe pair per dish
-const stackTex = (() => { const c = document.createElement('canvas'); c.width = 64; c.height = 32; const g = c.getContext('2d');
-  g.fillStyle = '#d6eef2'; g.fillRect(0, 0, 64, 32); g.fillStyle = '#ead593'; g.fillRect(0, 10, 64, 14); g.fillStyle = '#5f7a80'; g.fillRect(0, 0, 64, 3);
-  const t = P.ctex(c); return t; })();
-const dishStack = (n, o) => {
-  const tex = stackTex.clone(); tex.needsUpdate = true; tex.repeat.set(1, n);
-  const m = cyl(0.055, 0.055, 0.013 * n, toon('#ffffff', tex), { seg: 20, ...o, y: (o.y ?? 0) });
-  m.geometry.translate(0, 0.0065 * n, 0); return m;
+// ---------------- painters ----------------
+const paddyTex = (seed = 1, base = '#78b44a') => {
+  const [c, g] = cv(512, 512), r = R(seed);
+  g.fillStyle = '#6aa6a8'; g.fillRect(0, 0, 512, 512);
+  for (let y = 0; y < 512; y += 16) { g.fillStyle = r() > 0.15 ? base : '#8cc8c4'; g.fillRect(0, y, 512, 11); }
+  for (let i = 0; i < 1400; i++) { const x = r() * 512, y = Math.floor(r() * 32) * 16 + 2; g.strokeStyle = r() > 0.5 ? '#4f8a36' : '#a6d466'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(x, y + 9); g.lineTo(x + (r() - 0.5) * 5, y); g.stroke(); }
+  for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(230,250,255,0.5)'; g.fillRect(r() * 512, Math.floor(r() * 32) * 16 + 12, 20 + r() * 40, 2); }
+  return P.ctex(c);
 };
-const flask = (x, y, z, s = 1, liquid = M.juice, parent) => {
-  const g = group({ x, y, z, parent }); g.scale.setScalar(s);
-  cone(0.09, 0.16, M.glass, { y: 0.08, parent: g, seg: 16 }); cyl(0.022, 0.022, 0.12, M.glass, { y: 0.2, parent: g, seg: 12 });
-  cone(0.075, 0.07, liquid, { y: 0.035, parent: g, seg: 16 }); return g;
+const stoneWall = (seed = 2, base = [138, 126, 108]) => {
+  const [c, g] = cv(512, 256), r = R(seed);
+  g.fillStyle = '#4a4036'; g.fillRect(0, 0, 512, 256);
+  for (let y = 0; y < 256; y += 32) { let x = -r() * 40; while (x < 512) { const w = 34 + r() * 40, k = 0.8 + r() * 0.35; g.fillStyle = `rgb(${base.map((v) => Math.round(v * k)).join(',')})`; g.beginPath(); g.roundRect(x + 3, y + 3, w - 5, 27, 9); g.fill(); g.fillStyle = 'rgba(255,255,255,0.12)'; g.fillRect(x + 8, y + 6, w * 0.5, 4); x += w; } }
+  for (let i = 0; i < 60; i++) { g.fillStyle = 'rgba(70,120,50,0.55)'; g.beginPath(); g.ellipse(r() * 512, r() * 40, 8 + r() * 14, 4 + r() * 6, 0, 0, 7); g.fill(); }
+  return P.ctex(c);
 };
-const bottle = (x, y, z, col = '#6d8f5a', h = 0.24, parent) => { const g = group({ x, y, z, parent }); cyl(0.05, 0.05, h, toon(col), { y: h / 2, parent: g, seg: 14 }); cyl(0.02, 0.025, 0.06, toon(col), { y: h + 0.03, parent: g, seg: 10 }); return g; };
+const slopeTex = (seed = 3) => {
+  const [c, g] = cv(512, 512), r = R(seed);
+  g.fillStyle = '#5c8a3c'; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 260; i++) { g.fillStyle = r() > 0.5 ? '#4a7432' : '#79a04a'; g.beginPath(); g.ellipse(r() * 512, r() * 512, 8 + r() * 26, 6 + r() * 14, r() * 3, 0, 7); g.fill(); }
+  for (let i = 0; i < 70; i++) { g.fillStyle = '#8a6a44'; g.beginPath(); g.ellipse(r() * 512, r() * 512, 4 + r() * 8, 3 + r() * 4, 0, 0, 7); g.fill(); }
+  return P.ctex(c);
+};
+const soilLayers = () => {
+  const [c, g] = cv(512, 512), r = R(9);
+  const bands = [['#5a8a3a', 22], ['#4a3a2a', 90], ['#7a5a3a', 110], ['#9a7a52', 120], ['#6a6a62', 170]];
+  let y = 0; for (const [col, h] of bands) { g.fillStyle = col; g.fillRect(0, y, 512, h); for (let i = 0; i < 90; i++) { g.fillStyle = 'rgba(0,0,0,0.12)'; g.beginPath(); g.ellipse(r() * 512, y + r() * h, 3 + r() * 9, 2 + r() * 4, 0, 0, 7); g.fill(); } y += h; }
+  for (let i = 0; i < 26; i++) { g.fillStyle = '#141014'; g.beginPath(); g.ellipse(r() * 512, 130 + r() * 160, 5 + r() * 7, 3 + r() * 4, r() * 3, 0, 7); g.fill(); }
+  for (let i = 0; i < 18; i++) { g.fillStyle = '#e8d48a'; g.beginPath(); g.ellipse(r() * 512, 150 + r() * 140, 4, 2.2, r() * 3, 0, 7); g.fill(); }
+  g.strokeStyle = 'rgba(20,10,0,0.5)'; g.lineWidth = 3; for (const yy of [22, 112, 222, 342]) { g.beginPath(); for (let x = 0; x <= 512; x += 32) g.lineTo(x, yy + Math.sin(x * 0.05) * 4); g.stroke(); }
+  return P.ctex(c);
+};
+/** a canvas texture you can redraw: returns {tex, draw(fn)} */
+const live = (w, h) => { const [c, g] = cv(w, h); const tex = P.ctex(c, false); return { tex, g, c, draw: (fn) => { g.clearRect(0, 0, w, h); fn(g, w, h); tex.needsUpdate = true; } }; };
+const hand = (g, txt, x, y, size, col = '#1c2a5a', n = 1e9, font = 'Georgia, serif') => { g.save(); g.fillStyle = col; g.font = `italic 900 ${size}px ${font}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  if (n >= txt.length) g.fillText(txt, x, y); else { const full = g.measureText(txt).width; g.beginPath(); g.rect(x - full / 2, y - size, full * n / txt.length, size * 2); g.clip(); g.fillText(txt, x, y); } g.restore(); };
+
+// ---------------- terraces bowl ----------------
+const DS = THREE.DoubleSide;
+export const MTNS = [];
+const PAD = [1, 2, 3].map((s) => paddyTex(s)), WALL = [4, 5].map((s) => stoneWall(s)), SLOPE = slopeTex(3);
+const texRep = (t, rx, ry) => { const k = t.clone(); k.wrapS = k.wrapT = THREE.RepeatWrapping; k.repeat.set(rx, ry); k.needsUpdate = true; return k; };
+/** amphitheatre of terraces opening toward +z. Returns per-level parts for growth animation. */
+const bowl = ({ x = 0, y = 0, z = 0, ry = 0, levels = 12, r0 = 6, dr = 2.2, dy = 1.1, a0 = -0.35, a1 = Math.PI + 0.35, parent, grow = false, top = 22, s = 1, seg = 64, trees = true }) => {
+  const G = group({ x, y, z, ry, parent }); if (s !== 1) G.scale.setScalar(s);
+  const L = [], arc = a1 - a0;
+  for (let k = 0; k < levels; k++) {
+    const rk = r0 + k * dr, rn = rk + dr, yk = k * dy;
+    const pm = toon('#ffffff', texRep(PAD[k % 3], rn / 3, rn / 3), { side: DS });
+    const pad = new THREE.Mesh(new THREE.RingGeometry(rk - 0.02, rn + 0.02, seg, 1, a0, arc), pm); pad.rotation.x = -Math.PI / 2; pad.position.y = yk; pad.receiveShadow = true; G.add(pad);
+    const wm = toon('#ffffff', texRep(WALL[k % 2], rn * arc / 1.6, dy / 0.9), { side: DS });
+    // cylinder: x = r sin t, z = r cos t ; ring after rotation: x = r cos phi, z = -r sin phi  => t = phi + pi/2
+    const wall = new THREE.Mesh(new THREE.CylinderGeometry(rn, rn, dy, seg, 1, true, a0 + Math.PI / 2, arc), wm); wall.position.y = yk + dy / 2; wall.castShadow = wall.receiveShadow = true; G.add(wall);
+    const lip = new THREE.Mesh(new THREE.TorusGeometry(rn, Math.min(0.09, dr * 0.04), 5, seg, arc), toon('#6a8a44')); lip.rotation.x = -Math.PI / 2; lip.rotation.z = a0; lip.position.y = yk + dy + 0.02; G.add(lip);
+    let slope = null;
+    if (grow) { slope = new THREE.Mesh(new THREE.CylinderGeometry(rn, rk, dy, seg, 1, true, a0 + Math.PI / 2, arc), toon('#ffffff', texRep(SLOPE, rn * arc / 6, 1), { side: DS })); slope.position.y = yk + dy / 2; slope.receiveShadow = true; G.add(slope); }
+    L.push({ pad, wall, lip, slope, yk, dy });
+  }
+  // mountain above the top terrace + wings
+  const rL = r0 + levels * dr, yL = levels * dy;
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(rL + top * 1.6, rL, top, seg, 1, true, a0 + Math.PI / 2 + 0.3, arc - 0.6), toon('#ffffff', texRep(SLOPE, 8, 2), { side: DS })); m.position.y = yL + top / 2 - 0.02; m.receiveShadow = true; G.add(m);
+  for (const sgn of [-1, 1]) { const phi = sgn < 0 ? a0 - 0.05 : a1 + 0.05, rm = (r0 + rL) / 2 + 2; const h = sph(rL * 0.55, toon('#ffffff', texRep(SLOPE, 3, 3)), { x: rm * Math.cos(phi), y: -rL * 0.06, z: -rm * Math.sin(phi), parent: G }); h.scale.set(1, 0.42 + levels * dy / rL * 0.5, 1); }
+  // pines on the mountain rim
+  const r = R(levels * 7 + Math.round(r0 * 10));
+  if (trees) for (let i = 0; i < 26; i++) { const phi = a0 + 0.1 + r() * (arc - 0.2), rr = rL + 2 + r() * top * 1.2, yy = yL + (rr - rL) / 1.6 - 0.5; const t = group({ x: rr * Math.cos(phi), y: yy, z: -rr * Math.sin(phi), parent: G }); cyl(0.12, 0.16, 1.4, toon('#6a4a2e'), { y: 0.7, parent: t, seg: 5 }); const sc = 0.8 + r() * 0.8; for (let k = 0; k < 3; k++) cone((1.4 - k * 0.35) * sc, 1.6 * sc, toon(r() > 0.5 ? '#2f6a3a' : '#3a7a42'), { y: (1.4 + k * 0.9) * sc, parent: t, seg: 7 }); }
+  MTNS.push(m); for (const c of G.children) if (c.isMesh && c.geometry.type === 'SphereGeometry') MTNS.push(c);
+  return { G, L, dy, r0, dr, levels, mtn: m };
+};
+/** growth 0..levels (fractional): built steps rise, bare slope above */
+const setGrow = (B, gv) => B.L.forEach((l, k) => {
+  const f = Math.max(0, Math.min(1, gv - k));
+  l.wall.visible = f > 0.02; l.wall.scale.y = Math.max(0.02, f); l.wall.position.y = l.yk + l.dy * f / 2;
+  l.pad.visible = f > 0.25; l.lip.visible = f > 0.98; if (l.slope) l.slope.visible = f < 0.25;
+});
+
+// ---------------- props ----------------
+const hut = (x, z, ry = 0, parent, s = 1) => { const H = group({ x, z, ry, parent }); H.scale.setScalar(s);
+  for (const [dx, dz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) cyl(0.12, 0.12, 1.6, toon('#6a4a2e'), { x: dx, y: 0.8, z: dz, parent: H, seg: 6 });
+  tbox(2.4, 1.3, 2.4, toon('#ffffff', P.planks('#8a5a34', 12, 6)), { y: 2.25, parent: H, tm: 1.2 });
+  const rf = cone(2.6, 2.6, toon('#c9a850'), { y: 4.1, parent: H, seg: 4 }); rf.rotation.y = Math.PI / 4; return H; };
+const nipa = (x, z, ry = 0, parent) => { const H = group({ x, z, ry, parent });
+  for (const [dx, dz] of [[-1.4, -1], [1.4, -1], [-1.4, 1], [1.4, 1]]) cyl(0.1, 0.1, 1.0, toon('#8a6a42'), { x: dx, y: 0.5, z: dz, parent: H, seg: 6 });
+  tbox(3.2, 1.5, 2.4, toon('#d9b878'), { y: 1.75, parent: H }); tbox(0.7, 1.0, 0.05, toon('#3a2a1a'), { y: 1.6, z: 1.22, parent: H });
+  const rf = cone(2.7, 1.8, toon('#b8944a'), { y: 3.4, parent: H, seg: 4 }); rf.rotation.y = Math.PI / 4; rf.scale.set(1.15, 1, 0.9); return H; };
+const palm = (x, z, parent, h = 5, lean = 0.1) => { const t = group({ x, z, parent }); const tr = cyl(0.13, 0.2, h, toon('#8a6a42'), { y: h / 2, parent: t, seg: 6 }); tr.rotation.z = lean;
+  for (let k = 0; k < 7; k++) { const l = cone(0.22, 2.6, toon(k % 2 ? '#4f8a3a' : '#3f7a32'), { y: h - 0.2, parent: t, seg: 4 }); l.rotation.z = Math.PI / 2 + 0.5; l.rotation.y = k * Math.PI * 2 / 7; l.position.x = Math.cos(k * Math.PI * 2 / 7) * 1.0 - lean * h; l.position.z = Math.sin(k * Math.PI * 2 / 7) * 1.0; } return t; };
+const pine = (x, z, parent, s = 1, y = 0) => { const t = group({ x, y, z, parent }); cyl(0.12, 0.16, 1.4 * s, toon('#6a4a2e'), { y: 0.7 * s, parent: t, seg: 5 }); for (let k = 0; k < 3; k++) cone((1.4 - k * 0.35) * s, 1.6 * s, toon('#2f6a3a'), { y: (1.4 + k * 0.9) * s, parent: t, seg: 7 }); return t; };
+const mountains = (parent, cx, cz, n = 7, spread = 60, h = 40, seed = 1) => { const r = R(seed); for (let i = 0; i < n; i++) { const x = cx + (i - (n - 1) / 2) * spread / n * 2 + (r() - 0.5) * 10; const hh = h * (0.7 + r() * 0.6); const m = cone(hh * 0.9, hh, toon(['#4f7a5a', '#5a8a62', '#456e52'][i % 3]), { x, y: hh / 2 - 2, z: cz - r() * 30, parent, seg: 9 }); m.scale.set(1.5, 1, 1.2); } };
 
 export const build = () => {
   const H = {};
-  // =================== LAB (origin) ===================
-  const lab = group({}); H.lab = lab;
-  tbox(9, 0.1, 7, M.floor, { y: -0.05, parent: lab, tm: 1.6 });
-  tbox(9, 3.6, 0.2, M.wall, { y: 1.8, z: -3.1, parent: lab, tm: 3 });
-  tbox(9, 1.1, 0.04, M.tiles, { y: 0.55, z: -2.99, parent: lab, tm: 1 });
-  // window in the back wall (painted London view behind)
-  const win = group({ x: 2.1, y: 2.05, z: -2.96, parent: lab });
-  const view = (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 512; const g = c.getContext('2d');
-    const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, '#5d93d9'); gr.addColorStop(1, '#cfe0f2'); g.fillStyle = gr; g.fillRect(0, 0, 512, 512);
-    g.fillStyle = '#8f9fb8'; for (let i = 0; i < 9; i++) { const h = 120 + (i * 53) % 110; g.fillRect(i * 60 - 10, 512 - h, 56, h); g.fillRect(i * 60 + 10, 512 - h - 30, 10, 30); }
-    g.fillStyle = '#7a8aa6'; g.fillRect(330, 170, 50, 342); g.beginPath(); g.moveTo(325, 170); g.lineTo(355, 100); g.lineTo(385, 170); g.fill();
-    g.fillStyle = '#f2ead2'; g.beginPath(); g.arc(355, 210, 18, 0, 7); g.fill(); return P.ctex(c, false); })();
-  H.winView = plane(1.5, 1.3, unlit('#ffffff', view), { parent: win, z: -0.02 });
-  for (const [w, h, x, y] of [[1.7, 0.1, 0, 0.7], [1.7, 0.12, 0, -0.7], [0.1, 1.5, -0.8, 0], [0.1, 1.5, 0.8, 0], [0.06, 1.4, 0, 0], [1.6, 0.06, 0, 0]]) tbox(w, h, 0.1, M.frame, { x, y, parent: win });
-  // left wall with the door (door hinge at z 0.2, door spans z 0.2..1.3)
-  tbox(0.2, 3.6, 3.2, M.wall, { x: -4.5, y: 1.8, z: -1.5, parent: lab, tm: 3 });
-  tbox(0.2, 3.6, 2.2, M.wall, { x: -4.5, y: 1.8, z: 2.4, parent: lab, tm: 3 });
-  tbox(0.2, 1.2, 1.1, M.wall, { x: -4.5, y: 3.0, z: 0.75, parent: lab, tm: 3 });
-  tbox(0.04, 1.1, 3.2, M.tiles, { x: -4.38, y: 0.55, z: -1.5, parent: lab });
-  const doorHinge = group({ x: -4.45, y: 0, z: 0.2, parent: lab }); H.door = doorHinge;
-  tbox(0.08, 2.35, 1.1, M.door, { y: 1.18, z: 0.55, parent: doorHinge, tm: 1.2 });
-  sph(0.045, M.brass, { x: 0.07, y: 1.1, z: 1.0, parent: doorHinge });
-  const lightOut = plane(1.1, 2.4, unlit('#fff2cf'), { x: -4.56, y: 1.2, z: 0.75, ry: Math.PI / 2, parent: lab }); lightOut.userData.noND = true;
-  // right wall
-  tbox(0.2, 3.6, 7, M.wall, { x: 4.5, y: 1.8, z: 0, parent: lab, tm: 3 });
-  tbox(0.04, 1.1, 7, M.tiles, { x: 4.38, y: 0.55, parent: lab });
-  // main bench
-  tbox(5.4, 0.08, 0.95, M.bench, { y: 0.92, z: -2.45, parent: lab, tm: 1.2 });
-  tbox(5.3, 0.88, 0.85, M.cab, { y: 0.44, z: -2.48, parent: lab, tm: 1 });
-  for (let i = 0; i < 6; i++) { tbox(0.8, 0.02, 0.02, M.ink, { x: -2.2 + i * 0.88, y: 0.7, z: -2.04, parent: lab }); sph(0.025, M.brass, { x: -2.2 + i * 0.88, y: 0.6, z: -2.04, parent: lab }); }
-  // shelves above the bench (left of the window)
-  for (const y of [1.55, 2.1, 2.65]) tbox(3.2, 0.05, 0.3, M.wood, { x: -1.2, y, z: -2.85, parent: lab });
-  for (const x of [-2.8, 0.4]) tbox(0.05, 1.3, 0.3, M.wood, { x, y: 2.05, z: -2.85, parent: lab });
-  // calendar on the wall (texture swapped per year)
-  H.calendar = plane(0.34, 0.44, unlit('#ffffff', P.label('1928', { w: 256, h: 320, font: 'bold 84px Georgia, serif' })), { x: 3.98, y: 2.12, z: -2.98, parent: lab });
-  H.calTex = {}; for (let y = 1928; y <= 1939; y++) H.calTex[y] = P.label(String(y), { w: 256, h: 320, font: 'bold 84px Georgia, serif' });
-  // stacks everywhere
-  const rnd = P.rng(11), stacks = [];
-  const shelfStacks = [[-2.6, 1.575], [-2.3, 1.575], [-1.95, 1.575], [-1.5, 1.575], [-0.9, 1.575], [-0.4, 1.575], [0.1, 1.575],
-    [-2.5, 2.125], [-2.0, 2.125], [-1.2, 2.125], [-0.6, 2.125], [0.2, 2.125], [-2.4, 2.675], [-1.6, 2.675], [-0.2, 2.675]];
-  for (const [x, y] of shelfStacks) stacks.push(dishStack(8 + Math.floor(rnd() * 14), { x, y, z: -2.85, parent: lab, rz: (rnd() - 0.5) * 0.06 }));
-  for (let i = 0; i < 16; i++) stacks.push(dishStack(3 + Math.floor(rnd() * 12), { x: -2.4 + i * 0.3 + (rnd() - 0.5) * 0.1, y: 0.96, z: -2.3 - rnd() * 0.4, parent: lab, rz: (rnd() - 0.5) * 0.08 }));
-  for (let i = 0; i < 8; i++) stacks.push(dishStack(4 + Math.floor(rnd() * 10), { x: -3.6 + rnd() * 1.2, y: 0, z: -2.2 + rnd() * 1.5, parent: lab, rz: (rnd() - 0.5) * 0.1 })); // floor piles
-  // the hook tower (pivot at its base) and the one that topples
-  H.tower = group({ x: -0.55, y: 0.96, z: -2.05, parent: lab }); dishStack(58, { parent: H.tower });
-  H.topple = group({ x: 1.3, y: 0.96, z: -2.15, parent: lab }); dishStack(22, { parent: H.topple });
-  // flasks / bottles / microscope on the bench
-  H.juiceFlask = flask(0.85, 0.96, -2.15, 1.6);
-  for (const [x, z, c] of [[-1.8, -2.6, '#6d8f5a'], [-1.6, -2.7, '#8a5a8a'], [2.0, -2.6, '#5a7aa0'], [2.3, -2.55, '#a06a3a']]) bottle(x, 0.96, z, c, 0.24, lab);
-  flask(-1.2, 0.96, -2.5, 1.2, M.agar, lab); flask(2.4, 0.96, -2.25, 1.0, M.mould, lab);
-  const scope = group({ x: -0.05, y: 0.96, z: -2.55, parent: lab }); tbox(0.18, 0.03, 0.22, M.ink, { y: 0.015, parent: scope });
-  tbox(0.05, 0.3, 0.05, M.ink, { y: 0.17, z: -0.07, parent: scope }); cyl(0.03, 0.03, 0.26, M.dark, { y: 0.27, rx: 0.5, parent: scope });
-  // cleaning tray (lysol) on the bench right
-  tbox(0.5, 0.06, 0.35, M.white, { x: 1.9, y: 0.99, z: -2.2, parent: lab }); tbox(0.44, 0.01, 0.29, toon('#b9d8e0'), { x: 1.9, y: 1.025, z: -2.2, parent: lab });
-  // hero dish (single, on the bench centre) + its glow
-  H.hero = group({ x: 0.35, y: 0.96, z: -2.05, parent: lab });
-  cyl(0.075, 0.075, 0.016, M.glass, { y: 0.008, parent: H.hero, seg: 28 }); cyl(0.068, 0.068, 0.004, M.agar, { y: 0.017, parent: H.hero, seg: 28 });
-  H.heroMould = cyl(0.025, 0.025, 0.005, toon('#4fae8c'), { y: 0.019, x: -0.012, z: 0.008, parent: H.hero, seg: 20 });
-  // sink on the right wall with a mountain of unwashed dishes
-  const sink = group({ x: 3.75, y: 0, z: -1.5, parent: lab }); H.sink = sink;
-  tbox(1.2, 0.85, 1.4, M.white, { y: 0.425, parent: sink }); tbox(1.0, 0.04, 1.2, toon('#9fb4bc'), { y: 0.86, parent: sink });
-  cyl(0.025, 0.025, 0.5, M.steel, { x: 0.5, y: 1.1, parent: sink, seg: 10 }); tbox(0.25, 0.05, 0.05, M.steel, { x: 0.38, y: 1.34, parent: sink });
-  for (let i = 0; i < 9; i++) dishStack(6 + Math.floor(rnd() * 14), { x: -0.35 + (i % 3) * 0.3, y: 0.86, z: -0.4 + Math.floor(i / 3) * 0.35, parent: sink, rz: (rnd() - 0.5) * 0.3, rx: (rnd() - 0.5) * 0.25 });
-  // floor vent near the bench
-  tbox(0.5, 0.02, 0.3, M.ink, { x: 1.0, y: 0.005, z: -1.6, parent: lab });
-  for (let i = 0; i < 5; i++) tbox(0.46, 0.025, 0.02, M.metal, { x: 1.0, y: 0.012, z: -1.72 + i * 0.06, parent: lab });
-  // the shelf bottle for the ten-year wait (on a wall shelf right of the window)
-  tbox(0.9, 0.05, 0.3, M.wood, { x: 3.6, y: 1.6, z: -2.85, parent: lab });
-  H.shelfBottle = bottle(3.55, 1.625, -2.82, '#e8c440', 0.28, lab);
-  H.shelfLabel = plane(0.11, 0.08, unlit('#ffffff', P.label('PENICILLIN', { w: 512, h: 256, font: 'bold 64px Georgia, serif' })), { x: 3.55, y: 1.74, z: -2.769, parent: lab });
-  H.dust = plane(0.12, 0.3, toon('#8f8476', null, { transparent: true, opacity: 0 }), { x: 3.55, y: 1.78, z: -2.766, parent: lab }); H.dust.userData.noND = true;
-  // ceiling lamp
-  cyl(0.01, 0.01, 0.9, M.ink, { x: 0, y: 3.15, z: -1.2, parent: lab, seg: 6 }); cone(0.28, 0.2, M.green, { x: 0, y: 2.65, z: -1.2, parent: lab });
+  for (let i = 0; i < 9; i++) { const c = plane(52, 22, unlit('#ffffff', P.cloudTex(i + 3), { transparent: true, fog: false, depthWrite: false }), { x: -320 + i * 85, y: 70 + (i % 3) * 14, z: -300 }); c.userData.noND = true; }
+  const gm = toon('#ffffff', P.grass('#6f9a45', 7));
+  tbox(918.4, 0.1, 400, gm, { x: -240.8, y: -0.07, z: -60, tm: 8 }); tbox(478.4, 0.1, 400, gm, { x: 461.8, y: -0.07, z: -60, tm: 8 });
+  tbox(3.2, 0.1, 258.9, gm, { x: DG, y: -0.07, z: -130.55, tm: 8 }); tbox(3.2, 0.1, 138.9, gm, { x: DG, y: -0.07, z: 70.55, tm: 8 });
 
-  // =================== LONDON street (x -120) ===================
-  const L = group({ x: -120 }); H.london = L;
-  tbox(220, 0.1, 160, M.cobble, { y: -0.05, parent: L, tm: 2 });
-  tbox(220, 0.15, 3, toon('#b9b0a0'), { y: 0.07, z: -6.5, parent: L, tm: 2 });
-  const houseCols = [M.brick, M.cream, M.ochre, M.brick2, M.cream];
-  const house = (x, z, w, h, mat, parent, face = 1) => {
-    const g = group({ x, z, parent });
-    tbox(w, h, 8, mat, { y: h / 2, parent: g, tm: 2.4 });
-    const roofH = 2.2, rg = new THREE.CylinderGeometry(0.01, 1, 1, 4, 1); // pyramid-ish roof as a prism
-    const roof = tbox(w + 0.4, roofH, 8.4, M.roof, { y: h + roofH / 2, parent: g, tm: 1.2 });
-    roof.scale.set(1, 1, 1); roof.geometry.translate(0, 0, 0);
-    const pos = roof.geometry.attributes.position; for (let i = 0; i < pos.count; i++) if (pos.getY(i) > 0) pos.setZ(i, pos.getZ(i) * 0.08); pos.needsUpdate = true; roof.geometry.computeVertexNormals();
-    tbox(0.7, 1.6, 0.7, M.brick, { x: w * 0.3, y: h + 1.8, z: 1.5, parent: g, tm: 1 }); cyl(0.12, 0.12, 0.4, toon('#c9653f'), { x: w * 0.3, y: h + 2.8, z: 1.5, parent: g, seg: 8 });
-    for (let fl = 0; fl < Math.floor(h / 3); fl++) for (let k = 0; k < 2; k++) {
-      const wx = -w / 4 + k * w / 2, wy = 1.9 + fl * 3;
-      tbox(1.1, 1.5, 0.1, toon('#33405a'), { x: wx, y: wy, z: 4.03 * face, parent: g });
-      tbox(1.3, 0.15, 0.2, M.frame, { x: wx, y: wy - 0.8, z: 4.06 * face, parent: g });
-    }
-    tbox(1.1, 2.2, 0.1, toon('#2f4f3a'), { x: 0, y: 1.1, z: 4.03 * face, parent: g });
-    return g;
-  };
-  for (let i = 0; i < 12; i++) if (Math.abs(-42 + i * 7.2 - 2) > 9) house(-42 + i * 7.2, -11, 7, [7, 8.4, 9.8][i % 3], houseCols[i % 5], L);
-  for (let i = 0; i < 12; i++) { const g = house(-42 + i * 7.2, 12, 7, [8.4, 7, 9.8][i % 3], houseCols[(i + 2) % 5], L); g.rotation.y = Math.PI; }
-  // the laboratory building (taller, brick, sign)
-  const labB = group({ x: 2, z: -12, parent: L }); H.labBuilding = labB;
-  tbox(12, 13, 9, M.brick2, { y: 6.5, parent: labB, tm: 2.4 });
-  tbox(12.6, 0.5, 9.6, M.frame, { y: 13.2, parent: labB });
-  for (let fl = 0; fl < 4; fl++) for (let k = 0; k < 4; k++) {
-    tbox(1.3, 1.8, 0.1, toon(fl === 2 && k === 2 ? '#f6dea0' : '#33405a'), { x: -4.5 + k * 3, y: 2.2 + fl * 3, z: 4.53, parent: labB });
-    tbox(1.5, 0.15, 0.25, M.frame, { x: -4.5 + k * 3, y: 1.2 + fl * 3, z: 4.6, parent: labB });
-  }
-  plane(5, 0.9, unlit('#ffffff', P.label('LABORATORY', { w: 1024, h: 180, bg: '#1d3b2f', fg: '#f2e2b0', border: '#c9a040', font: 'bold 110px Georgia, serif' })), { x: 0, y: 10.9, z: 4.62, parent: labB });
-  // distant clock tower
-  const tower = group({ x: 30, z: -70, parent: L });
-  tbox(7, 46, 7, M.ochre, { y: 23, parent: tower, tm: 3 }); cone(5.4, 14, M.roof, { y: 53, parent: tower, seg: 4, ry: Math.PI / 4 });
-  for (const r of [0, Math.PI / 2]) { const fc = sph(2.4, toon('#f4ecd2'), { y: 40, parent: tower, seg: 24 }); fc.scale.set(r ? 0.15 : 1, 1, r ? 1 : 0.15); fc.position.z = r ? 0 : 3.5; fc.position.x = r ? -3.5 : 0; }
-  // hills + trees in the far distance, clouds
-  for (let i = 0; i < 0; i++) sph(40 + (i % 3) * 14, M.grass, { x: -160 + i * 50, y: -40, z: -320, parent: L, seg: 20 });
-  H.clouds = [];
-  for (let i = 0; i < 7; i++) { const c = plane(40, 20, unlit('#ffffff', P.cloudTex(i + 3), { transparent: true, fog: false, depthWrite: false }), { x: -100 + i * 35, y: 45 + (i % 3) * 10, z: -180 - (i % 2) * 30, parent: L }); c.userData.noND = true; H.clouds.push(c); }
-  // a park corner for the kid (bench + grass patch)
-  tbox(14, 0.12, 6, M.grass, { x: -24, y: 0.02, z: 3, parent: L, tm: 3 });
-  tbox(2.2, 0.08, 0.5, M.wood, { x: -24, y: 0.5, z: 1.5, parent: L }); for (const x of [-25, -23]) tbox(0.08, 0.5, 0.45, M.ink, { x, y: 0.25, z: 1.5, parent: L });
-  for (let i = 0; i < 5; i++) { const tg = group({ x: -30 + i * 3.2, z: -1.5, parent: L }); cyl(0.15, 0.2, 2.4, toon('#6a4a30'), { y: 1.2, parent: tg, seg: 8 }); sph(1.4, toon('#4f8a3a'), { y: 3.2, parent: tg, seg: 14 }); }
+  // ================= terraces (x 0) =================
+  const T = group({ x: TR });
+  H.bowl = bowl({ parent: T, levels: 14, r0: 6, dr: 2.2, dy: 1.1, top: 26 });
+  bowl({ parent: T, x: -46, z: -14, ry: 0.7, levels: 10, r0: 5, dr: 2.4, dy: 1.2, top: 20 });
+  bowl({ parent: T, x: 48, z: -10, ry: -0.75, levels: 11, r0: 5, dr: 2.3, dy: 1.15, top: 22 });
+  mountains(T, 0, -110, 9, 140, 60, 2); mountains(T, 0, 170, 9, 160, 50, 3);
+  tbox(4, 0.06, 40, toon('#ffffff', P.dirt('#a8885a', 32)), { x: 2, y: -0.02, z: 20, ry: 0.15, tm: 3 });   // path
+  tbox(1.6, 0.04, 30, toon('#5a9ab8'), { x: -3.5, y: -0.03, z: 10, ry: -0.3 });                       // stream
+  hut(-8.5, 7.5, 0.3, T, 0.9); hut(9.5, 9.5, -0.4, T, 0.85); hut(-12, 13, 0.5, T, 0.8);
+  for (const [x, z] of [[-9, 11], [10.5, 12], [5.8, 5.8], [-5.2, 4.8]]) palm(x, z, T, 4.5 + (x % 2), 0.08 * Math.sign(x));
+  // stone marker: slab + front face (live canvas)
+  H.marker = group({ x: 0.9, z: 9.6, parent: T });
+  tbox(1.3, 0.25, 0.5, toon('#7a7468'), { y: 0.12, parent: H.marker });
+  tbox(1.1, 1.25, 0.28, toon('#ffffff', stoneWall(11, [150, 142, 128])), { y: 0.86, parent: H.marker, tm: 1 });
+  H.mk = live(512, 600); const mf = plane(1.0, 1.15, unlit('#ffffff', H.mk.tex, { transparent: true }), { y: 0.86, z: 0.145, parent: H.marker }); mf.userData.noND = true;
+  const ck = live(512, 256); ck.draw((g, w, h) => { g.fillStyle = '#968e80'; g.beginPath(); g.moveTo(10, 30); g.lineTo(500, 10); g.lineTo(490, 200); g.lineTo(300, 240); g.lineTo(20, 220); g.closePath(); g.fill(); g.strokeStyle = '#1a1410'; g.lineWidth = 10; g.stroke();
+    g.font = '900 150px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(30,20,10,0.55)'; g.fillText('2,000', w / 2 + 5, 136); g.fillStyle = '#f4ead2'; g.fillText('2,000', w / 2, 130); });
+  H.chunk = plane(0.98, 0.49, unlit('#ffffff', ck.tex, { transparent: true, side: THREE.DoubleSide }), { y: 1.08, z: 0.16, parent: H.marker }); H.chunk.userData.noND = true;
+  H.chunk.visible = false;
+  H.setMarker = (state) => H.mk.draw((g, w, h) => {
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    const carve = (t, y, s = 150, col = '#f4ead2') => { g.font = `900 ${s}px Georgia, serif`; g.fillStyle = 'rgba(30,20,10,0.55)'; g.fillText(t, w / 2 + 5, y + 6); g.fillStyle = col; g.fillText(t, w / 2, y); };
+    if (state === 0 || state === 1) { carve('2,000', 210); carve('TAON', 400, 120); }
+    if (state === 1) { g.strokeStyle = '#1a1410'; g.lineWidth = 9; g.beginPath(); g.moveTo(30, 110); g.lineTo(170, 200); g.lineTo(140, 290); g.lineTo(300, 250); g.lineTo(480, 320); g.stroke(); g.lineWidth = 6; g.beginPath(); g.moveTo(300, 250); g.lineTo(340, 120); g.stroke(); }
+    if (state === 2) { g.fillStyle = 'rgba(40,30,20,0.55)'; g.fillRect(20, 110, 472, 200); carve('~400', 210, 160, '#ffe27a'); carve('TAON', 400, 120); }
+  });
+  H.setMarker(0);
+  // 1900s camp in the valley front
+  const camp = group({ x: 3.2, z: 17.5, parent: T });
+  for (const s of [-1, 1]) { const w = tbox(2.0, 0.05, 2.4, toon('#e8dcb8'), { x: s * 0.62, y: 0.85, parent: camp, rz: s * 0.95 }); w.castShadow = true; }
+  tbox(0.06, 0.06, 2.4, toon('#6a4a2e'), { y: 1.62, parent: camp });
+  H.table = group({ x: -1.7, z: 16.0, parent: T }); tbox(1.1, 0.06, 0.7, toon('#8a5a34'), { y: 0.82, parent: H.table }); for (const [dx, dz] of [[-0.48, -0.28], [0.48, -0.28], [-0.48, 0.28], [0.48, 0.28]]) tbox(0.05, 0.8, 0.05, toon('#6a4a2e'), { x: dx, y: 0.4, z: dz, parent: H.table });
+  tbox(0.36, 0.03, 0.26, toon('#f4ecd2'), { x: -0.1, y: 0.87, parent: H.table, ry: 0.2 });
+  // unused measuring tape + shovel on the ground (the "they never measured / never dug" props)
+  H.tape = group({ x: 0.5, z: 18.4, parent: T }); cyl(0.2, 0.2, 0.09, toon('#e8c040'), { y: 0.05, parent: H.tape, rx: 0 }); tbox(0.9, 0.012, 0.05, toon('#f2e8a0'), { x: 0.6, y: 0.01, parent: H.tape });
+  H.shovel = group({ x: 1.6, z: 18.6, parent: T, ry: 1.25 }); tbox(1.2, 0.05, 0.05, toon('#8a5a34'), { y: 0.04, parent: H.shovel }); tbox(0.32, 0.03, 0.26, toon('#8d949c'), { x: 0.72, y: 0.03, parent: H.shovel });
+  // sun disk for the ending
+  H.sunDisk = sph(42, unlit("#fff0b8", null, { fog: false }), { x: 0, y: 380, z: -480, parent: T }); H.sunDisk.userData.noND = true; H.sunDisk.visible = false;
+  // mist
+  H.mist = []; for (let i = 0; i < 0; i++) { const m = plane(30, 8, unlit('#ffffff', P.cloudTex(20 + i), { transparent: true, opacity: 0.32, depthWrite: false }), { x: -36 + i * 24, y: 16 + (i % 2) * 4, z: -30 - (i % 2) * 8, parent: T }); m.userData.noND = true; H.mist.push(m); }
 
-  // =================== MACRO dish (x 60) ===================
-  const D = group({ x: 60 }); H.macro = D;
-  tbox(30, 0.4, 30, toon('#ffffff', P.planks('#8a5a34', 21, 3)), { y: -0.2, parent: D, tm: 4 });
-  const dishC = document.createElement('canvas'); dishC.width = dishC.height = 1024; H.dishCanvas = dishC;
-  H.dishTex = P.ctex(dishC, false);
-  cyl(1.72, 1.72, 0.22, M.glass, { y: 0.11, parent: D, seg: 64, open: true });
-  cyl(1.72, 1.72, 0.02, toon('#c7dfe3'), { y: 0.01, parent: D, seg: 64 });
-  const surf = new THREE.Mesh(new THREE.CircleGeometry(1.70, 64), toon('#ffffff', H.dishTex)); surf.rotation.x = -Math.PI / 2; place(surf, { y: 0.1, parent: D, rx: -Math.PI / 2, cast: false });
-  H.dishSurf = surf;
-  // label propped against the dish (Gerald)
-  H.gLabel = plane(0.7, 0.35, unlit('#ffffff', P.label('GERALD', { w: 512, h: 256, font: 'bold 110px Georgia, serif' })), { x: 1.22, y: 0.3, z: 1.55, ry: -0.2, parent: D });
-  // dropper above the dish
-  H.dropper = group({ x: 0, y: 4, z: 0, parent: D }); cyl(0.07, 0.03, 1.4, M.glass, { y: 0.7, parent: H.dropper, seg: 12 }); sph(0.2, M.red, { y: 1.5, parent: H.dropper }); H.dropper.children[1].scale.set(1, 1.5, 1);
-  H.drop = sph(0.09, M.juice, { parent: D, y: 3 }); H.drop.scale.set(1, 1.3, 1);
-  // keep-out sign (stake + board), scaled from 0 by the story
-  H.sign = group({ x: -0.75, y: 0.1, z: -0.15, parent: D });
-  tbox(0.06, 0.9, 0.06, M.wood, { y: 0.45, parent: H.sign });
-  plane(0.9, 0.42, unlit('#ffffff', P.label('KEEP OUT', { w: 512, h: 240, bg: '#f6ecd2', fg: '#c9302c', font: 'bold 104px Georgia, serif' })), { y: 0.8, z: 0.035, parent: H.sign });
-  tbox(0.94, 0.46, 0.04, M.wood, { y: 0.8, parent: H.sign });
-  // other macro dishes in the background (blurred)
-  for (const [x, z] of [[-4, -3], [4.5, -4], [-1.5, -6]]) { cyl(1.6, 1.6, 0.22, M.glass, { x, y: 0.11, z, parent: D, seg: 40, open: true }); cyl(1.58, 1.58, 0.04, M.agar, { x, y: 0.08, z, parent: D, seg: 40 }); }
-  flask(5, 0, 2, 9, M.juice, D);
+  // ================= growing terraces (x 120) =================
+  const C = group({ x: CN });
+  H.grow = bowl({ parent: C, levels: 9, r0: 5, dr: 2.0, dy: 1.0, top: 22, grow: true });
+  mountains(C, 0, -100, 7, 120, 55, 5);
+  H.stones = []; for (let i = 0; i < 14; i++) { const s = tbox(0.32 + (i % 3) * 0.08, 0.24, 0.28, toon(['#8a7e6c', '#9a8e7a', '#7a705e'][i % 3]), { x: -1.8 + (i % 7) * 0.5, y: 0.12, z: 9 + Math.floor(i / 7) * 0.4, parent: C, ry: i }); H.stones.push(s); }
+  for (const [x, z] of [[-8, 12], [8, 13], [-11, 18], [10, 19]]) pine(x, z, C, 1.2);
 
-  // =================== OXFORD lab (x 150) ===================
-  const O = group({ x: 150 }); H.oxford = O;
-  tbox(14, 0.1, 10, M.floor, { y: -0.05, parent: O, tm: 1.6 });
-  tbox(14, 5, 0.2, M.wall, { y: 2.5, z: -4, parent: O, tm: 3 }); tbox(14, 1.2, 0.05, M.tiles, { y: 0.6, z: -3.88, parent: O });
-  for (let i = 0; i < 3; i++) { const wx = -4 + i * 4; tbox(1.4, 2.4, 0.06, unlit('#cfe3f6'), { x: wx, y: 3.0, z: -3.86, parent: O }); cyl(0.7, 0.7, 0.06, unlit('#cfe3f6'), { x: wx, y: 4.2, z: -3.86, rx: Math.PI / 2, parent: O, seg: 20 });
-    tbox(0.08, 2.4, 0.1, M.frame, { x: wx, y: 3.0, z: -3.82, parent: O }); }
-  tbox(0.2, 5, 10, M.wall, { x: -7, y: 2.5, parent: O, tm: 3 });
-  H.buckets = [];
-  for (let row = 0; row < 3; row++) {
-    tbox(9, 0.08, 1.0, M.bench, { x: 0, y: 0.9, z: -2.6 + row * 1.9, parent: O, tm: 1.2 });
-    for (const lx of [-4.2, 4.2]) tbox(0.08, 0.9, 0.9, M.ink, { x: lx, y: 0.45, z: -2.6 + row * 1.9, parent: O });
-    for (let k = 0; k < 11; k++) {
-      const b = group({ x: -4 + k * 0.8, y: 0.94, z: -2.6 + row * 1.9, parent: O });
-      cyl(0.2, 0.16, 0.34, M.metal, { y: 0.17, parent: b, seg: 16, open: false });
-      cyl(0.185, 0.185, 0.01, toon('#e9d36a'), { y: 0.32, parent: b, seg: 16 });
-      sph(0.06, M.mould, { y: 0.33, x: 0.05, parent: b, seg: 8 }).scale.set(1, 0.4, 1);
-      H.buckets.push(b);
-    }
-  }
-  // =================== FACTORY (x 200) ===================
-  const F = group({ x: 200 }); H.factory = F;
-  tbox(40, 0.1, 24, toon('#8f8a80'), { y: -0.05, parent: F });
-  tbox(40, 12, 0.3, M.brick2, { y: 6, z: -10, parent: F, tm: 2.4 });
-  for (let i = 0; i < 4; i++) { const tk = group({ x: -9 + i * 5.5, z: -6, parent: F }); cyl(2, 2, 6, M.steel, { y: 3.4, parent: tk, seg: 28 }); sph(2, M.steel, { y: 6.4, parent: tk, seg: 20 }).scale.set(1, 0.45, 1);
-    for (const lx of [-1.4, 1.4]) tbox(0.2, 0.6, 0.2, M.ink, { x: lx, y: 0.3, parent: tk }); cyl(0.15, 0.15, 3, M.metal, { y: 7.5, parent: tk, seg: 8 });
-    plane(1.6, 0.6, unlit('#ffffff', P.label('PENICILLIN', { w: 512, h: 192, bg: '#2a4c8a', fg: '#f4f1ea', border: null, font: 'bold 80px Georgia, serif' })), { y: 3.6, z: 2.01, parent: tk }); }
-  tbox(30, 0.9, 1.2, M.ink, { y: 0.45, z: -1, parent: F }); tbox(30, 0.06, 1.0, toon('#5a5a62'), { y: 0.93, z: -1, parent: F });
-  H.bottles = [];
-  for (let i = 0; i < 36; i++) { const b = bottle(0, 0.96, -1, '#e8c440', 0.22, F); H.bottles.push(b); }
-  for (let i = 0; i < 9; i++) { const crate = group({ x: -12 + i * 3, z: 3.5, parent: F }); tbox(1.2, 0.6, 0.9, M.wood, { y: 0.3, parent: crate }); }
+  // ================= classroom (x -120) =================
+  const K = group({ x: CL });
+  tbox(14, 0.1, 12, toon('#ffffff', P.planks('#9a6a3e', 41, 7)), { y: 0.05, parent: K, tm: 1.6 });
+  tbox(14, 5, 0.2, toon('#ffffff', P.plaster('#e8dcb0', 42)), { y: 2.5, z: -3, parent: K });
+  for (const s of [-1, 1]) tbox(0.2, 5, 12, toon('#ffffff', P.plaster('#dccf9e', 43)), { x: s * 5, y: 2.5, z: 2, parent: K });
+  tbox(2.5, 1.5, 0.08, toon('#6a4a2e'), { x: 0.4, y: 2.05, z: -2.86, parent: K });
+  H.board = live(1024, 600); const bp = plane(2.36, 1.38, unlit('#ffffff', H.board.tex), { x: 0.4, y: 2.05, z: -2.81, parent: K }); bp.userData.noND = true;
+  H.poster = live(512, 640); H.posterMesh = plane(0.82, 1.02, unlit('#ffffff', H.poster.tex, { transparent: true }), { x: -1.45, y: 2.45, z: -2.86, parent: K }); H.posterMesh.userData.noND = true;
+  H.cal = live(512, 400); const cm = plane(0.72, 0.56, unlit('#ffffff', H.cal.tex), { x: -1.45, y: 1.38, z: -2.86, parent: K }); cm.userData.noND = true;
+  tbox(1.5, 0.08, 0.8, toon('#7a4a2a'), { x: -1.8, y: 0.86, z: -1.6, parent: K }); tbox(1.4, 0.82, 0.7, toon('#5a3a22'), { x: -1.8, y: 0.43, z: -1.6, parent: K });
+  H.desks = []; for (let i = 0; i < 4; i++) { const d = group({ x: -1.5 + (i % 2) * 2.0 + Math.floor(i / 2) * 0.3, z: 0.9 + Math.floor(i / 2) * 1.5, parent: K }); tbox(0.9, 0.06, 0.55, toon('#a8743f'), { y: 0.72, parent: d }); tbox(0.86, 0.68, 0.06, toon('#8a5a34'), { y: 0.36, z: 0.25, parent: d }); H.desks.push(d); }
+  tbox(0.08, 1.6, 1.6, toon('#cfe6ff'), { x: -4.88, y: 2.6, z: 0.5, parent: K }); // window glow
+  H.classLight = new THREE.PointLight('#ffe6b8', 0, 12, 1.4); H.classLight.position.set(CL, 3.8, 1.5); scene.add(H.classLight);
+  H.drawBoard = (n, star = 0) => H.board.draw((g, w, h) => {
+    g.fillStyle = '#2f4a3a'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(255,255,255,0.06)'; for (let i = 0; i < 30; i++) g.fillRect((i * 97) % w, (i * 53) % h, 120, 6);
+    hand(g, 'Banaue Rice Terraces', w / 2, 120, 70, '#f4f4ee', n * 4);
+    hand(g, '2,000 TAON', w / 2, 330, 190, '#ffe27a', Math.max(0, (n - 0.4) * 1.67) * 10);
+    if (star > 0) { const s = star; g.save(); g.translate(880, 470); g.scale(s, s); g.fillStyle = '#ffd23a'; g.strokeStyle = '#141018'; g.lineWidth = 8; g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? 40 : 95; g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } g.closePath(); g.fill(); g.stroke(); g.restore(); }
+  });
+  H.drawPoster = () => H.poster.draw((g, w, h) => { g.fillStyle = '#f4ecd2'; g.fillRect(0, 0, w, h); g.strokeStyle = '#2a2030'; g.lineWidth = 12; g.strokeRect(6, 6, w - 12, h - 12);
+    for (let k = 0; k < 7; k++) { g.fillStyle = k % 2 ? '#79b44a' : '#5f9a3a'; g.beginPath(); g.ellipse(w / 2, 420 - k * 34, 220 - k * 18, 60, 0, Math.PI, 0); g.fill(); g.strokeStyle = '#4a3a2a'; g.lineWidth = 4; g.stroke(); }
+    g.fillStyle = '#87c4e8'; g.fillRect(14, 14, w - 28, 120); g.fillStyle = '#c0353a'; g.font = '900 100px Georgia, serif'; g.textAlign = 'center'; g.fillText('2,000', w / 2, 530); g.font = '900 64px Georgia, serif'; g.fillText('TAON', w / 2, 600); });
+  H.drawCal = (yr) => H.cal.draw((g, w, h) => { g.fillStyle = '#f8f4ea'; g.fillRect(0, 0, w, h); g.fillStyle = '#c0353a'; g.fillRect(0, 0, w, 90); g.strokeStyle = '#2a2030'; g.lineWidth = 10; g.strokeRect(5, 5, w - 10, h - 10);
+    g.fillStyle = '#ffffff'; g.font = '900 60px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('TAON', w / 2, 48); g.fillStyle = '#2a2030'; g.font = '900 210px Georgia, serif'; g.fillText(String(yr), w / 2, 250); });
+  H.drawPoster(); H.drawCal(1912); H.drawBoard(0);
 
-  // =================== CUTAWAY building (x 260) ===================
-  const C = group({ x: 260 }); H.cut = C;
-  tbox(10, 0.3, 6, M.floor, { y: -0.15, parent: C });
-  tbox(10, 7.4, 0.3, M.brick2, { y: 3.7, z: -3, parent: C, tm: 2.4 });
-  tbox(0.3, 7.4, 6, M.brick2, { x: -5, y: 3.7, parent: C, tm: 2.4 }); tbox(0.3, 7.4, 6, M.brick2, { x: 5, y: 3.7, parent: C, tm: 2.4 });
-  tbox(10, 0.3, 6, M.cream, { y: 7.5, parent: C });
-  tbox(7.5, 0.35, 6, toon('#7a6a58'), { x: -1.25, y: 3.7, parent: C }); tbox(1.4, 0.35, 6, toon('#7a6a58'), { x: 4.3, y: 3.7, parent: C });
-  // stairwell gap at x 2.6..3.6: stairs
-  for (let i = 0; i < 9; i++) tbox(1.0, 0.2, 0.8, M.wood, { x: 3.1, y: 0.2 + i * 0.4, z: -2.2 + i * 0.25, parent: C });
-  // downstairs: the mould lab (jars glowing)
-  tbox(5, 0.08, 0.9, M.bench, { x: -1.5, y: 0.9, z: -2.4, parent: C }); tbox(4.9, 0.86, 0.85, M.cab, { x: -1.5, y: 0.43, z: -2.42, parent: C });
-  for (let k = 0; k < 7; k++) { cyl(0.16, 0.16, 0.4, M.glass, { x: -3.5 + k * 0.6, y: 1.14, z: -2.4, parent: C, seg: 14 }); sph(0.13, M.mould, { x: -3.5 + k * 0.6, y: 1.05, z: -2.4, parent: C, seg: 10 }); }
-  for (const y of [1.8, 2.5]) tbox(4.4, 0.05, 0.3, M.wood, { x: -1.5, y, z: -2.75, parent: C });
-  for (let k = 0; k < 8; k++) sph(0.12, M.mould, { x: -3.4 + k * 0.55, y: 1.92 + (k % 2) * 0.7, z: -2.72, parent: C, seg: 10 });
-  // upstairs: Fleming's bench with dishes
-  tbox(5, 0.08, 0.9, M.bench, { x: -1.5, y: 4.8, z: -2.4, parent: C }); tbox(4.9, 0.9, 0.85, M.cab, { x: -1.5, y: 4.35, z: -2.42, parent: C });
-  for (let k = 0; k < 6; k++) dishStack(2 + (k * 7) % 9, { x: -3.5 + k * 0.7, y: 4.84, z: -2.35, parent: C });
-  H.cutDish = group({ x: 0.6, y: 4.84, z: -2.1, parent: C }); cyl(0.09, 0.09, 0.02, M.glass, { y: 0.01, parent: H.cutDish }); cyl(0.08, 0.08, 0.005, M.agar, { y: 0.022, parent: H.cutDish });
-  // lamps
-  for (const y of [3.3, 7.1]) { cone(0.3, 0.22, M.green, { x: -1.5, y, z: -1, parent: C }); }
+  // ================= dig site (x 220) =================
+  const D = group({ x: DG });
+  bowl({ parent: D, z: -10, levels: 9, r0: 5, dr: 2.2, dy: 1.1, top: 20 });
+  mountains(D, 0, -100, 7, 120, 50, 9);
+  const mud = toon('#ffffff', P.dirt('#8a6a44', 32)), layT = soilLayers(), lay = toon('#ffffff', layT);
+  tbox(30, 0.4, 10, mud, { y: -0.2, z: -6.1, parent: D, tm: 3 }); tbox(30, 0.4, 14, mud, { y: -0.2, z: 8.1, parent: D, tm: 3 });
+  tbox(13.4, 0.4, 2.2, mud, { x: -8.3, y: -0.2, parent: D, tm: 3 }); tbox(13.4, 0.4, 2.2, mud, { x: 8.3, y: -0.2, parent: D, tm: 3 });
+  tbox(3.2, 1.4, 0.1, lay, { y: -0.7, z: -1.12, parent: D, tm: 1.4 }); tbox(0.1, 1.4, 2.2, lay, { x: -1.62, y: -0.7, parent: D, tm: 1.4 }); tbox(0.1, 1.4, 2.2, lay, { x: 1.62, y: -0.7, parent: D, tm: 1.4 }); tbox(3.2, 1.4, 0.1, lay, { y: -0.7, z: 1.12, parent: D, tm: 1.4 });
+  tbox(3.2, 0.1, 2.2, toon('#6a5a46'), { y: -1.42, parent: D });
+  for (const [x, z] of [[-1.6, -1.1], [1.6, -1.1], [-1.6, 1.1], [1.6, 1.1]]) cyl(0.03, 0.03, 0.5, toon('#c9a46a'), { x, y: 0.25, z, parent: D, seg: 5 });
+  for (const z of [-1.1, 1.1]) tbox(3.2, 0.015, 0.015, toon('#e8e0c8'), { y: 0.42, z, parent: D, cast: false });
+  for (const x of [-1.6, 1.6]) tbox(0.015, 0.015, 2.2, toon('#e8e0c8'), { x, y: 0.42, parent: D, cast: false });
+  const bk = group({ x: 2.4, z: -1.8, parent: D }); cyl(0.26, 0.2, 0.42, toon('#3a6fb0'), { y: 0.21, parent: bk });
+  const sv = group({ x: -2.5, z: -1.6, parent: D }); cyl(0.42, 0.42, 0.12, toon('#8a5a34'), { y: 0.5, parent: sv, open: true }); for (const s of [-1, 1]) tbox(0.05, 0.5, 0.05, toon('#6a4a2e'), { x: s * 0.36, y: 0.25, parent: sv });
+  H.digPuff = 0;
 
-  // =================== STAGE (x 320) ===================
-  const S = group({ x: 320 }); H.stage = S;
-  tbox(30, 0.1, 30, toon('#4a2a30'), { y: -0.05, parent: S });
-  tbox(12, 1.0, 6, M.stage, { y: 0.5, z: -3, parent: S, tm: 1.4 });
-  tbox(14, 9, 0.4, M.curtain, { y: 4.5, z: -6, parent: S, tm: 3 });
-  for (const sx of [-6.4, 6.4]) tbox(1.6, 9, 0.6, M.curtain, { x: sx, y: 4.5, z: -5.2, parent: S, tm: 3 });
-  tbox(14, 1.2, 0.6, toon('#c9a040'), { y: 8.6, z: -5.6, parent: S });
-  const pod = group({ x: 2.2, y: 1, z: -2.2, parent: S }); tbox(0.8, 1.15, 0.6, M.wood, { y: 0.58, parent: pod }); tbox(0.9, 0.08, 0.7, M.wood, { y: 1.18, rx: -0.2, parent: pod });
-  plane(2.2, 1.0, unlit('#ffffff', P.label('NOBEL PRIZE', { w: 1024, h: 420, bg: '#1e2a52', fg: '#f2c440', border: '#f2c440', font: 'bold 140px Georgia, serif' })), { y: 6.9, z: -5.75, parent: S });
+  // ================= lowland + bay (x -240) =================
+  const Lw = group({ x: LW });
+  tbox(60, 0.04, 70, toon('#5a9ab8'), { x: -40, y: -0.04, z: -60, parent: Lw });   // bay
+  tbox(30, 0.06, 3, toon('#e8d8a8'), { x: -15, y: -0.02, z: -24.5, parent: Lw, ry: 0.05 }); // beach
+  H.ship = group({ x: -22, z: -40, parent: Lw, ry: 0.3 });
+  tbox(9, 1.6, 2.6, toon('#6a3a22'), { y: 0.8, parent: H.ship }); tbox(2.4, 1.4, 2.4, toon('#5a3020'), { x: -3.6, y: 2.2, parent: H.ship }); tbox(1.6, 0.9, 2.2, toon('#5a3020'), { x: 3.8, y: 1.9, parent: H.ship });
+  for (const [mx, mh] of [[-1.6, 8], [1.2, 9], [3.6, 6]]) { cyl(0.12, 0.14, mh, toon('#4a2a18'), { x: mx, y: mh / 2 + 1.4, parent: H.ship, seg: 6 }); for (const k of [0.45, 0.75]) tbox(0.06, mh * 0.28, 3.2 - k * 1.2, toon('#efe6cf'), { x: mx + 0.1, y: 1.4 + mh * k, parent: H.ship }); }
+  nipa(2, 2, 0.2, Lw); nipa(12, -3, -0.3, Lw); nipa(-12, 3, 0.5, Lw); nipa(9, -6, 0.1, Lw);
+  for (const [x, z] of [[-3, 6], [5, 8], [-9, -9], [13, 3], [-16, -12], [7, -12], [-1, -14]]) palm(x, z, Lw, 4.5 + Math.abs(x % 2), 0.1);
+  mountains(Lw, 85, -95, 5, 50, 40, 12); mountains(Lw, 20, -130, 7, 160, 60, 13);
+  tbox(3, 0.05, 60, toon('#ffffff', P.dirt('#b89a6a', 33)), { x: 12, y: -0.01, z: -6, ry: -0.9, parent: Lw, tm: 3 });
+
+  // ================= museum (x 330) =================
+  const Mu = group({ x: MU });
+  tbox(14, 0.1, 12, toon('#ffffff', P.tiles('#d8cdb8', '#8a8070', 51, 6)), { y: 0.05, parent: Mu, tm: 2.4 });
+  tbox(14, 6, 0.2, toon('#ffffff', P.plaster('#6a3a3a', 52)), { y: 3, z: -3, parent: Mu });
+  for (const s of [-1, 1]) tbox(0.2, 6, 12, toon('#ffffff', P.plaster('#5a3434', 53)), { x: s * 5, y: 3, z: 2, parent: Mu });
+  const sign = plane(1.5, 0.5, unlit('#ffffff', P.label('MUSEO', { w: 768, h: 256, bg: '#2a2030', fg: '#e8c86a', font: '900 170px Georgia, serif', border: '#e8c86a', lw: 12 })), { y: 4.1, z: -2.88, parent: Mu }); sign.userData.noND = true;
+  for (const x of [-2.4, 2.4]) { tbox(1.0, 1.3, 0.06, toon('#c9a040'), { x, y: 2.7, z: -2.88, parent: Mu }); tbox(0.86, 1.16, 0.07, toon('#ffffff', P.label(x < 0 ? 'Ifugao' : 'Cordillera', { w: 384, h: 512, bg: '#e8dcc0', fg: '#4a3a2a', font: 'italic 900 64px Georgia, serif' })), { x, y: 2.7, z: -2.86, parent: Mu }); }
+  tbox(1.4, 1.0, 1.0, toon('#e8e2d4'), { y: 0.5, z: -0.6, parent: Mu }); tbox(1.5, 0.08, 1.1, toon('#c9a040'), { y: 1.02, z: -0.6, parent: Mu });
+  bowl({ parent: Mu, y: 1.06, z: -0.75, levels: 8, r0: 0.12, dr: 0.06, dy: 0.035, top: 0.25, seg: 40, trees: false });
+  H.museLight = new THREE.PointLight('#ffe6c0', 0, 10, 1.3); H.museLight.position.set(MU, 3.6, 1.0); scene.add(H.museLight);
   return H;
 };
+export { setGrow };

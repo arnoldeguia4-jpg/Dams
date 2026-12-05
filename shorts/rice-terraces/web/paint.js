@@ -103,3 +103,26 @@ export const cloudTex = (seed) => {
   g.globalCompositeOperation = 'source-atop'; g.fillStyle = '#d9e3f0'; g.fillRect(0, 175, 512, 81);
   return ctex(c, false);
 };
+export const wheat = (base = '#d9b04a', seed = 31) => {
+  const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'), r = rng(seed);
+  g.fillStyle = base; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 900; i++) { const x = r() * 512, y = r() * 512; g.strokeStyle = r() > 0.5 ? '#b88a2e' : '#f0d27a'; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 8, y - 26); g.stroke(); }
+  return ctex(c);
+};
+export const dirt = (base = '#c0703f', seed = 32) => {
+  const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'), r = rng(seed);
+  g.fillStyle = base; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 260; i++) { g.globalAlpha = 0.3; g.fillStyle = r() > 0.5 ? '#a65a30' : '#d48a58'; g.beginPath(); g.ellipse(r() * 512, r() * 512, 10 + r() * 40, 6 + r() * 20, r() * 3, 0, 7); g.fill(); }
+  for (let i = 0; i < 120; i++) { g.globalAlpha = 0.8; g.fillStyle = '#7a4a2a'; g.beginPath(); g.arc(r() * 512, r() * 512, 2 + r() * 3, 0, 7); g.fill(); }
+  g.globalAlpha = 1; return ctex(c);
+};
+export const weatherboard = (base = '#efe6cf', seed = 33) => {
+  const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d');
+  for (let i = 0; i < 8; i++) { g.fillStyle = base; g.fillRect(0, i * 64, 512, 64); g.fillStyle = 'rgba(80,60,40,0.35)'; g.fillRect(0, i * 64 + 56, 512, 8); }
+  return ctex(c);
+};
+export const corrugated = (base = '#a9b2b6', seed = 34) => {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+  for (let x = 0; x < 256; x++) { const k = 0.8 + 0.2 * Math.sin(x / 256 * Math.PI * 16); g.fillStyle = `rgb(${Math.round(169 * k)},${Math.round(178 * k)},${Math.round(182 * k)})`; g.fillRect(x, 0, 1, 256); }
+  return ctex(c);
+};

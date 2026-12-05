@@ -246,6 +246,12 @@ const FACE                                                                      
   smile: { eye: ["dot", "dot"], brow: [0, -1], mouth: "smirk" },
   smile_closed: { eye: ["happy", "happy"], brow: [0, -1], mouth: "smile" },
   lick: { eye: ["dot", "dot"], brow: [0, -1], mouth: "lick" },
+  curious: { eye: ["dot", "dot"], brow: [-6, -2], mouth: "o" },
+  sad: { eye: ["lid", "lid"], brow: [-5, 4], mouth: "frown" },
+  determined: { eye: ["lid", "lid"], brow: [5, -2], mouth: "dash" },
+  proud: { eye: ["happy", "happy"], brow: [-2, -3], mouth: "smileWide" },
+  sly: { eye: ["lid", "lid"], brow: [2, -5], mouth: "smirk" },
+  puzzled: { eye: ["dot", "small"], brow: [-6, 3], mouth: "wave" },
 };
 const halfLid = (k      )       => (k === "dot" || k === "small" ? "lid" : k === "lid" ? "slit" : k === "shock" ? "shockHalf" : k);
 const eyeKind = (k      , lid        )       =>

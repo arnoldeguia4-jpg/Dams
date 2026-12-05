@@ -54,7 +54,7 @@ const ndWorld = new THREE.ShaderMaterial({
     void main(){ vec3 n = normalize(vN); if(!gl_FrontFacing) n = -n; gl_FragColor = vec4(n*.5+.5, vD); }`,
   side: THREE.DoubleSide,
 });
-const ndCardMat = (map) => new THREE.ShaderMaterial({
+export const ndCardMat = (map) => new THREE.ShaderMaterial({
   uniforms: { map: { value: map } },
   vertexShader: `varying vec2 vUv; varying float vD;
     void main(){ vUv = uv; vec4 mv = modelViewMatrix*vec4(position,1.); vD = -mv.z; gl_Position = projectionMatrix*mv; }`,
@@ -152,7 +152,7 @@ export const putCard = (a) => {
   const card = cards.get(a.id) || mkCard(a.id, res[0], res[1], a);
   card.used = true;
   if (card.key !== a.key) { card.g.clearRect(0, 0, card.c.width, card.c.height); a.draw(card.g); card.tex.needsUpdate = true; card.key = a.key; }
-  const m = card.mesh; m.visible = true;
+  const m = card.mesh; m.visible = true; m.castShadow = a.kind === 'char' || a.shadow === true;
   const h = a.h ?? 2.25, w = h * res[0] / res[1];
   m.scale.set(w, h, 1);
   let [x, y, z] = a.pos;
