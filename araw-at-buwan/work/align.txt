@@ -1,0 +1,36 @@
+rate 0.167 segments 44 groups 35
+3 43 Tingnan mo ang buwan.
+53 92 May mantsa ang mukha niya.
+105 204 At bakit, araw-araw, hinahabol siya ng araw?
+222 237 Ang sagot…
+257 276 nasa dulo.
+294 342 Ayon sa alamat ng mga Bisaya,
+356 456 noong unang panahon, mag-asawa ang Araw at ang Buwan.
+473 542 At ang mga anak nila… ang mga bituin.
+563 629 Mahal na mahal ng Araw ang mga anak niya.
+645 687 Pero sobrang init niya.
+707 746 Kapag niyayakap niya sila…
+758 788 napapaso sila.
+806 837 Kaya bilin ng Buwan:
+848 895 "Huwag mong hahawakan ang mga bata!"
+913 973 Isang araw, umalis ang Buwan.
+990 1031 Hindi nakatiis ang Araw.
+1048 1087 Niyakap niya ang mga anak…
+1099 1157 at ilan sa kanila ay nasunog.
+1174 1234 Pag-uwi ng Buwan, nakita niya ito.
+1249 1323 Galit na galit, hinampas niya ang Araw
+1327 1356 ng puno ng saging!
+1369 1399 Gumanti ang Araw:
+1413 1452 dinakot niya ang buhangin…
+1459 1509 at isinaboy sa mukha ng Buwan.
+1524 1606 Tumakbo ang Buwan, kasama ang natitirang mga bituin.
+1618 1657 At hinabol siya ng Araw. Ito ang sagot:
+1673 1693 ang buhangin sa
+1709 1817 mukha niya ang mantsa ng buwan na nakikita natin
+1832 1858 ngayon. At hanggang ngayon,
+1868 1914 hinahabol pa rin siya ng Araw.
+1929 1946 Minsan,
+1955 1991 halos maabutan na siya…
+2009 2057 pero nakakatakas pa rin ang Buwan.
+2076 2121 Anong alamat ang gusto n'yo next?
+2131 2160 I-comment n'yo sa baba!
