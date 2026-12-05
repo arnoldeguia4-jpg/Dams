@@ -83,6 +83,20 @@ HIM: [voice breaking] Hindi naman ako umalis... natakot lang ako.
 - Put each line's planned scene number beside it. Plan one scene per line, or two for long narrator lines.
 - Send the script with the word count, the estimated length and the scene list. Save `script.txt` (plain lines) and `work/lines.json`.
 
+**Movie/series mode (no narrator; the user's standing choice, 2026-12-05).** Use this when the user wants it "parang movie o series", and as the default for this user's KILIG videos.
+- **Dialogue only:** the characters carry the whole story. Show setting and time through what they say ("Pangatlong Pasko na 'to…") and through the scene images, not through a narrator.
+- **Lines:** 12–16 lines, each ≤ 14 words, with every speaker named (e.g. `DIWATA:`). An ensemble works too (1 woman + 3 men, etc.). Give each character one distinct voice.
+- **Ending:** each episode ends on a **cliffhanger line**, with `"endcard": "ITUTULOY..."` in `lines.json` and a **2.8 s pause after the last line**, so the end card doesn't sit on top of dialogue.
+- **Captions:** set `"cast": {"DIWATA": "pink", "BIBOY": "blue", "ROGER": "gold", "WANGBU": "orange"}` in `lines.json` to colour the captions per character.
+- **Series:** title episodes "<Series> – Episode N: <title>". Keep the cast sheet, voices and `kilig-refs/characters.md` the same across episodes, and start each new episode right where the cliffhanger left off.
+
+**User-supplied character photos (real people).**
+- **Consent:** before any image generation, confirm that every person pictured agreed to appear in a public AI video.
+- **Privacy:** keep the photos in `kilig-refs/`, which is gitignored and never pushed. Never commit them, and never put them in a raw GitHub URL. Upload them to the flow with `creative_create_asset_upload` → PUT → `creative_finalize_asset_upload`.
+- **Respect:** describe people by appearance only, and treat everyone with respect as a real lead, never as a joke.
+- **Public figures:** if a photo may be of a public figure, ask for that person's own permission. Don't identify anyone from a face.
+- **Generation:** use the photos as `connect_from` references with `gemini-3-pro-image` in the realistic style, and drop logos and brand text from their clothes.
+
 **Script-first mode:** when the user asks ("script muna"), stop here and wait. If they send one voiceover file they recorded themselves, copy it to `voice.mp3` and skip `voice_join.py`. Then get word timings with Scribe (`creative_transcribe_audio`), or make `work/segments.json` by hand with one NARRATOR segment per line, using silencedetect to place them.
 
 ## Stage 3: Voices (ElevenLabs connector, `mcp__ElevenLabs__*`, loaded via ToolSearch)
