@@ -164,7 +164,7 @@ export const actorsAt = (f) => {
       if (f < 1835) { const s = back(win(f, 1785, 1795)), a = 0.5 + 0.45 * Math.sin((f - 1785) * 0.35) * Math.exp(-(f - 1785) / 80);
         add(fx('mt', onLine(S, f, 0.5), vw * 0.85 * Math.max(0.05, s), 'mt' + q(a, 0.02) + q(s, 0.1), (g) => drawMeter(g, a, '....'), { soft: false, res: [768, 768], order: 6 })); }
       else { const s = back(win(f, 1835, 1845)), t1 = back(win(f, 1870, 1878)), t2 = back(win(f, 1895, 1903));
-        add(fx('sp', onLine(S, f, 0.5), vw * 0.92 * Math.max(0.05, s), 'sp' + q(s, 0.1) + q(t1, 0.1) + q(t2, 0.1) + q(f / 4, 1), (g) => drawSpecimen(g, t1, t2, f / 10), { soft: false, res: [768, 768], order: 6 })); }
+        add(fx('sp', onLine(S, f, 0.5), vw * 0.92 * Math.max(0.05, s) * (1 + 0.035 * Math.sin(f * 0.18) * ss(win(f, 1900, 1915))), 'sp' + q(s * (1 + 0.035 * Math.sin(f * 0.18) * ss(win(f, 1900, 1915))), 0.004) + q(t1, 0.1) + q(t2, 0.1) + q(f / 4, 1), (g) => drawSpecimen(g, t1, t2, f / 10), { soft: false, res: [768, 768], order: 6 })); }
       break; }
     case 'result':
       add(burst('rb', f, 2064, [0.9, 1.0, 9.95], 1.8, '#ffe27a', 14));
