@@ -1,0 +1,4 @@
+work/*.wav
+work/preview.mp4
+out/*.wav
+__pycache__/
