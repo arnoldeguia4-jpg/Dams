@@ -1,0 +1,44 @@
+rate 0.182 segments 52 groups 43
+0 93 Dito sa lugar namin… may isang superhero.
+101 129 Ang pangalan niya:
+141 189 Roger Esmiringer.
+200 260 Kaya niyang lumipad hanggang kalawakan.
+271 389 Pero ang tunay niyang kapangyarihan? Tuwing bababa siya galing
+393 461 kalawakan… pinauutang niya si Mang Jhano ng isang libo.
+474 556 "Babayaran kita pagbalik mo," sabi lagi ni Jhano.
+566 589 Isang libo.
+593 624 Sampung libo.
+627 671 Isandaang libo. Si
+675 770 Dennis Caps na ang naglista. Ubos na ang notebook.
+784 883 Bago lumipad, laging kumakain si Roger ng ice cream
+895 909 ni Jhano.
+922 1009 Libre. Isang gabi, may bulalakaw na papunta sa lugar
+1018 1060 namin! Lahat, nagtakbuhan.
+1069 1098 Lumipad si Roger…
+1112 1141 pero bumagsak siya.
+1154 1166 Low batt.
+1170 1215 Doon namin nalaman:
+1225 1266 ice cream pala ang lakas niya.
+1277 1329 At ubos na ang paninda ni Jhano.
+1338 1358 "Jhano!"
+1362 1387 sigaw naming lahat.
+1393 1429 "Bayaran mo na siya!"
+1439 1478 Sa unang pagkakataon…
+1488 1521 nagbayad si Jhano.
+1534 1553 Hindi pera.
+1562 1617 Isang buong kariton ng ice cream.
+1623 1667 Kinain lahat ni Roger.
+1674 1697 Isang subo.
+1707 1728 Lumipad siya…
+1731 1780 at sinuntok ang bulalakaw!
+1789 1814 Sumabog ito…
+1823 1867 naging ulan ng ice candy.
+1875 1916 Ligtas ang lugar namin!
+1926 2020 Pagbaba ni Roger, sinalubong siya ni Jhano: "Pare…
+2032 2078 pautang ulit, isang libo."
+2090 2125 Lumipad ulit si Roger.
+2137 2157 Hindi na bumalik.
+2170 2230 Kaya pag may nakita kayong shooting star…
+2235 2267 si Roger 'yan.
+2274 2310 Tumatakas kay Jhano.
+2321 2353 Anong meron sa lugar n'yo?
