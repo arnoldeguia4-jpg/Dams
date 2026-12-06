@@ -1,0 +1,902 @@
+[
+{
+"word": "Dito",
+"start": 0.0,
+"end": 0.362
+},
+{
+"word": "sa",
+"start": 0.362,
+"end": 0.543
+},
+{
+"word": "lugar",
+"start": 0.543,
+"end": 0.904
+},
+{
+"word": "namin…",
+"start": 0.904,
+"end": 1.266
+},
+{
+"word": "pag",
+"start": 1.387,
+"end": 1.718
+},
+{
+"word": "may",
+"start": 1.718,
+"end": 1.936
+},
+{
+"word": "birthday,",
+"start": 1.936,
+"end": 2.37
+},
+{
+"word": "may",
+"start": 2.37,
+"end": 2.587
+},
+{
+"word": "swimming.",
+"start": 2.587,
+"end": 3.022
+},
+{
+"word": "Kaya",
+"start": 3.2,
+"end": 3.433333333333333
+},
+{
+"word": "nang",
+"start": 3.433333333333333,
+"end": 3.7
+},
+{
+"word": "malapit",
+"start": 3.737,
+"end": 4.32
+},
+{
+"word": "na",
+"start": 4.32,
+"end": 4.515
+},
+{
+"word": "ang",
+"start": 4.515,
+"end": 4.709
+},
+{
+"word": "birthday",
+"start": 4.709,
+"end": 5.098
+},
+{
+"word": "ni",
+"start": 5.098,
+"end": 5.292
+},
+{
+"word": "Roger,",
+"start": 5.292,
+"end": 5.681
+},
+{
+"word": "nagplano",
+"start": 5.681,
+"end": 6.357
+},
+{
+"word": "kami.",
+"start": 6.357,
+"end": 6.746
+},
+{
+"word": "Sa",
+"start": 7.159,
+"end": 7.351
+},
+{
+"word": "group",
+"start": 7.351,
+"end": 7.543
+},
+{
+"word": "chat,",
+"start": 7.543,
+"end": 7.735
+},
+{
+"word": "isang",
+"start": 7.994,
+"end": 8.339
+},
+{
+"word": "tanong",
+"start": 8.339,
+"end": 8.684
+},
+{
+"word": "lang",
+"start": 8.684,
+"end": 8.857
+},
+{
+"word": "ang",
+"start": 8.857,
+"end": 9.029
+},
+{
+"word": "paulit-ulit",
+"start": 9.029,
+"end": 9.835
+},
+{
+"word": "ni",
+"start": 9.835,
+"end": 10.008
+},
+{
+"word": "Roger:",
+"start": 10.008,
+"end": 10.353
+},
+{
+"word": "\"Kompleto",
+"start": 10.833,
+"end": 11.352
+},
+{
+"word": "ba",
+"start": 11.352,
+"end": 11.525
+},
+{
+"word": "tayo?\"",
+"start": 11.525,
+"end": 11.698
+},
+{
+"word": "Beach",
+"start": 12.081,
+"end": 12.512
+},
+{
+"word": "daw.",
+"start": 12.512,
+"end": 12.944
+},
+{
+"word": "Resort.",
+"start": 13.185,
+"end": 13.636
+},
+{
+"word": "Bangka.",
+"start": 13.943,
+"end": 14.482
+},
+{
+"word": "Island",
+"start": 14.658,
+"end": 15.196
+},
+{
+"word": "hopping.",
+"start": 15.196,
+"end": 15.642
+},
+{
+"word": "Ang",
+"start": 15.772,
+"end": 16.036
+},
+{
+"word": "daming",
+"start": 16.036,
+"end": 16.565
+},
+{
+"word": "plano.",
+"start": 16.565,
+"end": 17.094
+},
+{
+"word": "Pero",
+"start": 17.597,
+"end": 17.928
+},
+{
+"word": "dumating",
+"start": 17.928,
+"end": 18.424
+},
+{
+"word": "ang",
+"start": 18.424,
+"end": 18.589
+},
+{
+"word": "birthday",
+"start": 18.589,
+"end": 18.92
+},
+{
+"word": "ni",
+"start": 18.92,
+"end": 19.086
+},
+{
+"word": "Roger…",
+"start": 19.086,
+"end": 19.417
+},
+{
+"word": "at",
+"start": 19.551,
+"end": 19.851
+},
+{
+"word": "wala",
+"start": 19.851,
+"end": 20.263
+},
+{
+"word": "ni",
+"start": 20.263,
+"end": 20.469
+},
+{
+"word": "isang",
+"start": 20.469,
+"end": 20.882
+},
+{
+"word": "plano",
+"start": 20.882,
+"end": 21.294
+},
+{
+"word": "ang",
+"start": 21.294,
+"end": 21.5
+},
+{
+"word": "natuloy.",
+"start": 21.5,
+"end": 22.876
+},
+{
+"word": "Walang",
+"start": 23.077,
+"end": 23.618
+},
+{
+"word": "beach.",
+"start": 23.716,
+"end": 24.009
+},
+{
+"word": "Walang",
+"start": 24.37,
+"end": 24.755
+},
+{
+"word": "resort.",
+"start": 24.755,
+"end": 25.294
+},
+{
+"word": "Walang",
+"start": 25.805,
+"end": 26.178
+},
+{
+"word": "swimming.",
+"start": 26.178,
+"end": 26.55
+},
+{
+"word": "Nagkita",
+"start": 27.208,
+"end": 27.661
+},
+{
+"word": "lang",
+"start": 27.661,
+"end": 27.812
+},
+{
+"word": "kami…",
+"start": 27.812,
+"end": 28.114
+},
+{
+"word": "sa",
+"start": 28.457,
+"end": 28.619
+},
+{
+"word": "bahay",
+"start": 28.619,
+"end": 28.944
+},
+{
+"word": "nina",
+"start": 28.944,
+"end": 29.268
+},
+{
+"word": "Roger.",
+"start": 29.268,
+"end": 29.593
+},
+{
+"word": "Pero",
+"start": 30.043,
+"end": 30.353
+},
+{
+"word": "lahat,",
+"start": 30.353,
+"end": 30.939
+},
+{
+"word": "may",
+"start": 30.939,
+"end": 31.094
+},
+{
+"word": "dala.",
+"start": 31.094,
+"end": 31.405
+},
+{
+"word": "Si",
+"start": 31.719,
+"end": 31.946
+},
+{
+"word": "Aling",
+"start": 31.946,
+"end": 32.4
+},
+{
+"word": "Ninya,",
+"start": 32.4,
+"end": 32.854
+},
+{
+"word": "chismis",
+"start": 32.854,
+"end": 33.468
+},
+{
+"word": "ang",
+"start": 33.468,
+"end": 33.695
+},
+{
+"word": "dala.",
+"start": 33.695,
+"end": 34.149
+},
+{
+"word": "Si",
+"start": 34.461,
+"end": 34.681
+},
+{
+"word": "Mang",
+"start": 34.681,
+"end": 34.9
+},
+{
+"word": "Jhano,",
+"start": 34.9,
+"end": 35.538
+},
+{
+"word": "ice",
+"start": 35.538,
+"end": 35.757
+},
+{
+"word": "cream.",
+"start": 35.757,
+"end": 35.977
+},
+{
+"word": "Si",
+"start": 36.241,
+"end": 36.416
+},
+{
+"word": "Dennis",
+"start": 36.416,
+"end": 36.765
+},
+{
+"word": "Caps,",
+"start": 36.765,
+"end": 37.039
+},
+{
+"word": "kapogian",
+"start": 37.039,
+"end": 37.704
+},
+{
+"word": "lang",
+"start": 37.704,
+"end": 37.879
+},
+{
+"word": "ang",
+"start": 37.879,
+"end": 38.054
+},
+{
+"word": "dala.",
+"start": 38.054,
+"end": 38.404
+},
+{
+"word": "Si",
+"start": 38.736,
+"end": 38.929
+},
+{
+"word": "Mae",
+"start": 38.929,
+"end": 39.121
+},
+{
+"word": "at",
+"start": 39.121,
+"end": 39.313
+},
+{
+"word": "Pare",
+"start": 39.313,
+"end": 39.505
+},
+{
+"word": "Jemil,",
+"start": 39.505,
+"end": 39.89
+},
+{
+"word": "ang",
+"start": 40.066,
+"end": 40.255
+},
+{
+"word": "magshota,",
+"start": 40.255,
+"end": 40.824
+},
+{
+"word": "dala",
+"start": 40.824,
+"end": 41.203
+},
+{
+"word": "ang",
+"start": 41.203,
+"end": 41.392
+},
+{
+"word": "salbabida…",
+"start": 41.392,
+"end": 42.151
+},
+{
+"word": "kahit",
+"start": 42.366,
+"end": 42.702
+},
+{
+"word": "walang",
+"start": 42.702,
+"end": 43.038
+},
+{
+"word": "tubig.",
+"start": 43.038,
+"end": 43.374
+},
+{
+"word": "Ako,",
+"start": 43.718,
+"end": 44.014
+},
+{
+"word": "may",
+"start": 44.014,
+"end": 44.391
+},
+{
+"word": "dalang",
+"start": 44.391,
+"end": 44.687
+},
+{
+"word": "alak.",
+"start": 44.687,
+"end": 44.983
+},
+{
+"word": "At",
+"start": 45.413,
+"end": 45.579
+},
+{
+"word": "si",
+"start": 45.579,
+"end": 45.745
+},
+{
+"word": "Roger,",
+"start": 45.745,
+"end": 46.078
+},
+{
+"word": "siya",
+"start": 46.357,
+"end": 46.519
+},
+{
+"word": "na",
+"start": 46.519,
+"end": 46.68
+},
+{
+"word": "ang",
+"start": 46.68,
+"end": 46.842
+},
+{
+"word": "bahala",
+"start": 46.842,
+"end": 47.327
+},
+{
+"word": "sa",
+"start": 47.327,
+"end": 47.489
+},
+{
+"word": "pulutan,",
+"start": 47.489,
+"end": 48.125
+},
+{
+"word": "kasi",
+"start": 48.125,
+"end": 48.582
+},
+{
+"word": "birthday",
+"start": 48.582,
+"end": 48.905
+},
+{
+"word": "niya.",
+"start": 48.905,
+"end": 49.067
+},
+{
+"word": "Sabi",
+"start": 49.41,
+"end": 49.784
+},
+{
+"word": "ko",
+"start": 49.784,
+"end": 49.97
+},
+{
+"word": "sa",
+"start": 49.97,
+"end": 50.157
+},
+{
+"word": "sarili",
+"start": 50.157,
+"end": 50.718
+},
+{
+"word": "ko,",
+"start": 50.718,
+"end": 51.016
+},
+{
+"word": "sayang,",
+"start": 51.016,
+"end": 51.203
+},
+{
+"word": "hindi",
+"start": 51.203,
+"end": 51.577
+},
+{
+"word": "natuloy",
+"start": 51.826,
+"end": 52.443
+},
+{
+"word": "ang",
+"start": 52.443,
+"end": 52.649
+},
+{
+"word": "swimming.",
+"start": 52.649,
+"end": 53.061
+},
+{
+"word": "Pero",
+"start": 53.482,
+"end": 53.853
+},
+{
+"word": "pagtingin",
+"start": 53.853,
+"end": 54.41
+},
+{
+"word": "ko",
+"start": 54.41,
+"end": 54.596
+},
+{
+"word": "sa",
+"start": 54.596,
+"end": 54.782
+},
+{
+"word": "paligid…",
+"start": 54.782,
+"end": 55.722
+},
+{
+"word": "Kantahan.",
+"start": 55.862,
+"end": 56.707
+},
+{
+"word": "Tawanan.",
+"start": 56.707,
+"end": 57.559
+},
+{
+"word": "Kwentuhan",
+"start": 57.559,
+"end": 58.306
+},
+{
+"word": "hanggang",
+"start": 58.306,
+"end": 58.805
+},
+{
+"word": "gabi.",
+"start": 58.805,
+"end": 59.303
+},
+{
+"word": "Tapos",
+"start": 59.728,
+"end": 60.034
+},
+{
+"word": "nag-blow",
+"start": 60.034,
+"end": 60.34
+},
+{
+"word": "si",
+"start": 60.34,
+"end": 60.493
+},
+{
+"word": "Roger",
+"start": 60.493,
+"end": 60.798
+},
+{
+"word": "ng",
+"start": 60.798,
+"end": 60.951
+},
+{
+"word": "kandila.",
+"start": 60.951,
+"end": 61.41
+},
+{
+"word": "Tinanong",
+"start": 61.802,
+"end": 62.172
+},
+{
+"word": "ko",
+"start": 62.172,
+"end": 62.295
+},
+{
+"word": "siya:",
+"start": 62.295,
+"end": 62.418
+},
+{
+"word": "\"Ano'ng",
+"start": 62.783,
+"end": 63.08
+},
+{
+"word": "wish",
+"start": 63.08,
+"end": 63.228
+},
+{
+"word": "mo?\"",
+"start": 63.228,
+"end": 63.377
+},
+{
+"word": "Ngumiti",
+"start": 63.736,
+"end": 64.212
+},
+{
+"word": "siya:",
+"start": 64.212,
+"end": 64.371
+},
+{
+"word": "\"Natupad",
+"start": 64.792,
+"end": 65.244
+},
+{
+"word": "na.",
+"start": 65.244,
+"end": 65.394
+},
+{
+"word": "Kompleto",
+"start": 65.747,
+"end": 66.412
+},
+{
+"word": "tayo.\"",
+"start": 66.412,
+"end": 66.634
+},
+{
+"word": "Kasi",
+"start": 67.027,
+"end": 67.37
+},
+{
+"word": "pala,",
+"start": 67.37,
+"end": 67.712
+},
+{
+"word": "hindi",
+"start": 67.712,
+"end": 68.283
+},
+{
+"word": "swimming",
+"start": 68.283,
+"end": 68.625
+},
+{
+"word": "ang",
+"start": 68.625,
+"end": 68.797
+},
+{
+"word": "gusto",
+"start": 68.797,
+"end": 69.139
+},
+{
+"word": "niya…",
+"start": 69.139,
+"end": 69.31
+},
+{
+"word": "kundi",
+"start": 69.72,
+"end": 70.057
+},
+{
+"word": "ang",
+"start": 70.057,
+"end": 70.225
+},
+{
+"word": "tropa.",
+"start": 70.225,
+"end": 70.562
+},
+{
+"word": "Minsan,",
+"start": 70.972,
+"end": 71.305
+},
+{
+"word": "hindi",
+"start": 71.305,
+"end": 71.912
+},
+{
+"word": "kailangan",
+"start": 71.912,
+"end": 72.411
+},
+{
+"word": "ng",
+"start": 72.411,
+"end": 72.578
+},
+{
+"word": "resort…",
+"start": 72.578,
+"end": 72.911
+},
+{
+"word": "basta",
+"start": 73.425,
+"end": 73.741
+},
+{
+"word": "kompleto",
+"start": 73.741,
+"end": 74.216
+},
+{
+"word": "ang",
+"start": 74.216,
+"end": 74.374
+},
+{
+"word": "tropa.",
+"start": 74.374,
+"end": 74.691
+},
+{
+"word": "Anong",
+"start": 75.103,
+"end": 75.379
+},
+{
+"word": "meron",
+"start": 75.379,
+"end": 75.656
+},
+{
+"word": "sa",
+"start": 75.656,
+"end": 75.795
+},
+{
+"word": "lugar",
+"start": 75.795,
+"end": 76.071
+},
+{
+"word": "n'yo?",
+"start": 76.071,
+"end": 76.21
+}
+]

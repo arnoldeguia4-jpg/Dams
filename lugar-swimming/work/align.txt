@@ -1,0 +1,45 @@
+rate 0.186 segments 65 groups 44
+0 38 Dito sa lugar namin…
+42 104 pag may birthday, may swimming. Kaya nang
+112 202 malapit na ang birthday ni Roger, nagplano kami.
+215 232 Sa group chat,
+240 311 isang tanong lang ang paulit-ulit ni Roger:
+325 351 "Kompleto ba tayo?"
+362 388 Beach daw.
+396 409 Resort.
+418 434 Bangka.
+440 469 Island hopping.
+473 513 Ang daming plano.
+528 583 Pero dumating ang birthday ni Roger…
+587 686 at wala ni isang plano ang natuloy.
+692 709 Walang
+711 720 beach.
+731 759 Walang resort.
+774 797 Walang swimming.
+816 843 Nagkita lang kami…
+854 888 sa bahay nina Roger.
+901 942 Pero lahat, may dala.
+952 1024 Si Aling Ninya, chismis ang dala.
+1034 1079 Si Mang Jhano, ice cream.
+1087 1152 Si Dennis Caps, kapogian lang ang dala.
+1162 1197 Si Mae at Pare Jemil,
+1202 1265 ang magshota, dala ang salbabida…
+1271 1301 kahit walang tubig.
+1312 1349 Ako, may dalang alak.
+1362 1382 At si Roger,
+1391 1472 siya na ang bahala sa pulutan, kasi birthday niya.
+1482 1547 Sabi ko sa sarili ko, sayang, hindi
+1555 1592 natuloy ang swimming.
+1604 1672 Pero pagtingin ko sa paligid…
+1676 1779 Kantahan. Tawanan. Kwentuhan hanggang gabi.
+1792 1842 Tapos nag-blow si Roger ng kandila.
+1854 1873 Tinanong ko siya:
+1884 1901 "Ano'ng wish mo?"
+1912 1931 Ngumiti siya:
+1944 1962 "Natupad na.
+1972 1999 Kompleto tayo."
+2011 2079 Kasi pala, hindi swimming ang gusto niya…
+2092 2117 kundi ang tropa.
+2129 2187 Minsan, hindi kailangan ng resort…
+2203 2241 basta kompleto ang tropa.
+2253 2286 Anong meron sa lugar n'yo?
