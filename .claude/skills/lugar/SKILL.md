@@ -17,7 +17,7 @@ LUGAR is the fourth sister of PALDO / PALDONT / WANGBU, but with its own look:
 - **Narrator:** always **Ro Raza** (ElevenLabs, young Filipino male, jolly and lively).
 
 ## Recurring cast (see `references/cast.md`, specs in `kit/web/castSpecs.js`)
-Dams (narrator), Don Francis, Kimay (neighbour, not his mother), Mang Jhano (ice cream vendor), Aling Ninya, Biboy, the couple Jenny & Justine, and **always Roger and Dennis Caps**. Kuya Steban, Mang Torres and Wangbu only when the user asks. No `[whispers]` tags: use audible intense ones (`[tense]`, `[intense]`). Reuse them (same names, same looks) in every video, casting them into roles that fit the new premise; name them in narration and with white name pills the first time each appears.
+Dams (narrator), Don Francis, Kimay (neighbour, not his mother), Mang Jhano (ice cream vendor), Aling Ninya, Biboy, the couples Jenny & Justine and Mae & Pare Jemil, and **always Roger and Dennis Caps**. Kuya Steban, Mang Torres and Wangbu only when the user asks. No `[whispers]` tags: use audible intense ones (`[tense]`, `[intense]`). Reuse them (same names, same looks) in every video, casting them into roles that fit the new premise; name them in narration and with white name pills the first time each appears.
 
 ## Who does what
 - **The user gives the topic** (a premise, a "what if", a funny situation: e.g. "isang barangay kung saan binabayaran ang pagkakamali").

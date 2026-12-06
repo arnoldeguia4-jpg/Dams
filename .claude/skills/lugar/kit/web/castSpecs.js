@@ -18,6 +18,10 @@ export const CAST = {
   mangTorres: { name: 'Mang Torres', skin: '#a8704a', shirt: '#2f8ad0', pants: '#4a3426', hair: 'curly', seed: 7 },
   jenny: { name: 'Jenny', skin: '#d29c6e', shirt: '#e88aa8', pants: '#5a3a5a', skirt: '#5a3a5a', hair: 'bun', seed: 8 }, // young woman, Justine's girlfriend
   justine: { name: 'Justine', skin: '#c48a5e', shirt: '#8ac4e9', pants: '#2b3b7a', hair: 'blocky', hairColor: '#1e1612', seed: 10 },
+  // Mae — fair skin, mole under her mouth; girlfriend of Pare Jemil
+  mae: { name: 'Mae', skin: '#f2d3b8', shirt: '#f08aa8', pants: '#3a3a5a', skirt: '#3a3a5a', hair: 'long', hairColor: '#2a1a14', mole: true, seed: 14 },
+  // Pare Jemil — dark skin, Mae's boyfriend, the best dancer
+  jemil: { name: 'Pare Jemil', skin: '#7a4a2e', shirt: '#2f8a6a', pants: '#2a2a34', hair: 'blocky', hairColor: '#1a1210', seed: 15 },
   // Always in the cast (user rule): Roger and Dennis Caps
   roger: { name: 'Roger', skin: '#c48a5e', stripes: ['#e2453c', '#f4f1ea', 7], pants: '#2b3b7a', hair: 'blocky', mole: true, seed: 12 },
   dennis: { name: 'Dennis Caps', skin: '#d39a6e', shirt: '#1e2028', sleeves: '#1e2028', vneck: true, pants: '#2a2c38', hair: 'messy', hairColor: '#2a1c16', bungi: true, thinStache: true, shades: true, seed: 21 },
