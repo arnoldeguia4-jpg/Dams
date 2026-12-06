@@ -27,7 +27,7 @@ export const SHOTS = [
   S('kompleto', 325, 361, 'lugar', mc(0, -1, 325, 361, { d: 4.2, push: 0.3, ly: 1.55 }), { dof: D([0, 1.55, -1]) }),
   S('plans', 362, 527, 'lugar', mc(0, -1, 362, 527, { d: 6.4, push: 0.6, y: 2.0 })),
   S('bday', 528, 815, 'lugarDusk', mc(0, -1, 528, 815, { d: 6.4, push: 0.6, y: 2.0 }), { kicks: [[590, 0.03]] }),
-  S('bahay', 816, 900, 'lugarDusk', [k(816, [RX + 1.6, 2.4, 8.6], [RX, 1.4, -4], 44), k(900, [RX + 1.2, 2.3, 7.6], [RX, 1.4, -4], 44)], { at: [RX, 1, -3] }),
+  S('bahay', 816, 900, 'lugarDusk', [k(816, [RX + 1.6, 2.4, 8.6], [RX, 1.8, -4], 44), k(900, [RX + 0.6, 2.6, 5.6], [RX, 2.6, -5.6], 44)], { at: [RX, 1, -3] }),
   S('dala', 901, 951, 'lugarNight', sala(901, 951, { d: 7.2 }), { at: [IX, 1, Z] }),
   S('ninya', 952, 1033, 'lugarNight', mc(IX - 1.6, Z, 952, 1033), { at: [IX, 1, Z], dof: D([IX - 1.6, 1.4, Z]) }),
   S('jhano', 1034, 1086, 'lugarNight', mc(IX + 1.6, Z, 1034, 1086, { dx: -0.4, dx2: -0.1 }), { at: [IX, 1, Z], dof: D([IX + 1.6, 1.3, Z]) }),
@@ -69,16 +69,40 @@ const drawNote = (g) => { const s = g.canvas.width; g.save(); g.scale(s / 256, s
 const note = (id, f, a, pos, n = 40) => { const t = (f - a) / n; if (t < 0 || t > 1) return null; return fx(id, [pos[0] + 0.15 * Math.sin(t * 6), pos[1] + 0.7 * t, pos[2]], 0.22, 'nt', drawNote, { order: 8, opacity: 1 - ss(win(t, 0.7, 1)), res: [256, 256] }); };
 const PLANS = [['ROGER', 'Kompleto ba tayo?', 0], ['JENNY', 'BEACH! 🏖'.replace(' 🏖', ''), 0], ['JEMIL', 'RESORT!', 0], ['DENNIS', 'BANGKA!', 1], ['MAE', 'ISLAND HOPPING!', 0]];
 
+// the birthday tarpaulin: Roger's (blocky) face + "HAPPY BIRTHDAY ROGER!"
+const tarpTex = () => { const c = document.createElement('canvas'); c.width = 1536; c.height = 768; const g = c.getContext('2d');
+  const gr = g.createLinearGradient(0, 0, 1536, 768); gr.addColorStop(0, '#ffd84a'); gr.addColorStop(1, '#ff8ab8'); g.fillStyle = gr; g.fillRect(0, 0, 1536, 768);
+  for (let i = 0; i < 90; i++) { g.fillStyle = ['#e2453c', '#3f7ad9', '#3fa060', '#7a4ad0', '#ffffff'][i % 5]; g.save(); g.translate((i * 173) % 1536, (i * 97) % 768); g.rotate(i); g.fillRect(-10, -4, 20, 8); g.restore(); }
+  g.strokeStyle = '#ffffff'; g.lineWidth = 18; g.strokeRect(14, 14, 1508, 740);
+  // Roger's face (same look as his blocky rig)
+  const fx = 70, fy = 150, s = 480; g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(fx - 20, fy - 20, s + 40, s + 40, 50); g.fill();
+  g.fillStyle = '#c48a5e'; g.beginPath(); g.roundRect(fx, fy, s, s, 60); g.fill();
+  g.fillStyle = '#1e1612'; g.beginPath(); g.roundRect(fx - 6, fy - 40, s + 12, 150, 40); g.fill(); for (let i = 0; i < 5; i++) { g.beginPath(); g.roundRect(fx + i * 96, fy - 80, 90, 80, 22); g.fill(); }
+  const ink = '#2a1d1a'; g.strokeStyle = ink; g.lineCap = 'round';
+  g.lineWidth = 18; for (const x of [fx + 150, fx + 330]) { g.beginPath(); g.arc(x, fy + 250, 34, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); }
+  g.fillStyle = 'rgba(240,110,110,0.5)'; for (const x of [fx + 100, fx + 380]) { g.beginPath(); g.ellipse(x, fy + 320, 40, 24, 0, 0, 7); g.fill(); }
+  g.fillStyle = '#5a1e28'; g.beginPath(); g.moveTo(fx + 175, fy + 335); g.quadraticCurveTo(fx + 240, fy + 450, fx + 305, fy + 335); g.closePath(); g.fill(); g.lineWidth = 12; g.stroke();
+  g.fillStyle = '#2a1a14'; g.beginPath(); g.arc(fx + 240, fy + 455, 13, 0, 7); g.fill();
+  // party hat
+  g.fillStyle = '#3f7ad9'; g.beginPath(); g.moveTo(fx + 300, fy - 60); g.lineTo(fx + 420, fy - 60); g.lineTo(fx + 380, fy - 190); g.closePath(); g.fill(); g.fillStyle = '#f2c440'; g.beginPath(); g.arc(fx + 380, fy - 195, 18, 0, 7); g.fill();
+  // text
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  const txt = (t, x, y, size, fill) => { g.font = `900 ${size}px "Nunito Black", sans-serif`; g.lineWidth = size * 0.16; g.strokeStyle = '#1e1a24'; g.strokeText(t, x, y); g.fillStyle = fill; g.fillText(t, x, y); };
+  txt('HAPPY', 1060, 200, 150, '#ffffff'); txt('BIRTHDAY', 1060, 360, 150, '#ffffff'); txt('ROGER!', 1060, 560, 190, '#e2453c');
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
+const tarp = (w, h, pos) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: tarpTex(), roughness: 0.8 })); m.position.set(...pos); scene.add(m);
+  for (const sx of [-1, 1]) rb(0.03, 0.4, 0.03, '#6a4428', { x: pos[0] + sx * w / 2, y: pos[1] + h / 2 + 0.15, z: pos[2] - 0.01 }); return m; };
+
 // ---------------- setup ----------------
 export const setup = () => {
   const H = {}, R = {};
   ground(); road({ len: 260, alongX: true, z: 2.2 }); street({ z: -9, x0: -40, x1: 60, gap: [RX - 3.4, RX + 3.4], seed: 5 }); street({ z: 13, face: -1, seed: 9 });
   for (const x of [-8, 8, 16]) tree({ x, z: -5.6 }); lamp({ x: -5, z: -5.2 });
   // Roger's house + a birthday banner
-  house({ x: RX, z: -8.4, w: 5.4, h: 4.6, d: 5, col: '#8ac4e9', seed: 3 }); sign('HAPPY BIRTHDAY ROGER!', 3.4, 0.5, { bg: '#e2453c', fg: '#ffffff', border: '#f2c440' }, { x: RX, y: 2.55, z: -5.86 }); lamp({ x: RX + 3.4, z: -4.8 });
+  house({ x: RX, z: -8.4, w: 5.4, h: 4.6, d: 5, col: '#8ac4e9', seed: 3 }); tarp(3.6, 1.8, [RX, 3.0, -5.84]); lamp({ x: RX + 3.4, z: -4.8 });
   // the sala: warm walls, table with food, balloons, a banner
   room({ x: IX, w: 9, d: 7, wall: '#e9b07a', floor: '#8a5a3a' }); table({ x: IX, z: Z - 0.9, w: 2.2, d: 0.9, col: '#f4f1ea' });
-  sign('HAPPY BIRTHDAY ROGER!', 3.2, 0.5, { bg: '#7a4ad0', fg: '#ffffff', border: '#f2c440' }, { x: IX, y: 2.7, z: -3.38 });
+  tarp(3.0, 1.5, [IX, 2.62, -3.37]);
   for (let i = 0; i < 6; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.2, 14, 12), soft(['#e2453c', '#f2c440', '#3f7ad9', '#3fa060', '#e88aa8', '#7a4ad0'][i])); b.scale.y = 1.2; b.position.set(IX - 4.0 + (i % 2) * 0.4 + (i > 2 ? 7.6 : 0), 2.4 + (i % 3) * 0.3, -3.1); scene.add(b); }
   H.food = mk((g) => { const p = new THREE.Group(); p.position.x = -0.5; g.add(p); plate(p); for (const x of [0.3, 0.45, 0.6]) { const b = new THREE.Group(); b.position.set(x, 0, 0.15); g.add(b); bottle(b); } }); H.food.position.set(IX, 0.82, Z - 0.9);
   H.cake = mk(cake); H.cake.position.set(IX, 0.82, Z - 0.75);
@@ -136,7 +160,7 @@ export const frameAt = (f, H, R) => {
       const t = ss(win(f, 816, 900));
       ['ninya', 'jhano', 'dennis', 'mae', 'jemil', 'dams'].forEach((n, i) => P(n, { pos: [RX - 4 + i * 0.7 + 3 * t, 0, 0.4 - 2.4 * t + (i % 2) * 0.5], yaw: 150, pose: 'walk', t: f / 26 + i * 0.2, expr: 'happy' }));
       P('roger', { pos: [RX, 0, -5.2], yaw: 0, pose: 'wave', expr: 'grin' });
-      add(pill('b', f, 854, 900, [RX, 3.0, -4.4], 'SA BAHAY NINA ROGER', 'purple', 0.34));
+      add(pill('b', f, 854, 900, [RX, 4.3, -4.4], 'SA BAHAY NINA ROGER', 'purple', 0.34));
       break; }
     case 'dala': { party([]); add(pill('d', f, 903, 951, [IX, 3.0, Z], 'LAHAT MAY DALA!', 'yellow', 0.42)); break; }
     case 'ninya': { party(['ninya']); P('ninya', { pos: [IX - 1.6, 0, Z], yaw: 15, pose: 'think', expr: f % 30 < 15 ? 'kwento' : 'talk' });
