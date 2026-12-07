@@ -75,7 +75,7 @@ add('gown', cut(4), cut(7) - 1, 'sala', 'lab', [SALA, 1, 0], IN, [RC(SALA, cut(4
     icon('h2', 'heart', f, A(6), Bn(6) + 20, [SB[0], 2.55, SB[2]], 0.38)] });
 // 4 · the wrong send (bedroom, night)
 const PH = (S, f, a, b, o) => screenCard(S, f, 'ph', a, b, { t: 0.32, sz: 0.85, res: [600, 1000], key: JSON.stringify(o) + q(o.play || 0, 0.05), draw: (g) => drawPhoneVM(g, o), pop: false });
-const phoneCam = (a, b) => [RC(BED, a, [-2.4, 1.6, 2.5], [-2.4, 1.6, -3], 40), RC(BED, b, [-2.3, 1.6, 2.2], [-2.4, 1.6, -3], 40)];
+const phoneCam = (a, b) => [RC(BED, a, [-2.55, 1.62, 3.3], [-2.4, 1.6, -3], 40), RC(BED, b, [-2.25, 1.57, 2.35], [-2.4, 1.6, -3], 40)];
 add('night1', cut(7), A(7) + 70, 'bed', 'night', [BED, 1, 0], NIGHT, [RC(BED, cut(7), [0.2, 2.6, 6.0], [0.2, 0.7, -0.4], 42), RC(BED, A(7) + 70, [0.2, 2.2, 4.4], [0.2, 0.8, -0.4], 40)], {
   kicks: [[A(7) + 40, 0.03]], act: (f) => [ch('dan', 'dan', f, [BED + 0.2, 0, 0.75], { mode: 'sit', expr: f < A(7) + 40 ? 'neutral' : 'curious', armR: ARM.phone, propR: 'phone' }), icon('buzz', 'excl', f, A(7) + 40, A(7) + 70, [BED + 0.55, 1.5, 0.8], 0.3)] });
 add('vm', A(7) + 71, A(8) + 140, 'bed', 'night', [BED, 1, 0], NIGHT, phoneCam(A(7) + 71, A(8) + 140), { dof: dofOn(14, [BED - 2.4, 1.6, 0]),
@@ -84,7 +84,7 @@ add('shock', A(8) + 141, cut(9) - 1, 'bed', 'night', [BED, 1, 0], NIGHT, [RC(BED
   dof: dofOn(6, [BED + 0.2, 1.1, 0.75]), kicks: [[Bn(8) - 30, 0.04]], act: (f) => [ch('dan', 'dan', f, [BED + 0.2, 0, 0.75], { mode: 'sit', expr: f < Bn(8) - 30 ? 'puzzled' : 'shock', armR: ARM.phone, propR: 'phone' }), icon('bk', 'broken', f, Bn(8) - 28, cut(9), [BED + 0.2, 2.1, 0.8], 0.36)] });
 add('unsent', cut(9), cut(10) - 1, 'bed', 'night', [BED, 1, 0], NIGHT, phoneCam(cut(9), cut(10)), { dof: dofOn(14, [BED - 2.4, 1.6, 0]),
   act: (f, S) => [PH(S, f, cut(9), cut(10), { k: 1, unsent: f > A(9) + 70 ? 1 : 0, time: '12:05' })] });
-add('rec', cut(10), cut(11) - 1, 'bed', 'night', [BED, 1, 0], NIGHT, [RC(BED, cut(10), [0.25, 1.35, 3.8], [0.2, 1.1, 0.75], 34), RC(BED, mid(10), [0.25, 1.35, 3.6], [0.2, 1.1, 0.75], 34), RC(BED, mid(10) + 1, [-2.4, 1.6, 2.5], [-2.4, 1.6, -3], 40), RC(BED, cut(11), [-2.4, 1.6, 2.3], [-2.4, 1.6, -3], 40)], {
+add('rec', cut(10), cut(11) - 1, 'bed', 'night', [BED, 1, 0], NIGHT, [RC(BED, cut(10), [0.25, 1.35, 3.8], [0.2, 1.1, 0.75], 34), RC(BED, mid(10), [0.25, 1.35, 3.6], [0.2, 1.1, 0.75], 34), RC(BED, mid(10) + 1, [-2.55, 1.62, 3.2], [-2.4, 1.6, -3], 40), RC(BED, cut(11), [-2.3, 1.58, 2.4], [-2.4, 1.6, -3], 40)], {
   dof: (f) => (f > mid(10) ? { c: 14, pt: [BED - 2.4, 1.6, 0] } : { c: 6, pt: [BED + 0.2, 1.1, 0.75] }),
   act: (f, S) => f <= mid(10) ? [ch('dan', 'dan', f, [BED + 0.2, 0, 0.75], { mode: 'sit', expr: 'sad', armR: ARM.phone, propR: 'phone' })] : [PH(S, f, mid(10) + 1, cut(11), { k: 1, unsent: 1, rec: back(win(f, Bn(10) - 40, Bn(10) - 30)), time: '12:05' })] });
 // 5 · shop at night, rain, Lia
