@@ -1,0 +1,40 @@
+rate 0.172 segments 54 groups 39
+0 39 Dito sa lugar namin…
+42 97 may karenderya si Aling Ninya.
+112 149 Ang sikat niyang paalala:
+159 212 "Bawal madaliin ang kanin."
+224 285 Kasi sa palayok pa rin siya nagsasaing.
+300 371 Isang tanghali, may naligaw na estranghero.
+382 413 Gutom na gutom.
+428 464 Umupo siya at umorder.
+478 513 "Isang ulam at kanin!"
+527 585 Pero niluluto pa ni Ninya ang kanin.
+598 622 Isang minuto.
+633 660 Dalawang minuto.
+671 701 Limang minuto.
+714 779 Biglang tumayo ang estranghero: "Hoooy!
+783 826 Walang kanin, boseeeng!"
+841 895 Natahimik ang buong karenderya.
+905 986 Si Roger, nabitawan ang kutsara.
+998 1022 Si Dennis Caps,
+1028 1120 tinanggal ang shades. Pero hindi nagpatalo si Ninya.
+1127 1181 Humawak siya ng sandok at sumigaw:
+1190 1280 "Paghulat, boseeeng!" Nagtitigan silang dalawa.
+1289 1319 Galit na galit.
+1331 1346 Tapos…
+1356 1424 tumunog ang palayok. Luto na ang kanin.
+1435 1485 Binigyan ni Ninya ang estranghero.
+1495 1569 May kasama pang tutong. Isang subo lang…
+1580 1620 natahimik ang estranghero.
+1632 1664 Tapos umiyak siya.
+1676 1746 "Ganito magluto ang nanay ko sa probinsya."
+1760 1799 Nagyakapan sila ni Ninya.
+1810 1826 Bati na.
+1838 1908 Hindi namin alam ang totoo niyang pangalan. Kaya tinawag
+1916 1962 na lang namin siyang…
+1971 1989 Boseng.
+2000 2096 Ngayon, araw-araw nang kumakain si Boseng sa karenderya,
+2102 2130 kasama naming lahat.
+2143 2180 At tuwing late ang kanin…
+2187 2231 sabay-sabay kaming sumisigaw:
+2240 2325 "Paghulat, Boseng!" Anong meron sa lugar n'yo?
