@@ -1,0 +1,1 @@
+{"detail":{"type":"authentication_error","code":"invalid_api_key","message":"API key must start with 'sk_'.","status":"invalid_api_key_prefix","request_id":"e0c204c928432e12c114c361a4c17221","param":"api_key"}}

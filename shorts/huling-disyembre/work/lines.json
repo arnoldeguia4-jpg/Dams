@@ -1,0 +1,332 @@
+[
+{
+"id": 1,
+"spk": "DANI",
+"text": "Noong Disyembre… nakahiga siya sa dibdib ko, at takot akong huminga, baka magising siya."
+},
+{
+"id": 2,
+"spk": "PAOLO",
+"text": "Excuse me, Miss. Pakiusog lang. Dadaan ako."
+},
+{
+"id": 3,
+"spk": "DANI",
+"text": "Ngayong Enero… para na lang akong taong hindi niya kailanman nakilala."
+},
+{
+"id": 4,
+"spk": "DANI",
+"text": "Ako si Dani. Graphic designer. Ang taong kasama ko sa lahat, mula college hanggang dito sa trabaho… si Paolo."
+},
+{
+"id": 5,
+"spk": "DANI",
+"text": "Siya ang kasabay ko sa jeep, sa puyat, sa kape tuwing alas-dos ng madaling-araw. Best friend. Iyon ang tawag namin sa isa't isa."
+},
+{
+"id": 6,
+"spk": "PAOLO",
+"text": "Dani! Kape ulit? Ikaw taya ngayon, ha. Ako kahapon."
+},
+{
+"id": 7,
+"spk": "DANI",
+"text": "Ikaw? Kailan ka ba nanlibre?"
+},
+{
+"id": 8,
+"spk": "JONAS",
+"text": "Ako na. Lagi naman, eh."
+},
+{
+"id": 9,
+"spk": "DANI",
+"text": "Dalawampu ng Disyembre. Christmas party ng opisina. Umuulan, nag-brownout pa. Hinatid niya ako pauwi."
+},
+{
+"id": 10,
+"spk": "PAOLO",
+"text": "Dani… ipakita mo nga ulit 'yung sketch mo. 'Yung para sa pitch sa Enero."
+},
+{
+"id": 11,
+"spk": "DANI",
+"text": "Ito… \"Liwanag.\" Bituin na may nakatagong letra sa loob. D. Para sa akin. Baduy ba?"
+},
+{
+"id": 12,
+"spk": "PAOLO",
+"text": "Hindi. Ang ganda. Gaya mo."
+},
+{
+"id": 13,
+"spk": "DANI",
+"text": "Sa ilaw ng kandila, isinulat niya sa gilid ng sketchbook ko… \"Ang galing mo, Dani. — P.\""
+},
+{
+"id": 14,
+"spk": "PAOLO",
+"text": "Alam mo… matagal ko nang gustong sabihin. Ikaw lang talaga."
+},
+{
+"id": 15,
+"spk": "DANI",
+"text": "Hinalikan niya ako. At nang gabing iyon, nakatulog siya, ang ulo niya nasa dibdib ko. Hindi ako gumalaw. Ayokong matapos ang gabi."
+},
+{
+"id": 16,
+"spk": "DANI",
+"text": "Pagbalik ng Enero, iba na siya. Hindi na sumasagot sa chat. Hindi na sumasabay sa jeep."
+},
+{
+"id": 17,
+"spk": "DANI",
+"text": "Paolo… may problema ba tayo? Iniiwasan mo ba ako?"
+},
+{
+"id": 18,
+"spk": "PAOLO",
+"text": "Dani, ano ba. Busy lang ako. Huwag mo nang gawing malaking bagay."
+},
+{
+"id": 19,
+"spk": "DANI",
+"text": "Malaking bagay? 'Yung nangyari noong Disyembre… wala lang ba 'yun sa 'yo?"
+},
+{
+"id": 20,
+"spk": "PAOLO",
+"text": "Casual lang 'yun, Dani. Magkaibigan pa rin naman tayo. Pero dito sa opisina… huwag mo na akong lapitan."
+},
+{
+"id": 21,
+"spk": "CELINE",
+"text": "Babe! Sunduin mo na ako, ha? Dinner tayo with Daddy mamaya."
+},
+{
+"id": 22,
+"spk": "PAOLO",
+"text": "Of course, babe. Para sa 'yo, kahit ano."
+},
+{
+"id": 23,
+"spk": "DANI",
+"text": "Babe. Si Celine Velasco. Anak ng may-ari ng kompanyang kliyente namin sa pitch."
+},
+{
+"id": 24,
+"spk": "CELINE",
+"text": "Oh. Ikaw ba 'yung \"best friend\"? Cute. Sana hindi ka assuming, ha."
+},
+{
+"id": 25,
+"spk": "DANI",
+"text": "Kumapit ako nang mahigpit… habang siya, matagal na palang bumitaw."
+},
+{
+"id": 26,
+"spk": "JONAS",
+"text": "Dani? Hindi ako magtatanong. Pero hindi rin kita iiwan dito mag-isa."
+},
+{
+"id": 27,
+"spk": "DANI",
+"text": "Jonas… ang tanga ko ba?"
+},
+{
+"id": 28,
+"spk": "JONAS",
+"text": "Hindi. Nagmahal ka lang nang totoo. Hindi kasalanan 'yun. Ang mali, 'yung taong nagpanggap."
+},
+{
+"id": 29,
+"spk": "IBA",
+"text": "Okay team. Bukas ang final pitch sa Velasco Group. Paolo, ipakita mo na ang concept mo."
+},
+{
+"id": 30,
+"spk": "PAOLO",
+"text": "Salamat, Sir. Tawag ko rito… \"Liwanag.\" Isang bituin. Simple. Malinis. Ako mismo ang gumawa."
+},
+{
+"id": 31,
+"spk": "DANI",
+"text": "Ang sketch ko. Ang bituin ko. Ipinakita ko sa kanya noong gabing iyon… at ngayon, sa kanya na raw."
+},
+{
+"id": 32,
+"spk": "DANI",
+"text": "Paolo! Akin 'yan! Alam mong akin 'yan!"
+},
+{
+"id": 33,
+"spk": "PAOLO",
+"text": "Patunayan mo. Sino'ng maniniwala sa 'yo? Ikaw lang ang nagsasabi."
+},
+{
+"id": 34,
+"spk": "PAOLO",
+"text": "At isa pa… pag nakuha ko ang Velasco account, ako na ang creative lead. Tsaka si Celine… tiket ko 'yun, Dani. Huwag kang haharang."
+},
+{
+"id": 35,
+"spk": "JONAS",
+"text": "Dani, may file history ang laptop mo, 'di ba? Lahat ng draft, may petsa."
+},
+{
+"id": 36,
+"spk": "DANI",
+"text": "Disyembre a-kinse ang unang draft. Bago pa ang party. At ang sketchbook…"
+},
+{
+"id": 37,
+"spk": "JONAS",
+"text": "'Yung may sulat-kamay niya? \"Ang galing mo, Dani\"? Siya mismo ang pumirma sa ebidensya."
+},
+{
+"id": 38,
+"spk": "DANI",
+"text": "At may isang bagay na ako lang ang nakakaalam. Ang nakatagong letra sa loob ng bituin. Hindi niya alam kung bakit nandoon."
+},
+{
+"id": 39,
+"spk": "JONAS",
+"text": "Kung gano'n, bukas… hayaan mo siyang magsalita. Tapos ikaw ang magsasara."
+},
+{
+"id": 40,
+"spk": "IBA",
+"text": "Maganda ang logo. Pero gusto kong malaman. Ano'ng ibig sabihin ng letra sa loob ng bituin?"
+},
+{
+"id": 41,
+"spk": "PAOLO",
+"text": "Ah… 'yan po ay… D… para sa… \"Dream.\" Pangarap po, Sir."
+},
+{
+"id": 42,
+"spk": "CELINE",
+"text": "See, Daddy? Ang galing ng boyfriend ko."
+},
+{
+"id": 43,
+"spk": "DANI",
+"text": "Excuse me po, Sir. Hindi po \"Dream\" ang D. D po… para sa Danica. Ako."
+},
+{
+"id": 44,
+"spk": "PAOLO",
+"text": "Sir, huwag n'yo po siyang pakinggan. Inggit lang po siya—"
+},
+{
+"id": 45,
+"spk": "DANI",
+"text": "Ito po ang file history ng unang draft. Disyembre a-kinse. Limang araw bago pa niya ito nakita."
+},
+{
+"id": 46,
+"spk": "DANI",
+"text": "At ito po ang sketchbook ko. Basahin n'yo po ang nasa gilid. Sulat-kamay niya."
+},
+{
+"id": 47,
+"spk": "IBA",
+"text": "\"Ang galing mo, Dani. — P.\" Paolo. Ikaw ba si P?"
+},
+{
+"id": 48,
+"spk": "PAOLO",
+"text": "Ako po… ano po… hindi po ganoon—"
+},
+{
+"id": 49,
+"spk": "CELINE",
+"text": "Paolo! Sabi mo sa akin, ikaw ang gumawa! Sabi mo rin, wala kang ibang babae!"
+},
+{
+"id": 50,
+"spk": "DANI",
+"text": "Celine… sinabi rin niya sa akin noong Disyembre na ako lang daw."
+},
+{
+"id": 51,
+"spk": "CELINE",
+"text": "Ginamit mo lang pala ako para makuha ang account ng Daddy ko?! We're done. Huwag mo na akong tatawagan."
+},
+{
+"id": 52,
+"spk": "IBA",
+"text": "Paolo, tanggal ka sa account na ito. At pag-uusapan natin ang posisyon mo sa HR. Ngayon din."
+},
+{
+"id": 53,
+"spk": "IBA",
+"text": "Pipirma kami… pero sa isang kondisyon. Si Ms. Danica ang hahawak ng buong campaign."
+},
+{
+"id": 54,
+"spk": "JONAS",
+"text": "Yes!"
+},
+{
+"id": 55,
+"spk": "PAOLO",
+"text": "Dani… sandali. Pwede ba tayong bumalik sa dati? Magkaibigan ulit? Gaya ng dati?"
+},
+{
+"id": 56,
+"spk": "DANI",
+"text": "Paolo… paano tayo babalik sa pagiging magkaibigan, kung ikaw mismo ang nagpanggap na hindi mo ako kilala?"
+},
+{
+"id": 57,
+"spk": "PAOLO",
+"text": "Nagkamali ako. Ikaw naman talaga—"
+},
+{
+"id": 58,
+"spk": "DANI",
+"text": "Pasensya na, kuya. Kilala ba kita?"
+},
+{
+"id": 59,
+"spk": "DANI",
+"text": "At sa unang pagkakataon… ako ang naglakad palayo. At hindi ako lumingon."
+},
+{
+"id": 60,
+"spk": "IBA",
+"text": "Team, palakpakan natin ang bago nating Creative Lead! Danica!"
+},
+{
+"id": 61,
+"spk": "DANI",
+"text": "Ang \"Liwanag\" campaign ko, nasa billboard na sa EDSA. May pangalan ko. Totoong pangalan ko."
+},
+{
+"id": 62,
+"spk": "JONAS",
+"text": "Sabi ko sa 'yo, 'di ba? Ang galing mo, Dani. Pero 'yan, sarili kong sulat-kamay, ha. Hindi kinopya."
+},
+{
+"id": 63,
+"spk": "DANI",
+"text": "Siraulo ka talaga."
+},
+{
+"id": 64,
+"spk": "JONAS",
+"text": "Dani… Merry Christmas. Hindi ako magpapanggap na hindi kita kilala. Kasi ikaw ang pinakakilala kong tao sa buong mundo."
+},
+{
+"id": 65,
+"spk": "DANI",
+"text": "Kumapit ako noon sa taong handang bumitaw. Ngayon, natuto akong maghintay sa taong hindi aalis."
+},
+{
+"id": 66,
+"spk": "DANI",
+"text": "Ang aral? Ang tunay na nagmamahal… hindi ka itatago, at hindi magpapanggap na hindi ka kilala. Mahalin mo muna ang sarili mo. Ang tamang tao, darating din."
+}
+]

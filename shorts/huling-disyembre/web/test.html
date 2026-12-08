@@ -1,0 +1,15 @@
+<!doctype html><html><body style="margin:0;background:#bcd"><canvas id="t" width="2400" height="1000"></canvas><script type="module">
+import { OUT, ARM, drawChar, drawPhoneVM, drawScreen, drawSign, drawDoc } from './castx.js';
+import { guest } from './castx.js';
+const C=document.getElementById('t'), G=C.getContext('2d');
+const list=[['dan','grin',ARM.hip,ARM.wave],['danW','determined'],['bea','smile_closed',ARM.hold],['beaG','shock'],['marco','sly'],['marcoS','nervous'],['lia','smile'],['pari','neutral'],['wife','stern'],[null,'laugh'],[null,'sad']];
+list.forEach(([k,e,a,b],i)=>{const c=document.createElement('canvas');c.width=600;c.height=1000;const g=c.getContext('2d');drawChar(g,{who:k?OUT[k]:guest(i),expr:e,armL:a,armR:b,facing:0});G.drawImage(c,i*215,0,215,358);});
+const add=(fn,w,h,x,y,dw,dh)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'));G.drawImage(c,x,y,dw,dh);};
+add(g=>drawPhoneVM(g,{k:1,play:0.4}),600,1000,0,380,360,600);
+add(g=>drawPhoneVM(g,{k:1,unsent:1,rec:1}),600,1000,370,380,360,600);
+add(g=>drawScreen(g,'wave',0.5),1600,900,740,380,800,450);
+add(g=>drawScreen(g,'video'),1600,900,1560,380,800,450);
+add(g=>drawSign(g,'D-MOTORS'),1000,300,740,850,500,150);
+add(g=>drawDoc(g,'co',1),600,800,1300,840,120,160);
+window.done=1;
+</script></body></html>
