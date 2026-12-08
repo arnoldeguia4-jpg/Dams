@@ -62,6 +62,14 @@ When the user asks for it ("ibigay mo muna ang script"), stop after Stage 3: sen
 - **Check transitions** with `node render.mjs stills/t "<cut-2>,<cut>,<cut+2>"` on 2–3 cuts before the full render.
 
 
+## Visual quality rules from the user (2026-12-08) — apply to every video
+Full details and techniques in `../kwento/SKILL.md` ("THE USER'S QUALITY RULES"). In short:
+1. **No cut-off or mirrored text.** Auto-fit titles/signs; register sign meshes in `H.texts` so a sign the frame edge would cut is hidden or faded (see `kwento/kit/web/main.js`).
+2. **No overlapping pictures.** Overlay cards never cover a face or another card and stay fully inside the frame; one card at a time.
+3. **Sitting looks real.** Hips on the seat, feet on the floor, card in front of the backrest.
+4. **Styled clothes.** Collars, buttons, belts, patterns, accessories; outfit changes per scene; the hero's mark on every outfit.
+5. **Movement with life.** Matched walk cycles with bob, arm swing and ease in/out; idle breathing, blinking, weight shifts, looking at the speaker, gestures on every line; walk in/out instead of popping.
+
 ## Cinematic look: what the user wants copied from top-performing shorts (2026-11-29)
 I studied 2 reference shorts the user supplied ("The Planes That Never Came Back", 2.09M views; "What Happens If You Fall Into a Grain Silo?", 65K). These rules copy **techniques only**. Never copy another creator's characters, art style or scenes.
 - **"One-take" feel:** almost no hard cuts (2 in 64 s). Scenes connect by the camera **flying through** something: a bullet hole, a hatch, a door, a window, a gauge face. Use transition `dive`. Aim the shot's last camera key *into* an opening, and start the next shot close, then pull out. Use `whip` and `zoom` for the rest. Use `iris` sparingly.
