@@ -1,4 +1,4 @@
-# Synthesized stems for "Dalawang Gulong": out/music.wav (score per scene) and out/sfx.wav, timed from work/timing.json.
+# Synthesized stems for "Huling Disyembre": out/music.wav (score per scene) and out/sfx.wav, timed from work/timing.json.
 import json, numpy as np, wave, os
 SR = 48000
 TM = json.load(open('work/timing.json')); LT = {int(k): v for k, v in TM['LT'].items()}
@@ -96,43 +96,42 @@ win = [(48, [60, 64, 67]), (43, [59, 62, 67]), (45, [57, 60, 64]), (41, [57, 60,
 melV = [72, 74, 76, 79, 76, 74, 72, 74, 71, 72, 74, 71, 67, 69, 71, 74, 72, 71, 69, 72, 76, 74, 72, 69, 69, 71, 72, 74, 72, 69, 65, 67]
 
 AT = lambda i, f: A(i) + (B(i) - A(i)) * f
-# 1-3 hook: night lot, proud warm pad + light groove
-sustain(0.0, A(2) - 0.2, [48, 55, 64, 67], 0.45, 1500)
-groove(A(2) - 0.3, A(4) - 0.6, 92, win, None, kit='light', gain=0.55)
-# 4-9 hard times: sad piano
-pianoline(A(4) - 0.4, A(10) - 0.6, sad, 0.85, 0.8)
-# 10-14 first sale: hopeful groove
-groove(A(10) - 0.4, A(15) - 0.6, 100, warm, melW, kit='light', gain=0.75)
-# 15-18 corner at night: lazy groove
-groove(A(15) - 0.3, A(19) - 0.6, 88, plot, None, kit='light', gain=0.55)
-# 19-22 hustle montage: upbeat
-groove(A(19) - 0.4, A(23) - 0.6, 116, win, melV, gain=0.75)
-# 23-28 the scam: suspense drone, drop on "Naka-lock"
-put(music, drone(NOTE(33), AT(25, 0.1) - A(23) + 0.4), A(23) - 0.4, 0.5)
-pianoline(AT(25, 0.6), A(29) - 0.6, sad, 1.0, 0.7)
-# 29-34 Nanay's lesson: piano, then resolve
-pianoline(A(29) - 0.3, A(33) - 0.3, sad, 0.9, 0.8)
-groove(A(33) - 0.2, A(35) - 0.6, 90, warm, None, kit='light', gain=0.55)
-# 35-41 the first motor: warm groove
-groove(A(35) - 0.4, A(42) - 0.6, 98, warm, melW, kit='light', gain=0.75)
-# 42-47 D-TRADE and Jomar
-groove(A(42) - 0.4, A(43) - 0.2, 104, win, melV, gain=0.7)
-sustain(A(43) - 0.1, A(46) - 0.1, [45, 52, 57, 60], 0.4, 900)
-pianoline(A(46) - 0.1, A(48) - 0.6, warm, 0.8, 0.7)
-# 48-51 the first car: drive groove
-groove(A(48) - 0.4, A(52) - 0.6, 108, win, melV, gain=0.7)
-# 52-58 the present: calm pad + piano
-sustain(A(52) - 0.4, A(56) - 0.1, [45, 52, 60, 64], 0.38, 900)
-pianoline(A(56) - 0.1, A(59) - 0.6, warm, 0.85, 0.7)
-# 59-63 the gift: emotional piano + pad
-pianoline(A(59) - 0.4, A(64) - 0.2, warm, 0.9, 0.8)
-sustain(A(61) - 0.2, A(64) - 0.2, [48, 55, 64, 67, 72], 0.4, 1500)
-# 64-65 celebration: brass groove
-groove(A(64) - 0.15, A(66) - 0.6, 112, win, melV, gain=1.0)
-# 66-70 the lesson + ending
-groove(A(66) - 0.4, B(70) + 0.4, 94, warm, melW, kit='light', gain=0.65)
-put(music, pad([NOTE(m) for m in (48, 60, 64, 67, 72)], 3.8, 1600), B(70) + 0.2, 0.6)
-put(music, bell(NOTE(84), 3.0), B(70) + 0.4, 0.3)
+# 1-3 hook: cold January hallway, lonely piano over a drone
+sustain(0.0, A(4) - 0.6, [45, 52, 57, 64], 0.4, 1000)
+pianoline(0.3, A(4) - 0.6, sad, 1.0, 0.6)
+# 4-8 office friends: warm light groove
+groove(A(4) - 0.4, A(9) - 0.6, 98, warm, melW, kit='light', gain=0.7)
+# 9-15 the December night: soft piano + pad, swell on the kiss
+pianoline(A(9) - 0.4, A(16) - 0.6, warm, 0.9, 0.7)
+sustain(A(14) - 0.2, A(16) - 0.6, [48, 55, 64, 67, 72], 0.4, 1500)
+put(music, bell(NOTE(84), 2.5), AT(12, 0.85), 0.25)
+# 16-20 January cold shoulder: sad piano, stop on "huwag mo na akong lapitan"
+pianoline(A(16) - 0.4, AT(20, 0.6), sad, 0.95, 0.7)
+# 21-24 Celine: sassy groove, drone on the reveal
+groove(A(21) - 0.3, A(23) - 0.2, 104, plot, None, kit='light', gain=0.55)
+put(music, drone(NOTE(33), A(25) - A(23)), A(23) - 0.2, 0.45)
+# 25-28 crying, Jonas comforts: piano
+pianoline(A(25) - 0.4, A(29) - 0.6, sad, 1.0, 0.75)
+sustain(A(28) - 0.2, A(29) - 0.6, [48, 55, 64, 67], 0.35, 1200)
+# 29-34 the stolen idea: suspense drone
+put(music, drone(NOTE(33), A(35) - A(29)), A(29) - 0.4, 0.5)
+# 35-39 the plan: suspense groove
+groove(A(35) - 0.4, A(40) - 0.6, 96, plot, None, kit='light', gain=0.6)
+# 40-48 the pitch: drone, pulse builds to the reveal
+put(music, drone(NOTE(33), A(43) - A(40) + 0.3), A(40) - 0.4, 0.45)
+sustain(A(43) - 0.1, A(49) - 0.3, [45, 52, 57, 60, 64], 0.4, 1100)
+# 49-54 karma: comedy/brass groove
+groove(A(49) - 0.3, A(54) - 0.3, 112, win, melV, gain=0.7)
+# 55-59 the last talk: piano, walk away on a warm pad
+pianoline(A(55) - 0.4, A(59) - 0.2, sad, 1.0, 0.7)
+sustain(A(59) - 0.2, A(60) - 0.6, [48, 55, 64, 67, 72], 0.45, 1500)
+# 60-63 the win: brass march
+groove(A(60) - 0.3, A(64) - 0.6, 116, win, melV, gain=0.9)
+# 64-66 new December: warm ending
+pianoline(A(64) - 0.4, A(66), warm, 0.9, 0.7)
+groove(A(66) - 0.2, B(66) + 0.4, 92, warm, melW, kit='light', gain=0.55)
+put(music, pad([NOTE(m) for m in (48, 60, 64, 67, 72)], 3.8, 1600), B(66) + 0.2, 0.6)
+put(music, bell(NOTE(84), 3.0), B(66) + 0.4, 0.3)
 
 # ---------------- SFX ----------------
 def whoosh(d=0.45):
@@ -204,47 +203,48 @@ def impact():
     t = t_(1.4); ph = 2 * np.pi * np.cumsum(40 + 60 * np.exp(-t * 6)) / SR
     return np.sin(ph) * env(len(t), 0.002, 0.5) + filt(rng.standard_normal(len(t)), hi=900) * env(len(t), 0.001, 0.12) * 0.6
 
-scene_start = [4, 10, 15, 19, 23, 29, 35, 42, 48, 52, 59, 66]
+scene_start = [4, 9, 16, 21, 25, 29, 35, 40, 49, 55, 60, 64]
 for i in scene_start: put(sfx, whoosh(), A(i) - 0.6, 0.5)
-put(sfx, murmur(A(4) - 0.3, 0.12), 0.0, 0.4)                 # night lot ambience
-put(sfx, sparkle(), AT(1, 0.85), 0.4)
-put(sfx, impact(), A(2) - 0.05, 0.3)                          # "Daniel?!"
-for k in range(3): put(sfx, paper(), A(4) + 0.6 + k * 1.1, 0.25)  # boxes
-put(sfx, click(), A(6) + 0.3, 0.7); put(sfx, click(), A(6) + 1.4, 0.7)
-put(sfx, ding(), AT(6, 0.45), 0.4)                            # the post appears
-put(sfx, sparkle(1.0), AT(7, 0.3), 0.35)                      # idea
-put(sfx, birds(A(15) - A(10)), A(10) - 0.5, 0.35)
-for k in range(int((B(10) - A(10)) / 0.5)): put(sfx, filt(rng.standard_normal(int(0.18 * SR)), 1500, 7000) * env(int(0.18 * SR), 0.01, 0.1) * 0.25, A(10) + 0.3 + k * 0.5)  # scrubbing
-put(sfx, sparkle(), AT(10, 0.82), 0.6)
-put(sfx, ding(), A(11) + 0.4, 0.5); put(sfx, ding(), A(11) + 1.6, 0.4)
-put(sfx, paper(), AT(12, 0.85), 0.6)                          # cash
-put(sfx, ding(), A(14) + 0.2, 0.5)
-put(sfx, murmur(A(19) - A(15), 0.2), A(15) - 0.4, 0.5)        # street at night
-for k in range(7): put(sfx, pop(), A(19) + (k + 0.5) * (B(19) - A(19)) / 7, 0.35)
-put(sfx, impact(), AT(21, 0.6), 0.25)
-put(sfx, rain(A(29) - A(23) + 0.6), A(23) - 0.5, 0.65)        # rain at the corner
-put(sfx, impact(), AT(25, 0.05), 0.8)                         # "Naka-lock?!"
-put(sfx, buzz(0.8), AT(25, 0.6), 0.4)
-put(sfx, rain(A(35) - A(29), ), A(29) - 0.5, 0.3)             # rain outside the house
-put(sfx, paper(), AT(33, 0.3), 0.5)
-for k in range(3): put(sfx, pen(), AT(34, 0.3 + k * 0.22), 0.6)
-put(sfx, birds(A(42) - A(35)), A(35) - 0.5, 0.4)
-put(sfx, paper(), AT(37, 0.2), 0.6)
-for k in range(int((B(38) - A(38)) / 0.7)): put(sfx, click(), A(38) + 0.4 + k * 0.7, 0.5)  # tools
-put(sfx, sparkle(), AT(38, 0.85), 0.5)
-for f_ in (0.62, 0.8): put(sfx, pop(), AT(41, f_), 0.5)
-put(sfx, sparkle(), AT(42, 0.85), 0.6)
-put(sfx, impact(), A(44) + 0.05, 0.45)                        # "Hindi kita pauutangin"
-put(sfx, paper(), A(49) + 0.3, 0.5)
-for k in range(3): put(sfx, pen(), AT(50, 0.55 + k * 0.13), 0.6)
-put(sfx, sparkle(), AT(51, 0.7), 0.6); put(sfx, ding(), AT(51, 0.82), 0.5)
-put(sfx, murmur(A(64) - A(52), 0.12), A(52) - 0.3, 0.4)       # back at the lot
-put(sfx, sparkle(), AT(61, 0.35), 0.6)                        # the key
-put(sfx, cheer(B(65) - A(64) + 1.5), A(64) - 0.05, 0.8)
-put(sfx, pop(), A(64), 0.8); put(sfx, applause(B(65) - A(64) + 2.0), A(64) + 0.3, 0.5)
-put(sfx, murmur(B(70) - A(66) + 3, 0.12), A(66) - 0.3, 0.35)
-put(sfx, impact(), AT(68, 0.9), 0.4)                          # "All in."
-put(sfx, sparkle(), B(70) + 0.3, 0.5)
+put(sfx, murmur(A(4) - 0.3, 0.1), 0.0, 0.35)                  # hallway
+for k in range(6): put(sfx, click(), A(2) + 0.2 + k * 0.45, 0.35)   # footsteps passing
+put(sfx, murmur(A(9) - A(4), 0.2), A(4) - 0.4, 0.45)          # office
+for k in range(4): put(sfx, click(), AT(4, 0.3) + k * 0.18, 0.4)   # typing
+put(sfx, rain(A(16) - A(9) + 0.4), A(9) - 0.4, 0.6)            # rain, brownout night
+put(sfx, impact(), A(9) + 0.8, 0.15)                          # thunder-ish
+put(sfx, paper(), A(11) + 0.2, 0.5)
+for k in range(3): put(sfx, pen(), AT(13, 0.45 + k * 0.15), 0.55)
+put(sfx, sparkle(), AT(14, 0.85), 0.35)
+put(sfx, murmur(A(21) - A(16), 0.16), A(16) - 0.4, 0.4)
+put(sfx, buzz(0.8), A(16) + 0.5, 0.35)                        # unanswered chat
+put(sfx, impact(), AT(20, 0.75), 0.45)                        # "huwag mo na akong lapitan"
+put(sfx, door(), A(21) - 0.5, 0.45)                           # Celine enters
+put(sfx, impact(), A(23) + 0.05, 0.5)                         # "Babe."
+put(sfx, laugh(1.2, 4), AT(24, 0.55), 0.35)
+put(sfx, door(), A(26) - 0.2, 0.35)                           # Jonas knocks
+put(sfx, murmur(A(32) - A(29), 0.12), A(29) - 0.3, 0.35)      # meeting room
+put(sfx, impact(), A(31) + 0.05, 0.6)                         # "Ang sketch ko."
+put(sfx, impact(), AT(33, 0.2), 0.35)                         # "Patunayan mo."
+put(sfx, rain(A(40) - A(35)), A(35) - 0.4, 0.25)
+for k in range(5): put(sfx, click(), AT(36, 0.15) + k * 0.2, 0.45)
+put(sfx, ding(), AT(36, 0.35), 0.4)
+put(sfx, sparkle(), AT(38, 0.7), 0.4)
+put(sfx, murmur(A(55) - A(40), 0.08), A(40) - 0.3, 0.3)       # boardroom
+put(sfx, gasp(10), A(43) + 0.1, 0.5)                          # Dani stands
+put(sfx, impact(), AT(43, 0.75), 0.7)                         # "D po... para sa Danica."
+put(sfx, ding(), A(45) + 0.6, 0.4); put(sfx, paper(), A(46) + 0.4, 0.55)
+put(sfx, impact(), AT(47, 0.8), 0.6)                          # "Ikaw ba si P?"
+put(sfx, gasp(14), A(49) - 0.1, 0.55)
+put(sfx, slam(), AT(51, 0.85), 0.5)                           # "We're done."
+put(sfx, pen(), AT(53, 0.7), 0.6)
+put(sfx, pop(), A(54), 0.35)
+for k in range(8): put(sfx, click(), A(59) + 0.2 + k * 0.5, 0.35)  # walking away
+put(sfx, cheer(B(60) - A(60) + 2.0), AT(60, 0.7), 0.7)
+put(sfx, applause(B(60) - A(60) + 2.5), AT(60, 0.75), 0.55)
+put(sfx, murmur(A(64) - A(61), 0.15), A(61) - 0.3, 0.4)        # EDSA traffic
+put(sfx, sparkle(), A(61) + 0.4, 0.45)
+put(sfx, murmur(B(66) - A(64) + 3, 0.1), A(64) - 0.3, 0.3)     # rooftop party
+put(sfx, paper(), AT(64, 0.4), 0.5)                           # gift
+put(sfx, sparkle(), B(66) + 0.3, 0.5)
 
 os.makedirs('out', exist_ok=True)
 for name, x in (('music', music), ('sfx', sfx)):
