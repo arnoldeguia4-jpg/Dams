@@ -17,7 +17,7 @@ const room = (G, { w = 10, floor, wall, side, h = 4.2, back = -3, front = 9 }) =
   tbox(w + 0.4, h, 0.2, toon('#ffffff', wall), { y: h / 2, z: back - 0.1, parent: G });
   for (const s of [-1, 1]) tbox(0.2, h, front - back, toon('#ffffff', side || wall), { x: s * (w / 2 + 0.1), y: h / 2, z: (front + back) / 2, parent: G });
 };
-const frame = (G, tex, w, h, x, y, z, col = '#5a3a22', ry = 0) => { tbox(w + 0.12, h + 0.12, 0.06, toon(col), { x, y, z, ry, parent: G }); const m = plane(w, h, unlit('#ffffff', tex), { x: x + Math.sin(ry) * 0.035, y, z: z + Math.cos(ry) * 0.035, ry, parent: G }); m.userData.noND = true; return m; };
+const frame = (G, tex, w, h, x, y, z, col = '#5a3a22', ry = 0) => { const bx = tbox(w + 0.12, h + 0.12, 0.06, toon(col), { x, y, z, ry, parent: G }); const m = plane(w, h, unlit('#ffffff', tex), { x: x + Math.sin(ry) * 0.035, y, z: z + Math.cos(ry) * 0.035, ry, parent: G }); m.userData.noND = true; m.userData.box = bx; return m; };
 const plant = (G, x, z, s = 1) => { cyl(0.22 * s, 0.17 * s, 0.4 * s, toon('#b8643a'), { x, y: 0.2 * s, z, parent: G }); for (let i = 0; i < 6; i++) sph(0.24 * s, toon(i % 2 ? '#4a8a3a' : '#5ea04a'), { x: x + 0.18 * s * Math.cos(i), y: 0.6 * s + 0.12 * s * (i % 3), z: z + 0.18 * s * Math.sin(i), parent: G }); };
 const chair = (G, x, z, ry = 0, col = '#8a5a34') => { const c = group({ x, z, ry, parent: G }); tbox(0.46, 0.06, 0.46, toon(col), { y: 0.46, parent: c }); tbox(0.46, 0.5, 0.06, toon(col), { y: 0.72, z: -0.2, parent: c }); for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) tbox(0.05, 0.46, 0.05, toon(col), { x: a * 0.2, y: 0.23, z: b * 0.2, parent: c }); return c; };
 const table = (G, x, z, w = 1.0, d = 0.7, hgt = 0.75, col = '#a8743f', round = false) => { if (round) { cyl(w / 2, w / 2, 0.05, toon(col), { x, y: hgt, z, parent: G }); cyl(0.05, 0.05, hgt, toon('#3a2a20'), { x, y: hgt / 2, z, parent: G }); cyl(0.25, 0.25, 0.04, toon('#3a2a20'), { x, y: 0.02, z, parent: G }); return; }
@@ -40,7 +40,8 @@ export const build = () => {
     g.strokeStyle = '#5a3a26'; g.lineWidth = 16; g.strokeRect(0, 0, w, h); g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w / 2, h); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke(); });
   frame(B, nightWin, 1.5, 1.5, 2.6, 2.2, -2.98, '#5a3a26');
   for (const s of [-1, 1]) tbox(0.3, 2.0, 0.08, toon('#8a3a4a'), { x: 2.6 + s * 0.95, y: 2.1, z: -2.9, parent: B });
-  frame(B, pic(400, 300, (g, w, h) => { g.fillStyle = '#f6e6ea'; g.fillRect(0, 0, w, h); g.fillStyle = '#e83a5a'; g.font = '900 120px Georgia'; g.textAlign = 'center'; g.fillText('D ♥ B', w / 2, h / 2 + 40); }), 0.8, 0.6, -2.4, 2.3, -2.98);
+  const TX = []; H.texts = TX;
+  TX.push(frame(B, pic(400, 300, (g, w, h) => { g.fillStyle = '#f6e6ea'; g.fillRect(0, 0, w, h); g.fillStyle = '#e83a5a'; g.font = '900 120px Georgia'; g.textAlign = 'center'; g.fillText('D ♥ B', w / 2, h / 2 + 40); }), 0.8, 0.6, -2.4, 2.3, -2.98));
   H.bedLight = pl('#ffc880', 0, 9, BED - 1.4, 1.5, -1.6); H.phoneGlow = pl('#9fd4ff', 0, 4, BED, 1.4, 0.6);
 
   // ================= sala (x 40) =================
@@ -58,7 +59,7 @@ export const build = () => {
   // ================= D-Motors shop (x 80) =================
   const D = group({ x: SHOP });
   room(D, { w: 12, floor: P.tiles('#a8a8a4', '#7a7a78', 31, 4), wall: P.corrugated('#9aa6b0', 32), side: P.brick('#9a5a44', 33) });
-  H.shopSign = card(pic(1000, 300, (g) => drawSign(g, 'D-MOTORS')), 3.4, 1.02, { y: 3.3, z: -2.88, parent: D });
+  H.shopSign = card(pic(1000, 300, (g) => drawSign(g, 'D-MOTORS')), 3.4, 1.02, { y: 3.3, z: -2.88, parent: D }); TX.push(H.shopSign);
   const peg = pic(1024, 512, (g, w, h) => { g.fillStyle = '#c8a878'; g.fillRect(0, 0, w, h); g.fillStyle = '#8a6a48'; for (let x = 20; x < w; x += 40) for (let y = 20; y < h; y += 40) g.fillRect(x, y, 6, 6);
     g.fillStyle = '#5a6268'; g.strokeStyle = '#1a1a20'; g.lineWidth = 6; const tool = (x, y, k) => { g.save(); g.translate(x, y); g.rotate(k * 0.3); g.beginPath(); g.roundRect(-12, -110, 24, 220, 10); g.fill(); g.stroke(); g.beginPath(); g.arc(0, -120, 30, 0, 7); g.fill(); g.stroke(); g.restore(); };
     for (let i = 0; i < 9; i++) tool(80 + i * 105, 250, (i % 3) - 1); g.fillStyle = '#e2303a'; g.fillRect(80, 420, 300, 40); });
@@ -83,11 +84,11 @@ export const build = () => {
   room(C, { floor: P.tiles('#e8dcc8', '#a8987e', 41, 6), wall: P.brick('#b8704a', 42), side: P.plaster('#f0e2c8', 43) });
   const street = pic(1024, 512, (g, w, h) => { g.fillStyle = '#bfe0f4'; g.fillRect(0, 0, w, h); g.fillStyle = '#9ab0c0'; for (let i = 0; i < 6; i++) g.fillRect(i * 180, 120 - (i % 3) * 40, 150, 400); g.fillStyle = '#7a8a8a'; g.fillRect(0, 380, w, 132); g.fillStyle = '#ffffff'; for (let x = 0; x < w; x += 120) g.fillRect(x, 440, 60, 8);
     g.fillStyle = '#5ea04a'; for (const x of [100, 620]) { g.beginPath(); g.arc(x, 300, 70, 0, 7); g.fill(); } g.strokeStyle = '#3a2a20'; g.lineWidth = 20; g.strokeRect(0, 0, w, h); g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w / 2, h); g.stroke();
-    g.fillStyle = 'rgba(255,255,255,0.8)'; g.font = '900 64px Georgia'; g.textAlign = 'center'; g.save(); g.scale(-1, 1); g.fillText('KAPE\'T KWENTUHAN', -w / 2, 90); g.restore(); });
+    g.fillStyle = 'rgba(255,255,255,0.8)'; g.font = '900 64px Georgia'; g.textAlign = 'center'; });
   frame(C, street, 4.4, 2.2, 0.6, 2.0, -2.97, '#3a2a20');
   const menu = pic(512, 640, (g, w, h) => { g.fillStyle = '#20282a'; g.fillRect(0, 0, w, h); g.fillStyle = '#f4f0e0'; g.font = '900 60px Georgia'; g.textAlign = 'center'; g.fillText('MENU', w / 2, 80); g.font = '600 40px Georgia'; g.textAlign = 'left';
     ['Kapeng Barako  ₱90', 'Latte  ₱140', 'Ube Latte  ₱160', 'Milk Tea  ₱120', 'Ensaymada  ₱75', 'Turon  ₱45'].forEach((s, i) => g.fillText(s, 40, 170 + i * 76)); });
-  frame(C, menu, 1.0, 1.25, -3.8, 2.4, -2.97, '#3a2a20');
+  TX.push(frame(C, menu, 1.0, 1.25, -3.8, 2.4, -2.97, '#3a2a20'));
   tbox(2.2, 1.05, 0.7, toon('#6a4a32'), { x: -3.6, y: 0.52, z: -1.6, parent: C }); tbox(2.3, 0.08, 0.8, toon('#d8c8a8'), { x: -3.6, y: 1.08, z: -1.6, parent: C });
   cyl(0.18, 0.2, 0.4, toon('#2a2a30'), { x: -3.9, y: 1.32, z: -1.7, parent: C }); for (let i = 0; i < 3; i++) cyl(0.06, 0.05, 0.12, toon('#f6f2ea'), { x: -3.2 + i * 0.16, y: 1.18, z: -1.5, parent: C });
   table(C, 0.9, -1.4, 0.9, 0.9, 0.74, '#d8c8a8', true); chair(C, 0.35, -1.4, Math.PI / 2, '#5a3a22'); chair(C, 1.45, -1.4, -Math.PI / 2, '#5a3a22');
@@ -104,7 +105,7 @@ export const build = () => {
   H.lapScreen = tbox(0.7, 0.46, 0.03, toon('#3a3a44'), { y: 0.23, z: -0.23, parent: lap }); H.lapScreen.rotation.x = -0.25;
   for (let i = 0; i < 4; i++) tbox(0.42, 0.02, 0.58, toon('#fbf8f2'), { x: 0.55 + (i % 2) * 0.04, y: 0.83 + i * 0.02, z: -1.15, ry: i * 0.08, parent: O });
   for (let s = 0; s < 2; s++) { const x = s ? 2.6 : -2.6; tbox(1.6, 2.6, 0.4, toon('#6a4a2a'), { x, y: 1.3, z: -2.75, parent: O }); for (let r = 0; r < 4; r++) { tbox(1.5, 0.04, 0.38, toon('#8a6a48'), { x, y: 0.4 + r * 0.62, z: -2.72, parent: O }); for (let b = 0; b < 7; b++) tbox(0.16, 0.42, 0.28, toon(['#2f6fd0', '#c0303a', '#2b8a4a', '#e8c040'][(b + r + s) % 4]), { x: x - 0.6 + b * 0.19, y: 0.64 + r * 0.62, z: -2.72, parent: O }); } }
-  frame(O, pic(600, 440, (g, w, h) => { g.fillStyle = '#fbf8f2'; g.fillRect(0, 0, w, h); g.strokeStyle = '#c9a040'; g.lineWidth = 16; g.strokeRect(20, 20, w - 40, h - 40); g.fillStyle = '#2a2030'; g.font = '900 54px Georgia'; g.textAlign = 'center'; g.fillText('PARALEGAL', w / 2, 170); g.font = 'italic 600 40px Georgia'; g.fillText('Lia M. Santos', w / 2, 260); g.fillStyle = '#c0303a'; g.beginPath(); g.arc(w / 2, 350, 36, 0, 7); g.fill(); }), 1.0, 0.74, 0, 2.4, -2.97, '#c9a040');
+  TX.push(frame(O, pic(600, 440, (g, w, h) => { g.fillStyle = '#fbf8f2'; g.fillRect(0, 0, w, h); g.strokeStyle = '#c9a040'; g.lineWidth = 16; g.strokeRect(20, 20, w - 40, h - 40); g.fillStyle = '#2a2030'; g.font = '900 54px Georgia'; g.textAlign = 'center'; g.fillText('PARALEGAL', w / 2, 170); g.font = 'italic 600 40px Georgia'; g.fillText('Lia M. Santos', w / 2, 260); g.fillStyle = '#c0303a'; g.beginPath(); g.arc(w / 2, 350, 36, 0, 7); g.fill(); }), 1.0, 0.74, 0, 2.4, -2.97, '#c9a040'));
   plant(O, 1.4, -2.4, 1.1); chair(O, 0, -2.0, 0, '#2a2a34'); H.offLight = pl('#f4f8ff', 0, 12, OFF, 3.4, 0.5);
 
   // ================= wedding venue (x 220) =================
@@ -124,8 +125,8 @@ export const build = () => {
   for (const s of [-1, 1]) for (let k = 0; k < 6; k++) sph(0.17, toon(['#f29bb8', '#ffffff', '#6aa86a'][k % 3]), { x: s * 1.9 + (k % 2) * 0.1 * s, y: 0.2 + k * 0.22, z: 0.05, parent: arch });
   // big screen
   tbox(5.4, 3.1, 0.12, toon('#1a1a20'), { y: 4.6, z: -7.95, parent: V });
-  H.screen = live(1600, 900); const sm = plane(5.2, 2.925, unlit('#ffffff', H.screen.tex), { y: 4.6, z: -7.87, parent: V }); sm.userData.noND = true;
-  H.drawScreen = (mode, t) => H.screen.draw((g) => drawScreen(g, mode, t));
+  H.screen = live(1600, 900); const sm = plane(5.2, 2.925, unlit('#ffffff', H.screen.tex), { y: 4.6, z: -7.87, parent: V }); sm.userData.noND = true; H.screenMesh = sm;
+  H.drawScreen = (mode, t, noText) => H.screen.draw((g) => drawScreen(g, mode, t, noText));
   // chairs (rows both sides)
   H.seats = [];
   for (let r = 0; r < 6; r++) for (const s of [-1, 1]) for (let k = 0; k < 4; k++) { const x = s * (1.25 + k * 0.62), z = -2.6 + r * 1.35; chair(V, x, z, Math.PI, '#f6f2ea'); H.seats.push([VEN + x, z]); }
@@ -135,7 +136,7 @@ export const build = () => {
   tbox(2.9, 3.4, 0.05, toon('#3a2a20'), { y: 1.7, z: 16.93, parent: V }); tbox(3.1, 0.2, 0.2, toon('#d9b45a'), { y: 3.4, z: 16.85, parent: V });
   for (const x of [-6.9, 6.9]) for (const z of [-4, 2, 8, 14]) { for (let k = 0; k < 4; k++) sph(0.16, toon(['#f29bb8', '#ffffff', '#6aa86a', '#f6c0d0'][k]), { x: x * 0.98, y: 2.6 + (k % 2) * 0.2, z: z + k * 0.2 - 0.3, parent: V }); }
   H.banner = group({ y: 7.5, z: -5.0, parent: V }); tbox(5.0, 0.06, 0.06, toon('#c9a040'), { y: 0.65, parent: H.banner });
-  card(pic(1000, 300, (g) => drawSign(g, 'D-MOTORS 2', 'GRAND OPENING · LUNES!', '#1f4fae')), 4.6, 1.38, { parent: H.banner, z: 0.05 });
+  TX.push(card(pic(1000, 300, (g) => drawSign(g, 'D-MOTORS 2', 'GRAND OPENING · LUNES!', '#1f4fae')), 4.6, 1.38, { parent: H.banner, z: 0.05 }));
   H.venLight = pl('#ffe6c8', 0, 30, VEN, 5.5, 2); H.venLight2 = pl('#ffd8b0', 0, 24, VEN, 4, -5); H.spot = pl('#ffffff', 0, 9, VEN, 3.2, -4.6);
 
   // ================= new shop street (x 300), sunset =================
@@ -146,7 +147,7 @@ export const build = () => {
     tbox(9.6, 5.2, 4, toon('#ffffff', P.plaster(x < 0 ? '#e8e0d0' : '#f4ead6', 72)), { y: 2.6, z: -4, parent: b });
     tbox(5.2, 3.2, 0.1, toon('#ffffff', P.corrugated('#b8c2c8', 73)), { y: 1.6, z: -1.98, parent: b });
     tbox(5.2, 0.9, 0.12, toon('#2a2a30'), { y: 3.2, z: -1.95, parent: b });
-    card(pic(1000, 300, (g) => drawSign(g, sign)), 3.6, 1.08, { y: 4.3, z: -1.9, parent: b }); }
+    TX.push(card(pic(1000, 300, (g) => drawSign(g, sign)), 3.6, 1.08, { y: 4.3, z: -1.9, parent: b })); }
   H.ribbon = group({ x: 5.2, y: 1.2, z: -1.6, parent: E }); tbox(5.4, 0.12, 0.02, toon('#e2303a'), { parent: H.ribbon }); for (const s of [-1, 1]) sph(0.24, toon('#e2303a'), { x: s * 0.25, parent: H.ribbon });
   for (const x of [-11, 11]) { cyl(0.2, 0.26, 2, toon('#6a4a2e'), { x, y: 1, z: -1, parent: E }); sph(1.4, toon('#5ea04a'), { x, y: 2.8, z: -1, parent: E }); }
   for (const x of [-9, 0, 9]) { cyl(0.06, 0.06, 3.6, toon('#2a2a34'), { x, y: 1.8, z: 5.6, parent: E }); sph(0.2, toon('#fff2c0', null, { emissive: new THREE.Color('#ffe080'), emissiveIntensity: 1 }), { x, y: 3.7, z: 5.6, parent: E }); }

@@ -55,7 +55,7 @@ const add = (...a) => SHOTS.push(SH(...a));
 // 1 · hook: bedroom, night
 add('hook', 0, cut(2) - 1, 'bed', 'night', [BED, 1, 0], NIGHT, [RC(BED, 0, [0.4, 1.9, 7.2], [0.2, 1.3, -0.5], 44), RC(BED, Bn(1), [0.25, 1.4, 4.2], [0.2, 1.1, 0.75], 36)], {
   dof: dofOn(5, [BED + 0.2, 1.1, 0.75]), act: (f, S) => [ch('dan', 'dan', f, [BED + 0.2, 0, 0.75], { mode: 'sit', expr: f < A(1) + 60 ? 'sad' : 'determined', armR: ARM.phone, propR: 'phone' }),
-    screenCard(S, f, 'ttl', 8, A(1) + 75, { t: 0.3, dy: 0.3, sz: 0.36, res: [1000, 500], key: 't', draw: (g) => drawTitle(g, 'MALING SEND', 'isang maling send lang…') })] });
+    screenCard(S, f, 'ttl', 8, A(1) + 75, { t: 0.3, dy: 0.3, sz: 0.26, res: [1000, 500], key: 't', draw: (g) => drawTitle(g, 'MALING SEND', 'isang maling send lang…') })] });
 // 2 · D-Motors, day
 add('shop', cut(2), cut(3) - 1, 'shop', 'lab', [SHOP, 1, 0], IN, [RC(SHOP, cut(2), [-3.4, 2.6, 7.6], [-0.4, 2.0, -1], 44), RC(SHOP, Bn(2), [-1.6, 1.8, 4.6], [-1.0, 1.5, 0], 38)], {
   act: (f) => [ch('dan', 'dan', f, DAN1, { expr: f > A(2) + 120 ? 'proud' : 'smile', armR: ARM.hold, propR: 'wrench', armL: ARM.hip })] });
@@ -174,7 +174,7 @@ add('gasp', cut(45), cut(46) - 1, 'venue', 'lab', [VEN, 1, 0], VENFX, [RC(VEN, c
 add('remote', cut(46), cut(47) - 1, 'venue', 'lab', [VEN, 1, 0], VENFX, [RC(VEN, cut(46), [1.0, 2.1, -1.8], [0.75, 2.0, ALT], 36), RC(VEN, cut(47), [1.0, 2.1, -2.1], [0.75, 2.0, ALT], 36)], {
   span: 14, dof: dofOn(5, [PD[0], 2.05, PD[2]]), act: (f) => [...crowd(f, 'shock'), ...VA(f, { bea: 'puzzled', dan: 'determined', dArm: ARM.present, dProp: 'remote' })] });
 // big screen: voice message, then café video
-const scr = (a, b) => [RC(VEN, a, [0, 2.3, 4.0], [0, 3.6, -8], 44), RC(VEN, b, [0, 2.6, 1.0], [0, 4.0, -8], 42)];
+const scr = (a, b) => [RC(VEN, a, [0, 2.5, 6.4], [0, 3.7, -8], 44), RC(VEN, b, [0, 2.8, 5.0], [0, 4.0, -8], 44)];
 add('screen1', cut(47), mid(48), 'venueD', 'night', [VEN, 1, 0], VENFX, scr(cut(47), mid(48)), { span: 16, act: (f) => [...crowd(f, 'shock'), ...VA(f, { bea: 'shock', dan: 'determined', marco: 'nervous', pari: 'shock' })] });
 add('beaS', mid(48) + 1, cut(49) - 1, 'venueD', 'night', [VEN, 1, 0], VENFX, [RC(VEN, mid(48) + 1, ...CU(PB, 2.0), 32), RC(VEN, cut(49), CU(PB, 1.7)[0], CU(PB)[1], 32)], {
   span: 14, dof: dofOn(7, [PB[0], 2.05, PB[2]]), act: (f) => [...crowd(f, 'shock'), ...VA(f, { bea: 'shock', dan: 'determined' }), icon('sw2', 'sweat', f, mid(48) + 6, cut(49), [PB[0] + 0.35, 2.7, PB[2] + 0.05], 0.22)] });
@@ -216,7 +216,7 @@ add('quiet', cut(64), cut(65) - 1, 'venue', 'lab', [VEN, 1, 0], VENFX, [RC(VEN, 
   span: 14, dof: dofOn(6, [PD[0], 2.05, PD[2]]), act: (f) => [...crowd(f, 'nervous'), ...VA(f, { noMarco: 1, bea: 'cry', bProp: 'envelope', dan: 'smile' })] });
 // 14 · the celebration
 const bannerY = (f) => 7.5 - 4.0 * back(win(f, A(65) + Math.round((Bn(65) - A(65)) * 0.62), A(65) + Math.round((Bn(65) - A(65)) * 0.62) + 14));
-add('party', cut(65), cut(66) - 1, 'venue', 'lab', [VEN, 1, 0], VENFX, [RC(VEN, cut(65), [0.6, 1.9, -0.8], [0.7, 2.2, ALT - 1], 40), RC(VEN, Bn(65), [0.3, 2.2, 1.0], [0.3, 2.8, ALT - 1], 46)], {
+add('party', cut(65), cut(66) - 1, 'venue', 'lab', [VEN, 1, 0], VENFX, [RC(VEN, cut(65), [0.6, 1.9, -0.8], [0.7, 2.2, ALT - 1], 40), RC(VEN, A(65) + Math.round((Bn(65) - A(65)) * 0.62), [0.3, 2.3, 2.0], [0.3, 2.8, ALT - 1], 46), RC(VEN, Bn(65), [0.0, 2.4, 5.0], [0, 3.0, ALT - 1], 46)], {
   span: 16, act: (f, S) => { const k = f > A(65) + (Bn(65) - A(65)) * 0.62; return [...crowd(f, k ? 'grin' : 'curious'), ...VA(f, { noMarco: 1, noBea: 1, dan: k ? 'proud' : 'grin', dArm: k ? ARM.cheer : ARM.mic ?? ARM.holdHi, dProp: k ? null : 'mic', dArmL: k ? ARM.cheer : undefined }),
     k ? screenCard(S, f, 'conf', A(65) + (Bn(65) - A(65)) * 0.62, Bn(65) + 30, { t: 0.2, sz: 1.2, res: [540, 960], key: 'cf' + (f % 90), draw: (g) => drawConfetti(g, (f % 90) / 30), pop: false }) : null]; } });
 add('cheer', cut(66), cut(68) - 1, 'venue', 'lab', [VEN, 1, 0], VENFX, [RC(VEN, cut(66), [0.6, 3.0, -7.2], [0, 0.9, 3], 50), RC(VEN, Bn(67), [-0.6, 4.2, -7.6], [0, 1.2, 4], 54)], {
@@ -224,7 +224,7 @@ add('cheer', cut(66), cut(68) - 1, 'venue', 'lab', [VEN, 1, 0], VENFX, [RC(VEN, 
     screenCard(S, f, 'conf2', cut(66), cut(68), { t: 0.2, sz: 1.2, res: [540, 960], key: 'cf' + (f % 90), draw: (g) => drawConfetti(g, (f % 90) / 30), pop: false })] });
 // 15 · three months later: two D-Motors, sunset
 const XD = [EXT + 4.2, 0, 1.4], XL = [EXT + 5.2, 0, 1.5];
-add('later', cut(68), cut(69) - 1, 'ext', 'golden', [EXT, 1, 0], GOLD, [RC(EXT, cut(68), [0, 4.2, 26], [0, 3.4, -2], 52), RC(EXT, Bn(68), [3.4, 2.2, 9.5], [4.4, 1.6, 0], 42)], {
+add('later', cut(68), cut(69) - 1, 'ext', 'golden', [EXT, 1, 0], GOLD, [RC(EXT, cut(68), [0, 4.2, 26], [0, 3.4, -2], 52), RC(EXT, Bn(68), [4.6, 2.4, 10.5], [5.0, 2.4, 0], 42)], {
   span: 24, act: (f, S) => [ch('dan', 'dan', f, XD, { expr: 'proud', armR: f > mid(68) ? ARM.cheer : ARM.hip, armL: ARM.hip }),
     screenCard(S, f, 'ttl2', cut(68), A(68) + 80, { t: 0.3, dy: 0.32, sz: 0.24, res: [1000, 500], key: 't2', draw: (g) => drawTitle(g, '3 BUWAN', 'makalipas…', '#ffffff') })] });
 add('coffee', cut(69), cut(72) - 1, 'ext', 'golden', [EXT, 1, 0], GOLD, [RC(EXT, cut(69), [4.7, 1.9, 5.6], [4.7, 1.6, 1.4], 38), RC(EXT, A(70) - 3, [4.7, 1.85, 4.9], [4.7, 1.65, 1.4], 36), RC(EXT, A(70) - 2, [4.4, 1.9, 4.0], [4.3, 1.8, 1.4], 34), RC(EXT, A(71) - 3, [4.4, 1.9, 3.8], [4.3, 1.8, 1.4], 34), RC(EXT, A(71) - 2, [5.1, 1.9, 4.0], [5.15, 1.8, 1.5], 34), RC(EXT, cut(72), [5.1, 1.9, 3.8], [5.15, 1.8, 1.5], 34)], {
@@ -233,9 +233,9 @@ add('coffee', cut(69), cut(72) - 1, 'ext', 'golden', [EXT, 1, 0], GOLD, [RC(EXT,
     return [ch('dan', 'dan', f, XD, { expr: E('dan', f < A(70) ? 'smile' : 'laugh', f), armR: f > A(69) + 70 ? ARM.hold : ARM.hip, propR: f > A(69) + 70 ? 'coffee' : null }),
       ch('lia', 'lia', f, [xl, 0, XL[2]], { expr: E('lia', f < A(71) ? 'sly' : 'love', f), mode: wk ? 'stroll' : 'stand', phase: stride(xl), facing: wk ? -1 : 0, armR: ARM.hold, propR: 'coffee', armL: f < A(69) + 70 ? ARM.present : ARM.hang, propL: f < A(69) + 70 ? 'coffee' : null }),
       icon('h7', 'heart', f, A(71), cut(72), [EXT + 4.7, 2.7, 1.5], 0.34)]; } });
-add('end', cut(72), TOTAL - 1, 'ext', 'golden', [EXT, 1, 0], GOLD, [RC(EXT, cut(72), [4.7, 1.8, 4.6], [4.7, 1.6, 1.4], 38), RC(EXT, Bn(72), [1.0, 4.5, 24], [1.0, 3.6, -4], 52), RC(EXT, TOTAL, [0.8, 5.0, 27], [0.8, 4.0, -4], 52)], {
+add('end', cut(72), TOTAL - 1, 'ext', 'golden', [EXT, 1, 0], GOLD, [RC(EXT, cut(72), [4.7, 1.8, 4.6], [4.7, 1.6, 1.4], 38), RC(EXT, Bn(72), [0, 4.5, 26], [0, 3.6, -4], 52), RC(EXT, TOTAL, [0, 5.0, 29], [0, 4.0, -4], 52)], {
   span: 26, act: (f, S) => [ch('dan', 'dan', f, XD, { expr: 'smile', armR: ARM.hold, propR: 'coffee' }), ch('lia', 'lia', f, XL, { expr: 'love', armR: ARM.hold, propR: 'coffee' }),
-    screenCard(S, f, 'wakas', Bn(72) + 5, TOTAL, { t: 0.3, dy: 0.25, sz: 0.3, res: [1000, 500], key: 'w', draw: (g) => drawTitle(g, 'WAKAS', 'hindi na uto-uto ✓') })] });
+    screenCard(S, f, 'wakas', Bn(72) + 5, TOTAL, { t: 0.3, dy: 0.25, sz: 0.26, res: [1000, 500], key: 'w', draw: (g) => drawTitle(g, 'WAKAS', 'hindi na uto-uto ✓') })] });
 
 SHOTS.sort((a, b) => a.a - b.a);
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];

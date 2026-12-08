@@ -3,7 +3,9 @@ import { OUT, PROP, ARM, drawChar, drawText, Pen, fxBurst, fxPuff, drawBubble } 
 import { SKINS, INK } from './toonbase.js';
 export { OUT, PROP, ARM, drawChar, drawText, Pen, fxBurst, fxPuff, drawBubble, INK };
 
-const tx = (g, s, x, y, sz, col = '#2a2030', o = {}) => { g.save(); g.fillStyle = col; g.font = `${o.it ? 'italic ' : ''}${o.w || 900} ${sz}px ${o.ff || 'Arial, sans-serif'}`; g.textAlign = o.al || 'center'; g.textBaseline = 'middle'; g.fillText(s, x, y); g.restore(); };
+const tx0 = (g, s, x, y, sz, col = '#2a2030', o = {}) => { g.save(); g.fillStyle = col; g.font = `${o.it ? 'italic ' : ''}${o.w || 900} ${sz}px ${o.ff || 'Arial, sans-serif'}`; g.textAlign = o.al || 'center'; g.textBaseline = 'middle';
+  if (o.max) { let z = sz; while (z > 8 && g.measureText(s).width > o.max) { z *= 0.94; g.font = `${o.it ? 'italic ' : ''}${o.w || 900} ${Math.round(z)}px ${o.ff || 'Arial, sans-serif'}`; } } g.fillText(s, x, y); g.restore(); };
+const tx = tx0;
 const rr = (g, x, y, w, h, r, fill, stroke, lw = 4) => { g.beginPath(); g.roundRect(x, y, w, h, r); if (fill) { g.fillStyle = fill; g.fill(); } if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw; g.stroke(); } };
 
 // ---- torso extras ----
@@ -129,7 +131,7 @@ export const drawDoc = (g, kind, k = 0) => { const w = g.canvas.width; g.save();
     g.strokeStyle = '#d8283a'; g.lineWidth = 10; g.strokeRect(-150, -55, 300, 110); tx(g, kind === 'co' ? 'HINDI PIPIRMA' : 'KANSELADO', 0, 4, 44, '#d8283a'); g.restore(); }
   g.restore(); };
 /** venue big screen: mode 'wave' (audio playback progress t) or 'video' (café clip) or 'title' */
-export const drawScreen = (g, mode, t = 0) => { const w = g.canvas.width, h = g.canvas.height; g.save(); g.scale(w / 1600, h / 900);
+export const drawScreen = (g, mode, t = 0, noText = false) => { const tx = noText ? () => {} : tx0; const w = g.canvas.width, h = g.canvas.height; g.save(); g.scale(w / 1600, h / 900);
   g.fillStyle = '#0e0e16'; g.fillRect(0, 0, 1600, 900);
   if (mode === 'title') { const gr = g.createLinearGradient(0, 0, 0, 900); gr.addColorStop(0, '#f6e6ea'); gr.addColorStop(1, '#f0d0da'); g.fillStyle = gr; g.fillRect(0, 0, 1600, 900);
     tx(g, 'Daniel  ♥  Bea', 800, 400, 150, '#b8506a', { ff: 'Georgia, serif', it: 1 }); tx(g, 'Disyembre 5', 800, 560, 60, '#8a6070', { ff: 'Georgia, serif', w: 400 }); }
@@ -146,7 +148,7 @@ export const drawScreen = (g, mode, t = 0) => { const w = g.canvas.width, h = g.
 /** sign text card: e.g. "D-MOTORS" */
 export const drawSign = (g, txt, sub = '', bg = '#1f4fae', fg = '#ffffff') => { const w = g.canvas.width, h = g.canvas.height; g.save(); g.scale(w / 1000, h / 300);
   rr(g, 10, 10, 980, 280, 30, bg, INK, 14); g.fillStyle = '#ffffff'; g.beginPath(); g.arc(150, 150, 100, 0, 7); g.fill(); g.strokeStyle = INK; g.lineWidth = 8; g.stroke();
-  tx(g, 'D', 150, 158, 150, bg, { ff: 'Arial Black, Arial' }); tx(g, txt, 590, sub ? 120 : 155, 120, fg, { ff: 'Arial Black, Arial' }); if (sub) tx(g, sub, 590, 225, 56, '#ffe066'); g.restore(); };
+  tx(g, 'D', 150, 158, 150, bg, { ff: 'Arial Black, Arial' }); tx(g, txt, 605, sub ? 120 : 155, 120, fg, { ff: 'Arial Black, Arial', max: 690 }); if (sub) tx(g, sub, 605, 225, 56, '#ffe066', { max: 690 }); g.restore(); };
 /** heart / sweat / anger mark / tear icons */
 export const drawIcon = (g, kind) => { const w = g.canvas.width; const p = new Pen(g); g.save(); g.scale(w / 300, w / 300);
   if (kind === 'heart') { p.poly(Array.from({ length: 40 }, (_, i) => { const t = i / 40 * Math.PI * 2; return [150 + 110 * Math.sin(t) ** 3, 140 - 8 * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t))]; }), '#e83a5a', 10); }
@@ -176,8 +178,8 @@ export const drawPhoto = (g) => { const w = g.canvas.width; g.save(); g.scale(w 
   tx(g, '♥', 300, 150, 60, '#e83a5a'); tx(g, 'Marco & Liza · Kasal 2019', 300, 670, 36, '#2a2030', { ff: 'Georgia, serif', it: 1 }); g.restore(); };
 /** text title */
 export const drawTitle = (g, a, b = '', col = '#ffe066') => { const w = g.canvas.width, h = g.canvas.height; g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
-  g.font = `900 ${Math.round(w * 0.14)}px Arial Black, Arial`; g.lineWidth = w * 0.03; g.strokeStyle = INK; g.strokeText(a, w / 2, h * 0.4); g.fillStyle = col; g.fillText(a, w / 2, h * 0.4);
-  if (b) { g.font = `900 ${Math.round(w * 0.06)}px Arial`; g.lineWidth = w * 0.015; g.strokeText(b, w / 2, h * 0.68); g.fillStyle = '#ffffff'; g.fillText(b, w / 2, h * 0.68); } g.restore(); };
+  let fz = w * 0.14; g.font = `900 ${Math.round(fz)}px Arial Black, Arial`; while (g.measureText(a).width > w * 0.86) { fz *= 0.95; g.font = `900 ${Math.round(fz)}px Arial Black, Arial`; } g.lineWidth = w * 0.03; g.strokeStyle = INK; g.strokeText(a, w / 2, h * 0.4); g.fillStyle = col; g.fillText(a, w / 2, h * 0.4);
+  if (b) { let fb = w * 0.06; g.font = `900 ${Math.round(fb)}px Arial`; while (g.measureText(b).width > w * 0.86) { fb *= 0.95; g.font = `900 ${Math.round(fb)}px Arial`; } g.lineWidth = w * 0.015; g.strokeText(b, w / 2, h * 0.68); g.fillStyle = '#ffffff'; g.fillText(b, w / 2, h * 0.68); } g.restore(); };
 /** tear drops / rain streaks / confetti */
 export const drawTears = (g, t) => { const w = g.canvas.width; g.save(); g.scale(w / 300, w / 300); for (const s of [-1, 1]) { const y = 60 + ((t * 90 + (s > 0 ? 40 : 0)) % 160); g.fillStyle = '#7ac8ff'; g.strokeStyle = INK; g.lineWidth = 4; g.beginPath(); g.moveTo(150 + s * 60, y - 22); g.quadraticCurveTo(150 + s * 76, y + 6, 150 + s * 60, y + 12); g.quadraticCurveTo(150 + s * 44, y + 6, 150 + s * 60, y - 22); g.fill(); g.stroke(); } g.restore(); };
 export const drawConfetti = (g, t) => { const w = g.canvas.width, h = g.canvas.height; let s = 7; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); const cols = ['#e2303a', '#2f6fd0', '#f2c440', '#2b8a4a', '#f29bb8', '#ffffff'];
