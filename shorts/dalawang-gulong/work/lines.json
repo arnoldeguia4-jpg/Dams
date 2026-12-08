@@ -1,0 +1,352 @@
+[
+{
+"id": 1,
+"spk": "DAN",
+"text": "Tatlumpung sasakyan. Labing-apat na motor. Isang buong lote na may pangalan ko. Pero alam n'yo ba kung saan nagsimula ang lahat ng 'to? Sa dalawang maduming gulong."
+},
+{
+"id": 2,
+"spk": "RICO",
+"text": "Daniel?! Ikaw ang may-ari nito?"
+},
+{
+"id": 3,
+"spk": "DAN",
+"text": "Upo ka muna, Rico. Mahaba-habang kuwento 'to."
+},
+{
+"id": 4,
+"spk": "DAN",
+"text": "Limang taon na ang nakalipas. Bodegero ako noon. Pagkatapos magbayad ng kuryente at bigas, ang natira sa sweldo ko… tatlong libo't limang daan."
+},
+{
+"id": 5,
+"spk": "NANAY",
+"text": "Anak, kumain ka na. May tuyo pa diyan."
+},
+{
+"id": 6,
+"spk": "DAN",
+"text": "Isang gabi, habang nag-i-scroll ako, may nakita akong post. Dalawang gulong. Maputik, maalikabok. Isang libo't dalawang daan lang."
+},
+{
+"id": 7,
+"spk": "DAN",
+"text": "Kung lilinisin ko 'to… pakikintabin… baka mabenta ko nang mas mahal."
+},
+{
+"id": 8,
+"spk": "NANAY",
+"text": "Gulong? Daniel, ang pera mo na pang-isang linggo, ibibili mo ng lumang gulong?"
+},
+{
+"id": 9,
+"spk": "DAN",
+"text": "Tiwala lang, 'Nay. Hindi ko po ito gagastusin. Paiikutin ko."
+},
+{
+"id": 10,
+"spk": "DAN",
+"text": "Buong Sabado, kinuskos ko 'yon. Sabon, brush, tire black. Hanggang sa kumintab na parang bago."
+},
+{
+"id": 11,
+"spk": "DAN",
+"text": "Ipinost ko online. Dalawang libo't walong daan."
+},
+{
+"id": 12,
+"spk": "MAMIMILI",
+"text": "Boss, ganda nito, ah! Kukunin ko na pareho. Cash."
+},
+{
+"id": 13,
+"spk": "DAN",
+"text": "Salamat po, boss!"
+},
+{
+"id": 14,
+"spk": "DAN",
+"text": "Isang libo't anim na raan ang tubo ko. Mas malaki pa sa kinikita ko sa tatlong araw sa bodega."
+},
+{
+"id": 15,
+"spk": "JOMAR",
+"text": "Uy, Dan! Balita ko kumita ka raw! Tara, inuman! Libre mo naman!"
+},
+{
+"id": 16,
+"spk": "DAN",
+"text": "Pasensya na, pare. Pang-puhunan 'yan."
+},
+{
+"id": 17,
+"spk": "JOMAR",
+"text": "Ang KJ mo naman! Isang beses lang tayo mabubuhay, pre! Ako nga, bagong cellphone 'to, hulugan."
+},
+{
+"id": 18,
+"spk": "DAN",
+"text": "Hindi ko siya sinisisi. Pero alam ko na ang gagawin ko sa bawat pisong kikitain ko: babalik lahat sa negosyo."
+},
+{
+"id": 19,
+"spk": "DAN",
+"text": "Gulong ulit. Tapos lumang cellphone, nilinis, pinalitan ng case. Speaker. Electric fan. Laptop na sira lang ang charger. Kahit ano, basta mura kong mabibili at may tubo pag binenta."
+},
+{
+"id": 20,
+"spk": "NANAY",
+"text": "Anak, ang kwarto mo, parang palengke na!"
+},
+{
+"id": 21,
+"spk": "DAN",
+"text": "Opisina po 'yan, 'Nay! Main branch!"
+},
+{
+"id": 22,
+"spk": "DAN",
+"text": "Isang libo, naging lima. Lima, naging labinlima. Hanggang umabot sa dalawampu't limang libo ang puhunan ko."
+},
+{
+"id": 23,
+"spk": "MAMIMILI",
+"text": "Tatlong iPhone, pare, kumpleto. Dalawampu't limang libo lahat. Murang-mura na 'yan, kailangan ko lang ng pera."
+},
+{
+"id": 24,
+"spk": "DAN",
+"text": "Masyadong mura. Dapat nagduda na ako. Pero nasilaw ako."
+},
+{
+"id": 25,
+"spk": "DAN",
+"text": "Naka-lock?! Blacklisted ang tatlo?! Hello? Hello?!"
+},
+{
+"id": 26,
+"spk": "DAN",
+"text": "Wala na ang numero. Wala na ang pera. Lahat ng pinaghirapan ko… isang gabi lang."
+},
+{
+"id": 27,
+"spk": "RICO",
+"text": "O, Daniel! Ano na, CEO ng ukay-ukay? Sabi ko naman sa 'yo, mag-apply ka na lang sa call center."
+},
+{
+"id": 28,
+"spk": "DAN",
+"text": "Si Rico, kaklase ko noon. Bagong kotse, bagong relo… lahat hulugan, pero mukhang mayaman."
+},
+{
+"id": 29,
+"spk": "DAN",
+"text": "'Nay… baka tama sila. Baka hindi para sa 'kin ang negosyo."
+},
+{
+"id": 30,
+"spk": "NANAY",
+"text": "Anak, ang tatay mo, ilang beses ding nalugi sa tindahan. Alam mo ang sabi niya? Ang talo, matrikula. Bayad mo 'yan sa aral."
+},
+{
+"id": 31,
+"spk": "NANAY",
+"text": "Hindi ka natalo dahil maliit ang puhunan mo. Natalo ka dahil nagmadali ka."
+},
+{
+"id": 32,
+"spk": "DAN",
+"text": "…Tama po kayo."
+},
+{
+"id": 33,
+"spk": "DAN",
+"text": "Kinabukasan, ibinenta ko ang sarili kong cellphone. Bumalik ako sa de-pindot. Masakit. Pero 'yon ang bago kong puhunan."
+},
+{
+"id": 34,
+"spk": "DAN",
+"text": "At may mga bago na akong patakaran. Tingnan ang IMEI. Humingi ng resibo. At kapag masyadong maganda para maging totoo… hindi totoo 'yon."
+},
+{
+"id": 35,
+"spk": "DAN",
+"text": "Pagkalipas ng walong buwan, may nakita akong lumang motor sa probinsya. Kinakalawang, flat ang gulong, pero kumpleto ang papeles."
+},
+{
+"id": 36,
+"spk": "MAMIMILI",
+"text": "Iho, kay tatay ko pa 'yan. Hindi ko na magamit. Labinlimang libo, sa 'yo na."
+},
+{
+"id": 37,
+"spk": "DAN",
+"text": "Mang Ben, titingnan ko po muna ang papeles at ang makina… Kumpleto po. Kukunin ko po."
+},
+{
+"id": 38,
+"spk": "DAN",
+"text": "Dalawang linggo kong inayos. Pinalitan ng langis, pinintahan, nilinis ang makina hanggang umugong ulit."
+},
+{
+"id": 39,
+"spk": "NANAY",
+"text": "Aba! May motor ka na, anak! Gagamitin mo na sa trabaho?"
+},
+{
+"id": 40,
+"spk": "DAN",
+"text": "Hindi po, 'Nay. Pang-benta pa rin po 'yan."
+},
+{
+"id": 41,
+"spk": "DAN",
+"text": "Naibenta ko sa tatlumpu't dalawang libo. Isang motor. Tapos dalawa. Tapos lima."
+},
+{
+"id": 42,
+"spk": "DAN",
+"text": "Umalis na ako sa bodega. Umupa ako ng maliit na garahe at nilagyan ko ng karatula: D-TRADE."
+},
+{
+"id": 43,
+"spk": "JOMAR",
+"text": "Dan… pare… pwede ba akong umutang kahit limang libo? Hinila na 'yung cellphone ko, wala pa akong trabaho."
+},
+{
+"id": 44,
+"spk": "DAN",
+"text": "Hindi kita pauutangin, pare."
+},
+{
+"id": 45,
+"spk": "JOMAR",
+"text": "Ah… sige. Naiintindihan ko."
+},
+{
+"id": 46,
+"spk": "DAN",
+"text": "Bibigyan kita ng trabaho. Marunong kang maglinis ng makina, 'di ba? Simula bukas, kasama na kita sa D-TRADE."
+},
+{
+"id": 47,
+"spk": "JOMAR",
+"text": "Seryoso? Salamat, pare! Promise, hindi kita bibiguin!"
+},
+{
+"id": 48,
+"spk": "DAN",
+"text": "Dalawang taon pa ang lumipas. Ang unang sasakyang binili ko, galing sa isang may-aring lilipat na sa abroad."
+},
+{
+"id": 49,
+"spk": "MAMIMILI",
+"text": "Kailangan ko lang mabenta bago ako umalis sa Sabado. Pero ayokong may madaya sa papeles."
+},
+{
+"id": 50,
+"spk": "DAN",
+"text": "Sir, pa-check natin sa LTO at sa mekaniko. Malinis po tayo dito."
+},
+{
+"id": 51,
+"spk": "DAN",
+"text": "Inayos ni Jomar ang makina. Ako ang nagpakintab, gaya ng una kong dalawang gulong. Naibenta namin sa loob lang ng isang linggo."
+},
+{
+"id": 52,
+"spk": "DAN",
+"text": "At ngayon… narito na tayo."
+},
+{
+"id": 53,
+"spk": "RICO",
+"text": "Daniel… ang totoo, hindi ako bibili. Kailangan kong ibenta ang kotse ko. Baon na ako sa utang. Halos lahat ng binili ko, hulugan."
+},
+{
+"id": 54,
+"spk": "DAN",
+"text": "Alam mo, Rico, hindi masama ang bumili ng gusto mo. Ang mali, inuuna natin bago pa tayo handa."
+},
+{
+"id": 55,
+"spk": "RICO",
+"text": "Pagtatawanan mo ba ako ngayon?"
+},
+{
+"id": 56,
+"spk": "DAN",
+"text": "Hindi. Bibilhin ko ang kotse mo sa tamang presyo, para mabayaran mo ang utang mo. Walang lamangan."
+},
+{
+"id": 57,
+"spk": "RICO",
+"text": "…Salamat, Dan. Ang laki ng utang na loob ko sa 'yo."
+},
+{
+"id": 58,
+"spk": "JOMAR",
+"text": "Boss! Okay na ang papeles! At… nandiyan na si Nanay!"
+},
+{
+"id": 59,
+"spk": "DAN",
+"text": "Limang taon. Limang taon kong hindi binili ang mga gusto ko. Walang bagong cellphone. Walang gala. Walang mamahaling sapatos."
+},
+{
+"id": 60,
+"spk": "DAN",
+"text": "Pero ngayon, may isang bagay akong bibilhin… hindi para ibenta."
+},
+{
+"id": 61,
+"spk": "DAN",
+"text": "'Nay, sa inyo po 'to. Hindi na kayo mamamasahe papuntang palengke."
+},
+{
+"id": 62,
+"spk": "NANAY",
+"text": "Anak… ang sabi mo, pang-benta lahat!"
+},
+{
+"id": 63,
+"spk": "DAN",
+"text": "Ito po, hindi na. Ito po… ang dahilan ng lahat."
+},
+{
+"id": 64,
+"spk": "JOMAR",
+"text": "WOOO! Para kay Nanay!"
+},
+{
+"id": 65,
+"spk": "MAMIMILI",
+"text": "Congrats, Boss Daniel!"
+},
+{
+"id": 66,
+"spk": "DAN",
+"text": "Kaya kung may magsasabi sa 'yo na hindi ka pwedeng mag-negosyo dahil maliit ang puhunan mo… huwag kang maniwala."
+},
+{
+"id": 67,
+"spk": "DAN",
+"text": "Bumili ka nang mura. Pagandahin mo. Ibenta mo nang may tubo. At ang tubo… paikutin mo ulit."
+},
+{
+"id": 68,
+"spk": "DAN",
+"text": "At kapag kumita ka na, huwag mo munang unahin ang gala at ang luho. Lalo na kung nagsisimula ka pa lang. Ibalik mo muna lahat sa negosyo. All in."
+},
+{
+"id": 69,
+"spk": "DAN",
+"text": "Darating ang araw na mabibili mo rin ang lahat ng isinakripisyo mo. Hindi madali… pero sulit."
+},
+{
+"id": 70,
+"spk": "DAN",
+"text": "Ako si Daniel. Nagsimula ako sa dalawang maduming gulong. Ikaw, saan ka magsisimula?"
+}
+]
