@@ -50,7 +50,7 @@ const onLine = (S, f, t, dy = 0, dx = 0) => { const c = camFromKeys(S.cam, f); c
 const view = (S, f, t) => { const c = camFromKeys(S.cam, f), d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]) * t, vh = 2 * d * Math.tan(c.fov * Math.PI / 360); return { vh, vw: vh * 0.5625 }; };
 /** a card in front of the camera (inserts, titles). Width on screen = sz * res[0]/res[1] / 0.5625 of the frame: keep it <= 0.9 */
 const screenCard = (S, f, id, a, b, { t = 0.35, dx = 0, dy = 0, sz = 0.8, res = [600, 1000], key = '', draw, pop = true, opacity }) => { if (f < a || f > b) return null;
-  const s = pop ? back(win(f, a, a + 9)) : 1; const { vh, vw } = view(S, f, t); return fx(id, onLine(S, f, t, vh * dy, vw * dx), vh * sz * Math.max(0.05, s), key + q(s, 0.1), draw, { res, order: 8, opacity }); };
+  const s = pop ? back(win(f, a, a + 9)) : 1; const { vh, vw } = view(S, f, t); return fx(id, onLine(S, f, t, vh * dy, vw * dx), vh * sz * Math.max(0.05, s), key + q(s, 0.1), draw, { res, order: 8, opacity, soft: opacity == null ? false : true }); };
 const icon = (id, kind, f, a, b, pos, h = 0.4) => { if (f < a || f > b) return null; const s = back(win(f, a, a + 8)), bob = 0.03 * Math.sin((f - a) * 0.3); return fx(id, [pos[0], pos[1] + bob, pos[2]], h * Math.max(0.05, s), kind + q(s, 0.1), (g) => drawIcon(g, kind), { res: [300, 300] }); };
 const tears = (id, f, pos, y = 1.45) => fx(id, [pos[0], y, pos[2] + 0.03], 0.55, 't' + (Math.floor(f / 2) % 30), (g) => drawTears(g, (f % 60) / 60), { res: [300, 300] });
 const rain = (S, f) => screenCard(S, f, 'rain', S.a, S.b, { t: 0.15, sz: 1.25, res: [540, 960], key: 'r' + (f % 40), draw: (g) => drawRain(g, (f % 40) / 40), pop: false });
@@ -226,7 +226,7 @@ shot('plan2', at(35, 0.55) + 1, cut(36) - 1, 'home', HOME, 'night', NIGHT, [[at(
 insert('files', cut(36), cut(37) - 1, 'home', HOME, 'night', NIGHT, [1.1, 2.8, -2.9], (S, f) => big(S, f, 'fh', cut(36), cut(37), [800, 800], 'f' + q(win(f, A(36) + 10, at(36, 0.5)), 0.1), (g) => drawFiles(g, win(f, A(36) + 10, at(36, 0.5))), 0.5));
 shot('ebidensya', cut(37), cut(38) - 1, 'home', HOME, 'night', NIGHT, [[cut(37), cu(SR, 2.6, SIT, 0.2), 33], [at(37, 0.45), cu(SR, 2.3, SIT, 0.2), 33], [at(37, 0.45) + 1, [[0, 1.1, 0.9], [0, 0.95, -0.9]], 38], [cut(38), [[0, 1.1, 0.7], [0, 0.95, -0.9]], 38]], (f, S) => [
   ...(f < at(37, 0.45) + 1 ? plan(f, { j: 'grin', jArm: ARM.hold, jProp: 'sketch' }) : []), f > at(37, 0.45) ? big(S, f, 'sk3', at(37, 0.45) + 1, cut(38), [800, 800], 'g' + q(win(f, at(37, 0.5), at(37, 0.8)), 0.1), (g) => drawSketch(g, 1, win(f, at(37, 0.5), at(37, 0.8))), 0.5) : null],
-  { dof: (f) => (f < at(37, 0.45) + 1 ? { c: 5, pt: [HOME + SR[0], SIT, SR[2]] } : { c: 6, pt: [HOME, 0.95, -0.9] }) });
+  { dof: (f) => (f < at(37, 0.45) + 1 ? { c: 5, pt: [HOME + SR[0], SIT, SR[2]] } : { c: 0 }) });
 shot('letra', cut(38), cut(39) - 1, 'home', HOME, 'night', NIGHT, [[cut(38), cu(SL, 2.6, SIT, -0.2), 33], [Bn(38) + 6, cu(SL, 2.2, SIT, -0.2), 32]], (f, S) => [...plan(f, { d: 'determined', dArm: ARM.chin }),
   f > at(38, 0.5) ? topCard(S, f, 'logo', at(38, 0.5), cut(39), [600, 600], 'lg' + q(win(f, at(38, 0.55), Bn(38)), 0.1), (g) => { const w = g.canvas.width; drawLogo(g, w / 2, w / 2, w * 0.42, win(f, at(38, 0.55), Bn(38))); }, 0.2) : null],
   { dof: dofOn(5, [HOME + SL[0], SIT, SL[2]]) });

@@ -2,12 +2,13 @@
 # (no effects: every line is the user's own recording as-is). Writes work/voice.wav, work/timing.json, web/timing.js.
 import json, subprocess, numpy as np, wave
 SR = 48000; FPS = 30
-src = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', 'voices/v1.mp3', '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True).stdout, np.int16).astype(np.float32) / 32768
+load = lambda p: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True).stdout, np.int16).astype(np.float32) / 32768
+SRC = {'v1': load('voices/v1.mp3'), 'v2': load('voices/v2.mp3')}
 cuts = {int(k): v for k, v in json.load(open('work/cuts.json')).items()}
 extra = json.load(open('work/extra.json')) if __import__('os').path.exists('work/extra.json') else {}
 
-def clip(a, b):
-    x = src[int(a * SR):int(b * SR)].copy(); n = int(0.012 * SR)
+def clip(a, b, v='v1'):
+    x = SRC[v][int(a * SR):int(b * SR)].copy(); n = int(0.012 * SR)
     x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n); return x
 def ff(x, af):
     p = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', af, '-f', 'f32le', '-'], input=x.astype(np.float32).tobytes(), capture_output=True)
