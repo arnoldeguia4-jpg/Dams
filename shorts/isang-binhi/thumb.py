@@ -32,7 +32,7 @@ V.paste(fitbox(PAO, (0, 900, 1080, 1780), 1080, 880), (0, 0))
 V.paste(fitbox(DANI, (0, 1000, 1080, 1880), 1080, 880), (0, 1040))
 d = ImageDraw.Draw(V)
 d.rectangle([0, 880, 1080, 1040], fill=INK)
-t1, t2 = 'NILUTO NIYA ANG BINHI...', 'ITINANIM KO. NGAYON, AKIN ANG KISKISAN!'
+t1, t2 = 'NILUTO NIYA ANG BINHI...', 'SI DAMS, NAGTAYO NG KISKISAN!'
 text(d, (540, 922), t1, fit(t1, 96, 1020), (255, 224, 64), stroke=9)
 text(d, (540, 1000), t2, fit(t2, 84, 1020), (255, 140, 200), stroke=8)
 V.save('out/thumbnail_vertical.jpg', quality=93)
