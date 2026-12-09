@@ -1,0 +1,44 @@
+<!doctype html><html><body style="margin:0;background:#000"><canvas id="o"></canvas>
+<script type="module">
+import { OUT, drawChar, ARM } from '../web/cast.js';
+import '../web/castx.js';
+import { SKINS, INK } from '../web/toonbase.js';
+const f = new FontFace('LG', 'url(../fonts/LuckiestGuy-Regular.ttf)'); await f.load(); document.fonts.add(f);
+const [W, H, SW, SH] = window.SIZE || [1640, 624, 1100, 470];   // canvas, then centred safe area for the key art
+const cv = document.getElementById('o'); cv.width = W; cv.height = H; const o = cv.getContext('2d');
+// background: sunburst + dots + floor band
+const gr = o.createRadialGradient(W / 2, H * 0.45, 40, W / 2, H / 2, Math.hypot(W, H) / 2); gr.addColorStop(0, '#ffe58a'); gr.addColorStop(0.5, '#ff9a3c'); gr.addColorStop(1, '#c8383a'); o.fillStyle = gr; o.fillRect(0, 0, W, H);
+o.globalAlpha = 0.16; o.fillStyle = '#fff'; for (let i = 0; i < 28; i++) { o.beginPath(); o.moveTo(W / 2, H * 0.45); const a = i * Math.PI / 14; o.arc(W / 2, H * 0.45, Math.hypot(W, H), a, a + Math.PI / 28); o.fill(); } o.globalAlpha = 1;
+o.fillStyle = 'rgba(255,255,255,0.22)'; for (let i = 0; i < 70; i++) { const x = (i * 397) % W, y = (i * 211) % H; o.beginPath(); o.arc(x, y, 3 + (i % 4) * 2, 0, 7); o.fill(); }
+const dams = { o: { jacket: '#3a6fd8', pants: '#2a2f3a', boots: '#f4f4f0', hat: 'hair', hair: '#1a1418', skin: SKINS[1] }, seed: 77,
+  extra: (p, c) => { const { tcx, chin, HH, u } = c, g = p.g; p.ell(tcx, chin + 2 * u, 26 * u, 8 * u, '#e2a62a', 2.4 * u);
+    for (const s of [-1, 1]) { p.stroke([[tcx + s * 7 * u, chin + 6 * u], [tcx + s * 8 * u, chin + 0.2 * HH]], 2 * u, '#f4f0e6'); p.dot(tcx + s * 8 * u, chin + 0.2 * HH, 2.4 * u, '#f4f0e6'); }
+    g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `${25 * u}px LG`; g.lineJoin = 'round'; const y = chin + 0.34 * HH; g.lineWidth = 7 * u; g.strokeStyle = INK; g.strokeText('DAMS', tcx, y); g.fillStyle = '#ffd43a'; g.fillText('DAMS', tcx, y); g.restore();
+    p.poly([[tcx - 22 * u, chin + 0.5 * HH], [tcx + 22 * u, chin + 0.5 * HH], [tcx + 18 * u, chin + 0.64 * HH], [tcx - 18 * u, chin + 0.64 * HH]], '#2a4f9a', 2 * u); } };
+const put = (who, s, cx, bottom, h) => { const c = document.createElement('canvas'); c.width = 1200; c.height = 2000; const g = c.getContext('2d'); drawChar(g, { who, ...s });
+  const D = g.getImageData(0, 0, 1200, 2000).data; let x0 = 1e9, x1 = 0, y0 = 1e9, y1 = 0;
+  for (let y = 0; y < 2000; y += 2) for (let x = 0; x < 1200; x += 2) if (D[(y * 1200 + x) * 4 + 3] > 20) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  const k = h / (y1 - y0), w = (x1 - x0) * k; o.drawImage(c, x0, y0, x1 - x0, y1 - y0, cx - w / 2, bottom - h, w, h); };
+const sx = (W - SW) / 2, sy = (H - SH) / 2;
+// floor band
+o.fillStyle = 'rgba(60,20,30,0.25)'; o.fillRect(0, sy + SH * 0.93, W, H);
+// side cast (decor, outside the safe area where possible)
+const sideH = SH * 0.7, base = sy + SH * 0.98;
+put(OUT.dani, { expr: 'grin', armR: ARM.wave, wave: 1 }, sx - sideH * 0.18, base, sideH);
+put(OUT.jonas, { expr: 'laugh', armL: ARM.cheer }, sx - sideH * 0.6, base, sideH * 0.93);
+put(OUT.celine, { expr: 'smile', facing: -1 }, sx + SW + sideH * 0.18, base, sideH * 0.95);
+put(OUT.ramon, { expr: 'grin', armR: ARM.point, facing: -1, flipX: true }, sx + SW + sideH * 0.6, base, sideH * 0.95);
+// Dams, left part of the safe area
+put(dams, { expr: 'grin', armR: ARM.wave, wave: 1 }, sx + SW * 0.17, base, SH * 0.98);
+// title
+const tx = sx + SW * 0.64; o.textAlign = 'center'; o.textBaseline = 'middle'; o.lineJoin = 'round';
+const fit = (s, size, maxw) => { do { o.font = `${size}px LG`; size -= 2; } while (o.measureText(s).width > maxw); return size + 2; };
+const txt = (s, y, size, fill, lw) => { o.font = `${size}px LG`; o.lineWidth = lw; o.strokeStyle = '#000'; o.strokeText(s, tx + lw * 0.4, y + lw * 0.5); o.fillStyle = '#000'; o.fillText(s, tx + lw * 0.4, y + lw * 0.5); o.strokeStyle = INK; o.strokeText(s, tx, y); o.fillStyle = fill; o.fillText(s, tx, y); };
+const maxw = SW * 0.62; const s1 = fit('DAMS', SH * 0.42, maxw), s2 = fit('STUDIO', SH * 0.42, maxw);
+txt('DAMS', sy + SH * 0.24, s1, '#ffd43a', s1 * 0.13); txt('STUDIO', sy + SH * 0.56, Math.min(s1, s2), '#ffffff', s1 * 0.13);
+const tag = 'MGA KWENTONG CARTOON NA PINOY'; const s3 = fit(tag, SH * 0.1, maxw);
+o.font = `${s3}px LG`; const tw = o.measureText(tag).width; o.fillStyle = INK; const ry = sy + SH * 0.8; o.beginPath(); o.roundRect(tx - tw / 2 - 26, ry - s3 * 0.75, tw + 52, s3 * 1.5, s3 * 0.75); o.fill();
+o.fillStyle = '#ffd43a'; o.fillText(tag, tx, ry + s3 * 0.05);
+if (window.GUIDE) { o.strokeStyle = '#0f0'; o.lineWidth = 4; o.strokeRect(sx, sy, SW, SH); }
+window.ready = true;
+</script></body></html>
