@@ -1,0 +1,24 @@
+<!doctype html><html><body style="margin:0;background:#000"><canvas id="o" width="1080" height="1080"></canvas>
+<script type="module">
+import { OUT, drawChar, ARM } from '../web/cast.js';
+import { SKINS, INK } from '../web/toonbase.js';
+const f = new FontFace('LG', 'url(../fonts/LuckiestGuy-Regular.ttf)'); await f.load(); document.fonts.add(f);
+const hair = (p, h) => { const { cx, crown, HH, W, u } = h; p.poly([[cx - 0.38 * W, crown + 0.12 * HH], [cx - 0.2 * W, crown - 0.1 * HH], [cx + 0.05 * W, crown - 0.16 * HH], [cx + 0.32 * W, crown - 0.1 * HH], [cx + 0.42 * W, crown + 0.12 * HH]], '#1a1418', 3 * u); };
+const top = (p, c) => { const { tcx, chin, HH, u } = c, g = p.g;
+  p.ell(tcx, chin + 2 * u, 26 * u, 8 * u, '#e2a62a', 2.4 * u);
+  for (const s of [-1, 1]) { p.stroke([[tcx + s * 7 * u, chin + 6 * u], [tcx + s * 8 * u, chin + 0.2 * HH]], 2 * u, '#f4f0e6'); p.dot(tcx + s * 8 * u, chin + 0.2 * HH, 2.4 * u, '#f4f0e6'); }
+  g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `${25 * u}px LG`; g.lineJoin = 'round';
+  const y = chin + 0.34 * HH; g.lineWidth = 7 * u; g.strokeStyle = INK; g.strokeText('DAMS', tcx, y); g.fillStyle = '#ffd43a'; g.fillText('DAMS', tcx, y); g.restore();
+  p.poly([[tcx - 22 * u, chin + 0.5 * HH], [tcx + 22 * u, chin + 0.5 * HH], [tcx + 18 * u, chin + 0.64 * HH], [tcx - 18 * u, chin + 0.64 * HH]], '#2a4f9a', 2 * u); };
+const who = { o: { jacket: '#3a6fd8', pants: '#2a2f3a', boots: '#f4f4f0', hat: 'hair', hair: '#1a1418', skin: SKINS[1] }, extra: top, seed: 77 };
+const c = document.createElement('canvas'); c.width = 1200; c.height = 2000; const g = c.getContext('2d');
+drawChar(g, { who, expr: window.EXPR || 'grin', armR: ARM.wave || undefined, wave: 1 });
+const o = document.getElementById('o').getContext('2d');
+const gr = o.createRadialGradient(540, 470, 80, 540, 540, 760); gr.addColorStop(0, '#ffe58a'); gr.addColorStop(0.55, '#ff9a3c'); gr.addColorStop(1, '#d9483a'); o.fillStyle = gr; o.fillRect(0, 0, 1080, 1080);
+o.globalAlpha = 0.18; o.fillStyle = '#fff'; for (let i = 0; i < 16; i++) { o.beginPath(); o.moveTo(540, 540); const a = i * Math.PI / 8; o.arc(540, 540, 900, a, a + Math.PI / 16); o.fill(); } o.globalAlpha = 1;
+const D = g.getImageData(0, 0, c.width, c.height).data; let x0 = 1e9, x1 = 0, y0 = 1e9, y1 = 0;
+for (let y = 0; y < c.height; y += 2) for (let x = 0; x < c.width; x += 2) if (D[(y * c.width + x) * 4 + 3] > 20) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+window.BB = [x0, y0, x1, y1]; const bw = x1 - x0, cxm = (x0 + x1) / 2, S = bw * (window.ZOOM || 1.9);
+const B = [cxm - S / 2, y0 - S * 0.07, S, S]; o.drawImage(c, B[0], B[1], B[2], B[3], 0, 0, 1080, 1080);
+window.ready = true;
+</script></body></html>
