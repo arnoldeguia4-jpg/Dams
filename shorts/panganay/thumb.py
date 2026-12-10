@@ -3,7 +3,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageEnhance
 import math
 F = 'fonts/LuckiestGuy-Regular.ttf'
 fr = lambda n: ImageEnhance.Color(Image.open(__import__('os').environ.get('TF', 'frames/f%04d.jpg') % n).convert('RGB')).enhance(1.15)
-PAO, DANI = fr(int(__import__('os').environ.get('T1', 2380))), fr(int(__import__('os').environ.get('T2', 5781)))
+PAO, DANI = fr(int(__import__('os').environ.get('T1', 2380))), fr(int(__import__('os').environ.get('T2', 5800)))
 from PIL import ImageFilter
 INK = (20, 14, 24)
 def text(d, xy, s, size, fill, anchor='mm', stroke=12):
@@ -28,8 +28,8 @@ def fitbox(img, box, W, H):  # crop box, scale uniformly into W x H with a blurr
 
 # ---- vertical 1080x1920 ----
 V = Image.new('RGB', (1080, 1920), INK)
-V.paste(fitbox(PAO, (0, 430, 1080, 1310), 1080, 880), (0, 0))
-V.paste(fitbox(DANI, (0, 470, 1080, 1350), 1080, 880), (0, 1040))
+V.paste(fitbox(PAO, (0, 330, 1080, 1210), 1080, 880), (0, 0))
+V.paste(fitbox(DANI, (0, 360, 1080, 1240), 1080, 880), (0, 1040))
 d = ImageDraw.Draw(V)
 d.rectangle([0, 880, 1080, 1040], fill=INK)
 t1, t2 = 'ISINUKO NIYA ANG PANGARAP NIYA...', 'PARA SA PAMILYA. ITO ANG GANTI!'
@@ -40,7 +40,7 @@ V.save('out/thumbnail_vertical.jpg', quality=93)
 # ---- landscape 1280x720 ----
 half = lambda img, box: fitbox(img, box, 640, 720)
 L = Image.new('RGB', (1280, 720))
-L.paste(half(PAO, (0, 330, 1080, 1545)), (0, 0)); L.paste(half(DANI, (0, 360, 1080, 1575)), (640, 0))
+L.paste(half(PAO, (0, 200, 1080, 1415)), (0, 0)); L.paste(half(DANI, (0, 300, 1080, 1515)), (640, 0))
 d = ImageDraw.Draw(L)
 d.rectangle([632, 0, 648, 720], fill=(255, 255, 255)); d.rectangle([637, 0, 643, 720], fill=INK)
 d.rectangle([0, 610, 1280, 720], fill=INK)
