@@ -47,6 +47,20 @@ export const mkPot = (parent, r = 0.18, col = '#b8bec4', food = '#6a3a1e', lid =
   if (lid) { const l = new THREE.Mesh(new THREE.SphereGeometry(r * 1.02, 24, 8, 0, Math.PI * 2, 0, Math.PI * 0.32), m); l.position.y = r * 0.6; p.add(l); const k = new THREE.Mesh(new THREE.SphereGeometry(0.02, 8, 6), toon('#2a2a2a')); k.position.y = r * 1.1; p.add(k); }
   p.traverse((o) => { if (o.isMesh) o.castShadow = true; }); return p; };
 
+export const mkSack = (parent) => { const p = new THREE.Group(); parent.add(p); const m = toon('#b8925a');
+  const b = new THREE.Mesh(new THREE.SphereGeometry(0.2, 20, 14), m); b.scale.set(1.25, 0.75, 0.8); b.castShadow = true; p.add(b);
+  const t = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.12, 10), m); t.position.set(-0.27, 0.02, 0); t.rotation.z = Math.PI / 2; p.add(t);
+  const r = new THREE.Mesh(new THREE.TorusGeometry(0.035, 0.01, 6, 12), toon('#6a4a2a')); r.position.set(-0.22, 0.02, 0); r.rotation.y = Math.PI / 2; p.add(r); return p; };
+export const mkUmbrella = (parent) => { const p = new THREE.Group(); parent.add(p);
+  const c = new THREE.Mesh(new THREE.ConeGeometry(0.62, 0.28, 8, 1, true), toon('#2a4a8a', null, { side: THREE.DoubleSide })); c.position.y = 0.95; c.castShadow = true; p.add(c);
+  const st = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.1, 8), toon('#2a2a2a')); st.position.y = 0.5; p.add(st); return p; };
+export const mkOpenPk = (parent) => { const p = new THREE.Group(); parent.add(p);
+  const lf = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.01, 6), toon('#ffffff', T.leaf())); lf.scale.set(1.2, 1, 0.8); p.add(lf);
+  const rice = new THREE.Mesh(new THREE.SphereGeometry(0.075, 16, 10), toon('#fbfbf4')); rice.scale.set(1.1, 0.6, 1); rice.position.set(-0.05, 0.03, 0); p.add(rice);
+  for (let i = 0; i < 4; i++) { const a = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 8), toon('#6a3412')); a.scale.set(1.3, 0.7, 1); a.position.set(0.07 + 0.03 * Math.cos(i * 1.7), 0.025, 0.04 * Math.sin(i * 1.7)); p.add(a); }
+  const egg = new THREE.Mesh(new THREE.SphereGeometry(0.028, 10, 8), toon('#c88a3a')); egg.scale.set(1, 0.8, 1.3); egg.position.set(0.12, 0.03, -0.04); p.add(egg);
+  const red = toon('#e0242c', null, { emissive: new THREE.Color('#4a0006') }); const s = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.003, 6, 20, Math.PI * 1.4), red); s.rotation.x = Math.PI / 2; s.position.set(-0.15, 0.008, 0.1); p.add(s);
+  return p; };
 const bulb = (parent, x, y, z, H) => { const g = group({ parent, x, y, z }); cyl(0.004, 0.004, 0.5, toon('#1a1a1a'), { parent: g, y: 0.25, cast: false });
   const b = sph(0.06, unlit('#fff2c4'), { parent: g, cast: false }); b.userData.noND = true;
   const L = new THREE.PointLight('#ffc27a', 0, 9, 1.3); L.position.set(x, y - 0.1, z); parent.add(L); H.lights.push(L); H.bulbs.push(b); return L; };
@@ -116,7 +130,7 @@ export const build = () => {
   cyl(0.31, 0.31, 0.04, toon('#1d5590'), { parent: bin, y: 1.02 });
   H.packet = mkPacket(bench); H.packet.position.set(-0.1, 0.15 + 0.53, 0); H.packet.rotation.y = 0.3;
   // stools
-  for (const [x, z] of [[-2.2, 3.1], [1.6, 3.2]]) { cyl(0.17, 0.15, 0.04, toon('#d23a3a'), { parent: root, x, z, y: 0.15 + 0.45 }); for (let k = 0; k < 4; k++) cyl(0.015, 0.02, 0.45, toon('#d23a3a'), { parent: root, x: x + 0.11 * Math.cos(k * 1.57 + 0.78), z: z + 0.11 * Math.sin(k * 1.57 + 0.78), y: 0.15 + 0.225 }); }
+  for (const [x, z] of [[-2.2, 3.1]]) { cyl(0.17, 0.15, 0.04, toon('#d23a3a'), { parent: root, x, z, y: 0.15 + 0.45 }); for (let k = 0; k < 4; k++) cyl(0.015, 0.02, 0.45, toon('#d23a3a'), { parent: root, x: x + 0.11 * Math.cos(k * 1.57 + 0.78), z: z + 0.11 * Math.sin(k * 1.57 + 0.78), y: 0.15 + 0.225 }); }
   // ---------- neighbours ----------
   const nb = (x, w, col, h, kind) => { const g = group({ parent: root, x });
     tbox(w, h, 3.4, toon('#ffffff', T.wall(col)), { parent: g, y: h / 2 + 0.15, z: 0, tm: 2 });
@@ -154,7 +168,7 @@ export const build = () => {
   sph(0.08, unlit('#ff2a2a'), { parent: car, x: 0.7, y: 0.75, z: -2.3 }); sph(0.08, unlit('#ff2a2a'), { parent: car, x: -0.7, y: 0.75, z: -2.3 });
   // "FORECLOSED" notice on the wall (scene 4) — hidden until then
   const nt = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.62), new THREE.MeshBasicMaterial({ map: sign('REMATA', 'BANGKO', 0.9, 0.62, '#f4f1e8', '#b0242c'), fog: false }));
-  nt.position.set(2.0, 1.75, 1.69); root.add(nt); H.notice = nt; nt.visible = false; H.texts.push(nt);
+  nt.position.set(3.4, 1.75, 1.76); root.add(nt); H.notice = nt; nt.visible = false; H.texts.push(nt);
   // rain: vertical streaks
   const N = 2600, rg = new THREE.BufferGeometry(), pos = new Float32Array(N * 6), seeds = [];
   for (let i = 0; i < N; i++) seeds.push([(Math.random() - 0.5) * 26, Math.random() * 9, -1 + Math.random() * 16]);
@@ -162,7 +176,11 @@ export const build = () => {
   const rain = new THREE.LineSegments(rg, new THREE.LineBasicMaterial({ color: '#b8c8e8', transparent: true, opacity: 0.55, fog: false })); rain.userData.noND = true; rain.frustumCulled = false; root.add(rain); H.rain = rain;
   H.rainAt = (f, on) => { rain.visible = on > 0; rain.material.opacity = 0.55 * on; if (!on) return; for (let i = 0; i < N; i++) { const [x, y0, z] = seeds[i]; const y = ((y0 - f * 0.42) % 9 + 9) % 9; pos.set([x - 0.03, y, z, x, y + 0.45, z], i * 6); } rg.attributes.position.needsUpdate = true; };
   H.rainAt(0, 0);
+  // steam puffs over the opened packet
+  H.steam = []; for (let i = 0; i < 7; i++) { const s = new THREE.Mesh(new THREE.SphereGeometry(0.018, 10, 8), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.12, depthWrite: false })); s.userData.noND = true; root.add(s); H.steam.push(s); }
   H.update = (w) => {
+    H.pots.forEach((p, i) => { p.visible = i < (w.pots ?? 5); });
+    H.steam.forEach((s, i) => { s.visible = !!w.steam; if (!w.steam) return; const t = ((w.f * 0.012 + i / 7) % 1); s.position.set(w.steam[0] + 0.04 * Math.sin(i * 2 + w.f * 0.05), w.steam[1] + t * 0.35, w.steam[2] + 0.03 * Math.cos(i * 3)); s.scale.setScalar(0.5 + t * 0.9); s.material.opacity = 0.14 * Math.sin(t * Math.PI); });
     H.car.visible = !!w.car; if (w.carX !== undefined) H.car.position.x = w.carX;
     H.notice.visible = !!w.notice; H.packet.visible = w.packet !== false;
     H.wet.material.opacity = w.wet ?? 0; H.rainAt(w.f || 0, w.rain || 0);

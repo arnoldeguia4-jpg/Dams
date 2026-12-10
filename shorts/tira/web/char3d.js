@@ -185,7 +185,7 @@ export const makeChar = (key) => {
     brow.position.z = Math.sqrt(Math.max(0, R * R * 1.02 - brow.position.x ** 2 - brow.position.y ** 2)) - R * 0.02;
     eyes.push({ s, eg, ball, lid, brow, by: brow.position.y, bz: brow.position.z });
   }
-  if (d.glasses) { const gm = toon('#3a2a22'); for (const s of [-1, 1]) mesh(new THREE.TorusGeometry(eyeR * 1.45, R * 0.025, 6, 24), gm, head, [s * R * 0.37, R * 0.1, R * 0.98], [1, 0.85, 1]); mesh(capsule(R * 0.02, R * 0.12), gm, head, [0, R * 0.14, R * 1.0], null, [0, 0, Math.PI / 2]); }
+  if (d.glasses) { const gm = toon('#3a2a22'); for (const s of [-1, 1]) mesh(new THREE.TorusGeometry(eyeR * 1.2, R * 0.016, 6, 24), gm, head, [s * R * 0.37, R * 0.1, R * 0.98], [1, 0.85, 1]); mesh(capsule(R * 0.02, R * 0.12), gm, head, [0, R * 0.14, R * 1.0], null, [0, 0, Math.PI / 2]); }
   if (d.earring) for (const s of [-1, 1]) mesh(new THREE.SphereGeometry(R * 0.07, 10, 8), toon('#f2c94c'), head, [s * R * 0.98, -R * 0.32, R * 0.05]);
   HAIR[d.hair](head, R, hairM);
   // arms + legs: smooth tapered "hose" tubes rebuilt every frame through the joints (no ball-joint seams)

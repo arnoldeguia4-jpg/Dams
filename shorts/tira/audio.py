@@ -96,27 +96,30 @@ win = [(48, [60, 64, 67]), (43, [59, 62, 67]), (45, [57, 60, 64]), (41, [57, 60,
 melV = [72, 74, 76, 79, 76, 74, 72, 74, 71, 72, 74, 71, 67, 69, 71, 74, 72, 71, 69, 72, 76, 74, 72, 69, 69, 71, 72, 74, 72, 69, 65, 67]
 
 AT = lambda i, f: A(i) + (B(i) - A(i)) * f
-# 1-4 the world starts over: mysterious drone + bell on the seed bag
-put(music, drone(NOTE(38), A(5) - 0.2), 0.0, 0.45)
-sustain(A(4) - 0.2, A(5) - 0.4, [50, 57, 62, 66], 0.35, 1500)
-put(music, bell(NOTE(86), 2.5), AT(4, 0.7), 0.3)
-# 5-8 hunger, the pot, the empty plate: light comic groove, then sad piano
-groove(A(5) - 0.3, AT(8, 0.45), 96, warm, None, kit='light', gain=0.55)
-pianoline(AT(8, 0.45), A(9) - 0.3, sad, 0.8, 0.6)
-# 9-11 planting and waiting: patient piano
-pianoline(A(9) - 0.3, AT(11, 0.5), warm, 0.85, 0.65)
-sustain(AT(11, 0.5), A(12) - 0.3, [48, 55, 64, 67, 72], 0.4, 1600)
-# 12-15 Dams and the deal: confident groove
-groove(A(12) - 0.3, A(16) - 0.3, 104, win, melV, kit='light', gain=0.65)
-# 16-19 the mill grows: building groove, full kit
-groove(A(16) - 0.3, A(20) - 0.4, 112, win, melV, gain=0.75)
-# 20-23 back to the first group: warm groove
-groove(A(20) - 0.3, A(24) - 0.4, 98, warm, melW, kit='light', gain=0.6)
-# 24-28 the lesson: piano + pad, warm ending
-pianoline(A(24) - 0.3, AT(27, 0.5), warm, 0.85, 0.7)
-sustain(AT(27, 0.5), B(28) + 0.5, [48, 55, 64, 67, 72], 0.45, 1600)
-put(music, pad([NOTE(m) for m in (48, 60, 64, 67, 72)], 3.0, 1600), B(28) + 0.3, 0.55)
-put(music, bell(NOTE(84), 2.5), B(28) + 0.4, 0.3)
+# 1-4 the nightly ritual: warm mysterious drone + gentle piano
+put(music, drone(NOTE(41), A(5) - 0.2), 0.0, 0.35)
+pianoline(0.3, A(5) - 0.4, warm, 0.9, 0.55)
+put(music, bell(NOTE(84), 2.5), AT(2, 0.5), 0.25)
+# 5-12 Dams: light street groove, softer on his proud line, warm again for the nightly deal
+groove(A(5) - 0.3, A(8) - 0.3, 92, warm, None, kit='light', gain=0.5)
+pianoline(A(8) - 0.3, A(11) - 0.3, sad, 0.85, 0.55)
+groove(A(11) - 0.2, A(13) - 0.6, 96, warm, melW, kit='light', gain=0.55)
+# 13-16 the storm: sad piano + low pad
+pianoline(A(13) - 0.4, B(16) + 0.8, sad, 1.0, 0.6)
+sustain(A(13) - 0.4, B(16) + 1.0, [45, 52, 57, 60], 0.3, 900)
+# 17-22 fifteen years later: low suspense pad, heartbeat-ish pulse when the car comes
+sustain(A(17) - 0.4, A(19) - 0.2, [40, 47, 52, 55], 0.35, 800)
+sustain(A(19) - 0.2, A(23) - 0.3, [45, 52, 57, 59], 0.4, 1100)
+put(music, bell(NOTE(81), 3.0), AT(22, 0.7), 0.35)
+# 23-28 the truth: emotional piano, building warm pad
+pianoline(A(23) - 0.3, A(27) - 0.2, sad, 0.85, 0.65)
+sustain(A(25) - 0.3, A(27), [48, 55, 60, 64], 0.3, 1300)
+pianoline(A(27) - 0.2, A(29) - 0.3, warm, 0.8, 0.7)
+# 29-30 the lesson: warm swell + ending chord
+sustain(A(29) - 0.3, B(30) + 0.5, [48, 55, 64, 67, 72], 0.45, 1600)
+pianoline(A(29) - 0.3, B(30), warm, 0.9, 0.6)
+put(music, pad([NOTE(m) for m in (48, 60, 64, 67, 72)], 3.0, 1600), B(30) + 0.3, 0.5)
+put(music, bell(NOTE(84), 2.5), B(30) + 0.4, 0.3)
 
 # ---------------- SFX ----------------
 def whoosh(d=0.45):
@@ -188,37 +191,41 @@ def impact():
     t = t_(1.4); ph = 2 * np.pi * np.cumsum(40 + 60 * np.exp(-t * 6)) / SR
     return np.sin(ph) * env(len(t), 0.002, 0.5) + filt(rng.standard_normal(len(t)), hi=900) * env(len(t), 0.001, 0.12) * 0.6
 
-scene_start = [5, 9, 12, 16, 20, 24]
-for i in scene_start: put(sfx, whoosh(), A(i) - 0.4, 0.45)
-put(sfx, birds(A(9)), 0.0, 0.3)
-put(sfx, murmur(A(5), 0.1), 0.0, 0.3)
-put(sfx, pop(), AT(2, 0.55), 0.7); put(sfx, sparkle(1.0), AT(2, 0.5), 0.3)       # the money vanishes
-for k in range(5): put(sfx, click(), A(3) + 0.3 + k * 0.6, 0.25)                 # steps along the line
-put(sfx, sparkle(), AT(4, 0.7), 0.55)                                            # the seed bag
+scene_start = [5, 13, 17, 29]
+for i in scene_start: put(sfx, whoosh(), A(i) - 0.4, 0.4)
+crick = lambda d: sum(np.sin(2 * np.pi * 4300 * t_(d)) * (np.sin(2 * np.pi * r * t_(d)) > 0.7) for r in (19, 23)) * 0.03
+put(sfx, crick(A(13) - 0.5), 0.0, 0.35)                                          # night crickets
+put(sfx, murmur(A(13) - 0.5, 0.08), 0.0, 0.3)
+put(sfx, filt(noise(4.0), lo=2000, hi=8000) * 0.15, AT(2, 0.1), 0.4)             # sizzling pots
+put(sfx, paper(), AT(2, 0.3), 0.5); put(sfx, paper(), AT(2, 0.45), 0.4)         # banana leaf wrapping
+for k in range(4): put(sfx, click(), AT(2, 0.5) + k * 0.4, 0.25)
+put(sfx, click(), AT(2, 0.76), 0.4)                                              # packet on the bench
+put(sfx, laugh(1.6, 5), AT(4, 0.1), 0.25)
+for k in range(9): put(sfx, click(), A(5) + k * 0.45, 0.25)                      # kid walks in
 growl = lambda: filt(noise(0.9), lo=60, hi=260) * np.abs(np.sin(np.linspace(0, 9, int(0.9 * SR)))) * 1.4
-put(sfx, growl(), A(5) + 0.4, 0.8); put(sfx, growl(), AT(5, 0.7), 0.6)
-put(sfx, filt(noise(B(7) - A(7) + 0.6), lo=2000, hi=8000) * 0.2, A(7) - 0.3, 0.6)  # steam / boiling
-for k in range(6): put(sfx, click(), A(7) + 0.4 + k * 0.33, 0.25)
-put(sfx, impact(), AT(8, 0.45), 0.3)
-put(sfx, birds(A(12) - A(9)), A(9) - 0.3, 0.35)
-for k in range(4): put(sfx, filt(noise(0.2), lo=300, hi=1500) * env(int(0.2 * SR), 0.01, 0.08) * 0.5, A(9) + 0.2 + k * 0.45, 0.5)  # mud
-put(sfx, sparkle(), AT(11, 0.6), 0.5)                                            # the sprout
-for k in range(8): put(sfx, click(), A(12) + 0.3 + k * 0.4, 0.3)                 # Dams walks in
-put(sfx, ding(), AT(14, 0.6), 0.45)                                              # PARTE tag
-put(sfx, laugh(1.4, 6), AT(15, 0.4), 0.3)
-put(sfx, sparkle(), A(16) + 0.4, 0.45)
-for f_ in (0.05, 0.25, 0.5): put(sfx, pop(), AT(17, f_), 0.45)
-put(sfx, birds(A(20) - A(16)), A(16) - 0.3, 0.3)
-put(sfx, pop(), A(18) + 0.05, 0.7)
-mill = lambda d: filt(noise(d), lo=80, hi=900) * (0.6 + 0.4 * np.sin(2 * np.pi * 7 * t_(d))) * 0.35
-put(sfx, fade(mill(B(19) - A(18) + 1.0), 0.5, 1.0), A(18) + 0.3, 0.6)
-for k in range(10): put(sfx, click(), A(19) + 0.4 + k * 0.38, 0.3)
-put(sfx, murmur(A(24) - A(20), 0.12), A(20) - 0.3, 0.35)
-for k in range(7): put(sfx, click(), A(20) + 0.2 + k * 0.38, 0.3)
-put(sfx, cheer(B(23) - A(23) + 1.2), AT(23, 0.3), 0.45); put(sfx, pop(), AT(23, 0.3), 0.4)
-put(sfx, birds(B(28) - A(24) + 3), A(24) - 0.3, 0.3)
-put(sfx, impact(), AT(27, 0.6), 0.35); put(sfx, sparkle(), AT(27, 0.65), 0.55)
-put(sfx, sparkle(), B(28) + 0.3, 0.5)
+put(sfx, growl(), A(6) + 0.6, 0.7)
+put(sfx, click(), A(7) + 0.8, 0.3)
+for k in range(4): put(sfx, click(), A(10) - 1.3 + k * 0.32, 0.25)
+put(sfx, paper(), A(10) - 0.2, 0.4)
+for k in range(10): put(sfx, click(), A(12) + 0.4 + k * 0.42, 0.2)
+# storm
+put(sfx, fade(rain(B(16) - A(13) + 2.0), 0.8, 1.5), A(13) - 0.6, 0.75)
+put(sfx, impact(), A(13) - 0.2, 0.4)                                             # thunder
+put(sfx, impact(), AT(15, 0.4), 0.3)
+for k in range(5): put(sfx, click(), AT(14, 0.5) + k * 0.4, 0.2)
+# later
+put(sfx, crick(A(19) - A(17) + 0.5), A(17) - 0.4, 0.3)
+car = lambda d: filt(noise(d), lo=40, hi=400) * np.minimum(1, np.linspace(0.2, 1.6, int(d * SR))) * 0.6
+put(sfx, fade(car(2.4), 0.4, 0.5), A(19), 0.6)
+put(sfx, slam(), AT(19, 0.95), 0.45)                                             # car door
+for k in range(7): put(sfx, click(), A(20) + 0.2 + k * 0.45, 0.3)
+put(sfx, gasp(3, 0.8), A(22), 0.35)
+put(sfx, sparkle(1.0), AT(22, 0.75), 0.35)                                       # red string
+put(sfx, paper(), AT(23, 0.15), 0.5); put(sfx, paper(), AT(23, 0.25), 0.4)
+put(sfx, filt(noise(3.0), lo=2500, hi=8000) * 0.1, AT(23, 0.3), 0.3)             # steam
+put(sfx, paper(), AT(25, 0.2), 0.5)                                              # envelope slides
+put(sfx, sparkle(), A(29) + 0.3, 0.4)
+put(sfx, crick(B(30) - A(29) + 3), A(29), 0.25)
 
 os.makedirs('out', exist_ok=True)
 for name, x in (('music', music), ('sfx', sfx)):

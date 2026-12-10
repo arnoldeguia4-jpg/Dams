@@ -1,6 +1,6 @@
 // "Sobra Lang 'Yan" frame renderer: full 3D characters (char3d.js) in a 3D street (world.js).
 import { THREE, camera, applyLight, LIGHTS, look, renderAll, setCam, camFromKeys, kick } from './engine.js';
-import { build } from './world.js';
+import { build, mkPacket, mkPlate, mkEnvelope, mkSack, mkUmbrella, mkOpenPk } from './world.js';
 import { makeChar, setPose } from './char3d.js';
 import * as STORY from './story.js';
 import { transAt } from './transitions.js';
@@ -12,7 +12,10 @@ LIGHTS.street = { az: -35, el: 38, sun: '#9fb4ff', si: 1.1, sky: '#6f7fb8', gnd:
 LIGHTS.storm = { az: -35, el: 50, sun: '#8a9ac8', si: 0.8, sky: '#55607e', gnd: '#2a2a34', hi: 0.9, top: '#0a0e1c', hor: '#262c44', fog: [8, 40], card: [1, 1, 1], sat: 0.85, gain: 0.95 };
 const H = build();
 const CH = {}; for (const k of ['bata', 'dams', 'nena', 'nenaOld', 'iba']) CH[k] = makeChar(k);
-H.props = STORY.makeProps ? STORY.makeProps(H, CH) : {};
+import { scene } from './engine.js';
+const PR = { pk: mkPacket(scene), pk2: mkPacket(scene), plate: mkPlate(scene), env: mkEnvelope(scene), sack: mkSack(scene), umb: mkUmbrella(scene), open: mkOpenPk(scene) };
+const PV = new THREE.Vector3();
+const jointOf = (c, part, side = 1) => { const r = CH[c].rig; if (part === 'head') return r.head; if (part === 'sh') return r.arms.find((a) => a.s === side).sh; if (part === 'el') return r.arms.find((a) => a.s === side).el; return r.arms.find((a) => a.s === side).hand; };
 
 const TXT = [...H.texts];
 const camState = (S, f) => { const T = transAt(f, TRANSITIONS), st0 = camFromKeys(S.cam, f); return { ...st0, fov: st0.fov * T.fov, roll: (st0.roll || 0) + (T.roll || 0) }; };
@@ -35,13 +38,19 @@ window.renderFrame = (f) => {
   const st0 = camFromKeys(S.cam, f), st = { ...st0, fov: st0.fov * T.fov, roll: (st0.roll || 0) + (T.roll || 0) };
   let sh = T.shake ? [T.shake * Math.sin(f * 3.1), T.shake * Math.cos(f * 2.3)] : [0, 0];
   for (const [at, amp] of S.kicks || []) { const k = kick(f, at, amp); sh = [sh[0] + k * 0.6, sh[1] + k]; }
+  for (const k in CH) CH[k].root.visible = false; for (const k in PR) PR[k].visible = false;
+  const acts = actorsAt(f, H, CH);
+  for (const a of acts) if (a.c && CH[a.c]) setPose(CH[a.c], { f, ...a });
+  for (const a of acts) if (a.p && PR[a.p]) { const o = PR[a.p]; o.visible = true; o.rotation.set(a.rx || 0, (a.ry || 0) * Math.PI / 180, a.rz || 0); o.scale.setScalar(a.s || 1);
+    if (a.on) { jointOf(a.on, a.part, a.side ?? 1).getWorldPosition(PV); const off = a.off || [0, -0.08, 0]; o.position.set(PV.x + off[0], PV.y + off[1], PV.z + off[2]); } else o.position.set(...a.at); }
+  if (S.track) { const tr = typeof S.track === 'function' ? S.track(f) : S.track; jointOf(tr.c, tr.part, tr.side ?? 1).getWorldPosition(PV); const L = [PV.x + (tr.lo?.[0] || 0), PV.y + (tr.lo?.[1] || 0), PV.z + (tr.lo?.[2] || 0)];
+    st.look = L; st.pos = [L[0] + tr.off[0], L[1] + tr.off[1], L[2] + tr.off[2]]; if (tr.fov) st.fov = tr.fov * T.fov; }
   setCam(st, sh);
+  if (S.track) { camera.updateMatrixWorld(true); TXT.forEach((t) => { if (t !== H.notice && part(t)) t.userData.cut = true; else t.userData.cut = false; }); } else TXT.forEach((t) => { t.userData.cut = false; });
   applyLight(S.light || 'street', S.at || [0, 0, 2], null, 0, S.span || 9);
   H.update(w);
   for (const l of H.lights) l.intensity = w.lampsOff ? 0 : (w.lamp ?? 2.6);
-  TXT.forEach((m, k) => { const o = opacityAt(S, hid, k, f); m.visible = (m === H.notice ? !!w.notice : true) && o > 0.01; m.material.transparent = true; m.material.opacity = o; });
-  for (const k in CH) CH[k].root.visible = false;
-  for (const a of actorsAt(f, H, CH)) { if (a.c && CH[a.c]) { setPose(CH[a.c], { f, ...a }); } }
+  TXT.forEach((m, k) => { const o = opacityAt(S, hid, k, f); m.visible = (m === H.notice ? !!w.notice : true) && o > 0.01 && !m.userData.cut; m.material.transparent = true; m.material.opacity = o; });
   const d = S.dof ? S.dof(f) : { c: 0 }, L = lookAt(f);
   look.cInf = d.c; look.focus = d.pt ? camera.position.distanceTo(new THREE.Vector3(...d.pt)) : 10;
   look.flash = L.flash || 0; Object.assign(look, T.look);

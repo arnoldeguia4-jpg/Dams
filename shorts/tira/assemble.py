@@ -16,10 +16,10 @@ def ff(x, af):
 PHONE = 'highpass=f=320,lowpass=f=3600,acompressor=threshold=-20dB:ratio=3,volume=1.1'
 HALL = 'highpass=f=200,lowpass=f=6000,aecho=0.8:0.7:90|180|320:0.45|0.3|0.2,volume=0.9,apad=pad_dur=0.6'
 
-scene_start = {5, 9, 12, 16, 20, 24}
-gap_after = {1: 0.45, 3: 0.4, 8: 0.6, 27: 0.6}
+scene_start = {5, 13, 17, 29}
+gap_after = {16: 1.2, 20: 0.4, 21: 0.5, 22: 0.3, 24: 0.4, 26: 0.4, 28: 0.7}
 out = [np.zeros(int(0.5 * SR), np.float32)]; t = 0.5; LT = {}
-for i in range(1, 29):
+for i in range(1, 31):
     x = clip(*cuts[i])
     LT[i] = [round(t * FPS), round((t + len(x) / SR) * FPS)]
     out.append(x); t += len(x) / SR
