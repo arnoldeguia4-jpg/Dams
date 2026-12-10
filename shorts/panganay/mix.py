@@ -11,7 +11,8 @@ def grms(x, gate_db=-40):
     w = int(0.4 * SR); k = len(x) // w; b = x[:k * w].reshape(k, w); r = np.sqrt((b ** 2).mean(1))
     r = r[r > 10 ** (gate_db / 20) * r.max()]; return np.sqrt((r ** 2).mean())
 db = lambda x: 20 * np.log10(x)
-V = grms(v); m *= 0.5 * V / grms(m); s *= 0.5 * V / grms(s)
+MD = float(sys.argv[4]) if len(sys.argv) > 4 else -6.0; SD = float(sys.argv[5]) if len(sys.argv) > 5 else -6.0
+V = grms(v); m *= 10 ** (MD / 20) * V / grms(m); s *= 10 ** (SD / 20) * V / grms(s)
 cap = 0.7 * np.abs(v).max(); pk = np.abs(s).max()
 if pk > cap: s *= cap / pk
 print(f'voice gated RMS {db(V):.1f} dBFS | music {db(grms(m)) - db(V):+.1f} dB vs voice | sfx {db(grms(s)) - db(V):+.1f} dB vs voice, peak {np.abs(s).max() / np.abs(v).max():.2f}x voice peak')
