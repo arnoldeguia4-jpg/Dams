@@ -1,4 +1,4 @@
-# Synthesized stems for "Ang Panganay": out/music.wav (score per scene) and out/sfx.wav, timed from work/timing.json.
+# Synthesized stems for "Ang Payong": out/music.wav (score per scene) and out/sfx.wav, timed from work/timing.json.
 import json, numpy as np, wave, os
 SR = 48000
 TM = json.load(open('work/timing.json')); LT = {int(k): v for k, v in TM['LT'].items()}
@@ -96,21 +96,18 @@ win = [(48, [60, 64, 67]), (43, [59, 62, 67]), (45, [57, 60, 64]), (41, [57, 60,
 melV = [72, 74, 76, 79, 76, 74, 72, 74, 71, 72, 74, 71, 67, 69, 71, 74, 72, 71, 69, 72, 76, 74, 72, 69, 69, 71, 72, 74, 72, 69, 65, 67]
 
 AT = lambda i, f: A(i) + (B(i) - A(i)) * f
-# soft piano score only (the user asked for very quiet music)
-pianoline(0.3, A(6) - 0.4, sad, 1.0, 0.5)
-sustain(0.0, A(6) - 0.2, [45, 52, 57], 0.25, 800)
-pianoline(A(6) - 0.3, A(12) - 0.5, warm, 0.95, 0.45)
-sustain(A(12) - 0.5, B(15) + 0.6, [40, 47, 52, 55], 0.3, 800)
-pianoline(A(16) - 0.4, A(19) - 0.2, sad, 1.1, 0.5)
-pianoline(A(19) - 0.2, A(24) - 0.5, warm, 0.85, 0.5)
-sustain(A(19) - 0.2, A(21) - 0.3, [45, 52, 57, 60], 0.25, 1000)
-pianoline(A(24) - 0.5, A(29) - 0.3, sad, 0.9, 0.5)
-sustain(A(29) - 0.3, B(30) + 1.0, [48, 55, 64, 67], 0.35, 1400)
-pianoline(A(29) - 0.3, B(30) + 0.8, warm, 0.8, 0.55)
-pianoline(A(31) - 0.5, A(36) - 0.5, warm, 0.95, 0.5)
-sustain(A(36) - 0.5, B(40) + 2.0, [48, 55, 64, 67, 72], 0.35, 1500)
-pianoline(A(36) - 0.5, B(40) + 1.5, warm, 0.85, 0.55)
-put(music, bell(NOTE(84), 2.5), B(40) + 0.3, 0.25)
+# "Ang Payong": very soft piano only
+pianoline(0.3, A(2) - 0.4, sad, 1.1, 0.45)
+pianoline(A(2) - 0.4, A(5) - 0.3, warm, 0.85, 0.45)
+pianoline(A(5) - 0.3, A(12) - 0.5, sad, 1.0, 0.45)
+pianoline(A(12) - 0.5, A(17) - 0.5, warm, 0.95, 0.4)
+sustain(A(17) - 0.5, A(21) - 0.3, [45, 52, 57], 0.25, 800)
+pianoline(A(21) - 0.3, A(25) - 0.4, sad, 1.15, 0.45)
+pianoline(A(25) - 0.4, A(32) - 0.5, warm, 0.95, 0.45)
+pianoline(A(32) - 0.5, A(36) - 0.5, sad, 1.0, 0.4)
+sustain(A(36) - 0.5, B(40) + 2.0, [48, 55, 64, 67, 72], 0.3, 1500)
+pianoline(A(36) - 0.5, B(40) + 1.5, warm, 0.85, 0.5)
+put(music, bell(NOTE(84), 2.5), B(40) + 0.3, 0.2)
 
 # ---------------- SFX ----------------
 def whoosh(d=0.45):
@@ -182,32 +179,23 @@ def impact():
     t = t_(1.4); ph = 2 * np.pi * np.cumsum(40 + 60 * np.exp(-t * 6)) / SR
     return np.sin(ph) * env(len(t), 0.002, 0.5) + filt(rng.standard_normal(len(t)), hi=900) * env(len(t), 0.001, 0.12) * 0.6
 
-for i in (6, 12, 16, 21, 24, 31, 36): put(sfx, whoosh(), A(i) - 0.4, 0.25)
+for i in (2, 5, 7, 12, 17, 21, 22, 25, 26, 32, 36): put(sfx, whoosh(), A(i) - 0.4, 0.15)
+# rain: opening, Mika walking in the rain, the waiting shed, the ending
+for a, b in ((0.0, A(2) - 0.3), (A(21) - 0.4, A(22) - 0.3), (A(26) - 0.4, A(32) - 0.4), (A(36) - 0.6, B(40) + 2.0)):
+    put(sfx, fade(rain(b - a), 0.8, 1.2), a, 0.45)
+put(sfx, impact() * 0.5, A(21) - 0.2, 0.2)                                       # far thunder
+put(sfx, impact() * 0.5, A(26) + 0.5, 0.15)
+put(sfx, murmur(A(7) - A(5) + 0.3, 0.2), A(5) - 0.3, 0.5)                       # restaurant
+put(sfx, murmur(A(21) - A(17) + 0.3, 0.25), A(17) - 0.5, 0.5)                   # mall
+put(sfx, buzz(0.7), A(8) - 0.9, 0.2)                                            # message buzz
+put(sfx, ding(), A(8) - 0.2, 0.12)
 crick = lambda d: sum(np.sin(2 * np.pi * 4300 * t_(d)) * (np.sin(2 * np.pi * r * t_(d)) > 0.7) for r in (19, 23)) * 0.03
-put(sfx, crick(A(12) - 0.5), 0.0, 0.25)                                         # night
-for k in range(6): put(sfx, click(), AT(1, 0.45) + k * 0.35, 0.2)                # coins
-put(sfx, buzz(0.7), A(6) - 0.5, 0.25)                                           # phone call
-put(sfx, fade(rain(B(15) - A(12) + 2.0), 0.8, 1.2), A(12) - 0.6, 0.6)           # rain
-moto = lambda d: filt(noise(d), lo=50, hi=300) * (1 + 0.3 * np.sin(2 * np.pi * 28 * t_(d))) * 0.5
-put(sfx, fade(moto(B(12) - A(12) + 0.4), 0.4, 0.6), A(12) - 0.4, 0.4)
-put(sfx, door(), A(13) - 0.3, 0.3)
-put(sfx, slam(), AT(14, 0.85), 0.3)
-put(sfx, fade(moto(AT(15, 0.6) - A(15) + 0.2), 0.3, 0.05), A(15) - 0.2, 0.4)
-skid = filt(noise(0.7), lo=1500, hi=5000) * np.linspace(1, 0.2, int(0.7 * SR)) * 0.4
-put(sfx, skid, AT(15, 0.6) - 0.5, 0.35); put(sfx, impact(), AT(15, 0.6), 0.35)
-beep = lambda: np.sin(2 * np.pi * 1000 * t_(0.12)) * env(int(0.12 * SR), 0.005, 0.1)
-k = A(16) - 0.3
-while k < A(19) - 0.4: put(sfx, beep(), k, 0.12); k += 1.1                       # hospital monitor
-for k in range(3): put(sfx, click(), AT(19, 0.15) + k * 0.5, 0.2)               # plates
-for k in range(6): put(sfx, click(), AT(19, 0.55) + k * 0.45, 0.2)              # footsteps with the sack
-put(sfx, crick(A(24) - A(21)), A(21) - 0.3, 0.2)
-put(sfx, paper(), AT(23, 0.35), 0.35)                                            # the letter
-put(sfx, murmur(A(25) - A(24) + 0.5, 0.08), A(24) - 0.4, 0.25)                  # hall
-put(sfx, fade(applause(2.5), 0.2, 1.0), B(25) + 0.1, 0.3)
-put(sfx, murmur(1.5, 0.12), A(29), 0.25)                                         # everyone turns
-put(sfx, fade(applause(B(30) - AT(30, 0.55) + 2.5), 0.4, 1.5), AT(30, 0.55), 0.4)
-put(sfx, paper(), AT(31, 0.6), 0.3)
-put(sfx, fade(applause(B(37) - AT(36, 0.4) + 0.5, 240), 0.6, 1.0), AT(36, 0.4), 0.3)
+put(sfx, crick(A(24) - A(22)), A(22) - 0.3, 0.2)                                 # night room
+put(sfx, door(), A(24) - 0.2, 0.2)
+put(sfx, click(), AT(24, 0.8), 0.25)                                            # cup lifted
+put(sfx, click(), AT(15, 0.6), 0.2)                                             # cup set down
+birds_ = birds(A(36) - A(32)); put(sfx, birds_, A(32) - 0.3, 0.3)              # grey morning street
+put(sfx, sparkle(1.2), AT(37, 0.85), 0.12)                                       # ring box
 
 os.makedirs('out', exist_ok=True)
 for name, x in (('music', music), ('sfx', sfx)):

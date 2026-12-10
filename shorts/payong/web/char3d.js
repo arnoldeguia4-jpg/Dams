@@ -104,10 +104,12 @@ const irisTex = (col) => canvasTex(256, 128, (g, w, h) => { g.fillStyle = '#fbfb
 
 // ---------------- hair ----------------
 const HAIR = {
-  messy: (head, r, mat) => { mesh(new THREE.SphereGeometry(r * 1.06, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.52), mat, head, [0, r * 0.06, -r * 0.05], null, [-0.25, 0, 0]);
+  messy: (head, r, mat) => { mesh(new THREE.SphereGeometry(r * 1.06, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.42), mat, head, [0, r * 0.06, -r * 0.05], null, [-0.25, 0, 0]);
+    mesh(new THREE.SphereGeometry(r * 0.8, 20, 12), mat, head, [0, r * 0.05, -r * 0.5], [1.15, 0.95, 0.75]);
     for (let i = 0; i < 9; i++) { const a = -0.9 + i * 0.22; mesh(new THREE.ConeGeometry(r * 0.2, r * 0.42, 8), mat, head, [Math.sin(a) * r * 0.75, r * (0.78 + 0.08 * Math.cos(i * 2.1)), Math.cos(a) * r * 0.55], null, [0.9 + 0.2 * Math.sin(i), 0, -a * 0.8]); }
     for (let i = 0; i < 5; i++) mesh(new THREE.ConeGeometry(r * 0.22, r * 0.5, 8), mat, head, [(i - 2) * r * 0.32, r * 0.92, -r * 0.2], null, [-0.3 + 0.2 * (i % 2), 0, (i - 2) * -0.35]); },
-  neat: (head, r, mat) => { mesh(new THREE.SphereGeometry(r * 1.05, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.5), mat, head, [0, r * 0.06, -r * 0.03], null, [-0.3, 0, 0]);
+  neat: (head, r, mat) => { mesh(new THREE.SphereGeometry(r * 1.05, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.43), mat, head, [0, r * 0.06, -r * 0.03], null, [-0.3, 0, 0]);
+    mesh(new THREE.SphereGeometry(r * 0.8, 20, 12), mat, head, [0, r * 0.05, -r * 0.5], [1.15, 0.95, 0.75]);
     mesh(new THREE.SphereGeometry(r * 0.5, 24, 12), mat, head, [r * 0.15, r * 0.86, r * 0.42], [1.5, 0.32, 0.75], [0.35, 0, -0.12]);
     for (const s of [-1, 1]) mesh(new THREE.SphereGeometry(r * 0.25, 12, 10), mat, head, [s * r * 0.9, r * 0.32, -r * 0.08], [0.45, 1.1, 1.1]); },
   bun: (head, r, mat) => { mesh(new THREE.SphereGeometry(r * 1.05, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.5), mat, head, [0, r * 0.08, -r * 0.03], null, [-0.42, 0, 0]);
