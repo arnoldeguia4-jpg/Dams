@@ -1,9 +1,9 @@
-# Thumbnails for "Sobra Lang 'Yan": out/thumbnail_vertical.jpg (1080x1920) and out/thumbnail_youtube.jpg (1280x720), built from rendered frames.
+# Thumbnails for "Ang Panganay": out/thumbnail_vertical.jpg (1080x1920) and out/thumbnail_youtube.jpg (1280x720), built from rendered frames.
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance
 import math
 F = 'fonts/LuckiestGuy-Regular.ttf'
 fr = lambda n: ImageEnhance.Color(Image.open(__import__('os').environ.get('TF', 'frames/f%04d.jpg') % n).convert('RGB')).enhance(1.15)
-PAO, DANI = fr(1590), fr(4241)
+PAO, DANI = fr(int(__import__('os').environ.get('T1', 2380))), fr(int(__import__('os').environ.get('T2', 5781)))
 from PIL import ImageFilter
 INK = (20, 14, 24)
 def text(d, xy, s, size, fill, anchor='mm', stroke=12):
@@ -32,7 +32,7 @@ V.paste(fitbox(PAO, (0, 430, 1080, 1310), 1080, 880), (0, 0))
 V.paste(fitbox(DANI, (0, 470, 1080, 1350), 1080, 880), (0, 1040))
 d = ImageDraw.Draw(V)
 d.rectangle([0, 880, 1080, 1040], fill=INK)
-t1, t2 = 'BINIGYAN NIYA NG "TIRA" ANG BATA...', 'PAGKALIPAS NG 15 TAON, BUMALIK SIYA!'
+t1, t2 = 'ISINUKO NIYA ANG PANGARAP NIYA...', 'PARA SA PAMILYA. ITO ANG GANTI!'
 text(d, (540, 922), t1, fit(t1, 96, 1020), (255, 224, 64), stroke=9)
 text(d, (540, 1000), t2, fit(t2, 84, 1020), (255, 140, 200), stroke=8)
 V.save('out/thumbnail_vertical.jpg', quality=93)
@@ -44,6 +44,6 @@ L.paste(half(PAO, (0, 330, 1080, 1545)), (0, 0)); L.paste(half(DANI, (0, 360, 10
 d = ImageDraw.Draw(L)
 d.rectangle([632, 0, 648, 720], fill=(255, 255, 255)); d.rectangle([637, 0, 643, 720], fill=INK)
 d.rectangle([0, 610, 1280, 720], fill=INK)
-text(d, (320, 666), 'NOON', 80, (255, 224, 64), stroke=8); text(d, (960, 666), fit('15 TAON PAGKALIPAS', 70, 600) and '15 TAON PAGKALIPAS', fit('15 TAON PAGKALIPAS', 70, 600), (255, 140, 200), stroke=8)
+text(d, (320, 666), 'NOON', 80, (255, 224, 64), stroke=8); text(d, (960, 666), 'NGAYON', 80, (255, 140, 200), stroke=8)
 L.save('out/thumbnail_youtube.jpg', quality=93)
 print('ok')
