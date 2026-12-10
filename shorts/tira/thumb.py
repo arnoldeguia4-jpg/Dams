@@ -1,9 +1,9 @@
-# Thumbnails for "Isang Supot ng Binhi": out/thumbnail_vertical.jpg (1080x1920) and out/thumbnail_youtube.jpg (1280x720), built from rendered frames.
+# Thumbnails for "Sobra Lang 'Yan": out/thumbnail_vertical.jpg (1080x1920) and out/thumbnail_youtube.jpg (1280x720), built from rendered frames.
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance
 import math
 F = 'fonts/LuckiestGuy-Regular.ttf'
 fr = lambda n: ImageEnhance.Color(Image.open(__import__('os').environ.get('TF', 'frames/f%04d.jpg') % n).convert('RGB')).enhance(1.15)
-PAO, DANI = fr(760), fr(3216)
+PAO, DANI = fr(1590), fr(4241)
 from PIL import ImageFilter
 INK = (20, 14, 24)
 def text(d, xy, s, size, fill, anchor='mm', stroke=12):
@@ -28,11 +28,11 @@ def fitbox(img, box, W, H):  # crop box, scale uniformly into W x H with a blurr
 
 # ---- vertical 1080x1920 ----
 V = Image.new('RGB', (1080, 1920), INK)
-V.paste(fitbox(PAO, (0, 900, 1080, 1780), 1080, 880), (0, 0))
-V.paste(fitbox(DANI, (0, 1000, 1080, 1880), 1080, 880), (0, 1040))
+V.paste(fitbox(PAO, (0, 150, 1080, 1030), 1080, 880), (0, 0))
+V.paste(fitbox(DANI, (0, 150, 1080, 1030), 1080, 880), (0, 1040))
 d = ImageDraw.Draw(V)
 d.rectangle([0, 880, 1080, 1040], fill=INK)
-t1, t2 = 'NILUTO NIYA ANG BINHI...', 'SI DAMS, NAGTAYO NG KISKISAN!'
+t1, t2 = 'BINIGYAN NIYA NG "TIRA" ANG BATA...', 'PAGKALIPAS NG 15 TAON, BUMALIK SIYA!'
 text(d, (540, 922), t1, fit(t1, 96, 1020), (255, 224, 64), stroke=9)
 text(d, (540, 1000), t2, fit(t2, 84, 1020), (255, 140, 200), stroke=8)
 V.save('out/thumbnail_vertical.jpg', quality=93)
@@ -40,10 +40,10 @@ V.save('out/thumbnail_vertical.jpg', quality=93)
 # ---- landscape 1280x720 ----
 half = lambda img, box: fitbox(img, box, 640, 720)
 L = Image.new('RGB', (1280, 720))
-L.paste(half(PAO, (0, 700, 1080, 1915)), (0, 0)); L.paste(half(DANI, (0, 700, 1080, 1915)), (640, 0))
+L.paste(half(PAO, (0, 100, 1080, 1315)), (0, 0)); L.paste(half(DANI, (0, 100, 1080, 1315)), (640, 0))
 d = ImageDraw.Draw(L)
 d.rectangle([632, 0, 648, 720], fill=(255, 255, 255)); d.rectangle([637, 0, 643, 720], fill=INK)
 d.rectangle([0, 610, 1280, 720], fill=INK)
-text(d, (310, 666), 'LUTO AGAD?', 80, (255, 224, 64), stroke=8); text(d, (965, 666), 'O ITANIM?', 80, (255, 140, 200), stroke=8)
+text(d, (320, 666), 'NOON', 80, (255, 224, 64), stroke=8); text(d, (960, 666), fit('15 TAON PAGKALIPAS', 70, 600) and '15 TAON PAGKALIPAS', fit('15 TAON PAGKALIPAS', 70, 600), (255, 140, 200), stroke=8)
 L.save('out/thumbnail_youtube.jpg', quality=93)
 print('ok')
