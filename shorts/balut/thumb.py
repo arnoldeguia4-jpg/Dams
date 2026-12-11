@@ -4,7 +4,7 @@ import os, math
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageFilter
 F = 'fonts/LuckiestGuy-Regular.ttf'
 SRC = os.environ.get('TF', 'frames/f%04d.jpg')
-fr = lambda n: ImageEnhance.Color(Image.open(SRC % n).convert('RGB')).enhance(1.2)
+fr = lambda n: ImageEnhance.Color(Image.open(SRC % n).convert('RGB')).enhance(1.0)
 HERO, SAD = fr(int(os.environ.get('T1', 6631))), fr(int(os.environ.get('T2', 600)))
 INK, YEL, RED, WHITE = (18, 12, 22), (255, 214, 64), (214, 34, 52), (255, 255, 255)
 
@@ -42,7 +42,7 @@ def ribbon(d, box, col=RED):
 # ---------------- vertical 1080x1920 ----------------
 k = 1.08; H = HERO.resize((round(1080 * k), round(1920 * k)), Image.LANCZOS)   # uniform scale, no stretching
 V = H.crop((round((H.width - 1080) / 2), 150, round((H.width - 1080) / 2) + 1080, 150 + 1920))
-V = vignette(ImageEnhance.Contrast(ImageEnhance.Brightness(V).enhance(1.15)).enhance(1.08), 0.6)
+V = vignette(ImageEnhance.Contrast(ImageEnhance.Brightness(V).enhance(1.0)).enhance(1.08), 0.6)
 V = fade(V, 0, 600, 240, 0); V = fade(V, 1500, 1920, 0, 215).convert('RGB')
 d = ImageDraw.Draw(V)
 l1, l2 = 'SAAN NAGSIMULA', 'ANG BALUT?'
@@ -60,7 +60,7 @@ V.save('out/thumbnail_vertical.jpg', quality=93)
 # ---------------- YouTube 1280x720 ----------------
 Hs = HERO.crop((0, 520, 1080, 1920))
 s = 720 / Hs.height; Hs = Hs.resize((round(Hs.width * s), 720), Image.LANCZOS)
-L = Image.new('RGB', (1280, 720), INK); L.paste(ImageEnhance.Brightness(Hs).enhance(1.15), (1280 - Hs.width, 0))
+L = Image.new('RGB', (1280, 720), INK); L.paste(ImageEnhance.Brightness(Hs).enhance(1.0), (1280 - Hs.width, 0))
 L = vignette(L, 0.7)
 ov = Image.new('RGBA', (1280, 720), (0, 0, 0, 0)); dd = ImageDraw.Draw(ov)
 for x in range(0, 820): dd.line([(x, 0), (x, 720)], fill=INK + (int(250 * min(1, max(0, (820 - x) / 120))),))
