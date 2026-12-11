@@ -1,10 +1,11 @@
-# Thumbnails for "Hindi Ako Retirement Plan" (new hook design): one full-bleed hero frame, hook text on a dark fade,
+# Thumbnails for "Hindi Ko Siya Kilala": one full-bleed hero frame, hook text on a dark fade,
 # a "noon" circle inset with an arrow, and a red ribbon banner. out/thumbnail_vertical.jpg + out/thumbnail_youtube.jpg
 import os, math
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageFilter
 F = 'fonts/LuckiestGuy-Regular.ttf'
 SRC = os.environ.get('TF', 'frames/f%04d.jpg')
 fr = lambda n: ImageEnhance.Color(Image.open(SRC % n).convert('RGB')).enhance(1.0)
+INS = tuple(int(v) for v in os.environ.get('TB', '170,640,910,1380').split(','))
 HERO, SAD = fr(int(os.environ.get('T1', 5560))), fr(int(os.environ.get('T2', 985)))
 INK, YEL, RED, WHITE = (18, 12, 22), (255, 214, 64), (214, 34, 52), (255, 255, 255)
 
@@ -41,18 +42,18 @@ def ribbon(d, box, col=RED):
 
 # ---------------- vertical 1080x1920 ----------------
 k = 1.12; H = HERO.resize((round(1080 * k), round(1920 * k)), Image.LANCZOS)   # uniform scale, no stretching
-V = H.crop((round((H.width - 1080) / 2), 250, round((H.width - 1080) / 2) + 1080, 250 + 1920))
+V = H.crop((round((H.width - 1080) / 2), 40, round((H.width - 1080) / 2) + 1080, 40 + 1920))
 V = vignette(ImageEnhance.Contrast(ImageEnhance.Brightness(V).enhance(1.15)).enhance(1.08), 0.6)
 V = fade(V, 0, 560, 235, 0); V = fade(V, 1500, 1920, 0, 215).convert('RGB')
 d = ImageDraw.Draw(V)
-l1, l2 = 'SININGIL SA', 'SARILING KASAL!'
+l1, l2 = 'HINDI KO', 'SIYA KILALA!'
 text(d, (540, 130), l1, fit(l1, 170, 1000), YEL, stroke=12)
 text(d, (540, 290), l2, fit(l2, 120, 1000), WHITE, stroke=10)
-ins = circle(SAD, (170, 640, 910, 1380), 330); V.paste(ins, (700, 1080), ins)
-text(d, (877, 1470), 'ANG BRIDE', 52, WHITE, stroke=7)
+ins = circle(SAD, (INS), 330); V.paste(ins, (700, 1080), ins)
+text(d, (877, 1470), 'ANG ANAK', 52, WHITE, stroke=7)
 arrow(d, [(760, 1350), (560, 1460), (380, 1520)])
 ribbon(d, (120, 1690, 960, 1850))
-b = '2 MILYON DAW ANG UTANG'
+b = 'ANG JANITRESS PALA ANG SPONSOR'
 text(d, (540, 1772), b, fit(b, 92, 780), WHITE, stroke=8)
 V.save('out/thumbnail_vertical.jpg', quality=93)
 
@@ -66,8 +67,8 @@ for x in range(0, 860): dd.line([(x, 0), (x, 720)], fill=INK + (int(250 * min(1,
 L = Image.alpha_composite(L.convert('RGBA'), ov).convert('RGB'); d = ImageDraw.Draw(L)
 text(d, (360, 110), l1, fit(l1, 120, 660), YEL, stroke=10)
 text(d, (360, 225), l2, fit(l2, 86, 660), WHITE, stroke=9)
-ins = circle(SAD, (170, 640, 910, 1380), 230); L.paste(ins, (60, 300), ins)
-text(d, (189, 575), 'ANG BRIDE', 38, WHITE, stroke=6)
+ins = circle(SAD, (INS), 230); L.paste(ins, (60, 300), ins)
+text(d, (189, 575), 'ANG ANAK', 38, WHITE, stroke=6)
 arrow(d, [(330, 430), (640, 500), (930, 560)], w=14)
 ribbon(d, (120, 605, 800, 700))
 text(d, (460, 655), b, fit(b, 70, 620), WHITE, stroke=7)

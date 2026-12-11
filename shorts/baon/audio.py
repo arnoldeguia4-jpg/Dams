@@ -1,4 +1,4 @@
-# Synthesized stems for "Hindi Ako Retirement Plan": out/music.wav (score per scene) and out/sfx.wav, timed from work/timing.json.
+# Synthesized stems for "Hindi Ko Siya Kilala": out/music.wav (score per scene) and out/sfx.wav, timed from work/timing.json.
 import json, numpy as np, wave, os
 SR = 48000
 TM = json.load(open('work/timing.json')); LT = {int(k): v for k, v in TM['LT'].items()}
@@ -96,21 +96,22 @@ win = [(48, [60, 64, 67]), (43, [59, 62, 67]), (45, [57, 60, 64]), (41, [57, 60,
 melV = [72, 74, 76, 79, 76, 74, 72, 74, 71, 72, 74, 71, 67, 69, 71, 74, 72, 71, 69, 72, 76, 74, 72, 69, 69, 71, 72, 74, 72, 69, 65, 67]
 
 AT = lambda i, f: A(i) + (B(i) - A(i)) * f
-# "Hindi Ako Retirement Plan": very soft score (piano + pads), kept far under the voices
-sustain(0.2, A(4) - 0.3, [45, 52, 57], 0.25, 800)                        # hook: tense drone
-pianoline(A(4) - 0.3, A(13) - 0.5, sad, 1.1, 0.45)                       # childhood
-pianoline(A(13) - 0.5, A(19) - 0.4, sad, 1.0, 0.4)                       # college, graduation
-pianoline(A(19) - 0.4, A(22) - 0.3, warm, 0.9, 0.35)                     # first salary (hope)
-sustain(A(22) - 0.3, A(26) - 0.5, [45, 52, 57], 0.22, 800)               # the demands
-pianoline(A(26) - 0.5, A(31) - 0.5, warm, 0.9, 0.45)                     # Paolo
-sustain(A(31) - 0.5, A(37) - 0.4, [40, 47, 52], 0.24, 700)               # opposition
-sustain(A(37) - 0.4, A(42) - 0.2, [45, 52, 57], 0.22, 800)               # the scene at the wedding
-pianoline(A(42) - 0.2, A(48) - 0.3, sad, 1.15, 0.4)                      # the notebook
-pianoline(A(48) - 0.3, A(52) - 0.5, warm, 0.95, 0.42)                    # father stands up
-sustain(A(52) - 0.5, A(58) - 0.5, [40, 47, 52], 0.24, 700)               # karma
-pianoline(A(58) - 0.5, B(65) + 2.0, warm, 0.85, 0.5)                     # the true win
-sustain(A(64) - 0.3, B(65) + 2.2, [48, 55, 64, 67, 72], 0.28, 1500)
-put(music, bell(NOTE(84), 2.5), B(65) + 0.3, 0.2)
+# "Hindi Ko Siya Kilala": soft piano + pads, kept far under the voices
+sustain(0.2, A(3) - 0.4, [45, 52, 57], 0.24, 800)                       # hook: the bowed janitress
+pianoline(A(3) - 0.4, A(9) - 0.5, warm, 0.9, 0.45)                      # childhood: proud of Nanay
+sustain(A(9) - 0.5, A(13) - 0.4, [40, 47, 52], 0.22, 700)               # new school, the shame
+pianoline(A(13) - 0.4, A(18) - 0.5, sad, 1.1, 0.38)                     # "don't talk to me", the notes
+sustain(A(18) - 0.5, A(23) - 0.1, [45, 52, 57], 0.24, 800)              # juice spill, tension
+sustain(A(23) + 0.6, A(26) - 0.4, [40, 47, 52], 0.2, 600)               # after the denial
+pianoline(A(26) - 0.4, A(27) - 0.6, sad, 1.25, 0.42)                    # night, crying in the kitchen
+sustain(A(27) - 0.6, A(33) - 0.4, [45, 52, 57], 0.2, 700)               # principal office
+pianoline(A(33) - 0.4, A(37) - 0.6, sad, 1.1, 0.45)                     # the truth, the box of notes
+pianoline(A(37) - 0.6, A(43) - 0.3, sad, 1.0, 0.36)                     # graduation
+sustain(A(43) - 0.3, A(45) - 0.3, [48, 55, 60, 64], 0.24, 1100)          # "Nay! Lorna Dela Cruz!"
+pianoline(A(45) - 0.3, A(51) - 0.6, warm, 0.95, 0.48)                   # the walk, the medal
+pianoline(A(51) - 0.6, B(54) + 2.5, warm, 0.85, 0.5)                    # engineer, baon still
+sustain(A(54) - 0.3, B(54) + 2.7, [48, 55, 64, 67, 72], 0.26, 1500)
+put(music, bell(NOTE(84), 2.5), B(54) + 0.3, 0.2)
 
 # ---------------- SFX ----------------
 def whoosh(d=0.45):
@@ -182,36 +183,51 @@ def impact():
     t = t_(1.4); ph = 2 * np.pi * np.cumsum(40 + 60 * np.exp(-t * 6)) / SR
     return np.sin(ph) * env(len(t), 0.002, 0.5) + filt(rng.standard_normal(len(t)), hi=900) * env(len(t), 0.001, 0.12) * 0.6
 
-for i in (5, 13, 18, 26, 31, 37, 52, 58): put(sfx, whoosh(), A(i) - 0.45, 0.15)
-put(sfx, murmur(A(1) + 0.4, 0.2), 0.0, 0.5)                                       # reception chatter, then silence
-put(sfx, gasp(16), A(1) + 0.2, 0.25)
-put(sfx, gasp(18), AT(3, 0.35), 0.25)
-put(sfx, birds(A(12) - A(5)), A(5) - 0.4, 0.22)                                   # province day
-put(sfx, laugh(2.5, 10), AT(12, 0.55), 0.12)                                       # Jomar's party
-put(sfx, applause(2.5, 220), AT(12, 0.55), 0.15)
-put(sfx, applause(3.0, 260), A(18) - 0.6, 0.15)                                    # graduation hall
-put(sfx, door(), A(19) - 0.5, 0.18)                                               # Rina comes home
-put(sfx, click(), AT(22, 0.5), 0.25)                                              # the ATM card handed over
-put(sfx, murmur(A(31) - A(29) + 0.3, 0.18), A(29) - 0.4, 0.5)                    # restaurant
-put(sfx, sparkle(1.2), AT(29, 0.35), 0.1)                                         # ring
-put(sfx, applause(3.0, 240), AT(30, 0.55), 0.15)
-put(sfx, slam(), AT(36, 0.85), 0.15)                                              # Cora slams the table
-put(sfx, murmur(A(38) - A(37) + 0.5, 0.18), A(37) - 0.4, 0.5)                    # wedding: chatter, then hush
-put(sfx, gasp(16), A(38) + 0.2, 0.22)
-put(sfx, paper(), A(38) - 0.3, 0.25)                                              # the list unrolls
-put(sfx, laugh(1.4, 4), AT(39, 0.8), 0.06)                                         # a few awkward laughs
-put(sfx, paper(), A(43) - 0.3, 0.25)                                              # the notebook opens
-put(sfx, gasp(20), AT(45, 0.55), 0.25)
-put(sfx, murmur(A(48) - A(46), 0.12), A(46), 0.4)
-put(sfx, applause(4.0, 300), AT(51, 0.7), 0.17)
-put(sfx, impact() * 0.5, A(53) - 0.2, 0.15)                                       # the bank letter
-put(sfx, paper(), A(53) - 0.1, 0.25)
-put(sfx, door(), AT(56, 0.8), 0.2)                                                # Jomar leaves
-put(sfx, slam(), AT(56, 0.8) + 0.6, 0.12)
-put(sfx, birds(B(65) + 2 - A(58)), A(58) - 0.4, 0.2)                              # bakery morning
-put(sfx, murmur(A(59) - A(58) + 0.3, 0.15), A(58) - 0.4, 0.4)
-put(sfx, ding(), A(58) - 0.2, 0.1)                                                # shop bell
-put(sfx, ding(), AT(58, 0.75), 0.1)
+def steps(t0, t1, per=0.5, g=0.12):
+    t = t0
+    while t < t1: n = int(0.06 * SR); put(sfx, filt(rng.standard_normal(n), lo=300, hi=2500) * env(n, 0.001, 0.02), t, g); t += per * rng.uniform(0.9, 1.1)
+def swish(d=0.8):
+    n = int(d * SR); tt = np.arange(n) / n; return filt(rng.standard_normal(n), lo=600, hi=4000) * np.sin(np.pi * tt) ** 2 * 0.4
+def splash():
+    n = int(0.7 * SR); return filt(rng.standard_normal(n), lo=400, hi=5000) * env(n, 0.003, 0.15) * 0.7
+def crickets(d):
+    out = np.zeros(int(d * SR) + SR); t = 0
+    while t < d - 0.5:
+        n = int(0.25 * SR); tt = np.arange(n) / SR; put(out, np.sin(2 * np.pi * 4300 * tt) * ((tt * 30) % 1 < 0.5) * 0.06, t); t += rng.uniform(0.6, 1.2)
+    return out
+for i in (3, 9, 13, 15, 18, 26, 27, 28, 34, 36, 37, 51): put(sfx, whoosh(), A(i) - 0.45, 0.13)
+put(sfx, murmur(A(3) - 0.5, 0.2), 0.0, 0.4)                                        # school hallway
+put(sfx, swish(), 2.0, 0.12); put(sfx, swish(), 5.0, 0.12)                          # the mop
+put(sfx, birds(A(7) - A(3)), A(3) - 0.4, 0.18)                                     # childhood home
+for k in range(4): put(sfx, swish(), A(4) + k * 1.4, 0.1)
+put(sfx, paper(), A(7) + 0.5, 0.22)                                                # scholarship letter
+put(sfx, murmur(A(13) - A(9), 0.22), A(9) - 0.4, 0.45)                             # new school chatter
+steps(A(10) - 0.3, A(10) + 3.0, 0.5, 0.1)
+put(sfx, laugh(2.2, 8), AT(11, 0.5), 0.1)                                          # classmates laugh
+put(sfx, laugh(2.0, 9), A(12) - 0.2, 0.1)
+put(sfx, murmur(A(18) - A(15), 0.12), A(15) - 0.4, 0.35)                           # gate
+put(sfx, paper(), AT(17, 0.4), 0.22)                                               # note thrown away
+put(sfx, murmur(A(22) - A(18), 0.18), A(18) - 0.4, 0.4)                            # corridor
+put(sfx, splash(), AT(18, 0.55), 0.22)                                             # juice on the floor
+put(sfx, laugh(1.8, 7), AT(19, 0.8), 0.09)
+put(sfx, laugh(1.6, 7), AT(21, 0.7), 0.1)
+put(sfx, gasp(10), A(23) + 0.9, 0.15)
+for k in range(3): put(sfx, swish(), AT(24, 0.6) + k * 1.2, 0.09)
+put(sfx, crickets(A(27) - A(26)), A(26) - 0.4, 0.5)                                # night at home
+put(sfx, crickets(A(34) - A(27)), A(27) - 0.4, 0.4)                                # school at night
+steps(A(27), A(28) - 0.5, 0.55, 0.1)
+put(sfx, door(), A(28) - 0.2, 0.15)
+put(sfx, paper(), A(35) - 0.3, 0.25)                                               # the box of notes
+put(sfx, crickets(A(37) - A(34)), A(34) - 0.4, 0.35)
+put(sfx, murmur(A(39) - A(37), 0.2), A(37) - 0.4, 0.45)                            # graduation hall
+put(sfx, applause(3.0, 260), AT(39, 0.75), 0.15)
+put(sfx, gasp(18), AT(43, 0.55), 0.2)
+put(sfx, applause(6.0, 320), AT(44, 0.5), 0.17)                                    # everyone stands
+put(sfx, cheer(4.0), AT(44, 0.6), 0.06)
+put(sfx, sparkle(1.2), AT(48, 0.4), 0.08)                                          # the medal
+put(sfx, applause(4.0, 300), AT(48, 0.7), 0.15)
+put(sfx, birds(B(54) + 2 - A(51)), A(51) - 0.4, 0.16)                              # office morning
+put(sfx, door(), A(53) - 0.6, 0.15)
 
 os.makedirs('out', exist_ok=True)
 for name, x in (('music', music), ('sfx', sfx)):
