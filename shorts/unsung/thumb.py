@@ -46,14 +46,14 @@ V = H.crop((round((H.width - 1080) / 2), 40, round((H.width - 1080) / 2) + 1080,
 V = vignette(ImageEnhance.Contrast(ImageEnhance.Brightness(V).enhance(1.15)).enhance(1.08), 0.6)
 V = fade(V, 0, 560, 235, 0); V = fade(V, 1500, 1920, 0, 215).convert('RGB')
 d = ImageDraw.Draw(V)
-l1, l2 = 'HINDI KO', 'SIYA KILALA!'
+l1, l2 = 'HULING BENTE', 'PESOS NI RICO'
 text(d, (540, 130), l1, fit(l1, 170, 1000), YEL, stroke=12)
 text(d, (540, 290), l2, fit(l2, 120, 1000), WHITE, stroke=10)
 ins = circle(SAD, (INS), 330); V.paste(ins, (700, 1080), ins)
-text(d, (877, 1470), 'ANG ANAK', 52, WHITE, stroke=7)
+text(d, (877, 1470), 'TINAWANAN', 52, WHITE, stroke=7)
 arrow(d, [(760, 1350), (560, 1460), (380, 1520)])
 ribbon(d, (120, 1690, 960, 1850))
-b = 'ANG JANITRESS PALA ANG SPONSOR'
+b = 'SIYA PALA ANG BAYANI NG LAHAT'
 text(d, (540, 1772), b, fit(b, 92, 780), WHITE, stroke=8)
 V.save('out/thumbnail_vertical.jpg', quality=93)
 
@@ -68,7 +68,7 @@ L = Image.alpha_composite(L.convert('RGBA'), ov).convert('RGB'); d = ImageDraw.D
 text(d, (360, 110), l1, fit(l1, 120, 660), YEL, stroke=10)
 text(d, (360, 225), l2, fit(l2, 86, 660), WHITE, stroke=9)
 ins = circle(SAD, (INS), 230); L.paste(ins, (60, 300), ins)
-text(d, (189, 575), 'ANG ANAK', 38, WHITE, stroke=6)
+text(d, (189, 575), 'TINAWANAN', 38, WHITE, stroke=6)
 arrow(d, [(330, 430), (640, 500), (930, 560)], w=14)
 ribbon(d, (120, 605, 800, 700))
 text(d, (460, 655), b, fit(b, 70, 620), WHITE, stroke=7)
