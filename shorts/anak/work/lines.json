@@ -1,0 +1,327 @@
+[
+{
+"id": 1,
+"spk": "CORA",
+"text": "Sandali! Bago kayo kumain, may sisingilin muna ako sa anak ko!"
+},
+{
+"id": 2,
+"spk": "RINA",
+"text": "Ma... kasal ko 'to. Huwag dito, please."
+},
+{
+"id": 3,
+"spk": "CORA",
+"text": "Dalawang milyon. 'Yan ang gastos ko sa pagpapalaki sa'yo. Bayaran mo muna bago ka sumama sa lalaking 'yan!"
+},
+{
+"id": 4,
+"spk": "RINA",
+"text": "Ako si Rina. At para sa magulang ko, hindi ako anak... isa akong investment."
+},
+{
+"id": 5,
+"spk": "RINA",
+"text": "Bata pa lang ako, ramdam ko na. Lahat ng bago, kay Jomar. Lahat ng luma, sa akin."
+},
+{
+"id": 6,
+"spk": "JOMAR",
+"text": "Ma! Gusto ko 'yung bagong bike, 'yung kulay pula!"
+},
+{
+"id": 7,
+"spk": "CORA",
+"text": "Sige anak, bukas na bukas, bibilhin natin."
+},
+{
+"id": 8,
+"spk": "RINA",
+"text": "Ma, 'yung sapatos ko po, butas na. Pwede po bang..."
+},
+{
+"id": 9,
+"spk": "CORA",
+"text": "Ayan ka na naman! Tahiin mo! Panganay ka, matuto kang magtiis."
+},
+{
+"id": 10,
+"spk": "TONYO",
+"text": "Cora, bilhan na natin si Rina, kahit mura lang..."
+},
+{
+"id": 11,
+"spk": "CORA",
+"text": "Tumahimik ka, Tonyo! Si Jomar ang bunso, siya ang kailangang alagaan."
+},
+{
+"id": 12,
+"spk": "RINA",
+"text": "Sa ikasampung kaarawan ko, walang cake. Pero kinabukasan, may handaan... para kay Jomar."
+},
+{
+"id": 13,
+"spk": "RINA",
+"text": "Pagdating ng kolehiyo, si Jomar, sa mamahaling pribadong eskwelahan. Ako? Working student."
+},
+{
+"id": 14,
+"spk": "CORA",
+"text": "Kaya mo naman 'yan, Rina. Tandaan mo, pagtapos mo, ikaw na ang bubuhay sa amin."
+},
+{
+"id": 15,
+"spk": "RINA",
+"text": "Ma... bakit parang utang ko po ang pagiging anak ninyo?"
+},
+{
+"id": 16,
+"spk": "CORA",
+"text": "Anak, investment ka namin. Pinalaki ka namin para may retirement kami. Ganyan talaga."
+},
+{
+"id": 17,
+"spk": "TONYO",
+"text": "...Rina, kumain ka na lang muna."
+},
+{
+"id": 18,
+"spk": "RINA",
+"text": "Nakatapos ako. Cum laude. Pero walang pumunta sa graduation ko... may laro raw si Jomar."
+},
+{
+"id": 19,
+"spk": "RINA",
+"text": "Ma! Pa! Natanggap na po ako sa trabaho! Accountant na po ako!"
+},
+{
+"id": 20,
+"spk": "CORA",
+"text": "Mabuti! Akin na ang ATM mo. Ako na ang hahawak ng sahod mo."
+},
+{
+"id": 21,
+"spk": "RINA",
+"text": "Ma, may pambayad pa po ako sa boarding house at pamasahe..."
+},
+{
+"id": 22,
+"spk": "CORA",
+"text": "Kalahati, sa'yo. Kalahati, sa amin. Tungkulin mo 'yan. Kami ang nagpalaki sa'yo!"
+},
+{
+"id": 23,
+"spk": "JOMAR",
+"text": "Ate! Kailangan ko ng motor para sa school. Kawawa naman ako, naglalakad lang ako."
+},
+{
+"id": 24,
+"spk": "CORA",
+"text": "Narinig mo? Hulugan mo ang motor ng kapatid mo."
+},
+{
+"id": 25,
+"spk": "RINA",
+"text": "At hinulugan ko nga. Ang motor, ang bubong ng bahay, ang tuition ni Jomar... lahat. Walong taon."
+},
+{
+"id": 26,
+"spk": "RINA",
+"text": "Hanggang sa dumating si Paolo. Ang unang taong nagtanong kung kumain na ba ako."
+},
+{
+"id": 27,
+"spk": "PAOLO",
+"text": "Rina, bakit lagi kang pagod? Ikaw lagi ang nagbibigay. Sino naman ang nag-aalaga sa'yo?"
+},
+{
+"id": 28,
+"spk": "RINA",
+"text": "Hindi ko alam, Paolo. Wala pang nagtanong sa akin niyan."
+},
+{
+"id": 29,
+"spk": "PAOLO",
+"text": "Kung papayag ka... ako na. Habambuhay. Rina, pakakasalan mo ba ako?"
+},
+{
+"id": 30,
+"spk": "RINA",
+"text": "Oo! Oo, Paolo!"
+},
+{
+"id": 31,
+"spk": "CORA",
+"text": "Magpapakasal ka?! E sino na ang magbibigay sa amin?!"
+},
+{
+"id": 32,
+"spk": "RINA",
+"text": "Ma, tutulong pa rin po ako. Pero magkakaroon na po ako ng sariling pamilya."
+},
+{
+"id": 33,
+"spk": "CORA",
+"text": "Hindi pwede. Kung aalis ka, bayaran mo muna lahat ng ginastos namin sa'yo."
+},
+{
+"id": 34,
+"spk": "JOMAR",
+"text": "Tama si Mama, Ate. Wala nang libre ngayon."
+},
+{
+"id": 35,
+"spk": "TONYO",
+"text": "Cora, anak natin si Rina, hindi pautang..."
+},
+{
+"id": 36,
+"spk": "CORA",
+"text": "Isa ka pa! Kung hindi niya babayaran, gagawa ako ng eksena sa kasal niya. Tingnan natin!"
+},
+{
+"id": 37,
+"spk": "RINA",
+"text": "At ginawa nga niya."
+},
+{
+"id": 38,
+"spk": "CORA",
+"text": "Gatas, tatlong daang libo! Tuition, limang daang libo! Pagkain, damit, kuryente... Kabuuan: dalawang milyon!"
+},
+{
+"id": 39,
+"spk": "JOMAR",
+"text": "Ate, cash o GCash?"
+},
+{
+"id": 40,
+"spk": "PAOLO",
+"text": "Tita, tama na po. Kasal po namin ito."
+},
+{
+"id": 41,
+"spk": "CORA",
+"text": "Huwag kang makialam! Binili mo lang ang anak ko!"
+},
+{
+"id": 42,
+"spk": "RINA",
+"text": "Sige po, Ma. Pag-usapan natin ang bayaran."
+},
+{
+"id": 43,
+"spk": "RINA",
+"text": "Ito po ang notebook ko. Walong taon. Bawat sahod, nakalista."
+},
+{
+"id": 44,
+"spk": "RINA",
+"text": "Kalahati ng sahod ko, walong taon. Ang motor ni Jomar. Ang bubong ng bahay. Ang tuition ni Jomar na hindi naman niya tinapos."
+},
+{
+"id": 45,
+"spk": "RINA",
+"text": "Kabuuan po... dalawang milyon at tatlong daang libo. Ma... mas malaki pa po ang naibigay ko kaysa sa singil ninyo."
+},
+{
+"id": 46,
+"spk": "CORA",
+"text": "H-hindi... hindi totoo 'yan..."
+},
+{
+"id": 47,
+"spk": "RINA",
+"text": "Pero Ma, hindi ko po 'yan ibinigay bilang bayad. Ibinigay ko po 'yan kasi mahal ko kayo. Ang hiniling ko lang... sana minahal n'yo rin ako."
+},
+{
+"id": 48,
+"spk": "TONYO",
+"text": "Tama na, Cora. Tama si Rina."
+},
+{
+"id": 49,
+"spk": "TONYO",
+"text": "Anak... patawarin mo ako. Hinayaan kong mangyari 'to sa'yo. Duwag ang tatay mo."
+},
+{
+"id": 50,
+"spk": "JOMAR",
+"text": "Pa, ano ba! Tara na, Ma, uwi na tayo!"
+},
+{
+"id": 51,
+"spk": "PAOLO",
+"text": "Tito, may upuan po kayo sa tabi namin. Kayo po ang maghahatid kay Rina sa una naming sayaw."
+},
+{
+"id": 52,
+"spk": "RINA",
+"text": "Pagkalipas ng tatlong buwan, lumabas ang totoo."
+},
+{
+"id": 53,
+"spk": "CORA",
+"text": "Jomar! Bakit may sulat ang bangko?! Nakasangla ang bahay?!"
+},
+{
+"id": 54,
+"spk": "JOMAR",
+"text": "Ma, natalo lang ako sa online sugal! Babawi pa ako!"
+},
+{
+"id": 55,
+"spk": "CORA",
+"text": "Ang motor? Ang bahay? Lahat ng ibinigay ko sa'yo?!"
+},
+{
+"id": 56,
+"spk": "JOMAR",
+"text": "Ma, matanda ka na. Wala ka nang maibibigay sa akin. Aalis na ako."
+},
+{
+"id": 57,
+"spk": "CORA",
+"text": "Jomar! Anak! ...Jomar!"
+},
+{
+"id": 58,
+"spk": "RINA",
+"text": "Kami naman ni Paolo, nagbukas ng maliit na panaderya. Ngayon, tatlong branch na."
+},
+{
+"id": 59,
+"spk": "CORA",
+"text": "Rina... wala na kaming bahay. Wala na si Jomar. Wala na akong mukhang ihaharap sa'yo."
+},
+{
+"id": 60,
+"spk": "CORA",
+"text": "Anak... patawarin mo ako. Hindi kita minahal nang tama."
+},
+{
+"id": 61,
+"spk": "RINA",
+"text": "Ma, hindi ko kayo pababayaan. Pero hindi po bilang bayad."
+},
+{
+"id": 62,
+"spk": "RINA",
+"text": "May bakanteng kwarto sa bahay namin. At may trabaho kayo sa panaderya, kasama si Papa. Kikita kayo nang may dangal."
+},
+{
+"id": 63,
+"spk": "TONYO",
+"text": "Salamat, anak. Ikaw ang pinakamagandang biyaya sa buhay namin."
+},
+{
+"id": 64,
+"spk": "CORA",
+"text": "Anak ko... anak ko talaga."
+},
+{
+"id": 65,
+"spk": "RINA",
+"text": "Ang anak ay hindi retirement plan. At ang pagmamahal... hindi kailanman utang."
+}
+]
