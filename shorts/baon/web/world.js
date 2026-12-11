@@ -379,7 +379,7 @@ export const build = () => {
       for (let k = 0; k < 24; k++) cyl(0.02, 0.02, 1.3, toon('#2a3a5a'), { parent: G, x: s * (2.95 + k * 0.25), y: 1.35, z: -1, cast: false }); tbox(6, 0.05, 0.05, toon('#2a3a5a'), { parent: G, x: s * 5.75, y: 1.95, z: -1 });
       for (let k = 0; k < 9; k++) cyl(0.018, 0.018, 1.9, toon('#3a4a6a'), { parent: G, x: s * (3.0 + k * 0.22), y: 0.95, z: -1.35, cast: false }); }
     tbox(5.5, 0.5, 0.3, toon('#1f3f7a'), { parent: G, y: 3.45, z: -1 });
-    const sg = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 0.44), new THREE.MeshBasicMaterial({ map: sign('SAN ISIDRO HIGH SCHOOL', null, 4.6, 0.44, '#1f3f7a', '#f2d24a') })); sg.position.set(0, 3.45, -0.84); G.add(sg); H.texts.push(sg);
+    const sg = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 0.44), new THREE.MeshBasicMaterial({ map: sign('SAN ISIDRO HIGH SCHOOL', null, 4.6, 0.44, '#1f3f7a', '#f2d24a') })); sg.position.set(0, 3.45, -0.78); G.add(sg); H.texts.push(sg);
     // school building behind
     const fac = ctex(512, 256, (g, w, h) => { g.fillStyle = '#f2ead6'; g.fillRect(0, 0, w, h); g.fillStyle = '#c8b89a'; g.fillRect(0, h * 0.48, w, 8); for (let r = 0; r < 2; r++) for (let c = 0; c < 9; c++) { g.fillStyle = '#7ab0d0'; g.fillRect(14 + c * 56, 22 + r * 128, 40, 64); g.fillStyle = '#ffffff'; g.fillRect(32 + c * 56, 22 + r * 128, 4, 64); } g.fillStyle = '#4f8a6a'; g.fillRect(0, h - 14, w, 14); });
     tbox(16, 6, 1.0, [toon('#e8e0cc'), toon('#e8e0cc'), toon('#c8584a'), toon('#e8e0cc'), toon('#ffffff', fac), toon('#e8e0cc')], { parent: G, y: 3, z: -8.5 });
@@ -392,7 +392,7 @@ export const build = () => {
     // bench + lamp + trash bin
     const bn = group({ parent: G, x: -3.6, z: 0.4 }); tbox(1.4, 0.06, 0.42, toon('#ffffff', T.wood()), { parent: bn, y: 0.44 }); for (const sx of [-0.6, 0.6]) tbox(0.06, 0.44, 0.38, toon('#3a3a3a'), { parent: bn, x: sx, y: 0.22 });
     const lp = group({ parent: G, x: -2.9, z: 1.3 }); cyl(0.05, 0.06, 3.4, toon('#2a2a30'), { parent: lp, y: 1.7 }); bulb(lp, 0.3, 3.4, 0, H, 3.2, '#ffd9a0', 9);
-    const tb = group({ parent: G, x: 2.6, z: 1.3 }); cyl(0.2, 0.17, 0.6, toon('#2a7a4a'), { parent: tb, y: 0.3 }); cyl(0.21, 0.21, 0.04, toon('#1f5a38'), { parent: tb, y: 0.61 });
+    const tb = group({ parent: G, x: 2.75, z: 2.75 }); cyl(0.2, 0.17, 0.6, toon('#2a7a4a'), { parent: tb, y: 0.3 }); cyl(0.21, 0.21, 0.04, toon('#1f5a38'), { parent: tb, y: 0.61 });
   }
   // ================= PRINCIPAL'S OFFICE (night) =================
   { const R = room(root, X.prin, 4.8, 4.0, 2.8, T.wall('#d6e2cf'), T.wood(), [5, 4]);
@@ -406,7 +406,7 @@ export const build = () => {
     const fg = group({ parent: R, x: 2.0, z: -1.55 }); cyl(0.015, 0.015, 2.1, toon('#c8a040'), { parent: fg, y: 1.05 }); cyl(0.12, 0.14, 0.05, toon('#3a3a3a'), { parent: fg, y: 0.03 });
     const flag = plane(0.75, 0.42, toon('#ffffff', ctex(300, 168, (g, w, h) => { g.fillStyle = '#1f3fa8'; g.fillRect(0, 0, w, h / 2); g.fillStyle = '#d0242c'; g.fillRect(0, h / 2, w, h / 2); g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(0, 0); g.lineTo(w * 0.42, h / 2); g.lineTo(0, h); g.fill(); g.fillStyle = '#f2c230'; g.beginPath(); g.arc(w * 0.14, h / 2, 14, 0, 7); g.fill(); for (const [x, y] of [[12, 14], [12, h - 14], [w * 0.36, h / 2]]) { g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); } }), { side: THREE.DoubleSide }), { parent: fg, x: -0.39, y: 1.8, rz: 0.06 });
     // door ajar (front right)
-    const dr = group({ parent: R, x: 2.3, z: 1.0 }); tbox(0.08, 2.2, 0.1, toon('#e8e2d2'), { parent: dr, y: 1.1, z: 0.5 }); const leaf = group({ parent: dr, z: -0.45, ry: -1.05 }); tbox(0.9, 2.05, 0.05, toon('#8a5a32'), { parent: leaf, x: -0.45, y: 1.03 });
+    const dr = group({ parent: R, x: 2.3, z: 1.2 }); tbox(0.08, 2.2, 0.1, toon('#e8e2d2'), { parent: dr, y: 1.1, z: 0.5 }); const leaf = group({ parent: dr, z: -0.45, ry: -1.05 }); tbox(0.9, 2.05, 0.05, toon('#8a5a32'), { parent: leaf, x: -0.45, y: 1.03 });
     bulb(R, -0.4, 2.65, 0.2, H, 1.6, '#f6f0e0', 7);
   }
   H.update = (w) => {

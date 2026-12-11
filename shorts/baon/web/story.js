@@ -25,7 +25,7 @@ const C = (f, pos, look, fov = 38) => ({ f, pos, look, fov });
 const SHOTS_ = [];
 const SH = (id, a, set, light, cam, o = {}) => SHOTS_.push({ id, a, set, light, cam, ...o });
 const TKS = (id, a, set, light, c, yaw, d0, d1, o = {}) => { const sh = { id, a, set, light, cam: [C(a, [0, 1, 0], [0, 1, 0], o.fov || 32)], ...o };
-  sh.track = (f) => { const t = ss(win(f, sh.a, sh.b)), d = lerp(d0, d1, t) * (o.k ?? 1.45), r = (o.abs ? yaw : faceYaw(c, f, sh) * (1 - (o.pull ?? 0.55)) + yaw * 0.4) / D; return { c, part: 'head', lo: [0, o.dy ?? -0.04, 0], off: [Math.sin(r) * d, o.up ?? 0.04, Math.cos(r) * d], fov: o.fov || 32 }; };
+  sh.track = (f) => { const t = ss(win(f, sh.a, sh.b)), d = lerp(d0, d1, t) * (o.k ?? 1.45), r = (o.abs ? yaw : faceYaw(c, f, sh) * (1 - (o.pull ?? 0.1)) + yaw * 0.4) / D; return { c, part: 'head', lo: [0, o.dy ?? -0.04, 0], off: [Math.sin(r) * d, o.up ?? 0.04, Math.cos(r) * d], fov: o.fov || 32 }; };
   SHOTS_.push(sh); };
 // where an actor's face points (body ry + head yaw), averaged over ±8 frames so the camera never jerks
 const faceYaw = (c, f, sh) => { let sx = 0, sz = 0;
@@ -50,7 +50,7 @@ const hN = [0.45, 0, -2.4], hJ = [-1.3, 0, 0.5];
 SH('h_wide', 0, 'school', 'lab', [C(0, [SC + 0.7, 1.75, 5.6], [SC + 0.1, 1.0, -3.0], 44), C(at(1, 0.5), [SC + 0.5, 1.5, 1.6], [SC + 0.3, 1.0, -2.4], 38)]);
 TKS('h_lorna1', at(1, 0.5), 'school', 'lab', 'lorna', -20, 1.35, 1.1, { dy: -0.06 });
 TKS('h_jessa2', A(2) - 4, 'school', 'lab', 'jessa', 20, 1.3, 1.05);
-SH('h_two', at(2, 0.6), 'school', 'lab', [C(at(2, 0.6), [SC - 1.9, 1.5, -3.6], [SC - 0.4, 1.1, -0.6], 40), C(S2, [SC - 1.8, 1.45, -3.0], [SC - 0.6, 1.15, 0.0], 36)]);
+SH('h_two', at(2, 0.6), 'school', 'lab', [C(at(2, 0.6), [SC - 0.9, 1.5, -7.2], [SC - 1.1, 1.1, -0.5], 36), C(S2, [SC - 0.9, 1.45, -6.8], [SC - 1.0, 1.15, -3.0], 34)]);
 // ===== 2 — childhood + the scholarship (house, day) =====
 const kN = [0.25, 0, 0.5], kK = [-0.65, 0, 0.85], lJ = [-0.4, 0, 0.7], lN = [0.45, 0, 0.5];
 SH('k_wide', S2, 'house', 'lab', [C(S2, [HS + 0.2, 1.7, 5.0], [HS - 0.1, 0.8, 0.4], 44), C(A(4) - 4, [HS + 0.1, 1.45, 3.8], [HS - 0.1, 0.8, 0.5], 40)], { houseDay: 1, fx: { warm: 0.22 } });
@@ -59,39 +59,39 @@ TKS('k_kid5', A(5) - 4, 'house', 'lab', 'jessaKid', 15, 1.2, 1.0, { houseDay: 1,
 TKS('k_lorna6', A(6) - 4, 'house', 'lab', 'lornaHome', -25, 1.25, 1.0, { houseDay: 1, fx: { warm: 0.22 } });
 SH('k_letter', K7, 'house', 'lab', [C(K7, [HS + 0.0, 1.6, 3.8], [HS + 0.0, 1.05, 0.5], 42), C(at(7, 0.55), [HS - 0.1, 1.5, 2.8], [HS - 0.1, 1.1, 0.55], 38)], { houseDay: 1, fx: { warm: 0.2 } });
 TKS('k_jessa7', at(7, 0.55), 'house', 'lab', 'jessa', 18, 1.25, 1.0, { houseDay: 1, fx: { warm: 0.2 } });
-TKS('k_lorna8', A(8) - 4, 'house', 'lab', 'lornaHome', -20, 1.25, 1.0, { houseDay: 1, fx: { warm: 0.22 } });
+TKS('k_lorna8', A(8) - 4, 'house', 'lab', 'lornaHome', -40, 1.25, 1.0, { abs: 1, houseDay: 1, fx: { warm: 0.22 } });
 SH('k_hug', at(8, 0.6), 'house', 'lab', [C(at(8, 0.6), [HS + 0.05, 1.5, 2.3], [HS + 0.05, 1.15, 0.6], 38), C(S3, [HS + 0.05, 1.6, 2.9], [HS + 0.05, 1.15, 0.6], 40)], { houseDay: 1, fx: { warm: 0.26 } });
 // ===== 3 — the new school, the shame =====
-SH('s_gate', S3, 'gate', 'lab', [C(S3, [GT + 0.3, 1.8, 8.6], [GT + 0.0, 1.6, -1.5], 44), C(A(10) - 12, [GT + 0.1, 1.55, 5.2], [GT + 0.0, 1.3, -1.0], 40)]);
+SH('s_gate', S3, 'gate', 'lab', [C(S3, [GT + 0.3, 2.0, 11.5], [GT + 0.0, 1.9, -1.5], 46), C(A(10) - 12, [GT + 0.1, 1.55, 5.2], [GT + 0.0, 1.3, -1.0], 40)]);
 const cN = [0.35, 0, -3.0], cJ = [-0.35, 0, 0.6], cT = [0.75, 0, 0.35], cF1 = [1.35, 0, 0.75], cF2 = [0.3, 0, 1.1];
-SH('s_see', A(10) - 12, 'school', 'lab', [C(A(10) - 12, [SC - 1.0, 1.65, 4.4], [SC + 0.2, 1.1, -2.8], 40), C(at(10, 0.55), [SC - 0.8, 1.6, 2.6], [SC + 0.3, 1.05, -2.9], 34)]);
+SH('s_see', A(10) - 12, 'school', 'lab', [C(A(10) - 12, [SC + 1.0, 1.5, -5.2], [SC - 0.4, 1.2, 2.0], 40), C(at(10, 0.55), [SC + 0.9, 1.45, -4.8], [SC - 0.35, 1.2, 0.6], 36)]);
 TKS('s_jessa10', at(10, 0.55), 'school', 'lab', 'jessa', 10, 1.25, 1.0, { kicks: [[at(10, 0.6), 0.008]] });
 TKS('s_trina11', A(11) - 4, 'school', 'lab', 'trina', 22, 1.35, 1.1);
 SH('s_laugh', A(12) - 6, 'school', 'lab', [C(A(12) - 6, [SC + 0.4, 1.5, -1.4], [SC + 0.4, 1.2, 0.8], 44), C(at(12, 0.6), [SC + 0.3, 1.45, -1.0], [SC + 0.2, 1.2, 0.8], 40)]);
-SH('s_alone', at(12, 0.6), 'school', 'lab', [C(at(12, 0.6), [SC + 1.2, 1.3, -1.3], [SC + 0.35, 0.8, -3.0], 40), C(K13, [SC + 1.0, 1.25, -1.7], [SC + 0.35, 0.8, -3.0], 36)]);
+SH('s_alone', at(12, 0.6), 'school', 'lab', [C(at(12, 0.6), [SC + 1.3, 1.55, -0.4], [SC + 0.35, 1.15, -3.0], 40), C(K13, [SC + 1.1, 1.5, -1.0], [SC + 0.35, 1.15, -3.0], 36)]);
 const pJ = [-0.15, 0, 0.8], pN = [-1.2, 0, 0.1];
 SH('s_home', K13, 'house', 'night', [C(K13, [HS - 0.3, 1.6, 4.2], [HS - 0.6, 0.9, 0.4], 42), C(A(13) + 6, [HS - 0.4, 1.5, 3.2], [HS - 0.6, 0.95, 0.4], 40)]);
 TKS('s_jessa13', A(13) + 6, 'house', 'night', 'jessa', 15, 1.25, 1.0);
 TKS('s_lorna14', A(14) - 4, 'house', 'night', 'lorna', -10, 1.25, 1.0, { dy: -0.06 });
 const gB = [3.0, 0, 1.75], gJ = [2.05, 0, 2.05];
 SH('s_guard', K15, 'gate', 'lab', [C(K15, [GT + 0.6, 1.7, 7.0], [GT + 2.2, 1.1, 1.4], 42), C(A(16) - 4, [GT + 1.4, 1.6, 5.0], [GT + 2.6, 1.15, 1.6], 38)]);
-TKS('s_ben16', A(16) - 4, 'gate', 'lab', 'ben', -20, 1.35, 1.1);
-SH('s_note', at(16, 0.75), 'gate', 'lab', [C(at(16, 0.75), [GT + 1.1, 1.5, 4.0], [GT + 2.3, 1.1, 1.7], 40), C(S4, [GT + 1.4, 1.45, 3.4], [GT + 2.4, 1.05, 1.6], 36)]);
+TKS('s_ben16', A(16) - 4, 'gate', 'lab', 'ben', -50, 1.35, 1.1, { abs: 1 });
+SH('s_note', at(16, 0.75), 'gate', 'lab', [C(at(16, 0.75), [GT + 1.3, 1.55, 5.0], [GT + 2.3, 1.0, 2.1], 40), C(S4, [GT + 1.5, 1.5, 4.3], [GT + 2.4, 1.0, 2.1], 36)]);
 // ===== 4 — "Hindi ko siya kilala" (corridor) =====
-const dN = [0.55, 0, -2.6], dT = [-0.25, 0, -1.1], dJ = [-1.35, 0, -0.35], dF1 = [-0.85, 0, -0.55], dF2 = [0.7, 0, -0.45];
-SH('d_wide', S4, 'school', 'lab', [C(S4, [SC + 1.4, 1.7, 2.8], [SC - 0.1, 1.0, -2.0], 42), C(A(19) - 4, [SC + 1.2, 1.55, 1.6], [SC + 0.0, 1.0, -2.0], 38)]);
-TKS('d_trina19', A(19) - 4, 'school', 'lab', 'trina', 20, 1.3, 1.05);
+const dN = [0.55, 0, -2.6], dT = [-0.25, 0, -1.1], dJ = [-1.35, 0, -0.35], dF1 = [-0.55, 0, -1.45], dF2 = [0.7, 0, -0.45];
+SH('d_wide', S4, 'school', 'lab', [C(S4, [SC - 1.0, 1.65, -5.6], [SC - 0.3, 1.1, -0.6], 44), C(A(19) - 4, [SC - 0.9, 1.55, -4.8], [SC - 0.3, 1.1, -0.8], 40)]);
+TKS('d_trina19', A(19) - 4, 'school', 'lab', 'trina', 120, 1.3, 1.05, { abs: 1 });
 TKS('d_lorna20', A(20) - 4, 'school', 'lab', 'lorna', -15, 1.3, 1.1, { dy: -0.06 });
-TKS('d_trina21', A(21) - 4, 'school', 'lab', 'trina', -25, 1.3, 1.05);
+TKS('d_trina21', A(21) - 4, 'school', 'lab', 'trina', -30, 1.3, 1.05, { abs: 1 });
 TKS('d_lorna22', A(22) - 4, 'school', 'lab', 'lorna', -10, 1.2, 0.95, { dy: -0.06 });
-TKS('d_jessa23', A(23) - 6, 'school', 'lab', 'jessa', 10, 1.15, 0.95, { kicks: [[A(23) + 2, 0.014]] });
-TKS('d_lorna24', A(24) - 4, 'school', 'lab', 'lorna', -15, 1.3, 1.1, { dy: -0.08 });
+TKS('d_jessa23', A(23) - 6, 'school', 'lab', 'jessa', 95, 1.15, 0.95, { abs: 1, kicks: [[A(23) + 2, 0.014]] });
+TKS('d_lorna24', A(24) - 4, 'school', 'lab', 'lorna', -70, 1.2, 1.05, { abs: 1, dy: -0.08 });
 TKS('d_lorna25', A(25) - 4, 'school', 'lab', 'lorna', -20, 1.15, 0.95, { dy: -0.06 });
 SH('d_night', K26, 'house', 'night', [C(K26, [HS + 1.5, 1.5, 3.2], [HS - 0.9, 0.75, 0.0], 40), C(S5, [HS + 0.6, 1.35, 2.0], [HS - 0.95, 0.8, 0.05], 34)], { fx: { vig: 0.5 } });
 // ===== 5 — the truth (night) =====
-SH('t_corr', S5, 'school', 'night', [C(S5, [SC + 0.4, 1.55, 6.2], [SC + 0.0, 1.1, 0.0], 42), C(K28, [SC + 0.2, 1.5, 1.4], [SC + 0.0, 1.15, -5.0], 40)], { fx: { vig: 0.45 } });
-const nR = [-1.05, 0, -0.15], nN = [0.55, 0, 0.45], nJ = [1.95, 0, 1.6];
-SH('t_prin', K28, 'prin', 'night', [C(K28, [PN - 0.2, 1.75, 3.9], [PN + 0.2, 1.0, -0.3], 44), C(A(29) - 4, [PN - 0.3, 1.6, 3.0], [PN + 0.0, 1.05, -0.2], 40)]);
+SH('t_corr', S5, 'school', 'night', [C(S5, [SC + 0.25, 1.5, -8.6], [SC + 0.0, 1.15, 2.0], 36), C(K28, [SC + 0.15, 1.5, -7.6], [SC + 0.05, 1.15, -3.0], 34)], { fx: { vig: 0.45 } });
+const nR = [-0.75, 0, -0.2], nN = [0.35, 0, 0.35], nJ = [1.55, 0, 1.45];
+SH('t_prin', K28, 'prin', 'night', [C(K28, [PN + 0.4, 1.75, 6.0], [PN + 0.35, 1.0, 0.0], 48), C(A(29) - 4, [PN + 0.35, 1.65, 5.2], [PN + 0.35, 1.0, 0.1], 46)]);
 TKS('t_ramos29', A(29) - 4, 'prin', 'night', 'ramos', -15, 1.3, 1.1);
 TKS('t_lorna30', A(30) - 4, 'prin', 'night', 'lorna', 15, 1.3, 1.05, { dy: -0.06 });
 TKS('t_ramos31', A(31) - 4, 'prin', 'night', 'ramos', -20, 1.25, 1.05);
@@ -99,38 +99,38 @@ TKS('t_lorna32', A(32) - 4, 'prin', 'night', 'lorna', 20, 1.25, 1.0, { dy: -0.06
 TKS('t_jessa33', A(33) - 4, 'prin', 'night', 'jessa', 0, 1.15, 0.95, { kicks: [[A(33) + 4, 0.01]] });
 const bB = [3.0, 0, 1.75], bJ = [2.15, 0, 2.0], bBench = [-3.6, 0, 0.4];
 SH('t_gate', K34, 'gate', 'night', [C(K34, [GT + 0.8, 1.7, 6.2], [GT + 2.2, 1.1, 1.0], 42), C(A(34) - 4, [GT + 1.5, 1.6, 4.6], [GT + 2.6, 1.15, 1.6], 38)], { lampK: 1.4 });
-TKS('t_ben34', A(34) - 4, 'gate', 'night', 'ben', -20, 1.3, 1.1, { lampK: 1.4 });
+TKS('t_ben34', A(34) - 4, 'gate', 'night', 'ben', -50, 1.3, 1.1, { abs: 1, lampK: 1.4 });
 SH('t_box', A(35) - 6, 'gate', 'night', [C(A(35) - 6, [GT - 3.1, 1.45, 2.6], [GT - 3.6, 0.8, 0.4], 40), C(at(35, 0.45), [GT - 3.3, 1.3, 1.9], [GT - 3.6, 0.85, 0.4], 34)], { lampK: 1.4 });
 TKS('t_jessa35', at(35, 0.45), 'gate', 'night', 'jessa', 0, 1.15, 0.95, { lampK: 1.4, dy: -0.05 });
-SH('t_note', K36, 'house', 'night', [C(K36, [HS - 0.7, 1.4, 2.6], [HS - 1.0, 0.75, 0.1], 38), C(S6, [HS - 0.85, 1.15, 1.35], [HS - 1.0, 0.82, 0.1], 30)], { fx: { warm: 0.3, vig: 0.5 } });
+SH('t_note', K36, 'house', 'night', [C(K36, [HS - 0.7, 1.4, 2.6], [HS - 1.0, 0.75, 0.1], 38), C(S6, [HS - 0.85, 1.15, 1.35], [HS - 1.0, 0.82, 0.1], 30)], { lampK: 1.5, fx: { warm: 0.3, vig: 0.4 } });
 // ===== 6 — graduation =====
 const POD = [0, 1.07, -5.95], RSIDE = [1.45, 1.07, -6.2], CUR = [5.55, 0, 8.55], MEET_J = [0.0, 0, -0.5], MEET_N = [0.0, 0, 0.35];
 const ROWX = [-4.5, -3.5, -2.5, -1.5, 1.5, 2.5, 3.5, 4.5], ROWZ = [-2.6, -1.5, -0.4, 0.7, 1.8, 2.9];
 const GRADS = []; for (let i = 0; i < 12; i++) GRADS.push([ROWX[i % 8], ROWZ[Math.floor(i / 8)]]);
-const JSEAT = [ROWX[3], ROWZ[0] + 0, 0], TSEAT = [ROWX[4], ROWZ[1]];
-GRADS[3] = [ROWX[0], ROWZ[1]]; // Jessa's own seat (row 0, x -1.5) stays free for her
+const JSEAT = [ROWX[3], ROWZ[0] + 0, 0], TSEAT = [ROWX[5], ROWZ[0]];
+GRADS[3] = [ROWX[4], ROWZ[1]]; GRADS[5] = [ROWX[5], ROWZ[1]]; // Jessa's and Trina's own seats (row 0) stay free
 const PARENTS = []; for (let i = 0; i < 12; i++) PARENTS.push([ROWX[(i * 3) % 8], ROWZ[2 + Math.floor(i / 4)]]);
 SH('g_wide', S6, 'hall', 'hall', [C(S6, [HL + 0.0, 4.2, 9.0], [HL + 0.0, 1.6, -5.0], 46), C(A(38) - 12, [HL + 0.0, 3.0, 4.5], [HL + 0.0, 1.5, -5.0], 42)]);
-SH('g_look', A(38) - 12, 'hall', 'hall', [C(A(38) - 12, [HL - 1.6, 1.25, -4.4], [HL - 1.5, 1.1, -2.6], 40), C(at(38, 0.4), [HL - 1.5, 1.2, -4.0], [HL - 1.5, 1.15, -2.6], 34)]);
+SH('g_look', A(38) - 12, 'hall', 'hall', [C(A(38) - 12, [HL - 0.2, 1.3, -1.4], [HL - 1.5, 1.05, -2.6], 38), C(at(38, 0.4), [HL - 0.4, 1.25, -1.6], [HL - 1.5, 1.08, -2.6], 34)]);
 SH('g_far', at(38, 0.4), 'hall', 'hall', [C(at(38, 0.4), [HL - 1.2, 1.5, -1.5], [HL + CUR[0], 1.05, CUR[2]], 26), C(A(39) - 4, [HL - 1.0, 1.5, -0.8], [HL + CUR[0], 1.1, CUR[2]], 20)]);
 TKS('g_ramos39', A(39) - 4, 'hall', 'hall', 'ramos', 0, 1.35, 1.1);
 TKS('g_jessa40', A(40) - 4, 'hall', 'hall', 'jessaGrad', 0, 1.35, 1.1, { pull: 1 });
 TKS('g_jessa41', A(41) - 4, 'hall', 'hall', 'jessaGrad', -18, 1.2, 0.95, { pull: 1 });
 TKS('g_trina42', A(42) - 4, 'hall', 'hall', 'trinaGrad', 15, 1.25, 1.05);
 TKS('g_jessa43', A(43) - 4, 'hall', 'hall', 'jessaGrad', 20, 1.3, 1.1, { pull: 1, kicks: [[A(43) + 4, 0.014]] });
-SH('g_stand', A(44) - 4, 'hall', 'hall', [C(A(44) - 4, [HL + 0.0, 2.9, -4.6], [HL + 0.0, 1.2, 4.0], 46), C(A(45) - 4, [HL + 0.0, 2.6, -3.6], [HL + 0.0, 1.2, 4.5], 42)]);
+SH('g_stand', A(44) - 4, 'hall', 'hall', [C(A(44) - 4, [HL + 6.6, 2.4, -1.8], [HL - 2.0, 1.2, 0.6], 46), C(A(45) - 4, [HL + 6.2, 2.2, -1.2], [HL - 2.0, 1.2, 0.8], 44)]);
 TKS('g_jessa45', A(45) - 4, 'hall', 'hall', 'jessaGrad', 15, 1.3, 1.1, { pull: 1 });
-SH('g_aisle', at(45, 0.7), 'hall', 'hall', [C(at(45, 0.7), [HL + 1.0, 1.7, -3.4], [HL + 0.0, 1.1, 3.0], 40), C(A(46) + 4, [HL + 0.8, 1.6, -2.6], [HL + 0.0, 1.1, 2.0], 38)]);
+SH('g_aisle', at(45, 0.7), 'hall', 'hall', [C(at(45, 0.7), [HL + 2.4, 2.3, -3.8], [HL - 0.3, 1.0, 3.5], 46), C(A(46) + 4, [HL + 2.1, 2.1, -3.2], [HL - 0.3, 1.0, 2.5], 44)]);
 TKS('g_lorna46', A(46) + 4, 'hall', 'hall', 'lorna', 0, 1.3, 1.05, { dy: -0.06 });
-TKS('g_jessa47', A(47) - 4, 'hall', 'hall', 'jessaGrad', 25, 1.2, 1.0);
-SH('g_medal', A(48) - 4, 'hall', 'hall', [C(A(48) - 4, [HL + 1.5, 1.5, 0.4], [HL + 0.0, 1.25, -0.05], 36), C(A(49) - 6, [HL + 1.2, 1.45, 0.3], [HL + 0.0, 1.25, -0.05], 32)], { fx: { warm: 0.2 } });
-TKS('g_trina49', A(49) - 4, 'hall', 'hall', 'trinaGrad', 10, 1.3, 1.05, { fx: { warm: 0.15 } });
-TKS('g_lorna50', A(50) - 4, 'hall', 'hall', 'lorna', 15, 1.25, 1.0, { dy: -0.06, fx: { warm: 0.2 } });
+TKS('g_jessa47', A(47) - 4, 'hall', 'hall', 'jessaGrad', 55, 1.2, 1.0, { abs: 1 });
+SH('g_medal', A(48) - 4, 'hall', 'hall', [C(A(48) - 4, [HL + 1.15, 1.6, -1.8], [HL + 0.0, 1.3, 0.35], 36), C(A(49) - 6, [HL + 1.0, 1.55, -1.5], [HL + 0.0, 1.3, 0.35], 32)], { fx: { warm: 0.2 } });
+TKS('g_trina49', A(49) - 4, 'hall', 'hall', 'trinaGrad', -10, 1.3, 1.05, { abs: 1, fx: { warm: 0.15 } });
+TKS('g_lorna50', A(50) - 4, 'hall', 'hall', 'lorna', -160, 1.25, 1.0, { abs: 1, dy: -0.06, fx: { warm: 0.2 } });
 // ===== 7 — today =====
 const oJ = [0.0, 0, -0.55], oN = [0.85, 0, 0.6];
 SH('e_wide', S7, 'office', 'lab', [C(S7, [OF + 0.4, 1.7, 3.2], [OF + 0.0, 1.0, -0.4], 42), C(A(52) - 6, [OF + 0.25, 1.45, 1.7], [OF + 0.0, 0.95, -0.3], 38)], { fx: { warm: 0.18 } });
 TKS('e_jessa52', at(52, 0.4), 'office', 'lab', 'jessaEng', 10, 1.25, 1.0, { fx: { warm: 0.18 } });
-TKS('e_lorna53', A(53) - 4, 'office', 'lab', 'lornaOld', -15, 1.3, 1.05, { fx: { warm: 0.22 } });
+TKS('e_lorna53', A(53) - 4, 'office', 'lab', 'lornaOld', -80, 1.3, 1.05, { abs: 1, fx: { warm: 0.22 } });
 SH('e_end', A(54) - 4, 'office', 'lab', [C(A(54) - 4, [OF + 0.45, 1.5, 2.2], [OF + 0.45, 1.25, 0.55], 38), C(TT - 1, [OF + 0.4, 2.2, 5.0], [OF + 0.3, 1.2, -0.5], 46)], { fx: { warm: 0.3 } });
 
 const LSPAN = { house: [[HS, 0, 0], 6], school: [[SC, 0, -2], 10], gate: [[GT, 0, 0], 12], prin: [[PN, 0, 0], 6], hall: [[HL, 0, 0], 14], office: [[OF, 0, 0], 7] };
@@ -164,7 +164,7 @@ export const actorsAt = (f) => {
       add({ p: 'book', on: 'jessa', part: 'hand', side: -1, off: [0, 0, 0.05], rx: 1.4, follow: true });
       if (f >= at(2, 0.6)) { const w = path(f, at(2, 0.62), at(2, 0.62) + 80, [sp(hJ), [SC - 1.1, 0, -1.6], [SC - 1.0, 0, -5.0]], 1.05); Object.assign(J, w, { armL: w.moving ? undefined : 'hold', armR: w.moving ? undefined : 'relax', head: w.moving ? [0, -10, 0] : J.head }); }
       // students passing
-      walker('s0', SC, 0, 150, [[-0.6, 0, 4.5], [-0.7, 0, -6]], { seed: 20 }); walker('s1', SC, 10, 170, [[1.3, 0, -7], [1.5, 0, 5]], { seed: 21 });
+      walker('s0', SC, 0, 150, [[-0.6, 0, 4.5], [-0.7, 0, -4.2]], { seed: 20 }); walker('s1', SC, 10, 170, [[1.3, 0, -7], [1.5, 0, 5]], { seed: 21 });
       stand('s2', SC, [1.7, 0, 1.6], -90, { seed: 22, ex: 'smile', armL: 'hold' }); stand('s3', SC, [1.25, 0, 2.1], 130, { seed: 23, ex: 'laugh', armR: 'open' });
       return L;
     }
@@ -278,7 +278,7 @@ export const actorsAt = (f) => {
       else { if (!J.moving) { J.armL = 'hold'; J.armR = 'hold'; } add({ p: 'baon', on: 'jessa', part: 'hand', side: -1, off: [0, -0.2, 0.03], follow: true }); }
       if (f >= A(17) - 4) { J.ex = 'stern'; J.head = [0, -16, 0]; const toss = f >= at(17, 0.55);
         if (!toss) { J.armR = 'hold'; add({ p: 'note', on: 'jessa', part: 'hand', side: 1, off: [0, 0.02, 0.05], rx: -0.8, s: lerp(1, 0.45, win(f, at(17, 0.25), at(17, 0.5))), follow: true }); }
-        else { J.armR = f < at(17, 0.75) ? 'reach' : 'relax'; J.ry = lerp(70, 140, ss(win(f, at(17, 0.5), at(17, 0.6)))); J.head = [0, -10, 0]; }
+        else { J.armR = f < at(17, 0.75) ? 'reach' : 'relax'; J.ry = lerp(70, 40, ss(win(f, at(17, 0.5), at(17, 0.6)))); J.head = [0, -10, 0]; }
         B.ex = 'sad'; B.armR = 'relax'; }
       return L;
     }
@@ -340,7 +340,7 @@ export const actorsAt = (f) => {
     if (f < A(40) - 4) {
       const pos = hp(JSEAT);
       J = add({ c: 'jessaGrad', x: pos[0], y: 0, z: JSEAT[1], ry: 180, mode: f < A(39) ? 'sit' : 'stand', seatH: 0.46, seed: 3, ex: f < A(39) ? 'sad' : 'shock', armL: 'counter', armR: 'counter', head: breath(f, 3) });
-      if (id === 'g_look' || id === 'g_far') { J.head = [-60 + 4 * Math.sin(f * 0.05), 2, 0]; J.ry = 140; J.ex = 'sad'; }
+      if (id === 'g_look' || id === 'g_far') { J.ry = 95; J.head = headTo(pos, 95, nanayAt, f, 3, 45); J.ex = 'sad'; }
       if (f >= A(39)) { J.armL = J.armR = 'relax'; }
     } else {
       J = add({ c: 'jessaGrad', x: HL + POD[0], y: POD[1], z: POD[2] + 0.05, ry: 0, seed: 3, talk: T('jessaGrad'), ex: 'sad', armL: 'counter', armR: 'counter', head: breath(f, 3) });
@@ -363,9 +363,9 @@ export const actorsAt = (f) => {
     if (medal) { const hung = f >= at(48, 0.45);
       if (!hung) { J.armR = 'offer'; J.armL = 'offer'; add({ p: 'medal', on: 'jessaGrad', part: 'hand', side: 1, off: [-0.08, 0.1, 0.06], follow: true }); }
       else add({ p: 'medal', on: 'lorna', part: 'neck', off: [0, -0.24, 0.15], follow: true });
-      if (hung && f < A(49) - 70) { J.armL = J.armR = 'hug'; N.armL = N.armR = 'hug'; J.z = -0.12; N.z = 0.2; J.head = [0, 4, 4]; N.head = [0, 4, -4]; J.ex = N.ex = 'moved'; }
+      if (hung && f < A(49) - 70) { J.armL = 'relax'; J.armR = 'chest'; N.armL = 'chest'; N.armR = 'relax'; J.ex = N.ex = 'moved'; N.head = headTo(hp(MEET_N), 180, hp(MEET_J), f, 2); N.head[1] = -10; }
       N.ex = hung ? 'moved' : 'shock'; }
-    if (f >= A(49) - 8) { N.ry = 180 + 25; N.head = headTo(hp(MEET_N), N.ry, [HL + 0.75, 0, -0.75], f, 2); N.ex = 'warm'; J.ex = 'warm'; }
+    if (f >= A(49) - 8) { Object.assign(J, { x: HL + 0.35, z: -0.2, ry: 200, head: headTo([HL + 0.35, 0, -0.2], 200, [HL + 0.75, 0, -0.75], f, 3) }); N.ry = 180 + 25; N.head = headTo(hp(MEET_N), N.ry, [HL + 0.75, 0, -0.75], f, 2); N.ex = 'warm'; J.ex = 'warm'; }
     if (IN(f, 50)) { N.armR = 'reach'; N.ex = 'smile'; }
     if (f < A(48) - 4 && f >= A(47) - 8) J.head = headTo(hp(MEET_J), 0, hp(MEET_N), f, 3);
     return L;

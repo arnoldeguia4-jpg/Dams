@@ -11,4 +11,4 @@ await pg.goto(`http://localhost:${srv.address().port}/index.html`); await pg.wai
 let frames = fr.map(Number);
 if (!frames.length) frames = await pg.evaluate(async () => { const S = await import('./story.js'); return S.SHOTS.map((s) => Math.round((s.a + s.b) / 2)); });
 for (const f of frames) { const d = await pg.evaluate((f) => { window.renderFrame(f); return document.getElementById('c').toDataURL('image/jpeg', 0.85); }, f); fs.writeFileSync(path.join(out, `f${String(f).padStart(5, '0')}.jpg`), Buffer.from(d.split(',')[1], 'base64')); }
-console.log('done', frames.length); await b.close(); srv.close();
+const ids = await pg.evaluate(async (fr) => { const S = await import('./story.js'); return fr.map((f) => S.shotAt(f).id); }, frames); fs.writeFileSync(path.join(out, 'ids.json'), JSON.stringify(Object.fromEntries(frames.map((f, i) => [f, ids[i]])))); console.log('done', frames.length); await b.close(); srv.close();
