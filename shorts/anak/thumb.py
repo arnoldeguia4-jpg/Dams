@@ -1,10 +1,10 @@
-# Thumbnails for "Ang Payong" (new hook design): one full-bleed hero frame, hook text on a dark fade,
+# Thumbnails for "Hindi Ako Retirement Plan" (new hook design): one full-bleed hero frame, hook text on a dark fade,
 # a "noon" circle inset with an arrow, and a red ribbon banner. out/thumbnail_vertical.jpg + out/thumbnail_youtube.jpg
 import os, math
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageFilter
 F = 'fonts/LuckiestGuy-Regular.ttf'
 SRC = os.environ.get('TF', 'frames/f%04d.jpg')
-fr = lambda n: ImageEnhance.Color(Image.open(SRC % n).convert('RGB')).enhance(1.2)
+fr = lambda n: ImageEnhance.Color(Image.open(SRC % n).convert('RGB')).enhance(1.0)
 HERO, SAD = fr(int(os.environ.get('T1', 5560))), fr(int(os.environ.get('T2', 985)))
 INK, YEL, RED, WHITE = (18, 12, 22), (255, 214, 64), (214, 34, 52), (255, 255, 255)
 
@@ -42,36 +42,34 @@ def ribbon(d, box, col=RED):
 # ---------------- vertical 1080x1920 ----------------
 k = 1.12; H = HERO.resize((round(1080 * k), round(1920 * k)), Image.LANCZOS)   # uniform scale, no stretching
 V = H.crop((round((H.width - 1080) / 2), 250, round((H.width - 1080) / 2) + 1080, 250 + 1920))
-V = vignette(ImageEnhance.Contrast(ImageEnhance.Brightness(V).enhance(1.4)).enhance(1.08), 0.6)
+V = vignette(ImageEnhance.Contrast(ImageEnhance.Brightness(V).enhance(1.15)).enhance(1.08), 0.6)
 V = fade(V, 0, 560, 235, 0); V = fade(V, 1500, 1920, 0, 215).convert('RGB')
 d = ImageDraw.Draw(V)
-l1, l2 = 'PAULIT-ULIT', 'SIYANG NILOKO...'
+l1, l2 = 'SININGIL SA', 'SARILING KASAL!'
 text(d, (540, 130), l1, fit(l1, 170, 1000), YEL, stroke=12)
 text(d, (540, 290), l2, fit(l2, 120, 1000), WHITE, stroke=10)
-ins = circle(SAD, (240, 170, 840, 770), 330); V.paste(ins, (700, 1080), ins)
-text(d, (877, 1470), 'NOON', 58, WHITE, stroke=7)
+ins = circle(SAD, (170, 640, 910, 1380), 330); V.paste(ins, (700, 1080), ins)
+text(d, (877, 1470), 'ANG BRIDE', 52, WHITE, stroke=7)
 arrow(d, [(760, 1350), (560, 1460), (380, 1520)])
 ribbon(d, (120, 1690, 960, 1850))
-b = 'PERO ITO ANG DUMATING'
-text(d, (510, 1772), b, fit(b, 92, 700), WHITE, stroke=8)
-heart(d, 905, 1762, 26, YEL)
+b = '2 MILYON DAW ANG UTANG'
+text(d, (540, 1772), b, fit(b, 92, 780), WHITE, stroke=8)
 V.save('out/thumbnail_vertical.jpg', quality=93)
 
 # ---------------- YouTube 1280x720 ----------------
-Hs = HERO.crop((0, 420, 1080, 1920))                        # Mika + ring box
+Hs = HERO.crop((0, 300, 1080, 1800))
 s = 720 / Hs.height; Hs = Hs.resize((round(Hs.width * s), 720), Image.LANCZOS)
-L = Image.new('RGB', (1280, 720), INK); L.paste(ImageEnhance.Brightness(Hs).enhance(1.4), (1280 - Hs.width, 0))
+L = Image.new('RGB', (1280, 720), INK); L.paste(ImageEnhance.Brightness(Hs).enhance(1.15), (1280 - Hs.width, 0))
 L = vignette(L, 0.7)
 ov = Image.new('RGBA', (1280, 720), (0, 0, 0, 0)); dd = ImageDraw.Draw(ov)
 for x in range(0, 860): dd.line([(x, 0), (x, 720)], fill=INK + (int(250 * min(1, max(0, (860 - x) / 120))),))
 L = Image.alpha_composite(L.convert('RGBA'), ov).convert('RGB'); d = ImageDraw.Draw(L)
 text(d, (360, 110), l1, fit(l1, 120, 660), YEL, stroke=10)
 text(d, (360, 225), l2, fit(l2, 86, 660), WHITE, stroke=9)
-ins = circle(SAD, (240, 170, 840, 770), 230); L.paste(ins, (60, 300), ins)
-text(d, (189, 575), 'NOON', 44, WHITE, stroke=6)
+ins = circle(SAD, (170, 640, 910, 1380), 230); L.paste(ins, (60, 300), ins)
+text(d, (189, 575), 'ANG BRIDE', 38, WHITE, stroke=6)
 arrow(d, [(330, 430), (640, 500), (930, 560)], w=14)
 ribbon(d, (120, 605, 800, 700))
-text(d, (440, 655), b, fit(b, 70, 560), WHITE, stroke=7)
-heart(d, 775, 650, 20, YEL)
+text(d, (460, 655), b, fit(b, 70, 620), WHITE, stroke=7)
 L.save('out/thumbnail_youtube.jpg', quality=93)
 print('ok')
