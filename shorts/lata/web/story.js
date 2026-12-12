@@ -79,32 +79,32 @@ TKS('g_lia18', A(18) - 4, 'house', 'home', 'liaSch', -160, 1.2, 1.1, { dy: -0.04
 TKS('g_tatay19', A(19) - 4, 'house', 'home', 'bertoH', 10, 1.1, 0.95, { dy: -0.05, fx: { warm: 0.25 } });
 SH('g_win20', A(20) - 4, 'house', 'home', [C(A(20) - 4, [HX - 0.2, 1.5, 2.4], [HX - 0.9, 1.15, -1.0], 40), C(F_NIGHT - 1, [HX - 0.6, 1.45, 1.4], [HX - 1.0, 1.4, -1.4], 36)], { fx: { warm: 0.25, vig: 0.45 } });
 // ===== 4 — back to that night =====
-SH('n_door21', F_NIGHT, 'house', 'home', [C(F_NIGHT, [HX - 0.3, 1.5, 2.4], [HX + 1.3, 1.0, 0.4], 42), C(A(22) - 6, [HX - 0.1, 1.45, 2.0], [HX + 1.4, 1.0, 0.45], 40)], { fx: { warm: 0.25 } });
+SH('n_door21', F_NIGHT, 'house', 'home', [C(F_NIGHT, [HX - 0.6, 1.55, 3.1], [HX + 1.3, 1.2, 0.5], 44), C(A(22) - 6, [HX - 0.4, 1.5, 2.8], [HX + 1.4, 1.2, 0.5], 42)], { fx: { warm: 0.25 } });
 TKS('n_tatay22', A(22) - 4, 'house', 'home', 'bertoH', 50, 1.1, 0.9, { dy: -0.05, fx: { warm: 0.25, vig: 0.45 } });
-SH('n_tin23', K23, 'house', 'home', [C(K23, [HX - 0.3, 1.65, 3.5], [HX - 0.6, 1.0, 0.0], 48), C(Bn(23), [HX + 0.4, 1.55, 2.8], [HX + 0.5, 0.95, -0.1], 44)], { fx: { warm: 0.25 } });
+SH('n_tin23', K23, 'house', 'home', [C(K23, [HX + 0.2, 1.55, 2.9], [HX + 0.1, 1.15, 0.2], 44), C(at(23, 0.42), [HX - 0.8, 1.55, 2.6], [HX - 1.55, 1.15, 0.0], 44), C(at(23, 0.95), [HX + 0.1, 1.5, 2.6], [HX + 0.4, 1.0, 0.0], 44)], { fx: { warm: 0.25 } });
 SH('n_open24', A(24) - 6, 'house', 'home', [C(A(24) - 6, [HX + 0.62, 2.05, 0.12], [HX + 0.62, 0.75, -0.3], 40), C(K24, [HX + 0.62, 1.95, 0.05], [HX + 0.62, 0.75, -0.3], 34)], { fx: { warm: 0.3 } });
 TKS('n_lia24', K24, 'house', 'home', 'lia', 160, 1.1, 0.95, { dy: -0.06, fx: { warm: 0.3 } });
 SH('n_money25', A(25) - 4, 'house', 'home', [C(A(25) - 4, [HX + 0.65, 1.95, 0.1], [HX + 0.65, 0.75, -0.15], 36), C(A(26) - 6, [HX + 0.65, 1.85, 0.05], [HX + 0.65, 0.75, -0.12], 30)], { fx: { warm: 0.35 } });
-TKS('n_tatay26', A(26) - 4, 'house', 'home', 'bertoH', 35, 1.1, 0.95, { dy: -0.05, fx: { warm: 0.3 } });
+TKS('n_tatay26', A(26) - 4, 'house', 'home', 'bertoH', 25, 1.1, 0.95, { dy: -0.05, fx: { warm: 0.3 } });
 TKS('n_lia27', A(27) - 4, 'house', 'home', 'lia', -55, 1.0, 0.9, { dy: -0.05, fx: { warm: 0.3, vig: 0.45 } });
-TKS('n_tatay28', A(28) - 4, 'house', 'home', 'bertoH', 20, 1.05, 0.95, { dy: -0.05, fx: { warm: 0.3 } });
+TKS('n_tatay28', A(28) - 4, 'house', 'home', 'bertoH', 25, 1.05, 0.95, { dy: -0.05, fx: { warm: 0.3 } });
 // ===== 5 — the last envelope =====
 SH('t_items29', A(29) - 8, 'house', 'home', [C(A(29) - 8, [HX + 0.85, 1.95, 0.12], [HX + 0.85, 0.75, -0.08], 32), C(K29, [HX + 0.85, 1.85, 0.08], [HX + 0.85, 0.75, -0.06], 26)], { fx: { warm: 0.35, vig: 0.5 } });
 TKS('t_lia29', K29, 'house', 'home', 'lia', 160, 1.0, 0.9, { dy: -0.1, fx: { warm: 0.3, vig: 0.5 } });
 TKS('t_read30', A(30) - 4, 'house', 'home', 'lia', -165, 1.0, 0.88, { dy: -0.1, fx: { warm: 0.3, vig: 0.5 } });
 SH('t_hosp31', F_HOSP, 'hosp', 'hosp', [C(F_HOSP, [HO + 1.3, 1.55, 2.7], [HO + 0.3, 1.1, 0.5], 42), C(F_TRIKE - 1, [HO + 1.1, 1.45, 2.2], [HO + 0.3, 1.15, 0.55], 38)], { fx: fxFB });
-SH('t_trike32', F_TRIKE, 'street', 'dawn', [C(F_TRIKE, [ST - 0.5, 1.45, 5.0], [ST - 0.6, 0.95, 1.5], 42), C(F_HUG - 1, [ST + 0.2, 1.4, 4.8], [ST + 0.4, 0.95, 1.8], 42)], { fx: fxFB });
+SH('t_trike32', F_TRIKE, 'street', 'dawn', [C(F_TRIKE, [ST - 0.15, 1.5, 5.2], [ST - 0.1, 1.05, 2.1], 46), C(at(32, 0.6), [ST - 0.05, 1.5, 5.1], [ST + 0.05, 1.05, 2.1], 46), C(F_HUG - 1, [ST + 1.3, 1.45, 5.0], [ST + 1.9, 1.0, 2.5], 44)], { fx: fxFB });
 TKS('t_read33', F_HUG, 'house', 'home', 'lia', 165, 1.0, 0.85, { dy: -0.1, fx: { warm: 0.35, vig: 0.55 } });
 SH('t_hug34', A(34) - 6, 'house', 'home', [C(A(34) - 6, [HX + 0.1, 1.5, 2.1], [HX + 0.75, 1.2, 0.33], 36), C(A(35) - 6, [HX + 0.15, 1.45, 1.75], [HX + 0.78, 1.25, 0.33], 30)], { fx: { warm: 0.4 } });
-TKS('t_lia35', A(35) - 4, 'house', 'home', 'lia', -45, 1.0, 0.9, { dy: -0.04, fx: { warm: 0.4 } });
-TKS('t_tatay36', A(36) - 4, 'house', 'home', 'bertoH', 20, 1.05, 0.95, { dy: -0.05, fx: { warm: 0.4 } });
+TKS('t_lia35', A(35) - 4, 'house', 'home', 'lia', -40, 1.0, 0.9, { dy: -0.04, fx: { warm: 0.4 } });
+TKS('t_tatay36', A(36) - 4, 'house', 'home', 'bertoH', 45, 1.05, 0.95, { dy: -0.05, fx: { warm: 0.4 } });
 // ===== 6 — four years later: the sukli =====
 SH('e_grad37', F_GRAD, 'hall', 'hall', [C(F_GRAD, [HL + 0.0, 3.2, 4.2], [HL + 0.0, 1.2, -6.0], 44), C(K37, [HL + 0.4, 2.4, 0.2], [HL + 0.6, 1.5, -6.0], 40)], { fx: { warm: 0.2 } });
 TKS('e_lia37', K37, 'hall', 'hall', 'liaGrad', 10, 1.2, 1.05, { dy: -0.04, fx: { warm: 0.2 } });
 TKS('e_maestra38', A(38) - 4, 'hall', 'hall', 'maestra', 15, 1.2, 1.1, { dy: -0.04, fx: { warm: 0.2 } });
 TKS('e_tatay38', K38, 'hall', 'hall', 'berto', 165, 1.2, 1.05, { dy: -0.04, fx: { warm: 0.25 } });
 SH('e_cart39', F_END, 'street', 'lab', [C(F_END, [ST + 0.4, 1.5, 4.2], [ST + 1.2, 0.9, -0.8], 42), C(A(40) - 6, [ST + 0.9, 1.35, 2.6], [ST + 1.4, 0.95, -0.7], 40)], { fx: { warm: 0.25 } });
-TKS('e_tatay40', A(40) - 4, 'street', 'lab', 'berto', -20, 1.1, 0.95, { dy: -0.04, fx: { warm: 0.25 } });
+TKS('e_tatay40', A(40) - 4, 'street', 'lab', 'berto', 0, 1.1, 0.95, { dy: -0.04, fx: { warm: 0.25 } });
 TKS('e_lia41', A(41) - 4, 'street', 'lab', 'liaNurse', -80, 1.05, 0.95, { dy: -0.04, fx: { warm: 0.25 } });
 SH('e_end', K42, 'street', 'lab', [C(K42, [ST + 1.3, 1.35, 2.1], [ST + 1.5, 1.0, -0.8], 40), C(at(42, 0.5), [ST + 1.3, 2.0, 3.8], [ST + 1.5, 1.0, -0.8], 42), C(TT - 1, [ST + 0.8, 5.2, 9.0], [ST + 1.4, 1.5, -1.0], 48)], { fx: { warm: 0.35 } });
 
@@ -200,6 +200,7 @@ export const actorsAt = (f) => {
     if (f >= A(30) - 4) { Li.ex = 'cry'; Li.head = [0, 14, 0]; add({ p: 'letter', on: 'lia', part: 'hand', side: 1, off: [-0.09, 0.08, 0.08], rx: -0.5, follow: true }); }
     if (f >= F_HUG) { Li.armL = 'chest'; Li.armR = 'hold'; }
     if (f >= A(34) - 6) { Li.x = HX + 0.85; Li.z = 0.33; Li.ry = -90; Li.armL = 'hug'; Li.armR = 'hug'; Li.ex = 'cry'; Li.head = [0, 6, 0]; Li.bow = 0.06; }
+    if (f >= A(35) - 4) { Li.x = HX + 0.95; Li.armL = 'chest'; Li.armR = 'relax'; Li.bow = 0.02; Li.head = [0, 4, 0]; }
     if (f >= A(36)) Li.ex = 'moved';
     if (f < A(34) - 6) bag('lia'); else add({ p: 'bag', at: [HX + 1.25, 0.15, 0.62], rx: 1.4, ry: 30 });
     // Tatay
@@ -210,11 +211,13 @@ export const actorsAt = (f) => {
       if (f >= at(23, 0.5)) add({ p: 'tin', on: 'bertoH', part: 'hand', side: 1, off: [-0.1, -0.06, 0.05], follow: true }); }
     else { Ta = stand('bertoH', Q(T_TABLE), face(T_TABLE, L_TABLE), { seed: 2, ex: 'sad', armL: 'relax', armR: 'relax' }); Ta.head = headTo(Q(T_TABLE), Ta.ry, Q(L_TABLE), f, 2, 45);
       if (f >= A(24) - 6 && f < A(26) - 4) { Ta.ex = 'shy'; Ta.head[1] = 12; }
+      if (f >= A(26) - 4 && f < A(29) - 8) { Ta.ry -= 30; Ta.head = [0, 6, 0]; }
       if (f >= A(26) - 4) { Ta.ex = 'shy'; Ta.armR = 'open'; }
       if (f >= A(28) - 4) { Ta.ex = 'warm'; Ta.armR = 'offer'; }
       if (f >= A(29) - 8) { Ta.armR = 'relax'; Ta.ex = 'sad'; }
       if (f >= F_HUG) { Ta.ex = 'cry'; Ta.armR = 'chest'; }
       if (f >= A(34) - 6) { Ta.x = HX + 0.55; Ta.z = 0.32; Ta.ry = 90; Ta.armL = 'hug'; Ta.armR = 'hug'; Ta.ex = 'cry'; Ta.head = [0, 4, 0]; }
+      if (f >= A(35) - 4) { Ta.x = HX + 0.4; Ta.armL = 'reach'; Ta.armR = 'reach'; Ta.head = [0, 2, 0]; }
       if (f >= A(36) - 4) { Ta.ex = 'laugh'; } }
     if (f >= A(29) - 8) { add({ p: 'receipt', at: [HX + 0.72, 0.752, -0.06], rx: -Math.PI / 2, ry: 12 }); add({ p: 'photo', at: [HX + 0.95, 0.752, -0.12], rx: -Math.PI / 2, ry: -10 });
       if (f < A(30) - 4) add({ p: 'letter', at: [HX + 0.86, 0.754, 0.05], rx: -Math.PI / 2, ry: 4 }); }
@@ -293,11 +296,11 @@ export const actorsAt = (f) => {
     return L;
   }
   if (f >= F_TRIKE && f < F_HUG) {   // flashback: young Berto sells his tricycle
-    const B = stand('bertoY', P([-0.15, 0, 2.15]), -120, { seed: 2, ex: 'sad', armL: 'relax', armR: f < at(32, 0.4) ? 'reach' : 'relax' }); B.head = [0, 12, 0];
-    const Bu = stand('x2', P([-0.9, 0, 1.75]), 60, { seed: 24, ex: 'neutral', armL: 'relax', armR: f < at(32, 0.4) ? 'offer' : 'relax' });
+    const B = stand('bertoY', P([0.3, 0, 2.0]), -75, { seed: 2, ex: 'sad', armL: 'relax', armR: f < at(32, 0.4) ? 'reach' : 'relax' }); B.head = [0, 12, 0];
+    const Bu = stand('x2', P([-0.38, 0, 2.2]), 105, { seed: 24, ex: 'neutral', armL: 'relax', armR: f < at(32, 0.4) ? 'offer' : 'relax' });
     if (f < at(32, 0.4)) add({ p: 'env', on: 'x2', part: 'hand', side: 1, off: [0, 0.0, 0.05], follow: true });
     else add({ p: 'env', on: 'bertoY', part: 'hand', side: -1, off: [0, 0.0, 0.05], follow: true });
-    if (f >= at(32, 0.55)) { const w = path(f, at(32, 0.55), F_HUG + 30, [P([-0.15, 0, 2.15]), P([3.5, 0, 2.8])], 0.85); Object.assign(B, w, { y: 0, mode: w.moving ? 'walk' : 'stand', ry: w.moving ? w.ry : 90, armL: undefined, armR: undefined, head: [0, 14, 0] }); }
+    if (f >= at(32, 0.55)) { const w = path(f, at(32, 0.55), F_HUG + 30, [P([0.3, 0, 2.0]), P([3.5, 0, 2.8])], 0.85); Object.assign(B, w, { y: 0, mode: w.moving ? 'walk' : 'stand', ry: w.moving ? w.ry : 90, armL: undefined, armR: undefined, head: [0, 14, 0] }); }
     return L;
   }
   // epilogue: the new blue cart
@@ -307,7 +310,7 @@ export const actorsAt = (f) => {
     const Ta = add({ c: 'berto', ...wT, mode: wT.moving ? 'walk' : 'stand', ry: wT.moving ? wT.ry : 110, seed: 2, ex: 'smile', armL: 'face', armR: 'face', head: [0, 0, 0] });
     const Li = add({ c: 'liaNurse', ...wL, mode: wL.moving ? 'walk' : 'stand', ry: wL.moving ? wL.ry : -60, seed: 3, ex: 'laugh', armL: 'reach', armR: 'relax', head: [-30, 0, 0] });
     if (f >= at(39, 0.7)) { Ta.armL = 'open'; Ta.armR = 'open'; Ta.ex = 'shock'; Ta.ry = 120; Ta.head = headTo([wT.x, 0, wT.z], 120, P(CP), f, 2, 40); Li.armL = 'open'; Li.ry = -40; Li.head = headTo([wL.x, 0, wL.z], -40, [wT.x, 0, wT.z], f, 3, 50); }
-    if (f >= A(40)) { Ta.ex = 'laugh'; Ta.ry = face([wT.x, 0, wT.z], [wL.x, 0, wL.z]); Ta.head = breath(f, 2); Ta.armR = 'chest'; Ta.armL = 'open'; }
+    if (f >= A(40)) { Ta.ex = 'laugh'; Ta.ry = face([wT.x, 0, wT.z], [wL.x, 0, wL.z]) - 40; Ta.head = breath(f, 2); Ta.armR = 'chest'; Ta.armL = 'open'; }
     if (f >= A(41) - 4) { Ta.ex = 'moved'; Li.ex = 'smile'; Li.armL = 'relax'; Li.armR = 'relax'; Li.ry = face([wL.x, 0, wL.z], [wT.x, 0, wT.z]); Li.head = breath(f, 3); }
   } else {   // ending: Tatay rings the bell at his new cart, Lia hugs his side
     add({ c: 'berto', x: ST + 0.6, y: 0, z: -0.55, ry: 25, seed: 2, ex: 'laugh', armL: 'reach', armR: (f >> 3) % 2 ? 'holdHi' : 'hold', head: breath(f, 2) });
