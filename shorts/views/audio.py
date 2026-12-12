@@ -1,4 +1,4 @@
-# Synthesized stems for "Ang Lata ni Tatay": out/music.wav (score per scene) and out/sfx.wav, timed from work/timing.json.
+# Synthesized stems for "Isang View": out/music.wav (score per scene) and out/sfx.wav, timed from work/timing.json.
 import json, numpy as np, wave, os
 SR = 48000
 TM = json.load(open('work/timing.json')); LT = {int(k): v for k, v in TM['LT'].items()}
@@ -100,25 +100,24 @@ def musicbox(t0, t1, notes, step=0.42, g=0.1):
     t = t0; k = 0
     while t < t1 - 0.3: put(music, bell(NOTE(notes[k % len(notes)] + 12), 1.2), t, g); t += step; k += 1
 mbox = [72, 76, 79, 76, 77, 74, 71, 74, 72, 76, 79, 84, 81, 77, 79, 76]
-# "Ang Lata ni Tatay": soft Christmas piano, kept far under the voices
-sustain(0.1, A(5) - 0.5, [45, 52, 57], 0.22, 700)                       # the fight on Christmas night
-pianoline(A(2) - 0.3, A(5) - 0.6, sad, 1.3, 0.3)
-pianoline(A(5) - 0.6, A(13) - 0.5, warm, 1.0, 0.36)                     # flashback: childhood
-musicbox(A(5) - 0.4, A(9) - 0.4, mbox, 0.45, 0.08)
-musicbox(A(9) - 0.2, A(13) - 0.6, mbox, 0.5, 0.06)
-pianoline(A(13) - 0.5, A(17) - 0.3, warm, 0.9, 0.32)                    # school, the Christmas party
-sustain(A(17) - 0.3, A(21) - 0.5, [45, 52, 57, 60], 0.2, 800)           # mocked; Tatay counts coins
-pianoline(AT(17, 0.4), A(21) - 0.5, sad, 1.2, 0.3)
-pianoline(A(21) - 0.5, A(29) - 0.5, sad, 1.25, 0.36)                    # that night: the tin, 18 envelopes
-sustain(A(24) - 0.3, A(29) - 0.5, [48, 55, 60, 64], 0.16, 900)
-sustain(A(29) - 0.5, A(34) - 0.4, [40, 47, 52, 55], 0.22, 650)          # the last envelope
-pianoline(A(30) - 0.2, A(34) - 0.4, sad, 1.4, 0.28)
-pianoline(A(34) - 0.4, A(37) - 0.6, warm, 0.95, 0.44)                   # the hug
-sustain(A(34) - 0.4, A(37) - 0.6, [48, 55, 60, 64, 67], 0.2, 1300)
-pianoline(A(37) - 0.6, B(42) + 2.5, win, 0.85, 0.42)                    # graduation, the blue cart
-sustain(A(41) - 0.3, B(42) + 2.7, [48, 55, 64, 67, 72], 0.22, 1500)
-musicbox(A(42), B(42) + 1.5, mbox, 0.45, 0.07)
-put(music, bell(NOTE(84), 2.5), B(42) + 0.4, 0.18)
+# "Isang View": light comedy groove -> sad piano -> warm ending, kept far under the narrator
+groove(0.1, A(10) - 0.4, 104, warm, melW, True, 0.32, 'light')                 # Papa learns TikTok, the comments
+groove(A(10) - 0.4, A(13) - 0.3, 108, warm, melW, True, 0.3, 'light')          # birthday, the baby video
+sustain(A(13) - 0.3, A(15) - 0.3, [45, 52, 57], 0.22, 700)                     # Janine stitches it; the block
+pianoline(A(14) - 0.2, A(16) - 0.4, sad, 1.3, 0.3)                             # the quiet dinner
+groove(A(16) - 0.3, A(17) - 0.2, 112, win, None, True, 0.26, 'light')          # a happy week
+pianoline(A(17) - 0.2, A(19) - 0.3, sad, 1.2, 0.3)                             # 12 views, 4 views
+sustain(A(19) - 0.3, A(21) - 0.4, [40, 47, 52, 55], 0.22, 650)                 # analytics: Papa_Jun_Jeep
+pianoline(A(19) - 0.3, A(24) - 0.4, sad, 1.25, 0.34)                           # 308 times at the terminal
+sustain(A(21) - 0.4, A(24) - 0.4, [48, 55, 60, 64], 0.16, 900)
+pianoline(A(24) - 0.4, A(26) - 0.4, warm, 1.0, 0.38)                           # unblock, sinigang
+musicbox(A(25) - 0.2, A(26) - 0.4, mbox, 0.45, 0.06)
+groove(A(26) - 0.4, A(28) - 0.4, 108, win, melV, True, 0.3, 'light')           # dancing together by the jeep
+pianoline(A(28) - 0.4, B(30) + 0.2, warm, 1.05, 0.36)                          # Papa's one video
+sustain(A(29) - 0.3, B(30) + 0.2, [48, 55, 60, 64, 67], 0.18, 1200)
+musicbox(A(30), B(30) + 0.2, mbox, 0.45, 0.06)
+groove(B(30) + 0.1, B(30) + 3.0, 108, win, melV, True, 0.3, 'light')           # they dance together
+put(music, bell(NOTE(84), 2.5), B(30) + 0.3, 0.14)
 
 # ---------------- SFX ----------------
 def whoosh(d=0.45):
@@ -229,44 +228,48 @@ def beeps(t0, t1, g=0.06):
 def lid(at, g=0.12):
     n = int(0.35 * SR); tt = np.arange(n) / SR
     put(sfx, (np.sin(2 * np.pi * 620 * tt) + 0.6 * np.sin(2 * np.pi * 1530 * tt)) * np.exp(-tt * 14) * 0.5 + filt(rng.standard_normal(n), lo=1500, hi=6000) * np.exp(-tt * 40) * 0.4, at, g)
-for i in (5, 9, 13, 14, 17, 21, 31, 32, 34, 37, 39): put(sfx, whoosh(), A(i) - 0.45, 0.1)
-put(sfx, crickets(A(5) - 0.5), 0.0, 0.3)                                           # Christmas night
-put(sfx, slam(), A(1) - 0.35, 0.1)                                                 # bag dropped by the door
-put(sfx, birds(A(9) - A(5)), A(5) - 0.5, 0.12)                                     # flashback street
-sorbetes(A(5) - 0.2, 10, 0.1); sorbetes(AT(5, 0.6), 6, 0.08)                       # Tatay's cart
-steps(A(5), AT(5, 0.8), 0.5, 0.06)
-put(sfx, murmur(A(9) - A(7), 0.12), A(7) - 0.4, 0.25)
-put(sfx, crickets(A(13) - A(9)), A(9) - 0.4, 0.3)                                  # sopas Noche Buena
-put(sfx, birds(A(14) - A(13)), A(13) - 0.4, 0.12)
-steps(A(13), B(13), 0.45, 0.06)
-put(sfx, murmur(A(17) + 2 - A(14), 0.2), A(14) - 0.4, 0.3)                         # Christmas party
-put(sfx, paper(), AT(15, 0.5), 0.12)                                               # the newspaper gift
-put(sfx, laugh(2.6, 10), AT(16, 0.85), 0.1)                                        # class laughs
-put(sfx, laugh(1.8, 6), A(17) - 0.1, 0.07)
-coins(AT(17, 0.5), 8, 0.08); coins(AT(17, 0.8), 5, 0.07)                           # Tatay counts coins
-put(sfx, crickets(A(21) - AT(17, 0.4)), AT(17, 0.4), 0.25)
-put(sfx, crickets(A(37) - A(21)), A(21) - 0.4, 0.22)                               # that night
-put(sfx, door(), AT(21, 0.6), 0.1)
-steps(A(23), AT(23, 0.42), 0.55, 0.06); steps(AT(23, 0.5), AT(23, 0.9), 0.55, 0.06)
-put(sfx, slam() * 0.4, AT(23, 0.92), 0.06)                                         # tin on the table
-lid(A(24) - 0.2, 0.12)                                                             # the lid
-for k in range(3): put(sfx, paper(), AT(24, 0.4) + k * 0.8, 0.08)                  # envelopes
-coins(A(25) + 0.2, 10, 0.09); put(sfx, paper(), AT(25, 0.5), 0.08)                 # coins and crumpled bills
-put(sfx, paper(), A(29) - 0.2, 0.1)                                                # the last envelope
-heartbeat(A(30), A(31) - 0.4, 0.9, 0.05)
-beeps(A(31) - 0.2, A(32) - 0.4, 0.05)                                              # hospital
-put(sfx, motor(A(32) - A(31) + 0.3, True), A(32) - 0.3, 0.08)                      # the tricycle
-put(sfx, murmur(A(33) - A(32), 0.1), A(32) - 0.3, 0.2)
-put(sfx, slam() * 0.5, A(34) + 0.2, 0.06)                                          # the bag drops
-put(sfx, murmur(A(39) - A(37), 0.2), A(37) - 0.4, 0.28)                            # graduation hall
-put(sfx, applause(4.0, 260), B(38) + 0.1, 0.12); put(sfx, cheer(3.0), B(38) + 0.2, 0.05)
-put(sfx, birds(B(42) + 2 - A(39)), A(39) - 0.4, 0.12)                              # morning street
-put(sfx, murmur(B(42) + 2 - A(39), 0.12), A(39) - 0.4, 0.2)
-sorbetes(AT(39, 0.7), 8, 0.1)                                                      # the blue cart
-put(sfx, sparkle(1.2), AT(39, 0.75), 0.04)
-put(sfx, laugh(1.5, 3), A(40) + 0.2, 0.05)
-for k in range(4): sorbetes(A(42) + 0.3 + k * 2.2, 6, 0.08)                        # Tatay rings his bell
-put(sfx, applause(3.0, 150), AT(42, 0.6), 0.06)
+def rooster(at, g=0.08):
+    d = 1.4; t = t_(d); fr = 520 + 380 * np.sin(np.pi * np.minimum(1, t / 1.1)) ** 0.6 - 200 * (t > 1.0)
+    ph = 2 * np.pi * np.cumsum(fr) / SR; x = (np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.3 * np.sin(3 * ph)) * np.minimum(1, t / 0.05) * np.minimum(1, (d - t) / 0.2)
+    put(sfx, filt(x, lo=300, hi=3500) * 0.35, at, g)
+def taps(t0, t1, g=0.05):
+    t = t0
+    while t < t1: put(sfx, click(), t, g); t += rng.uniform(0.09, 0.2)
+for i in (2, 6, 10, 14, 16, 19, 24, 26, 28): put(sfx, whoosh(), A(i) - 0.45, 0.08)
+put(sfx, motor(A(3) - 0.2, True), 0.0, 0.07)                                    # jeep idling at the terminal
+put(sfx, murmur(A(3) - 0.2, 0.1), 0.0, 0.15)
+taps(A(1) + 1.0, A(2) - 0.4, 0.04)
+put(sfx, ding(), A(4) - 0.15, 0.1)                                              # the first comment
+taps(A(4) + 0.3, B(4) - 0.4, 0.05)
+put(sfx, laugh(2.4, 14), A(6) + 0.2, 0.1)                                       # "ANAK KO 'YAN!"
+put(sfx, click(), AT(7, 0.12), 0.1)                                             # delete
+taps(AT(7, 0.5), B(7) - 0.3, 0.05)
+for k in (0.25, 0.55, 0.85): put(sfx, ding(), AT(8, k) - 0.3, 0.08)             # comment after comment
+put(sfx, laugh(2.2, 10), A(9) + 0.3, 0.08)
+put(sfx, ding(), A(11) + 0.2, 0.08)
+put(sfx, motor(B(11) - A(11), True), A(11), 0.05)                               # the old video by the jeep
+put(sfx, laugh(2.8, 18), A(12) + 0.3, 0.1)                                      # the whole school
+put(sfx, laugh(2.0, 4), A(13) + 1.5, 0.08)                                      # Janine laughing
+put(sfx, click(), AT(14, 0.62), 0.12)                                           # block
+put(sfx, crickets(A(16) - A(14)), A(14) - 0.3, 0.2)
+put(sfx, birds(A(17) - A(16)), A(16) - 0.4, 0.1)
+steps(A(16), B(16), 0.48, 0.06)
+put(sfx, ding() * 0.5, AT(17, 0.6), 0.05)
+put(sfx, crickets(A(21) - A(19)), A(19) - 0.3, 0.18)
+put(sfx, motor(A(22) - A(21), True), A(21) - 0.3, 0.06)                         # the terminal
+put(sfx, murmur(A(22) - A(21), 0.1), A(21) - 0.3, 0.15)
+put(sfx, laugh(1.8, 8), A(22) + 0.2, 0.06)
+put(sfx, crickets(A(26) - A(23)), A(23) - 0.3, 0.18)
+put(sfx, click(), AT(24, 0.55), 0.12)                                           # unblock
+put(sfx, ding(), A(25) - 0.2, 0.12)                                             # "Anak, kumain ka na ba?"
+put(sfx, birds(A(28) - A(26)), A(26) - 0.4, 0.1)
+put(sfx, motor(A(27) - A(26), True), A(26) - 0.4, 0.05)
+put(sfx, laugh(2.4, 14), A(27) + 0.1, 0.08)
+put(sfx, crickets(A(29) - A(28)), A(28) - 0.3, 0.16)
+rooster(A(29) + 0.6, 0.07); rooster(AT(29, 0.6), 0.05)                          # 4 a.m.
+put(sfx, motor(B(30) + 3 - A(29), True), A(29) - 0.2, 0.05)
+put(sfx, sparkle(1.2), A(30) - 0.2, 0.04)
+steps(B(30) - 0.1, B(30) + 1.2, 0.42, 0.06)
 
 os.makedirs('out', exist_ok=True)
 for name, x in (('music', music), ('sfx', sfx)):

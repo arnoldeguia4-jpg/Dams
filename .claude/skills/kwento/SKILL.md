@@ -57,6 +57,7 @@ These are standing orders. Check every one on the stills sheet **before** the fu
 - Check sitting characters on the stills sheet from 2 angles (front and 3/4).
 
 **4. Styled clothes ("lagyan ng style ang damit").**
+- NEW OUTFITS EVERY VIDEO (2026-12-12): no outfit (colour + pattern) may repeat from an earlier video. Before designing, grep `TEX`/`DEFS` in char3d.js for earlier looks (blue polo, plain white uniform, star tee, red cap…) and pick new colours/patterns; give new characters new DEFS keys (duplicate keys silently override).
 - Each character gets a designed outfit, not a plain blob: collar/lapels, buttons or zipper, belt, pockets, pattern or trim (stripes, polka dots, lace hem), accessories (necklace, earrings, watch, bag, tie/bow tie, flower), shoes with colour. Hero: logo/letter on chest in every outfit change (work shirt, wedding suit, casual).
 - Change outfits by scene (work clothes → casual → formal) and give the villain/side characters a clear colour identity.
 - Use `torso` extras in castx.js (canvas drawings over the body); add new ones instead of flat fills.
