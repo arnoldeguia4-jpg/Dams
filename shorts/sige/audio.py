@@ -100,25 +100,21 @@ def musicbox(t0, t1, notes, step=0.42, g=0.1):
     t = t0; k = 0
     while t < t1 - 0.3: put(music, bell(NOTE(notes[k % len(notes)] + 12), 1.2), t, g); t += step; k += 1
 mbox = [72, 76, 79, 76, 77, 74, 71, 74, 72, 76, 79, 84, 81, 77, 79, 76]
-# "Isang View": light comedy groove -> sad piano -> warm ending, kept far under the narrator
-groove(0.1, A(10) - 0.4, 104, warm, melW, True, 0.32, 'light')                 # Papa learns TikTok, the comments
-groove(A(10) - 0.4, A(13) - 0.3, 108, warm, melW, True, 0.3, 'light')          # birthday, the baby video
-sustain(A(13) - 0.3, A(15) - 0.3, [45, 52, 57], 0.22, 700)                     # Janine stitches it; the block
-pianoline(A(14) - 0.2, A(16) - 0.4, sad, 1.3, 0.3)                             # the quiet dinner
-groove(A(16) - 0.3, A(17) - 0.2, 112, win, None, True, 0.26, 'light')          # a happy week
-pianoline(A(17) - 0.2, A(19) - 0.3, sad, 1.2, 0.3)                             # 12 views, 4 views
-sustain(A(19) - 0.3, A(21) - 0.4, [40, 47, 52, 55], 0.22, 650)                 # analytics: Papa_Jun_Jeep
-pianoline(A(19) - 0.3, A(24) - 0.4, sad, 1.25, 0.34)                           # 308 times at the terminal
-sustain(A(21) - 0.4, A(24) - 0.4, [48, 55, 60, 64], 0.16, 900)
-pianoline(A(24) - 0.4, A(26) - 0.4, warm, 1.0, 0.38)                           # unblock, sinigang
-musicbox(A(25) - 0.2, A(26) - 0.4, mbox, 0.45, 0.06)
-groove(A(26) - 0.4, A(28) - 0.4, 108, win, melV, True, 0.3, 'light')           # dancing together by the jeep
-pianoline(A(28) - 0.4, B(30) + 0.2, warm, 1.05, 0.36)                          # Papa's one video
-sustain(A(29) - 0.3, B(30) + 0.2, [48, 55, 60, 64, 67], 0.18, 1200)
-musicbox(A(30), B(30) + 0.2, mbox, 0.45, 0.06)
-groove(B(30) + 0.1, B(30) + 3.0, 108, win, melV, True, 0.3, 'light')           # they dance together
-put(music, bell(NOTE(84), 2.5), B(30) + 0.3, 0.14)
-
+# "Sige": soft piano memories -> phone/silence -> sad piano for the notebook -> warm ending, far under the voices
+sustain(0.1, A(2) - 0.4, [45, 52, 57], 0.2, 700)                              # hook: the notebook at night
+pianoline(A(2) - 0.3, A(8) - 0.2, warm, 1.15, 0.28)                           # the market, the medal
+musicbox(A(8) - 0.1, A(10) - 0.3, mbox, 0.5, 0.05)                            # Lola hangs the medal
+pianoline(A(10) - 0.3, A(12) - 0.3, sad, 1.3, 0.28)                           # tired; graduation without her
+pianoline(A(12) - 0.3, A(17) - 0.3, warm, 1.25, 0.26)                         # tuyo, Manila, "Nakakain ka na?"
+sustain(A(16) + 7, A(17) - 0.3, [40, 47, 52], 0.18, 600)                       # stopped calling
+sustain(A(17) - 0.3, A(21) - 0.4, [41, 48, 53, 56], 0.2, 650)                  # Mang Ben's call; the bandaged foot
+pianoline(A(21) - 0.4, A(28) - 0.4, sad, 1.35, 0.32)                          # the notebook pages
+sustain(A(22) - 0.3, A(27) - 0.3, [48, 55, 60, 64], 0.14, 900)
+musicbox(A(24) - 0.2, A(26) - 0.3, mbox, 0.5, 0.045)
+pianoline(A(28) - 0.4, A(32) - 0.4, warm, 1.1, 0.34)                          # the hug
+sustain(A(29) - 0.3, A(32) - 0.4, [48, 55, 60, 64, 67], 0.16, 1200)
+pianoline(A(32) - 0.4, N / SR - 0.5, warm, 1.0, 0.34)                          # together
+musicbox(A(32), N / SR - 1.0, mbox, 0.45, 0.05)
 # ---------------- SFX ----------------
 def whoosh(d=0.45):
     n = int(d * SR); x = rng.standard_normal(n); t = np.arange(n) / n
@@ -235,41 +231,34 @@ def rooster(at, g=0.08):
 def taps(t0, t1, g=0.05):
     t = t0
     while t < t1: put(sfx, click(), t, g); t += rng.uniform(0.09, 0.2)
-for i in (2, 6, 10, 14, 16, 19, 24, 26, 28): put(sfx, whoosh(), A(i) - 0.45, 0.08)
-put(sfx, motor(A(3) - 0.2, True), 0.0, 0.07)                                    # jeep idling at the terminal
-put(sfx, murmur(A(3) - 0.2, 0.1), 0.0, 0.15)
-taps(A(1) + 1.0, A(2) - 0.4, 0.04)
-put(sfx, ding(), A(4) - 0.15, 0.1)                                              # the first comment
-taps(A(4) + 0.3, B(4) - 0.4, 0.05)
-put(sfx, laugh(2.4, 14), A(6) + 0.2, 0.1)                                       # "ANAK KO 'YAN!"
-put(sfx, click(), AT(7, 0.12), 0.1)                                             # delete
-taps(AT(7, 0.5), B(7) - 0.3, 0.05)
-for k in (0.25, 0.55, 0.85): put(sfx, ding(), AT(8, k) - 0.3, 0.08)             # comment after comment
-put(sfx, laugh(2.2, 10), A(9) + 0.3, 0.08)
-put(sfx, ding(), A(11) + 0.2, 0.08)
-put(sfx, motor(B(11) - A(11), True), A(11), 0.05)                               # the old video by the jeep
-put(sfx, laugh(2.8, 18), A(12) + 0.3, 0.1)                                      # the whole school
-put(sfx, laugh(2.0, 4), A(13) + 1.5, 0.08)                                      # Janine laughing
-put(sfx, click(), AT(14, 0.62), 0.12)                                           # block
-put(sfx, crickets(A(16) - A(14)), A(14) - 0.3, 0.2)
-put(sfx, birds(A(17) - A(16)), A(16) - 0.4, 0.1)
-steps(A(16), B(16), 0.48, 0.06)
-put(sfx, ding() * 0.5, AT(17, 0.6), 0.05)
-put(sfx, crickets(A(21) - A(19)), A(19) - 0.3, 0.18)
-put(sfx, motor(A(22) - A(21), True), A(21) - 0.3, 0.06)                         # the terminal
-put(sfx, murmur(A(22) - A(21), 0.1), A(21) - 0.3, 0.15)
-put(sfx, laugh(1.8, 8), A(22) + 0.2, 0.06)
-put(sfx, crickets(A(26) - A(23)), A(23) - 0.3, 0.18)
-put(sfx, click(), AT(24, 0.55), 0.12)                                           # unblock
-put(sfx, ding(), A(25) - 0.2, 0.12)                                             # "Anak, kumain ka na ba?"
-put(sfx, birds(A(28) - A(26)), A(26) - 0.4, 0.1)
-put(sfx, motor(A(27) - A(26), True), A(26) - 0.4, 0.05)
-put(sfx, laugh(2.4, 14), A(27) + 0.1, 0.08)
-put(sfx, crickets(A(29) - A(28)), A(28) - 0.3, 0.16)
-rooster(A(29) + 0.6, 0.07); rooster(AT(29, 0.6), 0.05)                          # 4 a.m.
-put(sfx, motor(B(30) + 3 - A(29), True), A(29) - 0.2, 0.05)
-put(sfx, sparkle(1.2), A(30) - 0.2, 0.04)
-steps(B(30) - 0.1, B(30) + 1.2, 0.42, 0.06)
+def ring(t0, t1, g=0.06):                                                   # phone ringing
+    t = t0
+    while t < t1 - 0.6:
+        n = int(0.9 * SR); tt = np.arange(n) / SR; x = (np.sin(2 * np.pi * 880 * tt) + np.sin(2 * np.pi * 1320 * tt)) * ((tt * 12) % 1 < 0.5) * env(n, 0.01, 0.1) * 0.4
+        put(sfx, x, t, g); t += 2.0
+for i in (2, 8, 10, 11, 12, 16, 19, 21, 28, 32, 33): put(sfx, whoosh(), A(i) - 0.45, 0.06)
+TT = N / SR
+put(sfx, crickets(A(2) - 0.3), 0.0, 0.14)                                       # night market
+for t0, t1 in ((A(2) - 0.3, A(8)), (AT(11, 0.62), A(12)), (A(15) - 0.3, A(16)), (A(32) - 0.3, A(33) - 0.3)):
+    put(sfx, murmur(t1 - t0, 0.12), t0, 0.12)                                  # the palengke by day
+for t0 in (A(2) + 0.5, AT(2, 0.6), A(6) + 0.6, AT(32, 0.3)): put(sfx, splash() * 0.4, t0, 0.05)   # fish on the counter
+steps(A(4) + 0.3, AT(4, 0.72), 0.24, 0.07)                                      # the boy runs in
+put(sfx, pen(), AT(7, 0.35), 0.08)
+rooster(A(10) + 0.4, 0.05); put(sfx, door(True), AT(10, 0.4), 0.08); put(sfx, crickets(B(10) - AT(10, 0.5)), AT(10, 0.5), 0.12); put(sfx, door(True), AT(10, 0.52), 0.08)
+put(sfx, applause(AT(11, 0.6) - A(11)), A(11), 0.08)                            # graduation
+put(sfx, paper(), AT(12, 0.6), 0.08)                                           # the bag of tuyo
+steps(A(14) + 0.1, AT(14, 0.45), 0.5, 0.05)
+put(sfx, crickets(A(17) - AT(16, 0.3)), AT(16, 0.3), 0.1)
+ring(AT(16, 0.58), AT(16, 0.8), 0.05)                                          # Nanay calling, ignored
+ring(A(17) + 0.2, A(18) - 0.3, 0.06)                                            # Mang Ben calling
+put(sfx, door(True), A(19) + 0.2, 0.08); steps(A(19) + 0.4, AT(19, 0.55), 0.48, 0.05)
+put(sfx, crickets(A(28) - A(21)), A(21) - 0.4, 0.12)                           # night market again
+for i in (22, 23, 24, 25): put(sfx, paper(), A(i) - 0.35, 0.09)                 # page turns
+steps(A(27) - 1.0, A(27) + 0.5, 0.5, 0.05)
+put(sfx, birds(A(32) - A(28)), A(28) - 0.4, 0.07)                               # morning
+put(sfx, door(True), A(28) - 0.2, 0.07); steps(A(28), AT(28, 0.58), 0.46, 0.05)
+put(sfx, birds(TT - A(33)), A(33) - 0.3, 0.06)
+put(sfx, sparkle(1.2), A(32) + 0.2, 0.035)
 
 os.makedirs('out', exist_ok=True)
 for name, x in (('music', music), ('sfx', sfx)):
