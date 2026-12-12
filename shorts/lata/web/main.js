@@ -1,6 +1,6 @@
-// "Ang Sukli ni Rico" frame renderer: full 3D characters (char3d.js) in a 3D street (world.js).
+// "Ang Lata ni Tatay" frame renderer: full 3D characters (char3d.js) in a 3D street (world.js).
 import { THREE, camera, applyLight, LIGHTS, look, renderAll, setCam, camFromKeys, kick } from './engine.js';
-import { build, mkBox, mkCup, mkUmbrella, mkHelmet, mkBilao, mkGarland, mkCan, mkHammer, mkWallet, mkBill, mkThermos, mkBrush, mkPaper } from './world.js';
+import { build, mkTin, mkEnvelope, mkLetter, mkPhotoP, mkReceipt, mkBag, mkGift, mkGiftNice, mkBaby, mkHBell, mkMoney, mkDiploma } from './world.js';
 import { makeChar, setPose } from './char3d.js';
 import * as STORY from './story.js';
 import { transAt } from './transitions.js';
@@ -16,13 +16,17 @@ LIGHTS.resto = { az: 20, el: 50, sun: '#ffd0a0', si: 1.3, sky: '#e8b890', gnd: '
 LIGHTS.dawn = { az: -40, el: 14, sun: '#ffc890', si: 2.3, sky: '#f0c8b0', gnd: '#6a5a6a', hi: 1.05, top: '#5a7ac8', hor: '#ffb48a', fog: [60, 400], card: [1.05, 0.96, 0.9], sat: 1.12, gain: 1.0 };
 LIGHTS.gloom = { az: -20, el: 45, sun: '#c8d0e0', si: 1.4, sky: '#9aa4b8', gnd: '#5a5a60', hi: 1.1, top: '#5a6478', hor: '#9aa0ac', fog: [30, 220], card: [0.95, 0.97, 1], sat: 0.9, gain: 1.0 };
 LIGHTS.storm = { az: -35, el: 50, sun: '#8a9ac8', si: 0.8, sky: '#55607e', gnd: '#2a2a34', hi: 0.9, top: '#0a0e1c', hor: '#262c44', fog: [8, 40], card: [1, 1, 1], sat: 0.85, gain: 0.95 };
+LIGHTS.home = { az: 25, el: 50, sun: '#ffcf98', si: 0.95, sky: '#c89a78', gnd: '#3a2a22', hi: 0.95, top: '#1a1020', hor: '#3a2430', fog: [30, 200], card: [1.04, 0.96, 0.9], sat: 1.06, gain: 1.0 };
+LIGHTS.day = { az: -35, el: 48, sun: '#fff2dc', si: 2.0, sky: '#cfe4f6', gnd: '#7a6a5a', hi: 1.15, top: '#5aa0e0', hor: '#cfe4f2', fog: [60, 400], card: [1, 1, 1], sat: 1.08, gain: 1.0 };
 const H = build();
 const CH = {}; import { DEFS } from './char3d.js';
-for (const k of Object.keys(DEFS)) CH[k] = makeChar(k);
+for (const k of ['lia', 'liaKid', 'liaSch', 'liaGrad', 'liaNurse', 'berto', 'bertoH', 'bertoY', 'beaKid', 'beaSch', 'doc', 'maestra', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'gM', 'gF']) CH[k] = makeChar(k);
 for (let i = 0; i < 12; i++) CH['k' + i] = makeChar(i % 2 ? 'kG' : 'kB');
-for (let i = 0; i < 4; i++) CH['x' + i] = makeChar(['c3', 'c4', 'c5', 'c6'][i]);
+for (let i = 0; i < 6; i++) CH['x' + i] = makeChar(['c3', 'c4', 'c5', 'c6', 'c1', 'c2'][i]);
+for (let i = 0; i < 8; i++) CH['g' + i] = makeChar(i % 2 ? 'gF' : 'gM');
 import { scene } from './engine.js';
-const PR = { box: mkBox(scene), cup: mkCup(scene), umb1: mkUmbrella(scene), umb2: mkUmbrella(scene), umb3: mkUmbrella(scene), helmet: mkHelmet(scene), bilao: mkBilao(scene), gar: mkGarland(scene, 6), gar2: mkGarland(scene, 6), can: mkCan(scene), hammer: mkHammer(scene), wallet: mkWallet(scene), bill: mkBill(scene), thermos: mkThermos(scene), brush: mkBrush(scene), paper: mkPaper(scene) };
+const PR = { tin: mkTin(scene), env: mkEnvelope(scene), letter: mkLetter(scene), photo: mkPhotoP(scene), receipt: mkReceipt(scene), bag: mkBag(scene), gift: mkGift(scene), giftB: mkGiftNice(scene, '#e04a6a'), giftX: mkGiftNice(scene, '#3a8ad0'), baby: mkBaby(scene), bell: mkHBell(scene), cash: mkMoney(scene), diploma: mkDiploma(scene) };
+for (const k of ['giftB', 'giftX', 'cash']) PR[k].visible = false;
 const PV = new THREE.Vector3();
 const jointOf = (c, part, side = 1) => { const r = CH[c].rig; if (part === 'head') return r.head; if (part === 'neck') return r.neck; if (part === 'spine') return r.spine; if (part === 'sh') return r.arms.find((a) => a.s === side).sh; if (part === 'el') return r.arms.find((a) => a.s === side).el; return r.arms.find((a) => a.s === side).hand; };
 

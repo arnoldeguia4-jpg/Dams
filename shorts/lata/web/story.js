@@ -1,4 +1,5 @@
-// "Ang Sukli ni Rico": shots, cameras, 3D actors, props. Line frames come from timing.js (assemble.py), 30 fps.
+// "Ang Lata ni Tatay": shots, cameras, 3D actors, props. Line frames come from timing.js (assemble.py), 30 fps.
+// Structure (like Rina's story): the exciting night first (hook), flashback, back to that night in the middle, twist, epilogue.
 import { ss, win, clamp, lerp } from './engine.js';
 import { LT, TOTAL as TT } from './timing.js';
 import { X } from './world.js';
@@ -7,14 +8,14 @@ export const TOTAL = TT;
 const A = (id) => LT[id][0], Bn = (id) => LT[id][1];
 const at = (id, t) => Math.round(A(id) + (Bn(id) - A(id)) * t);
 const IN = (f, id) => f >= A(id) && f <= Bn(id);
-// on-screen talkers (the narrator is a voice-over: nobody lip-flaps to it)
+// on-screen talkers (Lia's narration is a voice-over: nobody lip-flaps to it)
 const SPK = {};
-[4, 7, 11, 14, 20, 24, 39].forEach((i) => (SPK[i] = 'R'));
-[10, 12, 15, 29, 37].forEach((i) => (SPK[i] = 'J'));
-[5, 31].forEach((i) => (SPK[i] = 'L'));
-[18, 34].forEach((i) => (SPK[i] = 'B'));
-[19, 27].forEach((i) => (SPK[i] = 'D'));
-const GRP = { rico: 'R', ricoHome: 'R', junjun: 'J', junjunS: 'J', lola: 'L', bebang: 'B', dado: 'D' };
+[1, 3, 8, 18, 27, 30, 32, 33, 35, 41].forEach((i) => (SPK[i] = 'L'));
+[2, 10, 12, 19, 22, 26, 28, 36, 40].forEach((i) => (SPK[i] = 'T'));
+[7, 16].forEach((i) => (SPK[i] = 'B'));
+[14, 38].forEach((i) => (SPK[i] = 'M'));
+[31].forEach((i) => (SPK[i] = 'D'));
+const GRP = { lia: 'L', liaKid: 'L', liaSch: 'L', liaGrad: 'L', liaNurse: 'L', berto: 'T', bertoH: 'T', beaKid: 'B', beaSch: 'B', maestra: 'M', doc: 'D' };
 const talking = (c, f) => { const g = GRP[c]; for (const k in SPK) if (SPK[k] === g && LT[k] && f >= LT[k][0] && f <= LT[k][1]) return f; return false; };
 const D = 180 / Math.PI;
 const face = (from, to) => Math.atan2(to[0] - from[0], to[2] - from[2]) * D;
@@ -25,296 +26,294 @@ const C = (f, pos, look, fov = 38) => ({ f, pos, look, fov });
 const SHOTS_ = [];
 const SH = (id, a, set, light, cam, o = {}) => SHOTS_.push({ id, a, set, light, cam, ...o });
 const TKS = (id, a, set, light, c, yaw, d0, d1, o = {}) => { const sh = { id, a, set, light, cam: [C(a, [0, 1, 0], [0, 1, 0], o.fov || 32)], ...o };
-  sh.track = (f) => { const t = ss(win(f, sh.a, sh.b)), d = lerp(d0, d1, t) * (o.k ?? 1.45), r = (o.abs ? yaw : faceYaw(c, f, sh) * (1 - (o.pull ?? 0.1)) + yaw * 0.4) / D; return { c, part: 'head', lo: [0, o.dy ?? -0.04, 0], off: [Math.sin(r) * d, o.up ?? 0.04, Math.cos(r) * d], fov: o.fov || 32 }; };
+  sh.track = (f) => { const t = ss(win(f, sh.a, sh.b)), d = lerp(d0, d1, t) * (o.k ?? 1.45), r = yaw / D; return { c, part: 'head', lo: [0, o.dy ?? -0.04, 0], off: [Math.sin(r) * d, o.up ?? 0.04, Math.cos(r) * d], fov: o.fov || 32 }; };
   SHOTS_.push(sh); };
-// close-up on a hand (wallet, bill): camera at a fixed world offset from the hand
-const TKH = (id, a, set, light, c, side, off, o = {}) => SHOTS_.push({ id, a, set, light, cam: [C(a, [0, 1, 0], [0, 1, 0], o.fov || 30)], track: { c, part: 'hand', side, lo: [0, 0, 0], off, fov: o.fov || 30 }, ...o });
-// where an actor's face points (body ry + head yaw), averaged over ±8 frames so the camera never jerks
-const faceYaw = (c, f, sh) => { let sx = 0, sz = 0;
-  for (let k = -8; k <= 8; k += 2) { const g = clamp(f + k, sh.a, sh.b), a = actorsAt(g).find((x) => x.c === c); if (!a) continue; const y = ((a.ry || 0) + ((a.head && a.head[0]) || 0)) / D; sx += Math.sin(y); sz += Math.cos(y); }
-  return Math.atan2(sx, sz) * D; };
 const path = (f, fa, fb, pts, strideM = 1.1) => {
   const segs = []; let L = 0; for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][2] - pts[i - 1][2]); segs.push(d); L += d; }
   const t = ss(win(f, fa, fb)), s = t * L; let acc = 0, i = 0; while (i < segs.length - 1 && acc + segs[i] < s) { acc += segs[i]; i++; }
   const u = segs[i] ? (s - acc) / segs[i] : 0, a = pts[i], b = pts[i + 1] || a;
-  return { x: lerp(a[0], b[0], u), y: lerp(a[1], b[1], u), z: lerp(a[2], b[2], u), ry: face(a, b), mode: f > fa && f < fb ? 'walk' : 'stand', phase: s / strideM, moving: f > fa && f < fb };
+  return { x: lerp(a[0], b[0], u), y: lerp(a[1], b[1], u), z: lerp(a[2], b[2], u), ry: face(a, b), phase: s / strideM, moving: f > fa && f < fb };
 };
-// linear (no ease) version for vehicles that cruise through the frame
-const lin = (f, fa, fb, a, b) => { const t = clamp((f - fa) / (fb - fa)); return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), t > 0 && t < 1]; };
-const ST = X.street, RM = X.room, CL = X.cls;
-const P = (p) => [ST + p[0], p[1], p[2]];
+const ST = X.street, HX = X.house, CL = X.cls, HO = X.hosp, HL = X.hall;
+const P = (p) => [ST + p[0], p[1], p[2]];   // street-local -> world
+const Q = (p) => [HX + p[0], p[1], p[2]];   // house-local -> world
 
-// ===== scene starts =====
-const S2 = A(9) - 12, S3 = A(17) - 12, S4 = A(23) - 12, S5 = A(32) - 12, S6 = A(33) - 12;
-const SCN = [0, S2, S3, S4, S5, S6];
-const scene = (f) => { let s = 1; for (let i = 1; i < SCN.length; i++) if (f >= SCN[i]) s = i + 1; return s; };
-const K3 = A(3) - 10, K6 = A(6) - 10, K8 = A(8) - 10, K8b = at(8, 0.33), K8c = at(8, 0.7), K16 = A(16) - 12, K21 = A(21) - 10, K36 = A(36) - 12, K38 = A(38) - 12, K40 = A(40) - 10;
+// ===== story phases (frames) =====
+const F_CART = A(5) - 12, F_PHOTO = A(6) - 8, F_BEA = A(7) - 8, F_NOCHE = A(9) - 10, F_WALK = A(13) - 10, F_CLASS = A(14) - 8, F_COINS = at(17, 0.45),
+  F_NIGHT = A(21) - 12, F_HOSP = A(31) - 8, F_TRIKE = A(32) - 8, F_HUG = A(33) - 8, F_GRAD = A(37) - 12, F_END = A(39) - 12;
+const K1 = 52, K4 = at(4, 0.5), K7 = at(7, 0.35), K7b = at(7, 0.62), K11 = A(11) - 6, K15 = at(15, 0.45), K23 = A(23) - 6, K24 = at(24, 0.55), K29 = at(29, 0.5), K37 = at(37, 0.5), K38 = at(38, 0.55), K42 = A(42) - 10;
 
-// ----- positions (street-local x, y, z; sidewalk top y 0.15) -----
-const LOLA0 = [-1.65, 0.15, -2.1], RICO_L = [-0.95, 0.15, -1.9];
-const CAT = [4.05, 0.15, -2.5], RICO_C = [3.55, 0.15, -1.95];
-const JJ = [-7.4, 0.15, -2.35], RICO_J = [-6.8, 0.15, -1.75];
-const BEB = [-4.6, 0.15, -2.75], RICO_B = [-5.55, 0.15, -2.0], LOLA_B = [-6.1, 0.15, -2.6], DADO = [-2.1, 0.15, -1.6];
-const BENCH = [4.2, 0.15, -3.05];
+// ----- house-local positions -----
+const STOOL_L = [-0.1, 0, -0.3], STOOL_T = [1.3, 0, -0.3];
+const L_DOOR = [1.35, 0, 0.55], T_STAND = [0.45, 0, 0.35], L_TABLE = [1.0, 0, 0.38], SHELF = [-1.72, 0, 0.05], T_TABLE = [0.45, 0, 0.3];
+const fxFB = { sat: 0.5, warm: 0.45, vig: 0.55 };   // flashback look (faded, warm)
 
-// ===== 1 — morning: Lola Pacing, Pilay, the broken bench (dawn) =====
-SH('a_wide', 0, 'street', 'dawn', [C(0, [ST + 4.0, 2.2, 4.4], [ST - 7.0, 0.9, 0.6], 44), C(at(1, 0.8), [ST + 2.6, 1.6, 3.6], [ST + 0.0, 0.9, 0.8], 40)], { fx: { warm: 0.25 } });
-TKS('a_rico2', A(2) - 6, 'street', 'dawn', 'rico', 25, 1.25, 1.05, { fx: { warm: 0.22 } });
-SH('a_lola3', K3, 'street', 'dawn', [C(K3, [ST - 3.6, 1.45, 1.8], [ST - 1.5, 1.0, -2.0], 42), C(at(3, 0.6), [ST - 3.0, 1.35, 0.9], [ST - 1.6, 1.05, -2.1], 36)], { fx: { warm: 0.22 } });
-TKS('a_lola3b', at(3, 0.6), 'street', 'dawn', 'lola', 10, 1.15, 1.0, { fx: { warm: 0.22 }, dy: -0.06 });
-TKS('a_rico4', A(4) - 4, 'street', 'dawn', 'rico', -75, 1.05, 0.95, { abs: 1, fx: { warm: 0.22 } });
-SH('a_cross', A(5) - 4, 'street', 'dawn', [C(A(5) - 4, [ST - 3.4, 1.45, 1.0], [ST - 1.3, 1.0, -1.6], 40), C(Bn(5) + 10, [ST - 3.6, 1.45, 4.6], [ST - 1.2, 0.95, 2.6], 42)], { fx: { warm: 0.22 } });
-SH('a_cat', K6, 'street', 'dawn', [C(K6, [ST + 4.9, 0.8, -0.4], [ST + 4.1, 0.45, -2.5], 34), C(A(7) - 10, [ST + 4.7, 0.7, -0.8], [ST + 4.1, 0.45, -2.5], 32)], { fx: { warm: 0.22 } });
-TKS('a_rico7', A(7) - 6, 'street', 'dawn', 'rico', 100, 1.15, 1.0, { abs: 1, fx: { warm: 0.22 } });
-SH('a_bench', K8, 'street', 'dawn', [C(K8, [ST + 4.6, 1.5, 2.4], [ST + 4.5, 1.0, -2.9], 40), C(K8b, [ST + 4.5, 1.35, 1.0], [ST + 4.4, 0.9, -2.9], 38)], { fx: { warm: 0.2 } });
-SH('a_hammer', K8b, 'street', 'dawn', [C(K8b, [ST + 7.0, 1.45, -3.3], [ST + 4.2, 0.9, -2.75], 40), C(K8c, [ST + 6.7, 1.35, -3.35], [ST + 4.2, 0.9, -2.8], 38)], { fx: { warm: 0.2 }, kicks: [[at(8, 0.4), 0.006], [at(8, 0.5), 0.006], [at(8, 0.6), 0.006]] });
-SH('a_fixed', K8c, 'street', 'dawn', [C(K8c, [ST + 4.3, 1.4, 1.2], [ST + 4.3, 0.95, -2.9], 40), C(S2, [ST + 4.3, 1.55, 2.0], [ST + 4.3, 0.95, -2.9], 42)], { fx: { warm: 0.22 } });
-// ===== 2 — night: Junjun's sampaguita, Rico's dinner =====
-SH('b_wide', S2, 'street', 'street', [C(S2, [ST - 2.4, 1.7, 3.6], [ST - 6.8, 0.8, -1.2], 42), C(A(10) - 6, [ST - 4.6, 1.4, 1.6], [ST - 7.1, 0.75, -2.0], 38)], { lampK: 1.3 });
-TKS('b_jj10', A(10) - 4, 'street', 'street', 'junjun', 75, 1.1, 0.95, { abs: 1, dy: -0.06, lampK: 1.3 });
-TKS('b_rico11', A(11) - 4, 'street', 'street', 'rico', -100, 1.2, 1.05, { abs: 1, lampK: 1.3 });
-TKS('b_jj12', A(12) - 4, 'street', 'street', 'junjun', 75, 1.05, 0.9, { abs: 1, dy: -0.06, lampK: 1.3 });
-TKS('b_wallet', A(13) - 6, 'street', 'street', 'rico', -95, 1.4, 1.25, { abs: 1, dy: -0.35, lampK: 1.4 });
-SH('b_give', A(14) - 4, 'street', 'street', [C(A(14) - 4, [ST - 8.6, 1.6, 0.6], [ST - 7.1, 0.9, -2.05], 40), C(A(15) - 6, [ST - 8.5, 1.5, 0.3], [ST - 7.1, 0.9, -2.05], 38)], { lampK: 1.3 });
-TKS('b_jj15', A(15) - 4, 'street', 'street', 'junjun', 85, 1.15, 1.35, { abs: 1, dy: -0.06, lampK: 1.3 });
-SH('b_room', K16, 'room', 'night', [C(K16, [RM + 0.45, 1.35, 1.35], [RM + 0.35, 0.95, -0.75], 38), C(at(16, 0.45), [RM + 0.35, 1.4, 0.95], [RM + 0.35, 1.0, -0.75], 36), C(at(16, 0.62), [RM + 0.95, 1.5, 1.35], [RM - 0.4, 1.35, -1.2], 44), C(S3, [RM + 0.8, 1.55, 1.0], [RM - 0.45, 1.4, -1.25], 42)], { fx: { warm: 0.3 } });
-// ===== 3 — noon: the neighbours laugh =====
-SH('c_wide', S3, 'street', 'lab', [C(S3, [ST - 3.4, 1.8, 3.6], [ST - 6.5, 1.0, -2.2], 44), C(A(18) - 4, [ST - 3.6, 1.6, 1.6], [ST - 5.2, 1.0, -2.3], 40)]);
-TKS('c_beb18', A(18) - 4, 'street', 'lab', 'bebang', 10, 1.2, 1.05, { abs: 1, dy: -0.06 });
-SH('c_two18', at(18, 0.55), 'street', 'lab', [C(at(18, 0.55), [ST - 3.9, 1.5, 0.7], [ST - 5.1, 1.05, -2.4], 44), C(A(19) - 4, [ST - 4.0, 1.45, 0.3], [ST - 5.1, 1.05, -2.4], 40)]);
-TKS('c_dado19', A(19) - 4, 'street', 'lab', 'dado', -60, 1.25, 1.05, { abs: 1, dy: -0.06 });
-SH('c_laugh', at(19, 0.6), 'street', 'lab', [C(at(19, 0.6), [ST - 3.3, 1.6, 2.0], [ST - 4.1, 1.0, -2.1], 44), C(A(20) - 4, [ST - 3.5, 1.5, 1.4], [ST - 4.3, 1.0, -2.1], 42)]);
-TKS('c_rico20', A(20) - 4, 'street', 'lab', 'rico', 70, 1.15, 1.0, { abs: 1 });
-SH('c_bench21', K21, 'street', 'lab', [C(K21, [ST + 4.8, 1.35, 0.2], [ST + 4.3, 0.9, -3.0], 40), C(A(22) - 8, [ST + 4.6, 1.25, -0.6], [ST + 4.3, 0.95, -3.0], 38)], { fx: { warm: 0.15 } });
-SH('c_alone', A(22) - 8, 'street', 'lab', [C(A(22) - 8, [ST + 6.0, 2.0, 2.0], [ST + 4.2, 0.8, -2.9], 40), C(S4, [ST + 9.5, 3.6, 5.0], [ST + 4.2, 0.7, -2.8], 44)], { fx: { warm: 0.15 } });
-// ===== 4 — the August storm =====
-const MS = 1.0; // where the motor dies (street x)
-SH('d_wide', S4, 'street', 'storm', [C(S4, [ST - 2.6, 1.3, 3.9], [ST + 4.0, 0.8, 1.0], 42), C(A(24) - 4, [ST - 0.8, 1.25, 3.2], [ST + 1.2, 0.8, 0.9], 38)], { kicks: [[at(23, 0.7), 0.02]], fx: { vig: 0.5 } });
-TKS('d_rico24', A(24) - 4, 'street', 'storm', 'rico', 15, 1.15, 1.0, { fx: { vig: 0.5 } });
-SH('d_alone', A(25) - 4, 'street', 'storm', [C(A(25) - 4, [ST + 3.0, 4.4, 5.0], [ST + 0.0, 0.5, 0.8], 40), C(A(26) - 6, [ST + 2.4, 5.0, 5.2], [ST - 0.8, 0.5, 0.8], 42)], { fx: { vig: 0.55 } });
-SH('d_light', A(26) - 6, 'street', 'storm', [C(A(26) - 6, [ST + 1.2, 1.35, 2.4], [ST - 6.0, 1.0, 1.2], 40), C(A(27) - 4, [ST + 0.8, 1.35, 2.2], [ST - 3.5, 1.0, 1.2], 38)], { fx: { vig: 0.5 } });
-TKS('d_dado27', A(27) - 4, 'street', 'storm', 'dado', 45, 1.25, 1.05, { abs: 1, fx: { vig: 0.45 } });
-SH('d_run', A(28) - 4, 'street', 'storm', [C(A(28) - 4, [ST + 0.4, 2.4, 4.6], [ST - 3.4, 0.8, -1.4], 44), C(A(29) - 4, [ST + 0.2, 1.9, 3.6], [ST - 2.0, 0.9, -0.4], 40)], { fx: { vig: 0.45 } });
-TKS('d_jj29', A(29) - 4, 'street', 'storm', 'junjun', 20, 1.15, 1.0, { dy: -0.06, fx: { vig: 0.45 } });
-SH('d_three', A(30) - 4, 'street', 'storm', [C(A(30) - 4, [ST + 0.9, 1.5, 2.6], [ST - 1.6, 0.95, -0.4], 42), C(A(31) - 4, [ST + 0.6, 1.4, 2.0], [ST - 1.7, 1.0, -0.4], 38)], { fx: { vig: 0.45 } });
-TKS('d_lola31', A(31) - 4, 'street', 'storm', 'lola', 50, 1.15, 1.0, { abs: 1, dy: -0.06, fx: { vig: 0.45 } });
-// ===== 5 — the push, then the sukli =====
-SH('e_push', S5, 'street', 'storm', [C(S5, [ST - 2.0, 1.4, 4.4], [ST - 2.5, 0.9, 1.0], 42), C(S6, [ST + 4.6, 1.4, 4.4], [ST + 4.0, 0.9, 1.0], 42)], { fx: { vig: 0.4, warm: 0.15 } });
-SH('e_bench', S6, 'street', 'lab', [C(S6, [ST + 4.5, 1.5, 2.2], [ST + 4.4, 0.95, -3.0], 42), C(A(34) - 4, [ST + 4.5, 1.3, 1.0], [ST + 4.4, 0.95, -3.1], 40)], { fx: { warm: 0.25 } });
-TKS('e_beb34', A(34) - 4, 'street', 'lab', 'bebang', -40, 1.2, 1.05, { abs: 1, dy: -0.06, fx: { warm: 0.22 } });
-SH('e_kits', A(35) - 6, 'street', 'lab', [C(A(35) - 6, [ST + 4.8, 0.75, -0.6], [ST + 4.6, 0.3, -2.5], 38), C(K36, [ST + 4.7, 0.6, -1.0], [ST + 4.6, 0.3, -2.5], 34)], { fx: { warm: 0.25 } });
-SH('e_class', K36, 'cls', 'lab', [C(K36, [CL + 0.0, 2.1, 2.65], [CL + 0.0, 0.85, -1.6], 50), C(A(37) - 4, [CL + 0.0, 1.8, 2.0], [CL + 0.0, 0.85, -1.7], 44)], { fx: { warm: 0.15 } });
-TKS('e_jj37', A(37) - 4, 'cls', 'lab', 'junjunS', 0, 1.1, 0.95, { dy: -0.04, fx: { warm: 0.15 } });
-SH('e_class2', at(37, 0.6), 'cls', 'lab', [C(at(37, 0.6), [CL - 2.85, 1.35, -0.7], [CL + 0.0, 0.8, -1.4], 44), C(K38, [CL - 2.7, 1.3, -0.9], [CL + 0.0, 0.8, -1.4], 40)], { fx: { warm: 0.15 } });
-SH('e_morning', K38, 'street', 'lab', [C(K38, [ST + 3.2, 1.7, 3.6], [ST + 4.0, 0.95, -2.4], 44), C(A(39) - 6, [ST + 3.6, 1.45, 1.4], [ST + 4.0, 1.0, -2.6], 40)], { fx: { warm: 0.3 } });
-TKS('e_rico39', A(39) - 4, 'street', 'lab', 'rico', 15, 1.15, 1.0, { dy: -0.04, fx: { warm: 0.3 } });
-SH('e_end', K40, 'street', 'dawn', [C(K40, [ST + 4.3, 1.45, 0.8], [ST + 4.3, 0.95, -2.9], 40), C(at(40, 0.45), [ST + 4.3, 2.0, 3.0], [ST + 4.3, 1.0, -2.8], 42), C(TT - 1, [ST + 4.0, 5.5, 9.0], [ST + 3.0, 1.2, -2.5], 48)], { fx: { warm: 0.35 } });
+// ===== 1 — HOOK: the night she leaves (Christmas, sopas) =====
+SH('h_wide', 0, 'house', 'home', [C(0, [HX + 0.9, 1.6, 3.9], [HX + 0.9, 1.0, 0.2], 46), C(K1, [HX + 0.9, 1.5, 3.4], [HX + 0.9, 1.05, 0.3], 44)], { fx: { warm: 0.25 } });
+TKS('h_lia1', K1, 'house', 'home', 'lia', -70, 1.15, 0.95, { dy: -0.05, fx: { warm: 0.2, vig: 0.4 }, kicks: [[at(1, 0.1), 0.01]] });
+TKS('h_tatay2', A(2) - 4, 'house', 'home', 'bertoH', 55, 1.1, 0.95, { dy: -0.05, fx: { warm: 0.2, vig: 0.4 } });
+SH('h_door3', A(3) - 4, 'house', 'home', [C(A(3) - 4, [HX - 0.3, 1.5, 2.3], [HX + 1.3, 1.0, 0.3], 42), C(A(4) - 6, [HX - 0.1, 1.45, 2.0], [HX + 1.5, 1.05, 0.5], 40)], { fx: { warm: 0.2 } });
+TKS('h_lia4', A(4) - 6, 'house', 'home', 'lia', -55, 1.05, 0.85, { dy: -0.05, fx: { warm: 0.2, vig: 0.5 } });
+SH('h_tin4', K4, 'house', 'home', [C(K4, [HX - 1.1, 1.4, 0.9], [HX - 2.0, 1.18, 0.05], 30), C(F_CART - 1, [HX - 1.55, 1.27, 0.45], [HX - 2.0, 1.2, 0.05], 22)], { fx: { warm: 0.35, vig: 0.6 } });
+// ===== 2 — flashback: the Christmases without gifts =====
+TKS('f_cart5', F_CART, 'street', 'dawn', 'berto', 25, 1.75, 1.6, { dy: -0.4, up: -0.15, fov: 40, fx: { warm: 0.3 } });
+SH('f_photo6', F_PHOTO, 'house', 'lab', [C(F_PHOTO, [HX + 0.95, 1.72, -1.0], [HX + 1.0, 1.74, -1.62], 34), C(at(6, 0.4), [HX - 0.6, 1.4, 2.2], [HX - 1.0, 0.9, 0.1], 40), C(F_BEA - 1, [HX - 0.9, 1.25, 1.75], [HX - 1.0, 0.85, 0.1], 38)], { fx: { warm: 0.3 }, houseDay: 1 });
+TKS('f_bea7', F_BEA, 'street', 'lab', 'beaKid', 15, 1.05, 0.95, { dy: -0.03, fx: { warm: 0.2 } });
+SH('f_shoes7', K7, 'street', 'lab', [C(K7, [ST - 4.0, 0.45, -1.45], [ST - 4.35, 0.2, -2.3], 32), C(K7b, [ST - 4.1, 0.38, -1.6], [ST - 4.35, 0.18, -2.3], 28)], { fx: { warm: 0.2 } });
+TKS('f_bea7b', K7b, 'street', 'lab', 'beaKid', 25, 1.0, 0.95, { dy: -0.03, fx: { warm: 0.2 } });
+TKS('f_lia8', A(8) - 4, 'street', 'lab', 'liaKid', -95, 1.0, 0.9, { dy: -0.03, fx: { warm: 0.2 } });
+SH('f_noche9', F_NOCHE, 'house', 'home', [C(F_NOCHE, [HX + 0.6, 1.75, 3.5], [HX + 0.6, 0.85, -0.3], 46), C(A(10) - 6, [HX + 0.6, 1.6, 3.0], [HX + 0.6, 0.85, -0.3], 44)], { fx: { warm: 0.3 } });
+TKS('f_tatay10', A(10) - 4, 'house', 'home', 'bertoH', -55, 1.1, 0.95, { dy: -0.05, fx: { warm: 0.3 } });
+SH('f_hair11', K11, 'house', 'home', [C(K11, [HX - 0.3, 1.3, 1.7], [HX + 0.15, 0.9, -0.15], 40), C(A(12) - 6, [HX - 0.3, 1.2, 1.25], [HX + 0.1, 0.85, -0.2], 36)], { fx: { warm: 0.3 } });
+TKS('f_tatay12', A(12) - 4, 'house', 'home', 'bertoH', -30, 1.1, 0.95, { dy: -0.05, fx: { warm: 0.3 } });
+// ===== 3 — growing up, the tampo =====
+SH('g_walk13', F_WALK, 'street', 'lab', [C(F_WALK, [ST + 0.6, 1.15, 0.4], [ST + 2.4, 0.85, -2.0], 38), C(F_CLASS - 1, [ST - 1.4, 1.1, 0.2], [ST - 0.6, 0.85, -2.0], 38)], { fx: { warm: 0.15 } });
+SH('g_class14', F_CLASS, 'cls', 'lab', [C(F_CLASS, [CL + 0.6, 2.0, -2.1], [CL - 0.3, 0.75, 1.3], 50), C(at(14, 0.5), [CL + 0.5, 1.8, -1.6], [CL - 0.3, 0.75, 1.3], 46)], { fx: { warm: 0.15 } });
+TKS('g_maestra14', at(14, 0.5), 'cls', 'lab', 'maestra', 25, 1.1, 1.0, { dy: -0.04, fx: { warm: 0.15 } });
+TKS('g_lia15', A(15) - 4, 'cls', 'lab', 'liaSch', 165, 1.05, 0.95, { dy: -0.04, fx: { warm: 0.15 } });
+SH('g_gift15', K15, 'cls', 'lab', [C(K15, [CL - 0.6, 1.1, 0.35], [CL - 0.62, 0.6, 0.88], 32), C(A(16) - 6, [CL - 0.6, 1.0, 0.45], [CL - 0.62, 0.6, 0.88], 28)], { fx: { warm: 0.15 } });
+TKS('g_bea16', A(16) - 4, 'cls', 'lab', 'beaSch', -140, 1.15, 1.0, { dy: -0.04, fx: { warm: 0.15 } });
+SH('g_laugh17', A(17) - 4, 'cls', 'lab', [C(A(17) - 4, [CL - 0.3, 1.75, -1.7], [CL - 0.5, 0.7, 1.3], 46), C(F_COINS - 1, [CL - 0.4, 1.5, -1.1], [CL - 0.6, 0.7, 1.2], 40)], { fx: { warm: 0.15 } });
+SH('g_coins17', F_COINS, 'house', 'home', [C(F_COINS, [HX + 0.1, 1.35, 1.5], [HX + 1.3, 0.85, -0.2], 40), C(A(18) - 6, [HX + 0.2, 1.3, 1.6], [HX + 1.1, 0.9, 0.1], 42)], { fx: { warm: 0.25 } });
+TKS('g_lia18', A(18) - 4, 'house', 'home', 'liaSch', -160, 1.2, 1.1, { dy: -0.04, fx: { warm: 0.25 }, kicks: [[A(18) + 3, 0.008]] });
+TKS('g_tatay19', A(19) - 4, 'house', 'home', 'bertoH', 10, 1.1, 0.95, { dy: -0.05, fx: { warm: 0.25 } });
+SH('g_win20', A(20) - 4, 'house', 'home', [C(A(20) - 4, [HX - 0.2, 1.5, 2.4], [HX - 0.9, 1.15, -1.0], 40), C(F_NIGHT - 1, [HX - 0.6, 1.45, 1.4], [HX - 1.0, 1.4, -1.4], 36)], { fx: { warm: 0.25, vig: 0.45 } });
+// ===== 4 — back to that night =====
+SH('n_door21', F_NIGHT, 'house', 'home', [C(F_NIGHT, [HX - 0.3, 1.5, 2.4], [HX + 1.3, 1.0, 0.4], 42), C(A(22) - 6, [HX - 0.1, 1.45, 2.0], [HX + 1.4, 1.0, 0.45], 40)], { fx: { warm: 0.25 } });
+TKS('n_tatay22', A(22) - 4, 'house', 'home', 'bertoH', 50, 1.1, 0.9, { dy: -0.05, fx: { warm: 0.25, vig: 0.45 } });
+SH('n_tin23', K23, 'house', 'home', [C(K23, [HX - 0.3, 1.65, 3.5], [HX - 0.6, 1.0, 0.0], 48), C(Bn(23), [HX + 0.4, 1.55, 2.8], [HX + 0.5, 0.95, -0.1], 44)], { fx: { warm: 0.25 } });
+SH('n_open24', A(24) - 6, 'house', 'home', [C(A(24) - 6, [HX + 0.62, 2.05, 0.12], [HX + 0.62, 0.75, -0.3], 40), C(K24, [HX + 0.62, 1.95, 0.05], [HX + 0.62, 0.75, -0.3], 34)], { fx: { warm: 0.3 } });
+TKS('n_lia24', K24, 'house', 'home', 'lia', 160, 1.1, 0.95, { dy: -0.06, fx: { warm: 0.3 } });
+SH('n_money25', A(25) - 4, 'house', 'home', [C(A(25) - 4, [HX + 0.65, 1.95, 0.1], [HX + 0.65, 0.75, -0.15], 36), C(A(26) - 6, [HX + 0.65, 1.85, 0.05], [HX + 0.65, 0.75, -0.12], 30)], { fx: { warm: 0.35 } });
+TKS('n_tatay26', A(26) - 4, 'house', 'home', 'bertoH', 35, 1.1, 0.95, { dy: -0.05, fx: { warm: 0.3 } });
+TKS('n_lia27', A(27) - 4, 'house', 'home', 'lia', -55, 1.0, 0.9, { dy: -0.05, fx: { warm: 0.3, vig: 0.45 } });
+TKS('n_tatay28', A(28) - 4, 'house', 'home', 'bertoH', 20, 1.05, 0.95, { dy: -0.05, fx: { warm: 0.3 } });
+// ===== 5 — the last envelope =====
+SH('t_items29', A(29) - 8, 'house', 'home', [C(A(29) - 8, [HX + 0.85, 1.95, 0.12], [HX + 0.85, 0.75, -0.08], 32), C(K29, [HX + 0.85, 1.85, 0.08], [HX + 0.85, 0.75, -0.06], 26)], { fx: { warm: 0.35, vig: 0.5 } });
+TKS('t_lia29', K29, 'house', 'home', 'lia', 160, 1.0, 0.9, { dy: -0.1, fx: { warm: 0.3, vig: 0.5 } });
+TKS('t_read30', A(30) - 4, 'house', 'home', 'lia', -165, 1.0, 0.88, { dy: -0.1, fx: { warm: 0.3, vig: 0.5 } });
+SH('t_hosp31', F_HOSP, 'hosp', 'hosp', [C(F_HOSP, [HO + 1.3, 1.55, 2.7], [HO + 0.3, 1.1, 0.5], 42), C(F_TRIKE - 1, [HO + 1.1, 1.45, 2.2], [HO + 0.3, 1.15, 0.55], 38)], { fx: fxFB });
+SH('t_trike32', F_TRIKE, 'street', 'dawn', [C(F_TRIKE, [ST - 0.5, 1.45, 5.0], [ST - 0.6, 0.95, 1.5], 42), C(F_HUG - 1, [ST + 0.2, 1.4, 4.8], [ST + 0.4, 0.95, 1.8], 42)], { fx: fxFB });
+TKS('t_read33', F_HUG, 'house', 'home', 'lia', 165, 1.0, 0.85, { dy: -0.1, fx: { warm: 0.35, vig: 0.55 } });
+SH('t_hug34', A(34) - 6, 'house', 'home', [C(A(34) - 6, [HX + 0.1, 1.5, 2.1], [HX + 0.75, 1.2, 0.33], 36), C(A(35) - 6, [HX + 0.15, 1.45, 1.75], [HX + 0.78, 1.25, 0.33], 30)], { fx: { warm: 0.4 } });
+TKS('t_lia35', A(35) - 4, 'house', 'home', 'lia', -45, 1.0, 0.9, { dy: -0.04, fx: { warm: 0.4 } });
+TKS('t_tatay36', A(36) - 4, 'house', 'home', 'bertoH', 20, 1.05, 0.95, { dy: -0.05, fx: { warm: 0.4 } });
+// ===== 6 — four years later: the sukli =====
+SH('e_grad37', F_GRAD, 'hall', 'hall', [C(F_GRAD, [HL + 0.0, 3.2, 4.2], [HL + 0.0, 1.2, -6.0], 44), C(K37, [HL + 0.4, 2.4, 0.2], [HL + 0.6, 1.5, -6.0], 40)], { fx: { warm: 0.2 } });
+TKS('e_lia37', K37, 'hall', 'hall', 'liaGrad', 10, 1.2, 1.05, { dy: -0.04, fx: { warm: 0.2 } });
+TKS('e_maestra38', A(38) - 4, 'hall', 'hall', 'maestra', 15, 1.2, 1.1, { dy: -0.04, fx: { warm: 0.2 } });
+TKS('e_tatay38', K38, 'hall', 'hall', 'berto', 165, 1.2, 1.05, { dy: -0.04, fx: { warm: 0.25 } });
+SH('e_cart39', F_END, 'street', 'lab', [C(F_END, [ST + 0.4, 1.5, 4.2], [ST + 1.2, 0.9, -0.8], 42), C(A(40) - 6, [ST + 0.9, 1.35, 2.6], [ST + 1.4, 0.95, -0.7], 40)], { fx: { warm: 0.25 } });
+TKS('e_tatay40', A(40) - 4, 'street', 'lab', 'berto', -20, 1.1, 0.95, { dy: -0.04, fx: { warm: 0.25 } });
+TKS('e_lia41', A(41) - 4, 'street', 'lab', 'liaNurse', -80, 1.05, 0.95, { dy: -0.04, fx: { warm: 0.25 } });
+SH('e_end', K42, 'street', 'lab', [C(K42, [ST + 1.3, 1.35, 2.1], [ST + 1.5, 1.0, -0.8], 40), C(at(42, 0.5), [ST + 1.3, 2.0, 3.8], [ST + 1.5, 1.0, -0.8], 42), C(TT - 1, [ST + 0.8, 5.2, 9.0], [ST + 1.4, 1.5, -1.0], 48)], { fx: { warm: 0.35 } });
 
-const LSPAN = { street: [[ST, 0, 0], 14], room: [[RM, 0, 0], 6], cls: [[CL, 0, 0], 7] };
+const LSPAN = { street: [[ST, 0, 0], 14], house: [[HX, 0, 0], 6], cls: [[CL, 0, 0], 7], hosp: [[HO, 0, 0], 6], hall: [[HL, 0, 0], 14] };
 SHOTS_.sort((a, b) => a.a - b.a); SHOTS_.forEach((s, i) => { s.b = (SHOTS_[i + 1]?.a ?? TOTAL) - 1; const L = LSPAN[s.set]; s.at = L[0]; s.span = L[1]; });
 export const SHOTS = SHOTS_;
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
-export const TRANSITIONS = [[S2, 'iris'], [K16, 'zoom'], [S3, 'iris'], [S4, 'iris'], [S6, 'iris'], [K36, 'whip'], [K38, 'whip'], [K40, 'zoom']];
+export const TRANSITIONS = [[F_CART, 'zoom'], [F_NOCHE, 'whip'], [F_WALK, 'zoom'], [F_CLASS, 'whip'], [F_COINS, 'whip'], [F_NIGHT, 'iris'], [F_HOSP, 'zoom'], [F_HUG, 'zoom'], [F_GRAD, 'iris'], [F_END, 'whip']];
 export const lookAt = (f) => ({ flash: 0, fade: clamp((f - (TOTAL - 50)) / 45) });
 
-// ---------------- vehicles ----------------
-// Rico's motor: [street x, z, ry] in world x
-const motorAt = (f) => {
-  const sc = scene(f);
-  if (sc === 1) { if (f < at(1, 0.8)) { const [x, z, mv] = lin(f, 0, at(1, 0.8), [-12, 1.0], [0.3, 1.0]); return [ST + x, z, 90, mv]; } return [ST + 0.3, 1.0, 90, false]; }
-  if (sc === 2) { if (f < at(9, 0.45)) { const t = ss(clamp((f - S2) / (at(9, 0.45) - S2))); return [ST + lerp(5, -6.2, t), 1.0, -90, t < 1]; } return [ST - 6.2, 1.0, -90, false]; }
-  if (sc === 3) return [ST + 1.5, 1.0, 90, false];
-  if (sc === 4) { if (f < at(23, 0.7)) { const t = clamp((f - S4) / (at(23, 0.7) - S4)); return [ST + lerp(8, MS, 1 - (1 - t) * (1 - t)), 1.2, -90, t < 1]; }
-    if (f < A(25)) return [ST + MS, 1.2, -90, false];
-    const t = ss(clamp((f - A(25)) / (A(28) - A(25)))); return [ST + MS - 2.4 * t, 1.2, -90, false]; }
-  if (sc === 5) { const t = clamp((f - S5) / (S6 - S5)); return [ST + lerp(-4.6, 3.6, t), 1.2, 90, true]; }
-  return [ST + 7.5, 1.0, 90, false];
-};
-// Dado's tricycle: [x, z, ry, light]
-const trikeAt = (f) => {
-  const sc = scene(f);
-  if (sc === 1) { if (f >= K3 && f < A(5)) { const [x, z] = lin(f, K3, A(4), [14, 3.4], [-14, 3.4]); return [ST + x, z, -90, 0]; } return null; }
-  if (sc === 3) return [ST - 2.4, 0.9, 90, 0];
-  if (sc === 4) { if (f < A(26) - 6) return null; const t = ss(clamp((f - (A(26) - 6)) / (A(27) - 10 - (A(26) - 6)))); return [ST + lerp(-16, -3.0, t), 1.2, 90, 3.2]; }
-  if (sc === 5) { const t = clamp((f - S5) / (S6 - S5)); return [ST + lerp(-2.6, 5.6, t), 1.2, 90, 3.2]; }
-  if (f >= K38 && f < K40) { const [x, z] = lin(f, K38, A(39), [-8, 4.2], [12, 4.2]); return [ST + x, z, 90, 0]; }
-  return null;
-};
-const seatOn = (v, dz, dx = 0) => { const r = v[2] / D; return [v[0] + dz * Math.sin(r) + dx * Math.cos(r), v[1] + dz * Math.cos(r) - dx * Math.sin(r)]; };
-
-export const worldAt = (f) => { const S = shotAt(f), sc = scene(f), m = motorAt(f), t = trikeAt(f);
-  const storm = S.set === 'street' && (sc === 4 || sc === 5);
-  const catP = sc === 1 ? (f >= K8b && f < K8c ? [5.4, 0.15, -2.05, -70] : [CAT[0], 0.15, CAT[2], 10]) : sc === 3 ? [4.95, 0.15, -2.7, -60] : sc >= 6 ? [5.05, 0.15, -2.55, -30] : null;
-  return { rain: storm ? 1 : 0, rainX: ST, flood: storm, coins: false, bread: S.set === 'room', garland: S.set === 'room', letter: false, cupDoor: false, deskCup: false,
-    motor: [m[0] - ST, 0, m[1], m[2], 0, 0], trike: t ? [t[0] - ST, t[1], t[2], t[3]] : null, cat: catP, kits: sc >= 6 && f >= A(35) - 6 ? [4.45, 0.15, -2.45] : null,
-    bench: f < at(8, 0.55) ? 0 : sc >= 6 ? 2 : 1, lampK: S.lampK ?? (S.light === 'night' || S.light === 'storm' || S.light === 'street' ? 1.2 : 0.4) }; };
+// ---------------- world state ----------------
+const kidPhase = (f) => f >= F_CART && f < F_WALK;
+const cartAt = (f) => {
+  if (f >= F_CART && f < F_PHOTO) { const t = clamp((f - F_CART) / (F_PHOTO - F_CART)); return [lerp(-6.5, 0.6, t), 1.2, 0]; }
+  if (f >= F_BEA && f < F_NOCHE) return [-7.2, -0.9, 0];
+  if (f >= F_WALK && f < F_CLASS) return [-6.5, -0.9, 0];
+  return null; };
+export const worldAt = (f) => { const S = shotAt(f);
+  const night = f < F_CART || (f >= F_NOCHE && f < F_WALK) || (f >= F_COINS && f < F_HOSP) || (f >= F_HUG && f < F_GRAD);
+  const tinTaken = f >= at(23, 0.5) && f < F_GRAD;
+  return { rain: 0, flood: false, coins: false, bread: false, garland: false, letter: false, cupDoor: false, deskCup: false,
+    houseDay: S.set === 'house' && !night, motor: [-40, 0, 0, 0, 0, 0], trike: f >= F_TRIKE && f < F_HUG ? [-1.0, 1.0, 90, 0] : null, cat: null, kits: null, bench: 1,
+    cart: cartAt(f), cart2: f >= F_END ? [2.0, -0.85, 0, 1] : null,
+    sopas: (f < F_CART) || (f >= F_NOCHE && f < F_WALK) || (f >= F_NIGHT && f < F_GRAD), coinsH: f >= F_COINS && f < F_NIGHT,
+    tinShelf: !tinTaken, tinTable: f >= at(23, 0.92) && f < F_GRAD, envs: f >= A(24) - 6 && f < F_GRAD, money: f >= A(25) - 6 && f < F_GRAD,
+    lampK: S.lampK ?? (S.set === 'house' || S.set === 'street' ? (night ? 1.4 : 0.5) : 0.6) }; };
 
 // ---------------- actors ----------------
 export const actorsAt = (f) => {
-  const S = shotAt(f), id = S.id, set = S.set, L = [], sc = scene(f);
+  const S = shotAt(f), id = S.id, set = S.set, L = [];
   const add = (o) => (L.push(o), o);
   const T = (c) => talking(c, f);
   const stand = (c, p, ry, o = {}) => add({ c, x: p[0], y: p[1], z: p[2], ry, seed: o.seed ?? 1, talk: T(c), ex: 'neutral', armL: 'relax', armR: 'relax', head: breath(f, o.seed ?? 1), ...o });
+  const sit = (c, p, ry, sh, o = {}) => add({ c, x: p[0], y: p[1], z: p[2], ry, mode: 'sit', seatH: sh, seed: o.seed ?? 1, talk: T(c), ex: 'neutral', armL: 'counter', armR: 'counter', head: breath(f, o.seed ?? 1), ...o });
   const walk = (c, f0, f1, pts, o = {}) => { const w = path(f, f0, f1, pts, o.stride ?? 1.05); return add({ c, ...w, mode: w.moving ? (o.run ? 'run' : 'walk') : 'stand', ry: w.moving ? w.ry : (o.ry ?? w.ry), seed: o.seed ?? 1, talk: T(c), ex: o.ex ?? 'neutral', armL: w.moving ? o.wArmL : (o.armL ?? 'relax'), armR: w.moving ? o.wArmR : (o.armR ?? 'relax'), head: w.moving ? [0, 0, 0] : breath(f, o.seed ?? 1), lean: o.lean }); };
-  const ride = (c, v, o = {}) => { const [x, z] = seatOn(v, -0.2); return add({ c, x, y: 0, z, ry: v[2], mode: 'sit', seatH: 0.7, seed: o.seed ?? 1, talk: T(c), ex: o.ex ?? 'neutral', armL: 'reach', armR: 'reach', head: breath(f, o.seed ?? 1), lean: 0.12, ...o }); };
-  const hp = (a) => [a.x, 0, a.z];
+  const bag = (c) => add({ p: 'bag', on: c, part: 'spine', off: [0, 0.02, -0.17], follow: true });
 
-  if (set === 'room') {
-    const R = add({ c: 'ricoHome', x: RM + 0.35, y: 0, z: -0.85, ry: 0, mode: 'sit', seatH: 0.46, seed: 1, ex: 'warm', armL: 'counter', armR: (f % 90) < 40 ? 'mouth' : 'counter', head: [0, 6 + 4 * Math.sin(f * 0.05), 0] });
-    if (f > at(16, 0.55)) { R.head = headTo([RM + 0.35, 0, -0.85], 0, [RM - 1.15, 0, -1.47], f, 1, 60); R.head[1] = 14; R.armR = 'counter'; R.ex = 'warm'; }
+  // ---------------- HOUSE ----------------
+  if (set === 'house') {
+    if (f < F_CART) {   // hook: Lia (18) at the door with her bag, Tatay pleading
+      const Lp = f < A(3) ? L_DOOR : [1.75, 0, 0.62];
+      const Li = stand('lia', Q(Lp), f < at(3, 0.2) ? face(L_DOOR, T_STAND) : 75, { seed: 3, ex: 'cry', armL: 'relax', armR: f < A(1) + 30 ? 'relax' : 'point', bow: -0.04 });
+      if (f >= at(1, 0.55) && f < A(2)) { Li.armR = 'open'; Li.ex = 'cry'; }
+      if (f >= A(2)) { Li.armR = 'relax'; Li.head = headTo(Q(Lp), Li.ry, Q(T_STAND), f, 3, 50); }
+      if (f >= A(3)) { Li.ex = 'stern'; Li.armR = 'reach'; Li.head = [0, -2, 0]; }
+      bag('lia');
+      const Ta = stand('bertoH', Q(T_STAND), face(T_STAND, L_DOOR), { seed: 2, ex: 'sad', armL: 'relax', armR: 'relax' }); Ta.head = headTo(Q(T_STAND), Ta.ry, Q(Lp), f, 2);
+      if (f >= A(2) - 6) { Ta.armR = 'reach'; Ta.ex = 'cry'; }
+      if (f >= A(4)) { Ta.ex = 'cry'; Ta.armR = 'chest'; Ta.bow = 0.15; }
+      if (f >= A(4) - 6) { Li.ry = face(Lp, T_STAND) - 15; Li.ex = 'cry'; Li.armR = 'relax'; Li.head = [0, 8, 0]; }
+      return L;
+    }
+    if (f >= F_PHOTO && f < F_BEA) {   // day: Tatay and little Lia on the bench under Nanay's photo
+      const Ta = sit('bertoH', Q([-1.3, 0, 0.1]), 10, 0.44, { seed: 2, ex: 'warm', armL: 'counter', armR: 'reach' }); Ta.head = headTo(Q([-1.3, 0, 0.1]), 10, Q([-0.7, 0, 0.1]), f, 2, 45);
+      const Li = sit('liaKid', Q([-0.75, 0, 0.12]), -10, 0.44, { seed: 3, ex: 'laugh', armL: 'counter', armR: 'counter' }); Li.head = headTo(Q([-0.75, 0, 0.1]), -10, Q([-1.3, 0, 0.1]), f, 3, 45);
+      return L;
+    }
+    if (f >= F_NOCHE && f < F_WALK) {   // Noche Buena: sopas, little Lia, Tatay; then the hair stroke and the scar
+      const Li = sit('liaKid', Q(STOOL_L), 90, 0.45, { seed: 3, ex: 'sad', armL: 'counter', armR: 'counter' }); Li.head = headTo(Q(STOOL_L), 90, Q(STOOL_T), f, 3, 40);
+      if (f < A(10)) Li.head[1] = 10;
+      if (f >= K11) { Li.ex = 'shy'; Li.armL = f > at(11, 0.55) ? 'chest' : 'counter'; Li.head = headTo(Q(STOOL_L), 90, Q([0.45, 0, 0.08]), f, 3, 60); Li.head[1] = -8; }
+      let Ta;
+      if (f < K11) { Ta = sit('bertoH', Q(STOOL_T), -90, 0.45, { seed: 2, ex: 'sad', armL: 'counter', armR: 'counter' }); Ta.head = headTo(Q(STOOL_T), -90, Q(STOOL_L), f, 2); if (IN(f, 10)) { Ta.ex = 'sad'; Ta.armR = 'open'; } }
+      else { const w = path(f, K11, K11 + 40, [Q([1.3, 0, 0.15]), Q([0.45, 0, 0.08])], 0.9);
+        Ta = add({ c: 'bertoH', ...w, mode: w.moving ? 'walk' : 'stand', ry: w.moving ? w.ry : -120, seed: 2, talk: T('bertoH'), ex: 'warm', armL: w.moving ? undefined : 'relax', armR: w.moving ? undefined : (f < at(11, 0.55) ? 'reach' : 'relax'), head: w.moving ? [0, 0, 0] : [0, 18, 0], bow: w.moving ? 0 : 0.18 });
+        if (f >= A(12) - 4) { Ta.ex = 'smile'; Ta.armR = 'open'; Ta.ry = -75; Ta.head = breath(f, 2); Ta.bow = 0.05; } }
+      return L;
+    }
+    if (f >= F_COINS && f < F_NIGHT) {   // Tatay counting coins; Lia (12) comes home crying and shouts
+      const Ta = sit('bertoH', Q(STOOL_T), -90, 0.45, { seed: 2, ex: 'neutral', armL: 'counter', armR: (f >> 3) % 2 ? 'count' : 'counter' }); Ta.head = [0, 14, 0];
+      const w = path(f, F_COINS + 10, A(18) - 10, [Q([2.4, 0, 0.75]), Q([1.6, 0, 0.7]), Q([0.7, 0, 0.6])], 0.85);
+      const Li = add({ c: 'liaSch', ...w, mode: w.moving ? 'walk' : 'stand', ry: w.moving ? w.ry : face([0.7, 0, 0.6], STOOL_T), seed: 3, talk: T('liaSch'), ex: 'cry', armL: w.moving ? undefined : 'relax', armR: w.moving ? undefined : 'relax', head: w.moving ? [0, 10, 0] : breath(f, 3) });
+      if (f >= A(18) - 6) { Ta.ry = face(STOOL_T, [0.7, 0, 0.6]); Ta.armR = 'counter'; Ta.ex = 'sad'; Ta.head = breath(f, 2); Li.ex = 'stern'; Li.armR = IN(f, 18) ? 'point' : 'relax'; }
+      if (f >= A(19)) { Li.ex = 'cry'; Li.armR = 'relax'; Ta.ex = 'sad'; Ta.armR = 'chest'; }
+      if (f >= A(20) - 4) { const w2 = path(f, A(20) - 4, A(20) + 60, [Q([0.7, 0, 0.6]), Q([-0.8, 0, -0.9])], 0.85); Object.assign(Li, w2, { y: 0, mode: w2.moving ? 'walk' : 'stand', ry: w2.moving ? w2.ry : 180, ex: 'sad', armL: w2.moving ? undefined : 'cross', armR: w2.moving ? undefined : 'cross', head: [0, -10, 0] });
+        Ta.ry = -60; Ta.head = [-20, 12, 0]; }
+      return L;
+    }
+    // that night again (21-36): door, the tin, the envelopes, the letter, the hug
+    let Lp = L_DOOR, Lry = 80;
+    if (f < A(22) - 4) { const w = path(f, F_NIGHT + 6, A(21) + 40, [Q([1.2, 0, 0.45]), Q([1.75, 0, 0.62])], 1.0); Lp = [w.x - HX, 0, w.z]; Lry = w.moving ? w.ry : 70; }
+    else if (f < K23 + 60) { Lp = [1.75, 0, 0.62]; Lry = face([1.75, 0, 0.62], T_STAND); }
+    else { const w = path(f, K23 + 60, K23 + 120, [Q([1.75, 0, 0.62]), Q(L_TABLE)], 0.95); Lp = [w.x - HX, 0, w.z]; Lry = w.moving ? w.ry : 180; }
+    const Li = add({ c: 'lia', x: HX + Lp[0], y: 0, z: Lp[2], ry: Lry, mode: 'stand', seed: 3, talk: T('lia'), ex: 'stern', armL: 'relax', armR: 'relax', head: breath(f, 3) });
+    if (f >= K23 + 60 && f < K23 + 120) { const w = path(f, K23 + 60, K23 + 120, [Q([1.75, 0, 0.62]), Q(L_TABLE)], 0.95); Object.assign(Li, { mode: w.moving ? 'walk' : 'stand', phase: w.phase, armL: undefined, armR: undefined }); }
+    if (f < A(22)) Li.ex = 'stern';
+    if (f >= A(22)) { Li.ex = 'sad'; Li.head = headTo(Q(Lp), Lry, Q(T_STAND), f, 3, 50); }
+    if (f >= A(24) - 6) { Li.ex = 'shock'; Li.armL = 'reach'; Li.armR = 'reach'; Li.head = [0, 22, 0]; Li.bow = 0.12; }
+    if (f >= A(25)) { Li.ex = 'shock'; Li.armL = 'hold'; Li.armR = 'reach'; }
+    if (f >= A(26) - 4) { Li.ry = face(L_TABLE, T_TABLE); Li.armL = 'relax'; Li.armR = 'relax'; Li.bow = 0; Li.head = breath(f, 3); Li.ex = 'moved'; }
+    if (f >= A(27) - 4) { Li.ex = 'cry'; Li.armL = 'chest'; }
+    if (f >= A(29) - 8) { Li.ry = 180; Li.ex = 'sad'; Li.armL = 'hold'; Li.armR = 'hold'; Li.head = [0, 20, 0]; }
+    if (f >= A(30) - 4) { Li.ex = 'cry'; Li.head = [0, 14, 0]; add({ p: 'letter', on: 'lia', part: 'hand', side: 1, off: [-0.09, 0.08, 0.08], rx: -0.5, follow: true }); }
+    if (f >= F_HUG) { Li.armL = 'chest'; Li.armR = 'hold'; }
+    if (f >= A(34) - 6) { Li.x = HX + 0.85; Li.z = 0.33; Li.ry = -90; Li.armL = 'hug'; Li.armR = 'hug'; Li.ex = 'cry'; Li.head = [0, 6, 0]; Li.bow = 0.06; }
+    if (f >= A(36)) Li.ex = 'moved';
+    if (f < A(34) - 6) bag('lia'); else add({ p: 'bag', at: [HX + 1.25, 0.15, 0.62], rx: 1.4, ry: 30 });
+    // Tatay
+    let Ta;
+    if (f < K23 + 4) { Ta = stand('bertoH', Q(T_STAND), face(T_STAND, Lp), { seed: 2, ex: 'cry', armL: 'relax', armR: 'reach' }); Ta.head = headTo(Q(T_STAND), Ta.ry, Q(Lp), f, 2); if (f < A(22) - 6) { Ta.ex = 'sad'; Ta.armR = 'relax'; } }
+    else if (f < at(23, 0.45)) { const w = path(f, K23 + 4, at(23, 0.42), [Q(T_STAND), Q(SHELF)], 0.95); Ta = add({ c: 'bertoH', ...w, mode: w.moving ? 'walk' : 'stand', ry: w.moving ? w.ry : -90, seed: 2, ex: 'sad', armL: w.moving ? undefined : 'relax', armR: w.moving ? undefined : 'holdHi', head: w.moving ? [0, 0, 0] : [0, -8, 0] }); }
+    else if (f < at(23, 0.92)) { const w = path(f, at(23, 0.5), at(23, 0.9), [Q(SHELF), Q(T_TABLE)], 0.95); Ta = add({ c: 'bertoH', ...w, mode: w.moving ? 'walk' : 'stand', ry: w.moving ? w.ry : 160, seed: 2, ex: 'sad', armL: 'hold', armR: 'hold', head: [0, 14, 0] });
+      if (f >= at(23, 0.5)) add({ p: 'tin', on: 'bertoH', part: 'hand', side: 1, off: [-0.1, -0.06, 0.05], follow: true }); }
+    else { Ta = stand('bertoH', Q(T_TABLE), face(T_TABLE, L_TABLE), { seed: 2, ex: 'sad', armL: 'relax', armR: 'relax' }); Ta.head = headTo(Q(T_TABLE), Ta.ry, Q(L_TABLE), f, 2, 45);
+      if (f >= A(24) - 6 && f < A(26) - 4) { Ta.ex = 'shy'; Ta.head[1] = 12; }
+      if (f >= A(26) - 4) { Ta.ex = 'shy'; Ta.armR = 'open'; }
+      if (f >= A(28) - 4) { Ta.ex = 'warm'; Ta.armR = 'offer'; }
+      if (f >= A(29) - 8) { Ta.armR = 'relax'; Ta.ex = 'sad'; }
+      if (f >= F_HUG) { Ta.ex = 'cry'; Ta.armR = 'chest'; }
+      if (f >= A(34) - 6) { Ta.x = HX + 0.55; Ta.z = 0.32; Ta.ry = 90; Ta.armL = 'hug'; Ta.armR = 'hug'; Ta.ex = 'cry'; Ta.head = [0, 4, 0]; }
+      if (f >= A(36) - 4) { Ta.ex = 'laugh'; } }
+    if (f >= A(29) - 8) { add({ p: 'receipt', at: [HX + 0.72, 0.752, -0.06], rx: -Math.PI / 2, ry: 12 }); add({ p: 'photo', at: [HX + 0.95, 0.752, -0.12], rx: -Math.PI / 2, ry: -10 });
+      if (f < A(30) - 4) add({ p: 'letter', at: [HX + 0.86, 0.754, 0.05], rx: -Math.PI / 2, ry: 4 }); }
     return L;
   }
 
+  // ---------------- CLASSROOM (Christmas party) ----------------
   if (set === 'cls') {
     let k = 0; const D3 = [[-2.1, 0.1], [-0.7, 0.1], [0.7, 0.1], [2.1, 0.1], [-2.1, 1.15], [-0.7, 1.15], [0.7, 1.15], [2.1, 1.15], [-2.1, 2.2], [-0.7, 2.2], [0.7, 2.2], [2.1, 2.2]];
-    const jp = [CL + 0.0, 0, -1.65];
-    for (const [x, z] of D3) { const c = 'k' + k++; add({ c, x: CL + x, y: 0, z: z - 0.02, ry: 180, mode: 'sit', seatH: 0.38, seed: 30 + k, ex: f > at(37, 0.5) ? 'smile' : 'neutral', armL: 'counter', armR: 'counter', head: headTo([CL + x, 0, z], 180, jp, f, 30 + k, 40) }); }
-    const J = stand('junjunS', jp, 0, { seed: 4, ex: 'proud', armL: 'hold', armR: 'hold', head: [0, 8, 0] });
-    if (f > at(37, 0.55)) { J.head = [0, 2, 0]; J.ex = 'grin'; }
-    add({ p: 'paper', on: 'junjunS', part: 'hand', side: 1, off: [-0.1, 0.06, 0.1], rx: -0.5, follow: true });
-    const M = stand('maestra', [CL + 2.0, 0, -1.9], -60, { seed: 7, ex: 'warm', armL: 'chest', armR: 'relax' }); M.head = headTo([CL + 2.0, 0, -1.9], -60, jp, f, 7, 40);
-    if (f > at(37, 0.6)) { M.ex = 'moved'; M.armR = 'chest'; }
+    const LIA = [CL - 0.7, 0, 1.13], laugh = f >= A(16) + 10;
+    D3.forEach(([x, z], i) => { if (i === 5 || i === 6) return; const c = 'k' + k++; const p = [CL + x, 0, z];
+      add({ c, x: p[0], y: 0, z: z - 0.02, ry: 180, mode: 'sit', seatH: 0.38, seed: 30 + k, ex: laugh ? 'laugh' : 'smile', armL: laugh && k % 2 ? 'point' : 'counter', armR: laugh && k % 3 === 0 ? 'mouth' : 'counter', head: laugh ? headTo(p, 180, LIA, f, 30 + k, 70) : headTo(p, 180, [CL + 1.6, 0, -1.9], f, 30 + k, 40) }); });
+    const Li = add({ c: 'liaSch', x: LIA[0], y: 0, z: LIA[2], ry: 180, mode: 'sit', seatH: 0.38, seed: 3, talk: T('liaSch'), ex: f >= A(15) ? 'sad' : 'smile', armL: 'counter', armR: 'counter', head: breath(f, 3) });
+    if (f >= A(15)) Li.head = [0, 14, 0];
+    if (laugh) { Li.ex = 'cry'; Li.armL = 'face'; Li.armR = 'face'; Li.head = [0, 18, 0]; }
+    add({ p: 'gift', at: [CL - 0.62, 0.635, 0.88], ry: 188 });
+    const bp = f >= A(16) - 10 ? [CL + 0.45, 0, 1.4] : [CL + 0.7, 0, 1.13];
+    const Be = f >= A(16) - 10 ? stand('beaSch', bp, face(bp, LIA), { seed: 5, ex: 'laugh', armL: 'hips', armR: 'point' }) : add({ c: 'beaSch', x: bp[0], y: 0, z: bp[2], ry: 180, mode: 'sit', seatH: 0.38, seed: 5, ex: 'smile', armL: 'counter', armR: 'counter', head: breath(f, 5) });
+    if (f >= A(16) - 10) Be.head = headTo(bp, Be.ry, LIA, f, 5);
+    add({ p: 'giftB', at: [CL + 0.82, 0.635, 0.88], ry: -10 });
+    const M = stand('maestra', [CL + 1.6, 0, -1.9], -20, { seed: 7, ex: 'smile', armL: 'relax', armR: IN(f, 14) ? 'open' : 'relax' });
+    if (laugh) { M.ex = 'shock'; M.armL = 'chest'; M.head = headTo([CL + 1.6, 0, -1.9], -20, LIA, f, 7, 40); }
     return L;
   }
 
-  // ---------------- street ----------------
-  const m = motorAt(f), tk = trikeAt(f);
-  if (sc === 1) {
-    // Rico: rides in, gets off, walks to Lola, crosses with her, feeds Pilay, fixes the bench
-    let R;
-    if (f < at(1, 0.82)) { R = ride('rico', m, { ex: 'smile' }); add({ p: 'helmet', on: 'rico', part: 'head', off: [0, 0.07, 0], s: 1.3, follow: true }); }
-    else if (f < K3) { R = stand('rico', P([0.3, 0, 0.3]), 150, { ex: 'smile', armL: 'hold' }); add({ p: 'helmet', on: 'rico', part: 'hand', side: -1, off: [0, -0.1, 0.05], s: 1.3, follow: true }); if (f > at(2, 0.5)) { R.ex = 'warm'; R.head = [0, -4, 0]; } }
-    else if (f < K6) {
-      const w0 = path(f, K3 + 10, A(4) - 6, [P([0.3, 0, 0.3]), P([-0.4, 0, -1.0]), P(RICO_L)], 1.05);
-      R = add({ c: 'rico', ...w0, mode: w0.moving ? 'walk' : 'stand', ry: w0.moving ? w0.ry : face(P(RICO_L), P(LOLA0)), seed: 1, talk: T('rico'), ex: 'smile', armL: w0.moving ? undefined : 'relax', armR: w0.moving ? undefined : (IN(f, 4) ? 'offer' : 'relax'), head: w0.moving ? [0, 0, 0] : headTo(P(RICO_L), face(P(RICO_L), P(LOLA0)), P(LOLA0), f, 1) });
-      if (f >= A(5) - 4) { const w = path(f, A(5), Bn(5) + 6, [P(RICO_L), P([-0.95, 0, -1.2]), P([-0.95, 0, 4.3])], 1.0);
-        Object.assign(R, w, { mode: w.moving ? 'walk' : 'stand', ry: w.moving ? w.ry : 0, armL: 'hold', armR: 'hold', ex: 'smile', head: w.moving ? [-14, 0, 0] : [-20, 0, 0] }); }
-    } else if (f < K8) { R = stand('rico', P(RICO_C), face(RICO_C, CAT), { ex: 'warm', bow: 0.45, armR: 'offer', armL: 'relax', head: [0, 18, 0] }); add({ p: 'can', at: [ST + 3.82, 0.15, -2.25], ry: 30 }); }
-    else if (f < K8c) { R = stand('rico', P([4.2, 0.15, -2.45]), 180, { ex: 'stern', bow: 0.55, armL: 'counter', armR: (f >> 3) % 2 ? 'holdHi' : 'hold', head: [0, 20, 0] }); add({ p: 'hammer', on: 'rico', part: 'hand', side: 1, off: [0, 0.02, 0.05], rx: 1.2, follow: true }); if (id === 'a_bench') { R.x = ST + 2.6; R.z = -2.0; R.ry = 120; R.bow = 0; R.armR = 'hold'; R.ex = 'smile'; } }
-    else R = stand('rico', P([3.0, 0.15, -2.2]), 120, { ex: 'proud', armL: 'hips', armR: 'hips', head: headTo(P([3.0, 0, -2.2]), 120, P(BENCH), f, 1) });
-    // Lola Pacing with her bilao
-    if (f >= K3 - 10 && f < K6) {
-      let Lo = stand('lola', P(LOLA0), 15, { seed: 2, ex: 'sad', armL: 'hold', armR: 'hold', head: breath(f, 2) });
-      if (f >= A(4) - 4) { Lo.ry = face(P(LOLA0), P(RICO_L)) - 30; Lo.head = headTo(P(LOLA0), Lo.ry, P(RICO_L), f, 2); Lo.ex = IN(f, 4) ? 'shock' : 'warm'; }
-      if (f >= A(5) - 4) { const w = path(f, A(5), Bn(5) + 6, [P(LOLA0), P([-1.55, 0, -1.2]), P([-1.55, 0, 4.3])], 0.9);
-        Object.assign(Lo, w, { mode: w.moving ? 'walk' : 'stand', ry: w.moving ? w.ry : 0, armL: 'relax', armR: 'reach', ex: 'laugh', head: w.moving ? [24, 0, 0] : [28, 0, 0] }); }
-      add({ p: 'bilao', on: f >= A(5) - 4 ? 'rico' : 'lola', part: 'hand', side: 1, off: [-0.12, 0.02, 0.16], follow: true });
-    }
-    // Pilay's breakfast: the can by the cat; the old man waiting by the shed
-    if (f >= K8 && (f < K8b || f >= K8c)) { const Lo = stand('lolo', P([5.4, 0.15, -2.35]), -150, { seed: 6, ex: 'sad', armL: 'relax', armR: 'hold' });
-      if (f >= at(8, 0.55)) { Object.assign(Lo, { x: ST + 4.9, y: 0.15, z: -3.05, ry: 0, mode: 'sit', seatH: 0.45, ex: 'smile', armL: 'counter', armR: 'counter' }); Lo.head = headTo(P([4.9, 0, -3.05]), 0, P([3.0, 0, -2.2]), f, 6); } }
-    walk('x2', 0, 200, [P([-9, 0.15, -2.6]), P([-2, 0.15, -2.6])], { seed: 22, ex: 'smile' });
+  // ---------------- HOSPITAL (flashback) ----------------
+  if (set === 'hosp') {
+    const B = stand('bertoY', [HO + 0.6, 0, 0.35], -60, { seed: 2, ex: 'cry', armL: 'hold', armR: 'hold' }); B.head = [0, 16, 0];
+    if (f > at(31, 0.4)) { B.head = headTo([HO + 0.6, 0, 0.35], -60, [HO - 0.05, 0, 0.85], f, 2); B.ex = 'shock'; }
+    add({ p: 'baby', on: 'bertoY', part: 'hand', side: 1, off: [-0.12, 0.04, 0.08], ry: 90, follow: true });
+    const Dc = stand('doc', [HO - 0.05, 0, 0.85], face([HO - 0.05, 0, 0.85], [HO + 0.6, 0, 0.35]), { seed: 8, ex: 'stern', armL: 'relax', armR: IN(f, 31) ? 'open' : 'relax' }); Dc.head = headTo([HO - 0.05, 0, 0.85], Dc.ry, [HO + 0.6, 0, 0.35], f, 8);
     return L;
   }
-  if (sc === 2) {
-    let R;
-    if (f < at(9, 0.5)) { R = ride('rico', m, { ex: 'neutral' }); add({ p: 'helmet', on: 'rico', part: 'head', off: [0, 0.07, 0], s: 1.3, follow: true }); }
-    else { const w = path(f, at(9, 0.55), A(10) - 6, [P([-6.0, 0, 0.45]), P([-6.3, 0, -1.0]), P(RICO_J)], 1.05);
-      R = add({ c: 'rico', ...w, mode: w.moving ? 'walk' : 'stand', ry: w.moving ? w.ry : face(RICO_J, JJ), seed: 1, talk: T('rico'), ex: 'warm', armL: w.moving ? undefined : 'relax', armR: w.moving ? undefined : 'relax', head: w.moving ? [0, 0, 0] : headTo(P(RICO_J), face(RICO_J, JJ), P(JJ), f, 1), bow: w.moving ? 0 : 0.15 });
-      add({ p: 'helmet', at: [ST - 6.2 + 0.2, 0.8, 1.0], ry: 0, s: 1.3 }); }
-    const J = add({ c: 'junjun', x: ST + JJ[0], y: 0.15, z: JJ[2], ry: 35, mode: 'sit', seatH: 0.3, seed: 4, talk: T('junjun'), ex: 'sad', armL: 'relax', armR: 'relax', head: headTo(P(JJ), 35, P(RICO_J), f, 4, 40) });
-    if (f < A(10) - 20) { J.armR = 'relax'; J.head = [0, 14, 0]; J.ex = 'sad'; }
-    if (IN(f, 12)) { J.ex = 'cry'; J.armR = 'relax'; J.head[1] = 10; }
-    if (IN(f, 11)) { R.armR = 'open'; R.ex = 'warm'; }
-    const give = f >= A(14) - 4, paid = f >= at(14, 0.45);
-    if (f >= A(13) - 6 && f < A(14) + 20) { R.armL = 'hold'; R.armR = 'hold'; R.head = [0, 22, 0]; R.ex = 'sad'; add({ p: 'wallet', on: 'rico', part: 'hand', side: -1, off: [0, 0.0, 0.06], rx: -0.6, follow: true }); }
-    if (give) { R.ex = 'smile'; R.head = headTo(P(RICO_J), R.ry, P(JJ), f, 1); R.armR = paid ? 'hold' : 'offer'; J.armL = paid ? 'chest' : 'offer'; J.ex = paid ? 'shock' : 'sad'; }
-    if (give && !paid) add({ p: 'bill', on: 'rico', part: 'hand', side: 1, off: [0, 0.02, 0.05], follow: true });
-    if (paid && f < A(15)) add({ p: 'bill', on: 'junjun', part: 'hand', side: -1, off: [0, 0.02, 0.05], follow: true });
-    add({ p: paid ? 'gar2' : 'gar', on: paid ? 'rico' : 'junjun', part: 'hand', side: 1, off: [0, 0.02, 0.04], follow: true });
-    if (f >= A(15) - 4) { J.ex = 'laugh'; J.armL = 'wave'; J.armR = 'relax'; R.ex = 'laugh'; R.armR = 'relax'; R.armL = 'relax';
-      if (f >= at(15, 0.7)) { const w = path(f, at(15, 0.7), at(15, 0.7) + 60, [P([-7.4, 0.15, -2.1]), P([-7.8, 0.15, -1.9]), P([-12.5, 0.15, -1.9])], 1.4); Object.assign(J, w, { mode: w.moving ? 'run' : 'stand', y: 0.15, ry: w.moving ? w.ry : -90, armL: undefined, armR: undefined, head: [0, 0, 0] }); } }
+
+  // ---------------- HALL (graduation) ----------------
+  if (set === 'hall') {
+    const SY = 1.07, clap = f >= A(38) + 6;
+    const w = path(f, F_GRAD + 10, at(37, 0.45), [[HL + 3.2, SY, -6.1], [HL + 0.9, SY, -5.9]], 0.9);
+    const Lg = add({ c: 'liaGrad', ...w, mode: w.moving ? 'walk' : 'stand', ry: w.moving ? w.ry : 0, seed: 3, ex: 'proud', armL: w.moving ? undefined : 'relax', armR: w.moving ? undefined : 'hold', head: w.moving ? [0, 0, 0] : breath(f, 3) });
+    if (clap) { Lg.ex = 'moved'; Lg.armR = 'wave'; Lg.head = headTo([HL + 0.9, 0, -5.9], 0, [HL + 1.5, 0, -2.6], f, 3, 40); }
+    if (!w.moving) add({ p: 'diploma', on: 'liaGrad', part: 'hand', side: 1, off: [0, 0.02, 0.05], follow: true });
+    const M = stand('maestra', [HL - 0.05, SY, -6.05], 10, { seed: 7, ex: 'proud', armL: 'relax', armR: IN(f, 38) ? 'open' : 'relax' });
+    // the crowd: graduates in front rows, families behind; Tatay in row 1 seat x 1.5
+    const seats = []; for (let r = 0; r < 3; r++) for (let c = 0; c < 10; c++) { if (c === 4 || c === 5) continue; seats.push([-4.5 + c * 1.0, -2.6 + r * 1.1]); }
+    const who = ['g0', 'g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g7', 'x0', 'x1', 'x2', 'x3', 'x4', 'x5'];
+    let n = 0; for (const [x, z] of seats) { if (x === 1.5 && z === -2.6) continue; if (n >= who.length) break; if ((x * 7 + z * 3) % 2 === 0 && n > 6) continue; const c = who[n++];
+      const p = [HL + x, 0, z]; add({ c, x: p[0], y: 0, z: z + 0.03, ry: 180, mode: clap ? 'stand' : 'sit', seatH: 0.46, seed: 40 + n, ex: clap ? 'laugh' : 'smile', armL: clap ? 'clap' : 'counter', armR: clap ? 'clap' : 'counter', head: breath(f, 40 + n) }); }
+    const Tp = [HL + 1.5, 0, -2.6 + 0.03];
+    const Ta = add({ c: 'berto', x: Tp[0], y: 0, z: Tp[2], ry: 180, mode: f >= K38 - 10 ? 'stand' : 'sit', seatH: 0.46, seed: 2, ex: f >= K38 - 10 ? 'moved' : 'proud', armL: f >= K38 - 10 ? 'clap' : 'counter', armR: f >= K38 - 10 ? 'clap' : 'counter', head: breath(f, 2) });
     return L;
   }
-  if (sc === 3) {
-    // Rico carries Lola's bilao along the sidewalk; Bebang and Dado laugh at him
-    const w = path(f, S3, A(18) - 8, [P([-10.0, 0.15, -2.0]), P(RICO_B)], 1.05);
-    let R = add({ c: 'rico', ...w, mode: w.moving ? 'walk' : 'stand', ry: w.moving ? w.ry : face(RICO_B, BEB), seed: 1, talk: T('rico'), ex: 'smile', armL: 'hold', armR: 'hold', head: w.moving ? [0, 0, 0] : headTo(P(RICO_B), face(RICO_B, BEB), P(BEB), f, 1) });
-    const wl = path(f, S3, A(18) - 8, [P([-10.6, 0.15, -2.6]), P(LOLA_B)], 0.9);
-    const Lo = add({ c: 'lola', ...wl, mode: wl.moving ? 'walk' : 'stand', ry: wl.moving ? wl.ry : face(LOLA_B, BEB), seed: 2, ex: 'warm', armL: 'relax', armR: 'relax', head: wl.moving ? [20, 0, 0] : headTo(P(LOLA_B), face(LOLA_B, BEB), P(BEB), f, 2) });
-    if (f < K21) add({ p: 'bilao', on: 'rico', part: 'hand', side: 1, off: [-0.12, 0.02, 0.16], follow: true });
-    const B = stand('bebang', P(BEB), face(BEB, RICO_B), { seed: 5, ex: 'grin', armL: 'hips', armR: 'hips' }); B.head = headTo(P(BEB), B.ry, P(RICO_B), f, 5);
-    if (IN(f, 18)) { B.ex = f < at(18, 0.5) ? 'grin' : 'laugh'; B.armR = f > at(18, 0.2) && f < at(18, 0.75) ? 'point' : 'hips'; }
-    const Dd = stand('dado', P(DADO), face(DADO, RICO_B), { seed: 8, ex: 'grin', armL: 'cross', armR: 'cross' }); Dd.head = headTo(P(DADO), Dd.ry, P(RICO_B), f, 8);
-    if (IN(f, 19) || (f > Bn(19) && f < A(20))) { Dd.ex = 'laugh'; Dd.armR = 'point'; Dd.armL = 'hips'; B.ex = 'laugh'; B.armR = 'mouth'; }
-    if (f >= A(18)) { R.ex = 'neutral'; Lo.ex = 'sad'; }
-    if (f >= A(20) - 4) { R.ex = 'smile'; R.armL = 'open'; R.armR = 'open'; if (!IN(f, 20)) { R.armL = R.armR = 'hold'; } }
-    if (f >= K21) {
-      // alone on the half-fixed bench, tired
-      Object.assign(R, { x: ST + BENCH[0], y: 0.15, z: BENCH[2], ry: 0, mode: 'sit', seatH: 0.45, ex: 'sad', armL: 'counter', armR: f < at(21, 0.6) ? 'wipe' : 'counter', head: [0, 10 + 4 * Math.sin(f * 0.04), 0], phase: undefined });
-      Lo.x = ST - 30; B.x = ST - 30; Dd.x = ST - 30;
-      if (f >= A(22) - 8) { R.ex = 'neutral'; R.head = headTo(P(BENCH), 0, P([4.95, 0, -2.7]), f, 1, 40); }
-      for (let i = 0; i < 3; i++) walk('x' + i, A(22) - 30 + i * 40, A(22) + 150 + i * 40, [P([12 - i * 0.7, 0.15, -1.75 - i * 0.3]), P([-4 - i, 0.15, -1.75 - i * 0.3])], { seed: 20 + i, ex: 'neutral' });
-    }
+
+  // ---------------- STREET ----------------
+  if (f >= F_CART && f < F_PHOTO) {   // Tatay pushes the cart, ringing the bell; little Lia walks beside him
+    const c = cartAt(f), ph = (c[0] + 6.5) / 0.75;
+    add({ c: 'berto', x: ST + c[0] - 1.3, y: 0, z: 1.2, ry: 90, mode: 'walk', phase: ph, seed: 2, ex: 'smile', armL: 'reach', armR: (f >> 3) % 2 ? 'holdHi' : 'hold', head: [-10, 0, 0], lean: 0.12 });
+    add({ p: 'bell', on: 'berto', part: 'hand', side: 1, off: [0, 0.02, 0.0], follow: true });
+    add({ c: 'liaKid', x: ST + c[0] - 1.05, y: 0, z: 1.75, ry: 90, mode: 'walk', phase: ph * 1.25 + 0.3, seed: 3, ex: 'laugh', armL: 'reach', armR: 'wave', head: [-25, -6, 0] });
     return L;
   }
-  if (sc === 4) {
-    // the storm: the motor dies in the flood; Dado's tricycle; the neighbours run out with umbrellas
-    let R;
-    const RS = [MS + 0.0, 0, 0.5];
-    if (f < at(23, 0.8)) R = ride('rico', m, { ex: f < at(23, 0.7) ? 'neutral' : 'shock' });
-    else if (f < A(25)) { R = stand('rico', P(RS), -150, { ex: 'cry', armL: 'face', armR: 'relax' }); if (IN(f, 24)) { R.armR = 'reach'; R.ex = 'stern'; R.head = [0, 10, 0]; } }
-    else { const [x, z] = seatOn(m, 0.05, 0.5); R = add({ c: 'rico', x: x, y: 0, z: z, ry: -90, mode: f < A(28) ? 'walk' : 'stand', phase: (ST + MS - m[0]) / 0.7, seed: 1, ex: 'sad', armL: 'reach', armR: 'reach', head: [0, 10, 0], lean: 0.25 });
-      if (f >= A(26) - 6) { R.ry = -90; R.head = [0, 0, 0]; R.ex = 'shock'; R.lean = 0; R.armL = 'face'; R.armR = 'relax'; }
-      if (f >= A(28)) { R.ex = 'moved'; R.head = headTo(hp(R), -90, P([-2.5, 0, -1.2]), f, 1, 50); } }
-    if (tk) { const Dd = ride('dado', tk, { seed: 8, ex: 'grin' }); if (f >= A(27) - 4) { Dd.ex = 'laugh'; Dd.armR = IN(f, 27) ? 'wave' : 'reach'; Dd.head = [-10, 0, 0]; } }
-    // runners
-    if (f >= A(28) - 4) {
-      const RJ = [MS - 2.35, 0, 0.05], RN = [MS - 3.0, 0, -0.35], RL = [MS - 3.4, 0, 0.35];
-      const run = (c, from, to, f0, o) => { const w = path(f, f0, f0 + 70, [P(from), P(to)], 1.3); const a = add({ c, ...w, mode: w.moving ? 'run' : 'stand', ry: w.moving ? w.ry : face(to, [MS, 0, 0.5]), seed: o.seed, talk: T(c), ex: o.ex, armL: w.moving ? undefined : o.armL, armR: w.moving ? 'holdHi' : o.armR, head: w.moving ? [0, 0, 0] : headTo(P(to), face(to, [MS, 0, 0.5]), P([MS, 0, 0.5]), f, o.seed) }); return a; };
-      const J = run('junjun', [-5.5, 0.15, -2.6], RJ, A(28), { seed: 4, ex: 'laugh', armL: 'wave', armR: 'holdHi' });
-      const N = run('nanayJ', [-6.3, 0.15, -2.9], RN, A(28) + 10, { seed: 9, ex: 'warm', armL: 'chest', armR: 'holdHi' });
-      const Lo = run('lola', [-4.4, 0.15, -2.8], RL, A(28) + 25, { seed: 2, ex: 'warm', armL: 'hold', armR: 'holdHi' });
-      add({ p: 'umb1', on: 'junjun', part: 'hand', side: 1, off: [0, -0.05, 0.02], s: 0.75, follow: true });
-      add({ p: 'umb2', on: 'nanayJ', part: 'hand', side: 1, off: [0, -0.05, 0.02], s: 0.9, follow: true });
-      add({ p: 'umb3', on: 'lola', part: 'hand', side: 1, off: [0, -0.05, 0.02], s: 0.9, follow: true });
-      if (f >= A(30) - 4) add({ p: 'thermos', on: 'lola', part: 'hand', side: -1, off: [0, -0.12, 0.04], follow: true });
-      if (IN(f, 29)) { J.armL = 'point'; J.ex = 'laugh'; }
-      if (f >= A(31) - 4) { Lo.armL = 'offer'; Lo.ex = 'warm'; add({ p: 'cup', on: 'lola', part: 'hand', side: -1, off: [0, 0.0, 0.05], follow: true }); R.armR = 'offer'; R.armL = 'relax'; R.ex = 'moved'; }
-      for (let i = 0; i < 2; i++) run('x' + i, [-8 + i * 1.2, 0.15, -2.9], [MS - 4.2 + i * 0.5, 0, -0.9 - i * 0.3], A(28) + 35 + i * 15, { seed: 20 + i, ex: 'shock', armL: 'relax', armR: 'reach' });
-    }
+  if (f >= F_BEA && f < F_NOCHE) {   // little Bea shows off her new shoes; little Lia has nothing
+    const BP = P([-4.4, 0.15, -2.3]), LP = P([-3.75, 0.15, -1.95]);
+    const Be = stand('beaKid', BP, face(BP, LP), { seed: 5, ex: 'grin', armL: 'hips', armR: f < K7b && f >= K7 ? 'point' : 'open' }); Be.head = headTo(BP, Be.ry, LP, f, 5);
+    if (f >= K7 && f < K7b) { Be.head = [0, 24, 0]; Be.ex = 'proud'; }
+    if (f >= A(8)) { Be.armR = 'hips'; Be.ex = 'smile'; }
+    const Li = stand('liaKid', LP, face(LP, BP), { seed: 3, ex: 'smile', armL: 'relax', armR: 'relax' }); Li.head = headTo(LP, Li.ry, BP, f, 3);
+    if (f >= K7) { Li.ex = 'sad'; }
+    if (f >= A(8)) { Li.ex = 'shy'; Li.armL = 'chest'; Li.head[1] = 10; }
+    stand('x1', P([-5.6, 0.15, -2.7]), 10, { seed: 21, ex: 'smile', armL: 'counter', armR: 'relax' });
     return L;
   }
-  if (sc === 5) {
-    // everyone pushes through the flood; Rico rides in the sidecar with his delivery
-    const Dd = ride('dado', tk, { seed: 8, ex: 'grin' });
-    const [sx, sz] = seatOn(tk, -0.45, 0.75);
-    add({ c: 'rico', x: sx, y: 0, z: sz, ry: 90, mode: 'sit', seatH: 0.5, seed: 1, ex: 'moved', armL: 'hold', armR: 'hold', head: [-25, 0, 0] });
-    add({ p: 'box', on: 'rico', part: 'hand', side: 1, off: [-0.12, -0.05, 0.12], s: 0.8, follow: true });
-    const ph = (m[0] - ST) / 0.7;
-    const pushers = [['junjun', -0.9, 0.95, 4], ['nanayJ', -1.0, 0.2, 9], ['x0', -1.4, 1.5, 20], ['x1', -1.7, 0.6, 21]];
-    for (const [c, dx, z, sd] of pushers) add({ c, x: m[0] + dx, y: 0, z, ry: 90, mode: 'walk', phase: ph + sd, seed: sd, ex: 'laugh', armL: 'reach', armR: 'reach', lean: 0.3, head: [0, 0, 0] });
-    add({ c: 'lola', x: m[0] - 2.6, y: 0, z: 0.0, ry: 90, mode: 'walk', phase: ph * 0.8, seed: 2, ex: 'laugh', armL: 'relax', armR: 'holdHi', head: [0, 0, 0] });
-    add({ p: 'umb3', on: 'lola', part: 'hand', side: 1, off: [0, -0.05, 0.02], s: 0.9, follow: true });
+  if (f >= F_WALK && f < F_CLASS) {   // Lia, older, walking to school alone
+    walk('liaSch', F_WALK, F_CLASS + 20, [P([3.2, 0.15, -2.0]), P([-2.5, 0.15, -2.0])], { seed: 3, ex: 'sad' });
+    walk('x0', F_WALK, F_CLASS, [P([-6, 0.15, -2.6]), P([1.5, 0.15, -2.6])], { seed: 22, ex: 'smile' });
+    walk('x4', F_WALK, F_CLASS, [P([5, 0, 2.6]), P([-3, 0, 2.6])], { seed: 23, ex: 'neutral' });
     return L;
   }
-  // sc 6: the morning after — the blue bench, the kittens, everybody's thanks
-  const RB = [3.0, 0.15, -2.05], BB = [5.6, 0.15, -2.3];
-  let R;
-  if (f < K38) {
-    const w = path(f, S6, S6 + 70, [P([-1.5, 0.15, -2.0]), P(RB)], 1.05);
-    R = add({ c: 'rico', ...w, mode: w.moving ? 'walk' : 'stand', ry: w.moving ? w.ry : 150, seed: 1, talk: T('rico'), ex: w.moving ? 'smile' : 'shock', armL: w.moving ? undefined : 'relax', armR: w.moving ? undefined : 'relax', head: w.moving ? [0, 0, 0] : headTo(P(RB), 150, P(BENCH), f, 1) });
-    if (f >= A(34)) { R.ex = 'moved'; R.armL = 'chest'; R.head = headTo(P(RB), 150, P(BB), f, 1); }
-    if (f >= A(35) - 6) { R.ex = 'laugh'; R.bow = 0.3; R.head = headTo(P(RB), 150, P([4.5, 0, -2.6]), f, 1); R.head[1] = -20; }
-    const B = stand('bebang', P(BB), face(BB, RB), { seed: 5, ex: 'shy', armL: 'chest', armR: 'hold', bow: 0.05 }); B.head = headTo(P(BB), B.ry, P(RB), f, 5);
-    if (f < A(34)) { B.ex = 'smile'; }
-    add({ p: 'brush', on: 'bebang', part: 'hand', side: 1, off: [0, 0.02, 0.04], rx: 1.2, follow: true });
-    if (f >= A(35) - 6) { B.ex = 'laugh'; }
+  if (f >= F_TRIKE && f < F_HUG) {   // flashback: young Berto sells his tricycle
+    const B = stand('bertoY', P([-0.15, 0, 2.15]), -120, { seed: 2, ex: 'sad', armL: 'relax', armR: f < at(32, 0.4) ? 'reach' : 'relax' }); B.head = [0, 12, 0];
+    const Bu = stand('x2', P([-0.9, 0, 1.75]), 60, { seed: 24, ex: 'neutral', armL: 'relax', armR: f < at(32, 0.4) ? 'offer' : 'relax' });
+    if (f < at(32, 0.4)) add({ p: 'env', on: 'x2', part: 'hand', side: 1, off: [0, 0.0, 0.05], follow: true });
+    else add({ p: 'env', on: 'bertoY', part: 'hand', side: -1, off: [0, 0.0, 0.05], follow: true });
+    if (f >= at(32, 0.55)) { const w = path(f, at(32, 0.55), F_HUG + 30, [P([-0.15, 0, 2.15]), P([3.5, 0, 2.8])], 0.85); Object.assign(B, w, { y: 0, mode: w.moving ? 'walk' : 'stand', ry: w.moving ? w.ry : 90, armL: undefined, armR: undefined, head: [0, 14, 0] }); }
     return L;
   }
-  // 38-40: the morning routine, now with company
-  const RS = [4.2, 0.15, -3.05];
-  if (f < K40) { R = stand('rico', P([3.4, 0.15, -2.1]), 25, { ex: 'laugh', armL: 'hold', armR: 'hold' }); R.head = headTo(P([3.4, 0, -2.1]), 25, P([4.3, 0, -1.6]), f, 1, 45); add({ p: 'bilao', on: 'rico', part: 'hand', side: 1, off: [-0.12, 0.02, 0.16], follow: true });
-    if (f >= A(39) - 4) { R.ry = 20; R.head = [0, 6, 0]; R.ex = 'laugh'; }
-  } else { R = add({ c: 'rico', x: ST + RS[0], y: 0.15, z: RS[2], ry: 0, mode: 'sit', seatH: 0.45, seed: 1, ex: 'warm', armL: 'counter', armR: 'counter', head: breath(f, 1) }); }
-  const Lo = stand('lola', P(f < K40 ? [4.3, 0.15, -1.6] : [3.55, 0.15, -3.05]), f < K40 ? -100 : 0, { seed: 2, ex: 'laugh', armL: 'relax', armR: 'offer' });
-  if (f >= K40) Object.assign(Lo, { mode: 'sit', seatH: 0.45, armR: 'counter', armL: 'counter', ex: 'warm' });
-  if (tk) ride('dado', tk, { seed: 8, ex: 'laugh', armR: 'wave' });
-  const wj = path(f, K38 + 20, K38 + 200, [P([-3.5, 0.15, -1.85]), P([2.0, 0.15, -1.85])], 0.85);
-  const J = add({ c: 'junjunS', ...wj, mode: wj.moving ? 'walk' : 'stand', ry: wj.moving ? wj.ry : 140, seed: 4, ex: 'laugh', armL: wj.moving ? undefined : 'wave', armR: wj.moving ? 'wave' : 'relax', head: wj.moving ? [40, 0, 0] : breath(f, 4) });
-  const N = add({ c: 'nanayJ', x: J.x - 0.6, y: 0.15, z: -2.25, ry: wj.moving ? 90 : 120, mode: wj.moving ? 'walk' : 'stand', phase: wj.phase + 0.4, seed: 9, ex: 'smile', armL: 'relax', armR: wj.moving ? undefined : 'wave', head: [20, 0, 0] });
-  if (f >= K40) { Object.assign(J, { x: ST + 4.6, z: -2.35, ry: 0, mode: 'stand', armL: 'wave', armR: 'relax', head: breath(f, 4) }); Object.assign(N, { x: ST + 5.2, z: -2.6, ry: -20, mode: 'stand', armR: 'relax', armL: 'relax' });
-    const B = stand('bebang', P([3.0, 0.15, -2.35]), 30, { seed: 5, ex: 'laugh', armL: 'hips', armR: 'wave' });
-    stand('dado', P([2.4, 0.15, -1.9]), 40, { seed: 8, ex: 'laugh', armL: 'cross', armR: 'cross' }); }
+  // epilogue: the new blue cart
+  const CP = [2.0, 0, -0.85];
+  if (f < K42) {
+    const wT = path(f, F_END, A(39) + 120, [P([-3.5, 0, 1.0]), P([0.6, 0, 0.35])], 0.75), wL = path(f, F_END, A(39) + 120, [P([-3.0, 0, 1.55]), P([1.1, 0, 0.75])], 0.8);
+    const Ta = add({ c: 'berto', ...wT, mode: wT.moving ? 'walk' : 'stand', ry: wT.moving ? wT.ry : 110, seed: 2, ex: 'smile', armL: 'face', armR: 'face', head: [0, 0, 0] });
+    const Li = add({ c: 'liaNurse', ...wL, mode: wL.moving ? 'walk' : 'stand', ry: wL.moving ? wL.ry : -60, seed: 3, ex: 'laugh', armL: 'reach', armR: 'relax', head: [-30, 0, 0] });
+    if (f >= at(39, 0.7)) { Ta.armL = 'open'; Ta.armR = 'open'; Ta.ex = 'shock'; Ta.ry = 120; Ta.head = headTo([wT.x, 0, wT.z], 120, P(CP), f, 2, 40); Li.armL = 'open'; Li.ry = -40; Li.head = headTo([wL.x, 0, wL.z], -40, [wT.x, 0, wT.z], f, 3, 50); }
+    if (f >= A(40)) { Ta.ex = 'laugh'; Ta.ry = face([wT.x, 0, wT.z], [wL.x, 0, wL.z]); Ta.head = breath(f, 2); Ta.armR = 'chest'; Ta.armL = 'open'; }
+    if (f >= A(41) - 4) { Ta.ex = 'moved'; Li.ex = 'smile'; Li.armL = 'relax'; Li.armR = 'relax'; Li.ry = face([wL.x, 0, wL.z], [wT.x, 0, wT.z]); Li.head = breath(f, 3); }
+  } else {   // ending: Tatay rings the bell at his new cart, Lia hugs his side
+    add({ c: 'berto', x: ST + 0.6, y: 0, z: -0.55, ry: 25, seed: 2, ex: 'laugh', armL: 'reach', armR: (f >> 3) % 2 ? 'holdHi' : 'hold', head: breath(f, 2) });
+    add({ p: 'bell', on: 'berto', part: 'hand', side: 1, off: [0, 0.02, 0.0], follow: true });
+    add({ c: 'liaNurse', x: ST + 0.05, y: 0, z: -0.25, ry: 60, seed: 3, ex: 'laugh', armL: 'relax', armR: 'hug', head: [-20, 0, 0] });
+    for (const [c, x, z, ry, s] of [['x0', 3.4, 0.4, -100, 22], ['x3', 3.9, 0.9, -110, 25], ['k0', 2.9, 0.9, -150, 26], ['k1', 3.3, 1.3, -140, 27]]) stand(c, P([x, 0, z]), ry, { seed: s, ex: 'laugh', armR: 'wave' });
+  }
   return L;
 };
