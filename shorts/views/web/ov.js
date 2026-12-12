@@ -79,7 +79,7 @@ const dialog = (g, o, t, tl) => { const k = backE(ss(t * 3.5)); g.save(); g.fill
   plain(g, o.btn, 0, 156, 44, '#fff', 600, 'center'); plain(g, 'Kanselahin', 0, 250, 36, '#888', 600, 'center', ''); g.restore(); };
 
 // ---- analytics screen (full screen) ----
-const analytics = (g, o, t, tl) => { g.save(); g.globalAlpha = ss(t * 5); g.fillStyle = '#121218'; g.fillRect(0, 0, W, Hh);
+const analytics = (g, o, t, tl) => { g.save(); g.globalAlpha = ss(t * 5); g.fillStyle = '#121218'; g.fillRect(0, 0, W, Hh); { const z = 1 + 0.08 * ss(t), dy = 6 * Math.sin(tl * 1.3); g.translate(W / 2, 700 + dy); g.scale(z, z); g.translate(-W / 2, -700); }
   plain(g, 'Analytics', 70, 150, 64, '#fff', 800); plain(g, 'Huling 2 taon · @paolo.galaw', 70, 225, 34, '#9a9aa8', 900, 'left', '');
   g.fillStyle = '#1e1e28'; rr(g, 60, 300, 960, 330, 36); g.fill(); plain(g, 'Kabuuang views', 110, 370, 36, '#9a9aa8', 600, 'left', ''); txt(g, '2,486', 110, 470, 130, '#fff', 700, { align: 'left', ow: 0 });
   for (let i = 0; i < 24; i++) { const h = 30 + 60 * Math.abs(Math.sin(i * 1.7)) + (i % 5) * 8; g.fillStyle = '#3a3a4a'; g.fillRect(560 + i * 18, 590 - h, 12, h); }
