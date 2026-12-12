@@ -1,6 +1,6 @@
-// "Isang View" frame renderer: 3D characters (char3d.js) + sets (world.js), then 2D phone/app overlays (ov.js) on canvas #o.
+// "Sige" frame renderer: 3D characters (char3d.js) + sets (world.js), then 2D phone/app overlays (ov.js) on canvas #o.
 import { THREE, camera, applyLight, LIGHTS, look, renderAll, setCam, camFromKeys, kick } from './engine.js';
-import { build, mkPhone, mkMedal, mkPaper, mkBag } from './world.js';
+import { build, mkPhone, mkMedal, mkPaper, mkBag, mkNotebook, mkSupot, mkBandage, mkDiploma } from './world.js';
 import { drawOverlays } from './ov.js';
 import { makeChar, setPose } from './char3d.js';
 import * as STORY from './story.js';
@@ -19,15 +19,18 @@ LIGHTS.gloom = { az: -20, el: 45, sun: '#c8d0e0', si: 1.4, sky: '#9aa4b8', gnd: 
 LIGHTS.storm = { az: -35, el: 50, sun: '#8a9ac8', si: 0.8, sky: '#55607e', gnd: '#2a2a34', hi: 0.9, top: '#0a0e1c', hor: '#262c44', fog: [8, 40], card: [1, 1, 1], sat: 0.85, gain: 0.95 };
 LIGHTS.home = { az: 25, el: 50, sun: '#ffcf98', si: 0.95, sky: '#c89a78', gnd: '#3a2a22', hi: 0.95, top: '#1a1020', hor: '#3a2430', fog: [30, 200], card: [1.04, 0.96, 0.9], sat: 1.06, gain: 1.0 };
 LIGHTS.day = { az: -35, el: 48, sun: '#fff2dc', si: 2.0, sky: '#cfe4f6', gnd: '#7a6a5a', hi: 1.15, top: '#5aa0e0', hor: '#cfe4f2', fog: [60, 400], card: [1, 1, 1], sat: 1.08, gain: 1.0 };
+LIGHTS.mkt = { az: 15, el: 62, sun: '#fff0d8', si: 1.5, sky: '#eadfcc', gnd: '#8a8478', hi: 1.3, top: '#9ab8d8', hor: '#e8e0d0', fog: [40, 220], card: [1.02, 1, 0.97], sat: 1.06, gain: 1.0 };
+LIGHTS.mktE = { az: -20, el: 30, sun: '#ffc890', si: 1.3, sky: '#c8a8a0', gnd: '#5a4a48', hi: 1.15, top: '#3a3a6a', hor: '#c88a70', fog: [30, 200], card: [1.04, 0.96, 0.9], sat: 1.04, gain: 1.0 };
+LIGHTS.mktN = { az: -25, el: 45, sun: '#c0c8f0', si: 0.9, sky: '#8a90b8', gnd: '#3a3440', hi: 1.15, top: '#10142e', hor: '#2a3060', fog: [25, 120], card: [0.95, 0.93, 1], sat: 1.0, gain: 1.0 };
 const H = build();
 const CH = {}; import { DEFS } from './char3d.js';
-for (const k of ['paolo', 'paoloD', 'paoloH', 'papa', 'papaY', 'babyP', 'janine', 'dado']) CH[k] = makeChar(k);
-for (let i = 0; i < 12; i++) CH['s' + i] = makeChar(['tB', 'tG', 'tB2', 'tG2'][i % 4]);
+for (const k of ['nanay', 'nanayHm', 'migsKid', 'migsGrad', 'migs', 'lolaI', 'benG']) CH[k] = makeChar(k);
 import { scene } from './engine.js';
-const PR = { phone: mkPhone(scene), phone2: mkPhone(scene), phone3: mkPhone(scene), phone4: mkPhone(scene), phone5: mkPhone(scene), phone6: mkPhone(scene), medal: mkMedal(scene), paper: mkPaper(scene), bag: mkBag(scene) };
+const mkFish = (parent) => { const p = new THREE.Group(); parent.add(p); const m = new THREE.MeshToonMaterial({ color: '#8ab0c8' }); const b = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 8), m); b.scale.set(3.0, 1.0, 0.7); p.add(b); const t = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.08, 4), m); t.rotation.z = Math.PI / 2; t.position.x = -0.18; p.add(t); const e = new THREE.Mesh(new THREE.SphereGeometry(0.008, 6, 6), new THREE.MeshBasicMaterial({ color: '#111' })); e.position.set(0.11, 0.015, 0.03); p.add(e); return p; };
+const PR = { phone: mkPhone(scene), medal: mkMedal(scene), medal2: mkMedal(scene), paper: mkPaper(scene), bag: mkBag(scene), notebook: mkNotebook(scene), supot: mkSupot(scene), bandage: mkBandage(scene), diploma: mkDiploma(scene), fish: mkFish(scene) };
 for (const k in PR) PR[k].visible = false;
 const PV = new THREE.Vector3();
-const jointOf = (c, part, side = 1) => { const r = CH[c].rig; if (part === 'head') return r.head; if (part === 'neck') return r.neck; if (part === 'spine') return r.spine; if (part === 'sh') return r.arms.find((a) => a.s === side).sh; if (part === 'el') return r.arms.find((a) => a.s === side).el; return r.arms.find((a) => a.s === side).hand; };
+const jointOf = (c, part, side = 1) => { const r = CH[c].rig; if (part === 'head') return r.head; if (part === 'neck') return r.neck; if (part === 'spine') return r.spine; if (part === 'foot') return r.legs.find((l) => l.s === side).ft; if (part === 'sh') return r.arms.find((a) => a.s === side).sh; if (part === 'el') return r.arms.find((a) => a.s === side).el; return r.arms.find((a) => a.s === side).hand; };
 
 const TXT = [...H.texts];
 const camState = (S, f) => { const T = transAt(f, TRANSITIONS), st0 = camFromKeys(S.cam, f); return { ...st0, fov: st0.fov * T.fov, roll: (st0.roll || 0) + (T.roll || 0) }; };

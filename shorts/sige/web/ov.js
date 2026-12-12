@@ -120,7 +120,68 @@ const counter = (g, o, t) => { const n = Math.round(1 + (o.n - 1) * ss(t * 1.4))
   g.fillStyle = 'rgba(20,20,26,0.9)'; rr(g, -380, -110, 760, 220, 50); g.fill(); g.lineWidth = 8; g.strokeStyle = '#f2c230'; g.stroke();
   txt(g, n + 'x', -120, -8, 120, '#f2c230', 330, { ow: 0 }); plain(g, 'pinanood', 150, -30, 44, '#fff', 260, 'center'); plain(g, 'ni Papa_Jun_Jeep', 150, 30, 32, '#ccc', 300, 'center', ''); g.restore(); };
 
-const KIND = { app: appFrame, comments: commentSheet, toast, views: viewsChip, words, name: nameTag, dialog, analytics, profile, cap: capCard, stitch, counter };
+
+// ===================== SIGE overlays =====================
+const HAND = (px) => `italic bold ${px}px "Comic Sans MS", "Segoe Print", cursive`;
+const handWrap = (g, t, px, maxW) => { g.font = HAND(px); const out = []; let line = ''; for (const w of t.split(' ')) { const tr = line ? line + ' ' + w : w; if (g.measureText(tr).width > maxW && line) { out.push(line); line = w; } else line = tr; } if (line) out.push(line); return out; };
+/** full-screen notebook page (insert shot): lined yellowed paper, handwritten text revealed letter by letter, slow push-in */
+const page = (g, o, t, tl) => {
+  const dur = Math.max(1, o.b - o.a) / 30, inK = o.flipIn ? ss(tl * 3.2) : ss(tl * 4), outK = ss((dur - tl) * 5);
+  g.save(); g.fillStyle = '#1a1410'; g.globalAlpha = Math.min(inK, outK); g.fillRect(0, 0, W, Hh); g.globalAlpha = 1;
+  const z = 1.02 + 0.06 * ss(t), dy = 8 * Math.sin(tl * 0.9);
+  g.translate(W / 2, Hh / 2 + dy); g.scale(z, z); if (o.flipIn) { const fk = 1 - inK; g.translate(fk * W * 0.9, 0); g.rotate(fk * 0.25); } g.translate(-W / 2, -Hh / 2);
+  g.globalAlpha = Math.min(inK, outK);
+  const px0 = 40, py0 = 90, pw = W - 80, ph = Hh - 180;
+  g.fillStyle = '#f4e8c8'; rr(g, px0, py0, pw, ph, 18); g.fill();
+  const gr = g.createRadialGradient(W / 2, Hh / 2, 200, W / 2, Hh / 2, 1100); gr.addColorStop(0, 'rgba(255,250,230,0)'); gr.addColorStop(1, 'rgba(150,110,60,0.35)'); g.fillStyle = gr; rr(g, px0, py0, pw, ph, 18); g.fill();
+  g.strokeStyle = 'rgba(90,130,180,0.45)'; g.lineWidth = 3; for (let y = py0 + 260; y < py0 + ph - 40; y += 86) { g.beginPath(); g.moveTo(px0 + 20, y); g.lineTo(px0 + pw - 20, y); g.stroke(); }
+  g.strokeStyle = 'rgba(210,70,70,0.6)'; g.lineWidth = 4; g.beginPath(); g.moveTo(px0 + 120, py0 + 20); g.lineTo(px0 + 120, py0 + ph - 20); g.stroke();
+  for (let i = 0; i < 9; i++) { g.fillStyle = 'rgba(120,90,50,0.10)'; g.beginPath(); g.ellipse(px0 + 100 + (i * 271) % (pw - 200), py0 + 200 + (i * 613) % (ph - 400), 40 + (i % 3) * 20, 26, i, 0, 7); g.fill(); }
+  const rv = cl((t - (o.rev?.[0] ?? 0.1)) / ((o.rev?.[1] ?? 0.9) - (o.rev?.[0] ?? 0.1)));
+  g.fillStyle = '#23324f'; g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+  if (o.utang) {   // the front pages: the suki debt list
+    g.font = HAND(64); g.fillText('UTANG', px0 + 150, py0 + 200);
+    const rows = [['Aling Nena', '150'], ['Mang Tonyo', '80'], ['Ate Bing', '220'], ['Kuya Jun', '60'], ['Aling Luz', '135'], ['Mang Celso', '90']];
+    rows.forEach(([n, a], i) => { const k = cl(rv * rows.length - i); if (k <= 0) return; g.globalAlpha = Math.min(inK, outK) * k; g.font = HAND(54); g.fillText(n, px0 + 150, py0 + 340 + i * 86); g.textAlign = 'right'; g.fillText('P' + a, px0 + pw - 80, py0 + 340 + i * 86); g.textAlign = 'left';
+      if (i === 2 || i === 4) { g.strokeStyle = '#23324f'; g.lineWidth = 4; g.beginPath(); g.moveTo(px0 + 140, py0 + 322 + i * 86); g.lineTo(px0 + pw - 70, py0 + 322 + i * 86); g.stroke(); } });
+    g.globalAlpha = Math.min(inK, outK);
+    if (t > 0.8) { const k = ss((t - 0.8) * 6); g.save(); g.globalAlpha = k * Math.min(inK, outK); g.fillStyle = '#b8302a'; g.font = HAND(70); g.fillText('Migs.', px0 + 150, py0 + 340 + 6 * 86 + 40); g.restore(); }
+  } else {
+    g.font = HAND(46); g.textAlign = 'right'; g.fillText(o.date, px0 + pw - 60, py0 + 120); g.textAlign = 'left';
+    g.fillStyle = '#b8302a'; g.font = HAND(84); g.fillText('Migs.', px0 + 150, py0 + 235);
+    g.fillStyle = '#23324f'; const lines = handWrap(g, o.text, 60, pw - 230); const total = lines.reduce((s, l) => s + l.length, 0); let left = Math.round(total * rv);
+    lines.forEach((ln, i) => { if (left <= 0) return; const part = ln.slice(0, left); left -= ln.length; g.font = HAND(60); g.fillText(part, px0 + 150, py0 + 321 + 86 + i * 86); });
+    if (rv >= 1) { const k = ss((t - (o.rev?.[1] ?? 0.9)) * 12); g.globalAlpha = k * Math.min(inK, outK); heart(g, px0 + pw - 140, py0 + 321 + 86 + lines.length * 86 + 20, 26, '#d84a5a'); }
+  }
+  g.restore(); };
+/** small pill (time stamp, "2 BUWAN NA") in the top band */
+const chip = (g, o, t) => { const k = backE(ss(t * 5)) * ss((1 - t) * 8); g.save(); g.translate(W / 2, o.y ?? 300); g.scale(k, k);
+  g.font = '80px LG'; const w = Math.min(900, g.measureText(o.text).width + 120); g.fillStyle = 'rgba(20,18,28,0.85)'; rr(g, -w / 2, -70, w, 140, 70); g.fill(); g.lineWidth = 6; g.strokeStyle = o.col || '#fff'; g.stroke();
+  txt(g, o.text, 0, 0, 80, o.col || '#fff', w - 60, { ow: 0 }); g.restore(); };
+/** phone speech bubble in the top band: "NANAY: Nakakain ka na?" */
+const bubbleK = (g, o, t) => { const k = backE(ss(t * 5)) * ss((1 - t) * 8); g.save(); g.translate(W / 2, o.y ?? 260); g.scale(k, k);
+  g.fillStyle = '#ffffff'; rr(g, -420, -110, 840, 220, 60); g.fill(); g.beginPath(); g.moveTo(-60, 108); g.lineTo(-10, 170); g.lineTo(30, 108); g.fill();
+  plain(g, '☎ ' + o.who, -360, -48, 40, '#2a8a8a', 600, 'left'); txt(g, o.text, 0, 30, 76, '#1d1420', 760, { ow: 0 }); g.restore(); };
+/** incoming call card in the top band; `missed` -> declined, `pick` -> answered at that fraction */
+const callK = (g, o, t, tl) => { const k = backE(ss(t * 5)) * ss((1 - t) * 8); g.save(); g.translate(W / 2, o.y ?? 230); g.scale(k, k);
+  g.fillStyle = 'rgba(24,26,34,0.94)'; rr(g, -470, -140, 940, 280, 56); g.fill();
+  const ring = 1 + 0.06 * Math.sin(tl * 14); g.fillStyle = '#2a8a8a'; g.beginPath(); g.arc(-350, 0, 78 * ring, 0, 7); g.fill(); txt(g, o.name[0] + (o.name.split(' ')[1]?.[0] || ''), -350, 0, 70, '#fff', 140, { ow: 0 });
+  txt(g, o.name, -230, -40, 64, '#fff', 420, { ow: 0, align: 'left' });
+  const st = o.missed ? (t > 0.55 ? 'Missed call (3)' : 'tumatawag...') : (o.pick && t > o.pick ? 'Kausap - 00:0' + Math.min(9, Math.floor((t - o.pick) * 20)) : 'tumatawag...');
+  plain(g, st, -230, 40, 40, o.missed && t > 0.55 ? '#ff6a6a' : '#cfd6e0', 420, 'left', '');
+  const dec = o.missed && t > 0.4, acc = o.pick && t > o.pick - 0.08;
+  g.fillStyle = '#e04040'; g.beginPath(); g.arc(300, 0, dec ? 58 : 50, 0, 7); g.fill(); g.fillStyle = '#3ac060'; g.beginPath(); g.arc(410, 0, acc ? 58 : 50, 0, 7); g.fill();
+  g.fillStyle = '#fff'; for (const x of [300, 410]) { g.save(); g.translate(x, 0); g.rotate(x === 300 ? 2.3 : 0.8); rr(g, -26, -9, 52, 18, 8); g.fill(); g.restore(); }
+  g.restore(); };
+/** '"SIGE"  =  "MAHAL KITA"' two-line meaning card in the top band */
+const means = (g, o, t) => { const k1 = backE(ss(t * 4)), k2 = backE(ss((t - 0.25) * 4)), out = ss((1 - t) * 8); g.save(); g.globalAlpha = out;
+  g.save(); g.translate(W / 2, (o.y ?? 300) - 70); g.scale(k1, k1); txt(g, o.l, 0, 0, 96, '#ffffff', 960); g.restore();
+  if (k2 > 0) { g.save(); g.translate(W / 2, (o.y ?? 300) + 70); g.scale(k2, k2); txt(g, '= ' + o.r, 0, 0, 104, '#f2c230', 960); g.restore(); }
+  g.restore(); };
+/** closing lesson card in the top band */
+const endK = (g, o, t, tl) => { const k = ss(tl * 1.5); g.save(); g.globalAlpha = k; shade(g, 0, 640, 0.6, 0);
+  txt(g, o.text, W / 2, (o.y ?? 300) - 40, 78, '#ffffff', 980); if (o.sub) { g.globalAlpha = k * ss(tl * 1.2 - 0.6); plain(g, o.sub, W / 2, (o.y ?? 300) + 60, 46, '#f4e8c8', 960, 'center', 'bold'); } g.restore(); };
+const KIND = { page, chip, bubble: bubbleK, call: callK, means, end: endK, app: appFrame, comments: commentSheet, toast, views: viewsChip, words, name: nameTag, dialog, analytics, profile, cap: capCard, stitch, counter };
 export const drawOverlays = (g, f, items) => { const src = g.canvas.ownerDocument.getElementById('c');
   for (const o of items) { if (f < o.a || f > o.b) continue; const t = (f - o.a) / Math.max(1, o.b - o.a), tl = (f - o.a) / 30; const out = o.fadeOut ? ss((o.b - f) / 8) : 1;
     g.save(); g.globalAlpha = out; KIND[o.k](g, o, t, tl, src); g.restore(); } };

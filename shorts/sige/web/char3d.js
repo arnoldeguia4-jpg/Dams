@@ -16,6 +16,21 @@ const lathe = (pts, mat, parent, p = [0, 0, 0], zs = 0.78) => { const g = new TH
 const logoD = (g, x, y, s, fill = '#ffffff', ring = '#1d2a55') => { g.save(); g.beginPath(); g.arc(x, y, s, 0, 7); g.fillStyle = ring; g.fill(); g.lineWidth = s * 0.14; g.strokeStyle = fill; g.stroke(); g.fillStyle = fill; g.font = `bold ${s * 1.25}px Arial Black, Arial`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('D', x, y + s * 0.06); g.restore(); };
 const plainTex = (c, deco) => canvasTex(512, 256, (g, w, h) => { g.fillStyle = c; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(0,0,0,0.06)'; for (let i = 0; i < 300; i++) g.fillRect(Math.random() * w, Math.random() * h, 3, 3); if (deco) deco(g, w, h); });
 const TEX = {
+  nanayM: () => plainTex('#2a8a8a', (g, w, h) => { for (let i = 0; i < 70; i++) { const x = (i * 83) % w, y = (i * 47) % h; g.fillStyle = i % 3 ? '#f6e6ee' : '#f2b8c8'; for (let k = 0; k < 5; k++) { g.beginPath(); g.arc(x + 6 * Math.cos(k * 1.26), y + 6 * Math.sin(k * 1.26), 4, 0, 7); g.fill(); } g.fillStyle = '#f2d24a'; g.beginPath(); g.arc(x, y, 3, 0, 7); g.fill(); }
+    g.fillStyle = '#1f6a6a'; g.beginPath(); g.moveTo(w * 0.4, 0); g.lineTo(w * 0.5, 34); g.lineTo(w * 0.6, 0); g.fill(); }),
+  nanayH: () => plainTex('#e8806a', (g, w, h) => { for (let i = 0; i < 90; i++) { g.fillStyle = i % 2 ? '#fbe8dc' : '#f6c8a8'; g.beginPath(); g.arc((i * 71) % w, (i * 37) % h, 5, 0, 7); g.fill(); }
+    g.fillStyle = '#fbf2e8'; for (let x = 0; x < w; x += 20) { g.beginPath(); g.arc(x + 10, h - 4, 9, Math.PI, 0); g.fill(); } g.fillStyle = '#d86a56'; g.fillRect(0, 0, w, 10); }),
+  apronY: () => canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#f2c230'; g.fillRect(0, 0, w, h); g.fillStyle = '#d8a820'; for (let i = 0; i < 30; i++) g.fillRect((i * 67) % w, (i * 43) % h, 10, 6); g.fillStyle = '#c89818'; g.fillRect(0, 0, w, 10); g.fillRect(0, h - 10, w, 10); }),
+  migsK: () => plainTex('#f4ecd8', (g, w, h) => { g.fillStyle = '#2a7a4a'; g.beginPath(); g.moveTo(w * 0.36, 0); g.lineTo(w * 0.5, 30); g.lineTo(w * 0.64, 0); g.fill(); g.fillStyle = '#f4ecd8'; g.beginPath(); g.moveTo(w * 0.4, 0); g.lineTo(w * 0.5, 20); g.lineTo(w * 0.6, 0); g.fill();
+    g.fillStyle = '#2a7a4a'; g.fillRect(0, h - 14, w, 14); g.fillRect(w * 0.6, 70, 44, 36); g.fillStyle = '#f2d24a'; g.beginPath(); g.arc(w * 0.6 + 22, 88, 10, 0, 7); g.fill(); g.fillStyle = '#e8dcc0'; for (const y of [50, 90, 130]) { g.beginPath(); g.arc(w * 0.5, y, 4, 0, 7); g.fill(); } }),
+  togaG: () => plainTex('#1f5a3a', (g, w, h) => { g.fillStyle = '#f2c230'; g.beginPath(); g.moveTo(w * 0.36, 0); g.lineTo(w * 0.46, h); g.lineTo(w * 0.42, h); g.lineTo(w * 0.33, 0); g.fill(); g.beginPath(); g.moveTo(w * 0.64, 0); g.lineTo(w * 0.54, h); g.lineTo(w * 0.58, h); g.lineTo(w * 0.67, 0); g.fill();
+    g.fillStyle = '#f6f2e4'; g.beginPath(); g.moveTo(w * 0.44, 0); g.lineTo(w * 0.5, 26); g.lineTo(w * 0.56, 0); g.fill(); }),
+  migsA: () => plainTex('#a8502a', (g, w, h) => { g.fillStyle = 'rgba(40,20,10,0.35)'; for (let x = 0; x < w; x += 40) g.fillRect(x, 0, 12, h); for (let y = 0; y < h; y += 40) g.fillRect(0, y, w, 12); g.fillStyle = 'rgba(240,200,120,0.25)'; for (let x = 20; x < w; x += 40) g.fillRect(x, 0, 4, h);
+    g.fillStyle = '#f2ead8'; g.fillRect(w * 0.4, 0, w * 0.2, h); g.fillStyle = '#8a3a1e'; g.fillRect(w * 0.385, 0, 8, h); g.fillRect(w * 0.6 - 8, 0, 8, h); g.fillStyle = '#e8dcc0'; for (const y of [60, 120, 180]) { g.beginPath(); g.arc(w * 0.39 + 4, y, 4, 0, 7); g.fill(); } }),
+  lolaI: () => plainTex('#f2c0a0', (g, w, h) => { g.strokeStyle = '#fbf6ee'; g.lineWidth = 3; for (let i = 0; i < 26; i++) { const x = (i * 113) % w, y = 30 + (i * 59) % (h - 40); g.beginPath(); for (let k = 0; k < 6; k++) { g.moveTo(x, y); g.lineTo(x + 10 * Math.cos(k * 1.05), y + 10 * Math.sin(k * 1.05)); } g.stroke(); }
+    g.fillStyle = '#fbf6ee'; for (let x = 0; x < w; x += 18) { g.beginPath(); g.arc(x + 9, 4, 8, 0, Math.PI); g.fill(); } g.fillStyle = '#c8704a'; for (const y of [60, 110, 160]) { g.beginPath(); g.arc(w * 0.5, y, 4, 0, 7); g.fill(); } }),
+  benS: () => plainTex('#d8843a', (g, w, h) => { g.fillStyle = '#6a3a1e'; for (let y = 10; y < h; y += 36) g.fillRect(0, y, w, 10); g.fillStyle = '#f2e2c0'; for (let y = 24; y < h; y += 36) g.fillRect(0, y, w, 4);
+    g.fillStyle = '#6a3a1e'; g.beginPath(); g.moveTo(w * 0.4, 0); g.lineTo(w * 0.5, 30); g.lineTo(w * 0.6, 0); g.fill(); g.fillStyle = '#f2e2c0'; for (const y of [44, 76]) { g.beginPath(); g.arc(w * 0.5, y, 4, 0, 7); g.fill(); } }),
   boySch: () => plainTex('#a8cdea', (g, w, h) => { g.fillStyle = '#94bde0'; for (let y = 0; y < h; y += 18) g.fillRect(0, y, w, 2);
     g.fillStyle = '#eef4fa'; g.beginPath(); g.moveTo(w * 0.36, 0); g.lineTo(w * 0.47, 30); g.lineTo(w * 0.5, 8); g.lineTo(w * 0.53, 30); g.lineTo(w * 0.64, 0); g.fill(); g.strokeStyle = '#7aa0c8'; g.lineWidth = 3; g.stroke();
     g.fillStyle = '#1d2a55'; g.beginPath(); g.moveTo(w * 0.485, 10); g.lineTo(w * 0.515, 10); g.lineTo(w * 0.525, 30); g.lineTo(w * 0.535, 150); g.lineTo(w * 0.5, 172); g.lineTo(w * 0.465, 150); g.lineTo(w * 0.475, 30); g.fill(); g.fillStyle = '#c8303a'; for (let y = 50; y < 160; y += 26) g.fillRect(w * 0.47, y, w * 0.06, 6);
@@ -235,6 +250,13 @@ const mkHose = (mat, rA, rB, t0, t1) => {
 
 // ---------------- character definitions ----------------
 export const DEFS = {
+  nanay: { h: 1.52, headR: 0.15, headS: [0.98, 1.03, 1], eyeK: 0.92, skin: '#b87a50', hair: 'bun', hairC: '#2a1e1a', iris: '#2a1a10', torso: 'nanayM', sleeve: '#2a8a8a', sleeveLen: 0.45, pants: 'slacks', pantsC: '#4a3a5a', shoe: '#f2c230', apron: 'apronY', apronTie: '#c89818', earring: true, thin: 0.98, belly: 1.04 },
+  nanayHm: { h: 1.52, headR: 0.15, headS: [0.98, 1.03, 1], eyeK: 0.92, skin: '#b87a50', hair: 'bun', hairC: '#2a1e1a', iris: '#2a1a10', torso: 'nanayH', sleeve: '#e8806a', sleeveLen: 0.3, pants: 'skirt', skirtC: '#e8806a', pantsC: '#e8806a', shoe: '#b87a50', slipper: true, earring: true, thin: 0.98, belly: 1.04 },
+  migsKid: { h: 1.12, headR: 0.15, eyeK: 1.14, skin: '#c48a5e', hair: 'messy', hairC: '#1a1414', iris: '#2a1a10', torso: 'migsK', sleeve: '#f4ecd8', sleeveLen: 0.35, pants: 'shorts', pantsC: '#2a7a4a', shoe: '#1a1a1e', thin: 0.95 },
+  migsGrad: { h: 1.6, headR: 0.15, eyeK: 1.02, skin: '#c48a5e', hair: 'neat', hairC: '#1a1414', iris: '#2a1a10', torso: 'togaG', sleeve: '#1f5a3a', sleeveLen: 1, pants: 'slacks', pantsC: '#1f5a3a', shoe: '#1a1a1e', grad: true, gradC: '#1f5a3a', tassel: '#f2c230', thin: 0.92 },
+  migs: { h: 1.7, headR: 0.15, eyeK: 0.98, skin: '#c48a5e', hair: 'neat', hairC: '#1a1414', iris: '#2a1a10', torso: 'migsA', sleeve: '#a8502a', sleeveLen: 0.95, pants: 'jeans', pantsC: '#2a3040', shoe: '#e8e2d2', watch: true, thin: 0.93 },
+  lolaI: { h: 1.42, headR: 0.15, headS: [0.98, 1.02, 1], eyeK: 0.88, skin: '#b88058', hair: 'bun', hairC: '#c8c4be', iris: '#2a1a10', torso: 'lolaI', sleeve: '#f2c0a0', sleeveLen: 0.5, pants: 'skirt', skirtC: '#6a2a3a', pantsC: '#6a2a3a', shoe: '#5a3a2a', slipper: true, glasses: true, earring: true, thin: 0.95, belly: 1.06 },
+  benG: { h: 1.6, headR: 0.155, headS: [0.98, 1.04, 1], eyeK: 0.86, skin: '#9a6440', hair: 'neat', hairC: '#6e6a66', iris: '#2a1a10', torso: 'benS', sleeve: '#d8843a', sleeveLen: 0.4, pants: 'shorts', pantsC: '#6a6a4a', shoe: '#3a2a1e', slipper: true, belly: 1.1, towel: '#e8e2d2' },
   paolo: { h: 1.5, headR: 0.15, eyeK: 1.06, skin: '#c98a5e', hair: 'messy', hairC: '#1a1414', iris: '#2a1a10', torso: 'boySch', sleeve: '#a8cdea', sleeveLen: 0.4, pants: 'slacks', pantsC: '#4a4650', shoe: '#1a1a1e', thin: 0.92, watch: true },
   paoloD: { h: 1.5, headR: 0.15, eyeK: 1.06, skin: '#c98a5e', hair: 'capR', hairC: '#1a1414', iris: '#2a1a10', torso: 'hoodieP', sleeve: '#e8742a', sleeveLen: 1, pants: 'jeans', pantsC: '#2a3a5e', shoe: '#f2f2f2', thin: 0.92, watch: true },
   paoloH: { h: 1.5, headR: 0.15, eyeK: 1.06, skin: '#c98a5e', hair: 'messy', hairC: '#1a1414', iris: '#2a1a10', torso: 'teeP', sleeve: '#e8b830', sleeveLen: 0.4, pants: 'shorts', pantsC: '#3a3a4a', shoe: '#2a6ab0', slipper: true, thin: 0.92 },
@@ -328,8 +350,8 @@ export const makeChar = (key) => {
   const tl = 0.5 * S;
   const tMat = toon('#ffffff', torsoTex(d.torso));
   lathe([[0.001, 0], [tw * 0.98 * bel, 0], [tw * 1.06 * bel, tl * 0.25], [tw * 1.02 * Math.max(1, bel * 0.97), tl * 0.55], [tw * 1.12, tl * 0.82], [tw * 0.95, tl * 0.97], [0.05 * S, tl * 1.02], [0.001, tl * 1.03]], tMat, spine, [0, 0, 0], 0.72);
-  if (d.apron) { const ap = toon('#ffffff', TEX.apron()); mesh(new THREE.CylinderGeometry(tw * 1.0 * bel, tw * 1.08 * bel, tl * 0.75, 24, 1, true, -0.95, 1.9), ap, spine, [0, tl * 0.3, 0.012], [1.03, 1, 0.78 * 1.04]);
-    mesh(new THREE.TorusGeometry(tw * 1.03 * bel, 0.012, 6, 32), toon('#e04a3a'), spine, [0, tl * 0.5, 0], [1, 1, 0.76], [Math.PI / 2, 0, 0]); }
+  if (d.apron) { const ap = toon('#ffffff', TEX[typeof d.apron === 'string' ? d.apron : 'apron']()); mesh(new THREE.CylinderGeometry(tw * 1.0 * bel, tw * 1.08 * bel, tl * 0.75, 24, 1, true, -0.95, 1.9), ap, spine, [0, tl * 0.3, 0.012], [1.03, 1, 0.78 * 1.04]);
+    mesh(new THREE.TorusGeometry(tw * 1.03 * bel, 0.012, 6, 32), toon(d.apronTie || '#e04a3a'), spine, [0, tl * 0.5, 0], [1, 1, 0.76], [Math.PI / 2, 0, 0]); }
   if (d.torso === 'barong') { mesh(new THREE.TorusGeometry(0.058 * S, 0.014, 8, 20), toon('#f4efe2'), spine, [0, tl * 1.0, 0.004], [1, 1, 0.9], [Math.PI / 2 - 0.25, 0, 0]); }
   if (d.towel) { const tm = toon(d.towel, null, { side: THREE.DoubleSide }); const tg = grp(spine, [tw * 0.62, tl * 1.0, 0]);
     mesh(new THREE.CylinderGeometry(0.07 * S, 0.07 * S, 0.1 * S, 16, 1, true, 0, Math.PI), tm, tg, [0, -0.005 * S, 0], [1, 1, 1.25], [0, Math.PI / 2, Math.PI / 2]);
@@ -364,7 +386,7 @@ export const makeChar = (key) => {
   if (d.glasses) { const gm = toon('#3a2a22'); for (const s of [-1, 1]) mesh(new THREE.TorusGeometry(eyeR * 1.2, R * 0.016, 6, 24), gm, head, [s * R * 0.37, R * 0.1, R * 0.98], [1, 0.85, 1]); mesh(capsule(R * 0.02, R * 0.12), gm, head, [0, R * 0.14, R * 1.0], null, [0, 0, Math.PI / 2]); }
   if (d.earring) for (const s of [-1, 1]) mesh(new THREE.SphereGeometry(R * 0.07, 10, 8), toon('#f2c94c'), head, [s * R * 0.98, -R * 0.32, R * 0.05]);
   { const n0 = head.children.length; HAIR[d.hair](head, R, hairM); head.children.slice(n0).forEach((m) => { m.castShadow = false; }); }
-  if (d.grad) { const cm = toon('#15151a'); const cg = grp(head, [0, R * 0.95, -R * 0.05]); cg.rotation.x = -0.12;
+  if (d.grad) { const cm = toon(d.gradC || '#15151a'); const cg = grp(head, [0, R * 0.95, -R * 0.05]); cg.rotation.x = -0.12;
     mesh(new THREE.CylinderGeometry(R * 0.82, R * 0.88, R * 0.35, 20), cm, cg, [0, 0, 0]);
     mesh(new THREE.BoxGeometry(R * 2.5, R * 0.08, R * 2.5), cm, cg, [0, R * 0.2, 0], null, [0, Math.PI / 4, 0]);
     const tm = toon(d.tassel || '#e8b830'); mesh(new THREE.SphereGeometry(R * 0.08, 8, 6), tm, cg, [0, R * 0.26, 0]);
