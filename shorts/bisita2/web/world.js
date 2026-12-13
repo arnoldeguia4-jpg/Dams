@@ -59,7 +59,7 @@ export const mkOpenPk = (parent) => { const p = new THREE.Group(); parent.add(p)
   const red = toon('#e0242c', null, { emissive: new THREE.Color('#4a0006') }); const s = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.003, 6, 20, Math.PI * 1.4), red); s.rotation.x = Math.PI / 2; s.position.set(-0.15, 0.008, 0.1); p.add(s);
   return p; };
 
-export const X = { room: 0, street: 40, hosp: 80, work: 120, house: 160, hall: 200, roof: 240, resto: 280, office: 320, mall: 360, recep: 400, bakery: 440, school: 480, gate: 520, prin: 560, cls: 600, mkt: 640, yard: 680, dubai: 720, sala: 760, studio: 800 };
+export const X = { room: 0, street: 40, hosp: 80, work: 120, house: 160, hall: 200, roof: 240, resto: 280, office: 320, mall: 360, recep: 400, bakery: 440, school: 480, gate: 520, prin: 560, cls: 600, mkt: 640, yard: 680, dubai: 720, sala: 760, studio: 800, store: 840, muni: 880 };
 export const mkNotebook = (parent) => { const p = new THREE.Group(); parent.add(p); const b = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.012, 0.22), toon('#2a5a8a')); b.castShadow = true; p.add(b);
   const pg = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.014, 0.21), toon('#f6f2e4')); pg.position.y = -0.002; p.add(pg); const st = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.013, 0.22), toon('#c8a030')); st.position.set(-0.065, 0.001, 0); p.add(st); p.visible = false; return p; };
 export const mkList = (parent) => { const p = new THREE.Group(); parent.add(p); const c = document.createElement('canvas'); c.width = 128; c.height = 384; const g = c.getContext('2d'); g.fillStyle = '#fbf8f0'; g.fillRect(0, 0, 128, 384); g.fillStyle = '#5a5a6a'; for (let y = 20; y < 370; y += 22) { g.fillRect(10, y, 60 + (y * 7) % 40, 5); g.fillRect(96, y, 22, 5); }
@@ -286,6 +286,29 @@ const loloChair = (parent, broken = false) => { const g = group({ parent }); con
     plane(0.12, 0.06, toon('#ffffff', st), { parent: g, y: 0.66, z: -0.133 }); }
   else { [[0, 0.02, 0.1, 0.3, 0.36, 0.04, 0.34], [0.32, 0.02, -0.1, 1.2, 0.04, 0.04, 0.3], [-0.3, 0.02, 0.05, -0.6, 0.04, 0.04, 0.3], [0.1, 0.02, -0.32, 0.1, 0.34, 0.06, 0.03], [-0.2, 0.02, -0.25, 2.0, 0.04, 0.04, 0.38], [0.25, 0.02, 0.28, -1.0, 0.04, 0.04, 0.3]].forEach(([x, y, z, ry, a, b, c2]) => tbox(a, b, c2, w, { parent: g, x, y: y + b / 2, z, ry })); }
   return g; };
+
+// ---- Bisita Ep2 props ----
+export const mkTatayBox = (parent, open = false) => { const p = new THREE.Group(); parent.add(p); const w = toon('#9a6234'), dk = toon('#6a3e1c');
+  const b = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.2, 0.34), w); b.position.y = 0.1; b.castShadow = true; p.add(b);
+  for (const x of [-0.22, 0.22]) { const s = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.205, 0.345), dk); s.position.set(x, 0.1, 0); p.add(s); }
+  const lidT = ctex(256, 176, (g, W, Hh) => { g.fillStyle = '#9a6234'; g.fillRect(0, 0, W, Hh); g.strokeStyle = 'rgba(60,30,10,0.35)'; g.lineWidth = 2; for (let y = 8; y < Hh; y += 14) { g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(W * 0.3, y - 5, W * 0.6, y + 6, W, y); g.stroke(); }
+    g.fillStyle = '#4a2a10'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = 'bold 74px Georgia'; g.fillText('JOY', W / 2, Hh / 2 + 4);
+    g.beginPath(); for (let k = 0; k < 10; k++) { const r = k % 2 ? 7 : 16, a = k * Math.PI / 5; g.lineTo(W - 34 + r * Math.sin(a), 30 - r * Math.cos(a)); } g.fill(); g.strokeStyle = '#4a2a10'; g.lineWidth = 5; g.strokeRect(10, 10, W - 20, Hh - 20); });
+  const lid = new THREE.Group(); lid.position.set(0, 0.2, -0.17); p.add(lid); const lm = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.03, 0.36), [w, w, toon('#ffffff', lidT), w, w, w]); lm.position.set(0, 0.015, 0.18); lm.castShadow = true; lid.add(lm);
+  const lk = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 0.01), toon('#c8a040')); lk.position.set(0, 0.17, 0.172); p.add(lk);
+  if (open) { lid.rotation.x = -1.9; const fill = new THREE.Group(); fill.position.y = 0.2; p.add(fill);
+    const ti = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.012, 0.26), toon('#f2ead0')); ti.position.set(-0.12, 0.0, 0.0); ti.rotation.y = 0.15; fill.add(ti); const tb = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.013, 0.22), toon('#3a8a5a')); tb.position.set(-0.12, 0.001, 0.0); tb.rotation.y = 0.15; tb.scale.set(1, 1, 1); fill.add(tb); const tb2 = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.014, 0.2), toon('#f2ead0')); tb2.position.set(-0.12, 0.002, 0); tb2.rotation.y = 0.15; fill.add(tb2);
+    const fo = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.04, 0.27), toon('#c8985a')); fo.position.set(0.11, -0.005, 0.0); fill.add(fo);
+    const en = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.012, 0.1), toon('#fbf6e6')); en.position.set(0.1, 0.022, 0.05); en.rotation.y = -0.3; fill.add(en); const sl = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.013, 0.03), toon('#b02a2a')); sl.position.set(0.1, 0.03, 0.05); fill.add(sl); }
+  p.userData.lid = lid; return p; };
+export const mkCar = (parent, col = '#16181e') => { const p = new THREE.Group(); parent.add(p); const bm = toon(col), gl = toon('#3a4a5a'), ch = toon('#c8ccd0'), tire = toon('#111114');
+  const b = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.62, 1.75), bm); b.position.y = 0.58; b.castShadow = true; p.add(b);
+  const c = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.55, 1.6), bm); c.position.set(-0.15, 1.15, 0); p.add(c);
+  for (const s of [-1, 1]) { const wg = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.42, 0.02), gl); wg.position.set(-0.15, 1.16, s * 0.81); p.add(wg); }
+  for (const x of [1.0, -1.3]) { const ws = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.42, 1.45), gl); ws.position.set(x, 1.16, 0); ws.rotation.z = x > 0 ? 0.5 : -0.45; p.add(ws); }
+  for (const x of [-1.35, 1.35]) for (const z of [-0.82, 0.82]) { const t = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.24, 18), tire); t.rotation.x = Math.PI / 2; t.position.set(x, 0.34, z); p.add(t); const r = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.25, 12), ch); r.rotation.x = Math.PI / 2; r.position.set(x, 0.34, z); p.add(r); }
+  for (const z of [-0.6, 0.6]) { const hl = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.12, 0.3), unlit('#fff6d8')); hl.position.set(2.1, 0.7, z); p.add(hl); const tl = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.1, 0.3), unlit('#d02020')); tl.position.set(-2.1, 0.72, z); p.add(tl); }
+  const gr = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.14, 0.9), ch); gr.position.set(2.11, 0.55, 0); p.add(gr); p.visible = false; return p; };
 export const build = () => {
   const H = { texts: [], lights: [], bulbs: [], props: {} };
   const root = group();
@@ -833,6 +856,61 @@ export const build = () => {
     const lvl = tbox(0.5, 0.05, 0.05, toon('#f2c230'), { parent: H.sacks, x: 1.6, y: 0.03, z: -0.6, ry: 0.4 }); }
   // porch light for the night knock
   bulb(root, X.yard, 2.55, -1.6, H, 1.6, '#ffd8a0', 7);
+
+  // ================= Bisita Ep2: sala additions, the store, the munisipyo, the car =================
+  { const R = H.salaR; const st = H.stairDoor.parent;
+    H.boxIn = mkTatayBox(st, false); H.boxIn.position.set(1.62, 0.1, 0.02); H.boxIn.rotation.y = 0.1;
+    { const bk = tbox(0.6, 0.76, 0.02, toon('#2a1a10'), { parent: st, x: 1.62, y: 0.48, z: 0.41 }); bk.visible = true; H.stairHole = bk; }
+    H.boxTable = mkTatayBox(R, true); H.boxTable.position.set(-0.95, 0.425, -0.52);
+    H.boxClosedT = mkTatayBox(R, false); H.boxClosedT.position.set(-0.95, 0.425, -0.52);
+    // dining table + chairs (front left of the sala)
+    const dt = group({ parent: R, x: -1.75, z: 1.0 }); H.dining = dt; tbox(1.5, 0.05, 0.8, toon('#ffffff', T.wood()), { parent: dt, y: 0.74 });
+    for (const [a, b] of [[-0.68, -0.33], [0.68, -0.33], [-0.68, 0.33], [0.68, 0.33]]) tbox(0.06, 0.72, 0.06, toon('#5a3a1e'), { parent: dt, x: a, y: 0.36, z: b });
+    { const run = ctex(256, 64, (g, w, h) => { g.fillStyle = '#e8f0e0'; g.fillRect(0, 0, w, h); g.fillStyle = '#3a8a6a'; for (let x = 0; x < w; x += 24) g.fillRect(x, 0, 12, h); }); plane(1.3, 0.3, toon('#ffffff', run), { parent: dt, rx: -Math.PI / 2, y: 0.768 }); }
+    const dchair = (x, z, ry) => { const c = group({ parent: R, x: -1.75 + x, z: 1.0 + z, ry }); const m = toon('#8a5a2e'); tbox(0.42, 0.04, 0.42, m, { parent: c, y: 0.45 }); for (const [a, b] of [[-0.18, -0.18], [0.18, -0.18], [-0.18, 0.18], [0.18, 0.18]]) tbox(0.04, 0.45, 0.04, m, { parent: c, x: a, y: 0.225, z: b }); tbox(0.42, 0.42, 0.04, m, { parent: c, y: 0.72, z: -0.19 }); return c; };
+    H.dchairs = [dchair(-0.4, -0.62, 0), dchair(0.4, -0.62, 0), dchair(-0.98, 0.0, Math.PI / 2), dchair(0.98, 0.0, -Math.PI / 2)];
+    H.breakfast = group({ parent: dt, y: 0.77 }); for (const [x, z] of [[-0.4, -0.18], [0.4, -0.18], [-0.6, 0.12]]) { const pl = mkPlate(H.breakfast); pl.visible = true; pl.position.set(x, 0, z); const cp = mkCup(H.breakfast); cp.visible = true; cp.position.set(x + 0.17, 0, z - 0.02); }
+    { const br = mkBread(H.breakfast); br.visible = true; br.position.set(0.0, 0, 0.12); br.scale.setScalar(0.7); }
+    H.sigPaper = group({ parent: dt, x: -0.42, y: 0.772, z: -0.05 }); { const t = ctex(256, 340, (g, w, h) => { g.fillStyle = '#fbf8ee'; g.fillRect(0, 0, w, h); g.strokeStyle = '#a8c0e0'; g.lineWidth = 2; for (let y = 30; y < h; y += 26) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); } g.strokeStyle = '#1a2a6a'; g.lineWidth = 3;
+        for (let r = 0; r < 6; r++) { const y0 = 40 + r * 50; g.beginPath(); g.moveTo(30, y0 + 10); for (let k = 0; k <= 40; k++) { const x = 30 + k * 4.6; g.lineTo(x, y0 + 10 - 12 * Math.sin(k * 0.55) * (k < 30 ? 1 : 0.4)); } g.stroke(); } });
+      plane(0.24, 0.32, toon('#ffffff', t), { parent: H.sigPaper, rx: -Math.PI / 2, ry: 0.2 }); const pen = cyl(0.006, 0.006, 0.14, toon('#1a2a6a'), { parent: H.sigPaper, x: 0.1, y: 0.008, z: 0.05 }); pen.rotation.set(Math.PI / 2, 0, 0.6); }
+    H.dinner = group({ parent: dt, y: 0.77 }); { const rp = mkPot(H.dinner, 0.14, '#c8ccd0', '#f6f2e8', false); rp.position.set(-0.15, 0, 0.05); const vp = mkPot(H.dinner, 0.12, '#b8bec4', '#8a4a1e', false); vp.position.set(0.25, 0, 0.08);
+      for (const [x, z] of [[-0.4, -0.2], [0.4, -0.2], [-0.62, 0.12], [0.62, 0.12]]) { const pl = mkPlate(H.dinner); pl.visible = true; pl.position.set(x, 0, z); } }
+    bulb(R, -1.75, 2.75, 1.0, H, 1.2, '#ffe2b0', 6);
+    // Migo's toy box with the hidden action cam (red REC light)
+    H.toyBox = group({ parent: R, x: 2.55, z: -1.05, ry: -0.55 }); { const tb = H.toyBox; tbox(0.56, 0.36, 0.38, toon('#e8463a'), { parent: tb, y: 0.18 }); tbox(0.58, 0.05, 0.4, toon('#f2c230'), { parent: tb, y: 0.37 });
+      for (const x of [-0.2, 0.2]) tbox(0.08, 0.08, 0.01, toon('#3a8ad0'), { parent: tb, x, y: 0.2, z: 0.192 }); const ball = sph(0.09, toon('#3ab06a'), { parent: tb, x: -0.14, y: 0.42, z: 0.02 }); const bear = sph(0.08, toon('#c8905a'), { parent: tb, x: 0.15, y: 0.44, z: -0.04 }); for (const s2 of [-1, 1]) sph(0.03, toon('#c8905a'), { parent: tb, x: 0.15 + s2 * 0.06, y: 0.51, z: -0.04 });
+      const cam = group({ parent: tb, x: 0.03, y: 0.24, z: 0.19 }); tbox(0.09, 0.065, 0.03, toon('#1a1a1e'), { parent: cam }); cyl(0.022, 0.022, 0.02, toon('#4a5a6a'), { parent: cam, z: 0.02, rx: Math.PI / 2 }); H.recL = sph(0.009, unlit('#ff2020'), { parent: cam, x: 0.032, y: 0.022, z: 0.016, cast: false }); H.recL.userData.noND = true; H.toyCam = cam; }
+    H.camHand = group({ parent: R }); }
+  // the rice & load store (Aling Nena) — street side, front faces +z
+  { const G = group({ parent: root, x: X.store }); const conc = T.asphalt(); conc.repeat.set(6, 4); plane(30, 16, toon('#ffffff', conc), { parent: G, rx: -Math.PI / 2, z: 3 });
+    const sw = T.tiles(); sw.repeat.set(12, 1); tbox(30, 0.12, 2.2, toon('#ffffff', sw), { parent: G, y: 0.06, z: -0.3 });
+    const wall = toon('#ffffff', T.wall('#f2c890')); tbox(9, 3.6, 0.3, wall, { parent: G, y: 1.8, z: -3.2, tm: 2 }); for (const x of [-1.75, 1.75]) tbox(0.3, 3.0, 2.0, wall, { parent: G, x, y: 1.5, z: -2.2 });
+    for (const x of [-3.4, 3.4]) { tbox(2.4, 2.6, 0.3, wall, { parent: G, x, y: 1.3, z: -1.25 }); tbox(1.0, 0.9, 0.05, toon('#3a5a7a'), { parent: G, x, y: 1.6, z: -1.08 }); }
+    const aw = T.awning(); aw.repeat.set(3, 1); tbox(3.8, 0.05, 1.2, toon('#ffffff', aw), { parent: G, y: 2.65, z: -0.85, rx: 0.18 });
+    H.storeSign = plane(3.4, 0.55, new THREE.MeshBasicMaterial({ map: sign('BIGASAN AT LOADING NI NENA', null, 3.4, 0.55, '#2a7a4a', '#fff6d8') }), { parent: G, y: 3.1, z: -1.08 }); H.texts.push(H.storeSign);
+    H.loadSign = plane(0.75, 0.42, new THREE.MeshBasicMaterial({ map: sign('LOAD DITO!', 'E-LOAD', 0.75, 0.42, '#f2c230', '#c82a2a') }), { parent: G, x: 2.25, y: 1.9, z: -1.08 }); H.texts.push(H.loadSign);
+    tbox(3.2, 1.0, 0.45, toon('#3a8a5a'), { parent: G, y: 0.5, z: -1.55 }); tbox(3.3, 0.05, 0.55, toon('#e8dcc0'), { parent: G, y: 1.02, z: -1.55 });
+    for (let r = 0; r < 3; r++) { tbox(3.1, 0.04, 0.35, toon('#8a5a32'), { parent: G, y: 1.35 + r * 0.45, z: -2.95 }); for (let k = 0; k < 12; k++) tbox(0.16, 0.24, 0.16, toon(['#e8463a', '#f2c230', '#3a8ad0', '#fbfaf2', '#3ab06a', '#c86ad0'][(k + r) % 6]), { parent: G, x: -1.4 + k * 0.255, y: 1.5 + r * 0.45, z: -2.92 }); }
+    for (const [x, z, r] of [[-1.25, -0.7, 0.2], [-0.8, -0.65, -0.3], [1.2, -0.7, 0.1]]) { const sk = mkSack(G); sk.visible = true; sk.position.set(x, 0.15, z); sk.rotation.y = r; }
+    H.riceSign = plane(0.5, 0.32, new THREE.MeshBasicMaterial({ map: sign('BIGAS', '₱48/KILO', 0.5, 0.32, '#fbfaf2', '#2a2a30') }), { parent: G, x: -1.0, y: 0.75, z: -0.42, rx: -0.2 }); H.texts.push(H.riceSign);
+    { const pr = group({ parent: G, x: 1.05, y: 1.05, z: -1.6 }); tbox(0.4, 0.22, 0.3, toon('#e8e8e2'), { parent: pr, y: 0.11 }); tbox(0.3, 0.02, 0.2, toon('#fbfaf6'), { parent: pr, y: 0.23, z: 0.08, rx: -0.3 }); }
+    bulb(G, 0, 2.5, -1.9, H, 1.6, '#fff2d0', 6);
+    for (let i = 0; i < 4; i++) { const hx = -8 + i * 5.3; if (Math.abs(hx) < 4) continue; tbox(4.4, 3.4, 3, toon('#ffffff', T.wall(['#c8d8e8', '#e8c8a0', '#d8e8c0', '#f2d8d8'][i])), { parent: G, x: hx, y: 1.7, z: -3.5, tm: 2 }); } }
+  // the munisipyo records office
+  { const R = room(root, X.muni, 6, 5, 3, T.wall('#e6ecdc'), T.tiles(), [6, 6]); H.muniR = R;
+    tbox(6, 1.0, 0.05, toon('#9ab08a'), { parent: R, y: 0.5, z: -2.42 });
+    H.muniSign = plane(2.8, 0.6, new THREE.MeshBasicMaterial({ map: sign('TANGGAPAN NG MUNISIPYO', 'RECORDS AT NOTARYO PUBLIKO', 2.8, 0.6, '#1f4a7a', '#fff6d8') }), { parent: R, y: 2.35, z: -2.41 }); H.texts.push(H.muniSign);
+    windowAt(R, -2.0, 1.6, -2.42, 1.1, 0.9, winDay()); windowAt(R, 2.0, 1.6, -2.42, 1.1, 0.9, winDay());
+    tbox(3.4, 1.05, 0.5, toon('#c8a878'), { parent: R, y: 0.525, z: -0.55 }); tbox(3.5, 0.05, 0.6, toon('#f2ead8'), { parent: R, y: 1.07, z: -0.55 });
+    { const m = group({ parent: R, x: 0.75, y: 1.1, z: -0.7, ry: 0.9 }); tbox(0.5, 0.32, 0.03, toon('#1a1c22'), { parent: m, y: 0.26 }); const s2 = plane(0.46, 0.28, unlit('#bfe0f6'), { parent: m, y: 0.26, z: 0.017 }); s2.userData.noND = true; cyl(0.015, 0.015, 0.1, toon('#3a3a3a'), { parent: m, y: 0.05 }); }
+    { const lg = group({ parent: R, x: -0.6, y: 1.1, z: -0.5 }); tbox(0.3, 0.05, 0.4, toon('#7a2a2a'), { parent: lg, y: 0.025 }); tbox(0.28, 0.01, 0.38, toon('#fbf8ee'), { parent: lg, y: 0.055 }); }
+    for (let k = 0; k < 4; k++) { const fc = group({ parent: R, x: -2.6 + k * 0.55, z: -2.1 }); tbox(0.5, 1.3, 0.5, toon('#8a9aa4'), { parent: fc, y: 0.65 }); for (let d = 0; d < 3; d++) tbox(0.3, 0.03, 0.02, toon('#d8dde0'), { parent: fc, y: 0.3 + d * 0.4, z: 0.26 }); }
+    { const ck = group({ parent: R, x: 1.4, y: 2.3, z: -2.4 }); cyl(0.18, 0.18, 0.03, toon('#fbfaf6'), { parent: ck, rx: Math.PI / 2 }); tbox(0.01, 0.12, 0.01, toon('#1a1a1a'), { parent: ck, y: 0.05, z: 0.02 }); tbox(0.08, 0.01, 0.01, toon('#1a1a1a'), { parent: ck, x: 0.03, z: 0.02 }); }
+    for (const x of [-2.6, 2.6]) { const pt = group({ parent: R, x, z: 1.6 }); cyl(0.18, 0.14, 0.35, toon('#c8b088'), { parent: pt, y: 0.18 }); for (let k = 0; k < 6; k++) sph(0.16, toon('#4f8a4a'), { parent: pt, x: 0.12 * Math.cos(k), y: 0.5 + k * 0.08, z: 0.12 * Math.sin(k) }); }
+    for (const x of [-1.2, 1.2]) bulb(R, x, 2.85, 0, H, 2.0, '#f6f8ff', 7); }
+  // the buyer's black car (yard, outside the gate)
+  H.carY = mkCar(H.yardG); H.carY.visible = false;
   H.update = (w) => {
     H.rainAt(w.f || 0, w.rain || 0, w.rainX ?? X.street);
     if (H.winHD) { H.winHD.visible = !!w.houseDay; H.winHN.visible = !w.houseDay; }
@@ -858,6 +936,12 @@ export const build = () => {
       H.chairBroken.visible = !!w.broken; H.chairStudio.visible = !!w.chairStudio; H.sacks.visible = !!w.sacks; }
     if (w.kits) { H.kits.visible = true; H.kits.position.set(...w.kits); } else H.kits.visible = false;
     if (w.motor) { const m = w.motor; H.motor.position.set(m[0], m[1] || 0, m[2]); H.motor.rotation.set(m[4] || 0, (m[3] || 0) * Math.PI / 180, m[5] || 0, 'YXZ'); }
+
+    if (H.boxIn) { const o = w.stairOpen || 0, a = o * 1.7; H.stairDoor.rotation.y = a; H.stairDoor.position.x = 1.62 - 0.31 + 0.31 * Math.cos(a); H.stairDoor.position.z = 0.43 + 0.31 * Math.sin(a);
+      H.boxIn.visible = w.boxIn !== false; H.stairHole.visible = o > 0.01; H.boxTable.visible = w.boxT === 'open'; H.boxClosedT.visible = w.boxT === 'closed';
+      H.dining.visible = !!w.dining; H.dchairs.forEach((c) => (c.visible = !!w.dining)); H.breakfast.visible = w.dining === 'bf'; H.sigPaper.visible = w.dining === 'bf'; H.dinner.visible = w.dining === 'dn';
+      H.toyBox.visible = !!w.toyBox; H.recL.visible = !!w.rec && Math.floor((w.f || 0) / 15) % 2 === 0; }
+    if (H.carY) { const c = w.carY; H.carY.visible = !!c; if (c) { H.carY.position.set(c[0], 0, c[1]); H.carY.rotation.y = (c[2] || 0) * Math.PI / 180; } }
   };
   return H;
 };

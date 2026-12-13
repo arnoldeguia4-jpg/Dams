@@ -276,7 +276,54 @@ const nextK = (g, o, t, tl) => { const k = ss(tl * 1.4); g.save(); g.globalAlpha
   const kk = backE(ss(tl * 2)); g.save(); g.translate(W / 2, 760); g.scale(kk, kk); txt(g, 'ABANGAN', 0, 0, 150, '#f2c230', 900); g.restore();
   g.globalAlpha = k * ss(tl * 1.5 - 0.5); txt(g, o.ep || 'EPISODE 2', W / 2, 940, 96, '#ffffff', 900); plain(g, o.title || '', W / 2, 1060, 50, '#f4e8c8', 940, 'center');
   g.strokeStyle = '#f2c230'; g.lineWidth = 6; g.beginPath(); g.moveTo(W / 2 - 300, 1140); g.lineTo(W / 2 + 300, 1140); g.stroke(); plain(g, o.sub || '', W / 2, 1210, 40, '#c8c0d8', 940, 'center', ''); g.restore(); };
-const KIND = { wifi: wifiK, deed: deedK, live: liveK, post: postK, bills: billsK, next: nextK, rcpt, title: titleK, page, chip, bubble: bubbleK, call: callK, means, end: endK, app: appFrame, comments: commentSheet, toast, views: viewsChip, words, name: nameTag, dialog, analytics, profile, cap: capCard, stitch, counter };
+
+// ===== Ep2 overlays =====
+/** first-frame hook: big two-line text in the top band, visible from frame 0 (readable on mute) */
+const hookK = (g, o, t, tl) => { const dur = Math.max(1, o.b - o.a) / 30, out = ss((dur - tl) * 3); g.save(); g.globalAlpha = out; shade(g, 0, 760, 0.82, 0);
+  const L = o.lines || []; L.forEach((ln, i) => { const pop = i === 0 ? 1 : backE(ss((tl - 0.35 * i) * 5)); if (pop <= 0) return; g.save(); g.translate(W / 2, 200 + i * 170); g.scale(pop, pop); txt(g, ln, 0, 0, i === 0 ? 104 : 96, i === L.length - 1 ? '#f2c230' : '#ffffff', 980, { ow: 0.2 }); g.restore(); }); g.restore(); };
+/** receipts for every board and nail, all signed by Tatay */
+const receiptsK = (g, o, t, tl) => { g.save(); const al = insertBg(g, o, t, tl, '#16121c');
+  (o.items || []).forEach((d, i) => { const k = backE(ss((t * 1.6 - i * 0.08) * 4)); if (k <= 0) return; const c = i % 2, r = Math.floor(i / 2), x = 90 + c * 470, y = 200 + r * 290, rot = ((i * 37) % 9 - 4) * 0.016;
+    g.save(); g.translate(x + 210, y + 125); g.rotate(rot); g.scale(k, k); g.translate(-210, -125); g.fillStyle = '#f6f2e2'; rr(g, 0, 0, 420, 250, 10); g.fill(); g.strokeStyle = '#b8a888'; g.lineWidth = 3; g.setLineDash([8, 6]); g.beginPath(); g.moveTo(0, 6); g.lineTo(420, 6); g.stroke(); g.setLineDash([]);
+    plain(g, 'RESIBO', 24, 46, 30, '#b8302a', 200, 'left'); plain(g, d[2] || '1998', 396, 46, 26, '#7a6a50', 160, 'right', ''); txt(g, d[0], 210, 112, 56, '#1d1420', 380, { ow: 0 }); plain(g, d[1], 210, 166, 32, '#5a5040', 380, 'center', '');
+    g.strokeStyle = '#1a2a6a'; g.lineWidth = 3; g.beginPath(); for (let k2 = 0; k2 <= 30; k2++) { const xx = 230 + k2 * 5; g.lineTo(xx, 214 - 10 * Math.sin(k2 * 0.7)); } g.stroke(); plain(g, 'E. Ramirez', 130, 214, 26, '#1a2a6a', 160, 'center', 'italic'); g.restore(); });
+  const kt = ss((t - 0.6) * 4); if (kt > 0) { g.save(); g.globalAlpha = al * kt; g.fillStyle = 'rgba(20,16,28,0.92)'; rr(g, 70, 1420, W - 140, 260, 40); g.fill(); g.lineWidth = 8; g.strokeStyle = '#f2c230'; g.stroke();
+    plain(g, 'BAWAT KAHOY, BAWAT PAKO', W / 2, 1480, 42, '#f4e8c8', 900, 'center'); txt(g, o.total || 'MAY RESIBO', W / 2, 1590, 104, '#f2c230', W - 220, { ow: 0 }); g.restore(); }
+  g.restore(); };
+/** Tatay's handwritten letter, lines appear as Joy reads */
+const letterK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#120f0c');
+  g.save(); g.translate(W / 2, Hh / 2); g.rotate(0.012); g.translate(-W / 2, -Hh / 2); g.fillStyle = '#f8f0d8'; rr(g, 90, 180, W - 180, 1560, 8); g.fill(); g.strokeStyle = 'rgba(160,120,60,0.25)'; g.lineWidth = 3; for (let y = 400; y < 1640; y += 92) { g.beginPath(); g.moveTo(150, y); g.lineTo(W - 150, y); g.stroke(); } g.restore();
+  plain(g, 'Mahal kong Joy,', 160, 300, 62, '#2a2a5a', 800, 'left', 'italic bold');
+  const L = o.lines || []; L.forEach((ln, i) => { const k = ss((t * (L.length + 1) - i - 0.4) * 2.2); if (k <= 0) return; g.save(); g.globalAlpha = k; plain(g, ln, 160, 380 + i * 92, 50, '#2a2a5a', W - 320, 'left', 'italic'); g.restore(); });
+  const ks = ss((t - 0.85) * 6); if (ks > 0) { g.save(); g.globalAlpha = ks; plain(g, '— Tatay', W - 170, 380 + L.length * 92 + 60, 60, '#2a2a5a', 500, 'right', 'italic bold'); g.restore(); }
+  g.restore(); };
+/** the clerk's screen: list of notaries, the search finds nothing */
+const listK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#0d1420');
+  g.fillStyle = '#1a1c22'; rr(g, 70, 260, W - 140, 1180, 30); g.fill(); g.fillStyle = '#eef4fa'; rr(g, 100, 290, W - 200, 1120, 14); g.fill();
+  g.fillStyle = '#1f4a7a'; g.fillRect(100, 290, W - 200, 120); plain(g, 'LISTAHAN NG NOTARYO PUBLIKO', W / 2, 350, 40, '#fff', W - 260, 'center');
+  g.fillStyle = '#fff'; rr(g, 140, 450, W - 280, 90, 16); g.fill(); g.strokeStyle = '#8aa0b8'; g.lineWidth = 3; g.stroke(); const q = 'Villafuerte'; const n = Math.floor(q.length * cl(t * 3)); plain(g, '🔍  ' + q.slice(0, n) + (n < q.length && Math.floor(tl * 4) % 2 ? '|' : ''), 170, 497, 40, '#1d1420', W - 340, 'left', '');
+  const names = ['Atty. M. Agoncillo', 'Atty. P. Bautista', 'Atty. L. Castillo', 'Atty. R. Dimaculangan', 'Atty. A. Reyes', 'Atty. J. Salazar', 'Atty. C. Torres']; names.forEach((nm, i) => { const y = 600 + i * 90; g.fillStyle = i % 2 ? '#e2eaf2' : '#f4f8fb'; g.fillRect(140, y, W - 280, 86); plain(g, nm, 180, y + 44, 36, t > 0.35 ? '#9aa8b8' : '#2a3a4a', 600, 'left', ''); plain(g, 'Batangas', W - 180, y + 44, 30, '#7a8a9a', 300, 'right', ''); });
+  const k = backE(ss((t - 0.38) * 4)); if (k > 0) { g.save(); g.translate(W / 2, 1250); g.scale(k, k); g.fillStyle = '#c82a2a'; rr(g, -380, -90, 760, 180, 30); g.fill(); txt(g, 'WALANG RESULTA', 0, -18, 76, '#fff', 680, { ow: 0 }); plain(g, '"Villafuerte" — hindi rehistradong notaryo', 0, 50, 30, '#ffe0e0', 700, 'center', ''); g.restore(); }
+  const ks = ss((t - 0.62) * 5); if (ks > 0) { g.save(); g.globalAlpha = ks; g.translate(W / 2, 1600); g.rotate(-0.08); g.strokeStyle = '#ff3a3a'; g.lineWidth = 12; rr(g, -260, -90, 520, 180, 20); g.stroke(); txt(g, 'PEKE!', 0, 0, 120, '#ff3a3a', 480, { ow: 0 }); g.restore(); }
+  g.restore(); };
+/** action-cam viewfinder around the picture: REC dot + timer + corners */
+const recK = (g, o, t, tl) => { const al = ss(tl * 5); g.save(); g.globalAlpha = al; g.strokeStyle = '#ffffff'; g.lineWidth = 8; const m = 60, L = 120;
+  for (const [x, y, sx, sy] of [[m, m + 120, 1, 1], [W - m, m + 120, -1, 1], [m, Hh - m - 120, 1, -1], [W - m, Hh - m - 120, -1, -1]]) { g.beginPath(); g.moveTo(x, y + sy * L); g.lineTo(x, y); g.lineTo(x + sx * L, y); g.stroke(); }
+  if (Math.floor(tl * 2) % 2 === 0) { g.fillStyle = '#ff2a2a'; g.beginPath(); g.arc(m + 60, m + 190, 22, 0, 7); g.fill(); } plain(g, 'REC', m + 100, m + 192, 46, '#fff', 200, 'left');
+  const sec = Math.floor(tl + (o.t0 || 0)); plain(g, '00:' + String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0'), W - m - 30, m + 192, 40, '#fff', 300, 'right'); g.restore(); };
+/** replay frame around the 3D shot (Joy's phone at midnight) */
+const replayK = (g, o, t, tl) => { const al = ss(tl * 4) * ss((Math.max(1, o.b - o.a) / 30 - tl) * 6); g.save(); g.globalAlpha = al; shade(g, 0, 280, 0.6, 0); shade(g, 1560, Hh, 0, 0.7);
+  g.fillStyle = 'rgba(0,0,0,0.5)'; rr(g, 50, 70, 300, 80, 18); g.fill(); txt(g, '⟲ REPLAY', 200, 110, 46, '#fff', 280, { ow: 0 }); plain(g, '@chesk.vibes · kaninang umaga', W - 60, 110, 32, '#ffd0e4', 560, 'right', '');
+  g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(80, 1780, W - 160, 10); g.fillStyle = '#ff2a5a'; g.fillRect(80, 1780, (W - 160) * (0.25 + 0.2 * t), 10); g.beginPath(); g.arc(80 + (W - 160) * (0.25 + 0.2 * t), 1785, 18, 0, 7); g.fill();
+  eye(g, 110, 1710, 24); plain(g, (o.views || '52,184') + ' nanood', 150, 1712, 36, '#fff', 500, 'left'); g.restore(); };
+/** the zoomed page: Joy's signature copied over and over */
+const sigK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#100e14');
+  g.save(); g.translate(W / 2, Hh / 2); g.rotate(-0.02); g.translate(-W / 2, -Hh / 2); g.fillStyle = '#fbf8ee'; rr(g, 100, 220, W - 200, 1440, 8); g.fill(); g.strokeStyle = '#a8c0e0'; g.lineWidth = 3; for (let y = 330; y < 1640; y += 96) { g.beginPath(); g.moveTo(100, y); g.lineTo(W - 100, y); g.stroke(); } g.strokeStyle = '#e8a0a0'; g.beginPath(); g.moveTo(200, 220); g.lineTo(200, 1660); g.stroke(); g.restore();
+  for (let r = 0; r < 12; r++) { const y = 310 + r * 96, k = cl(t * 3 - r * 0.12); if (k <= 0) continue; g.save(); g.strokeStyle = '#1a2a6a'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); const n = Math.floor(60 * k); for (let i = 0; i <= n; i++) { const u = i / 60, x = 260 + u * 560 + (r % 3) * 12, yy = y - 30 * Math.sin(u * 19) * (1 - u * 0.5) - 10 * Math.sin(u * 5); i ? g.lineTo(x, yy) : g.moveTo(x, yy); } g.stroke(); g.restore(); }
+  const kc = ss((t - 0.45) * 4); if (kc > 0) { g.save(); g.strokeStyle = '#e02a2a'; g.lineWidth = 12; g.lineCap = 'round'; g.beginPath(); g.ellipse(W / 2, 900, 430, 640, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * kc); g.stroke(); g.restore(); }
+  if (o.tag) { const kk = backE(ss((t - 0.62) * 5)); if (kk > 0) { g.save(); g.translate(W / 2, 1720); g.scale(kk, kk); g.fillStyle = '#e02a2a'; rr(g, -400, -70, 800, 140, 36); g.fill(); txt(g, o.tag, 0, 0, 72, '#fff', 740, { ow: 0 }); g.restore(); } }
+  g.restore(); };
+const KIND = { hook: hookK, receipts: receiptsK, letter: letterK, list: listK, rec: recK, replay: replayK, sig: sigK, wifi: wifiK, deed: deedK, live: liveK, post: postK, bills: billsK, next: nextK, rcpt, title: titleK, page, chip, bubble: bubbleK, call: callK, means, end: endK, app: appFrame, comments: commentSheet, toast, views: viewsChip, words, name: nameTag, dialog, analytics, profile, cap: capCard, stitch, counter };
 export const drawOverlays = (g, f, items) => { const src = g.canvas.ownerDocument.getElementById('c');
   for (const o of items) { if (f < o.a || f > o.b) continue; const t = (f - o.a) / Math.max(1, o.b - o.a), tl = (f - o.a) / 30; const out = o.fadeOut ? ss((o.b - f) / 8) : 1;
     g.save(); g.globalAlpha = out; KIND[o.k](g, o, t, tl, src); g.restore(); } };
