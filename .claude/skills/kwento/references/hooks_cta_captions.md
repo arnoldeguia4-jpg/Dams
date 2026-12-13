@@ -55,3 +55,11 @@ Plant a small clue early (a prop, a line, a detail in the background) that gains
 
 ## Pacing
 Fast in conflict (short gaps, quick cuts). Slow in emotional beats: hold 1–2 s on the crying, the shocked villain, the big reveal (add `gap_after` in assemble + a held close-up).
+
+# Story structure for EVERY story (user's rule, 2026-12-13)
+- **0–3 s:** the conflict or question. ("Iniwan siya ng asawa niya dahil mahirap siya.")
+- **3–20 s:** the situation and the pain.
+- **20–50 s:** the test and the turning point.
+- **Ending:** the twist or payoff, then the moral in ONE line.
+For long-form (3–6 min) keep the same order: hook in 0–3 s, the situation and pain up to ~20 s, the first test/turning point by ~50 s. After that, keep escalating (a new event every 5–8 s). Finish with twist/payoff → one-line aral → CTA.
+For series episodes: each episode follows the structure and ends on a cliffhanger; the final episode gets the payoff and the aral.
