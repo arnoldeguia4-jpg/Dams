@@ -185,6 +185,7 @@ const endK = (g, o, t, tl) => { const k = ss(tl * 1.5); g.save(); g.globalAlpha 
 /** full-screen insert: remittance slips fan in one by one, then the total (optionally counting up) */
 const rcpt = (g, o, t, tl) => { const dur = Math.max(1, o.b - o.a) / 30, inK = ss(tl * 4), outK = ss((dur - tl) * 5), al = Math.min(inK, outK);
   g.save(); g.globalAlpha = al; g.fillStyle = '#16121c'; g.fillRect(0, 0, W, Hh); g.globalAlpha = 1;
+  const zk = 1 + 0.06 * tl / dur; g.translate(W / 2, Hh * 0.55); g.scale(zk, zk); g.translate(-W / 2, -Hh * 0.55);
   const items = o.items || [], n = items.length, cols = 3;
   items.forEach((d, i) => { const k = backE(ss((t * 1.6 - i * 0.07) * 4)); if (k <= 0) return; const c = i % cols, r = Math.floor(i / cols);
     const x = 70 + c * 320, y = 250 + r * 250, rot = ((i * 37) % 9 - 4) * 0.012; g.save(); g.globalAlpha = al; g.translate(x + 145, y + 105); g.rotate(rot); g.scale(k, k); g.translate(-145, -105);
