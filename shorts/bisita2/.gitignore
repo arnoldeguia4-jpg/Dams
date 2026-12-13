@@ -1,0 +1,14 @@
+node_modules/
+frames/
+stills/
+out/*.wav
+work/*.log
+out/tmp_cc.mp4
+work/voice.wav
+out/*.mp4
+out/sheet_*.jpg
+work/pc/
+work/x.mp3
+logs/
+ref/
+ref/
