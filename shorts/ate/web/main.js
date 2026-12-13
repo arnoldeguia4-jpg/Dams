@@ -1,6 +1,6 @@
-// "Sige" frame renderer: 3D characters (char3d.js) + sets (world.js), then 2D phone/app overlays (ov.js) on canvas #o.
+// "Ang Bahay ni Ate" frame renderer: 3D characters (char3d.js) + sets (world.js), then 2D phone/app overlays (ov.js) on canvas #o.
 import { THREE, camera, applyLight, LIGHTS, look, renderAll, setCam, camFromKeys, kick } from './engine.js';
-import { build, mkPhone, mkMedal, mkPaper, mkBag, mkNotebook, mkSupot, mkBandage, mkDiploma } from './world.js';
+import { build, mkPhone, mkPaper, mkBag, mkMic, mkBox, mkEnvelope, mkBill } from './world.js';
 import { drawOverlays } from './ov.js';
 import { makeChar, setPose } from './char3d.js';
 import * as STORY from './story.js';
@@ -24,10 +24,10 @@ LIGHTS.mktE = { az: -20, el: 30, sun: '#ffc890', si: 1.3, sky: '#c8a8a0', gnd: '
 LIGHTS.mktN = { az: -25, el: 45, sun: '#c0c8f0', si: 0.9, sky: '#8a90b8', gnd: '#3a3440', hi: 1.15, top: '#10142e', hor: '#2a3060', fog: [25, 120], card: [0.95, 0.93, 1], sat: 1.0, gain: 1.0 };
 const H = build();
 const CH = {}; import { DEFS } from './char3d.js';
-for (const k of ['nanay', 'nanayHm', 'migsKid', 'migsGrad', 'migs', 'lolaI', 'benG']) CH[k] = makeChar(k);
+for (const k of ['lizaY', 'lizaC', 'lizaB', 'lizaT', 'deliaY', 'delia', 'deliaK', 'kevinT', 'kevinB', 'kevinR', 'pacing', 'kapA', 'patient', 'kumA', 'kumB', 'kumC', 'stuA', 'stuB']) CH[k] = makeChar(k);
 import { scene } from './engine.js';
-const mkFish = (parent) => { const p = new THREE.Group(); parent.add(p); const m = new THREE.MeshToonMaterial({ color: '#8ab0c8' }); const b = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 8), m); b.scale.set(3.0, 1.0, 0.7); p.add(b); const t = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.08, 4), m); t.rotation.z = Math.PI / 2; t.position.x = -0.18; p.add(t); const e = new THREE.Mesh(new THREE.SphereGeometry(0.008, 6, 6), new THREE.MeshBasicMaterial({ color: '#111' })); e.position.set(0.11, 0.015, 0.03); p.add(e); return p; };
-const PR = { phone: mkPhone(scene), medal: mkMedal(scene), medal2: mkMedal(scene), paper: mkPaper(scene), bag: mkBag(scene), notebook: mkNotebook(scene), supot: mkSupot(scene), bandage: mkBandage(scene), diploma: mkDiploma(scene), fish: mkFish(scene) };
+const mkCupN = (parent) => { const p = new THREE.Group(); parent.add(p); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.04, 0.1, 16), new THREE.MeshToonMaterial({ color: '#f2f2ee' })); c.position.y = 0.05; p.add(c); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.025, 16), new THREE.MeshToonMaterial({ color: '#d83a2a' })); b.position.y = 0.075; p.add(b); return p; };
+const PR = { phone: mkPhone(scene), mic: mkMic(scene), box: mkBox(scene), envelope: mkEnvelope(scene), paper: mkPaper(scene), bag: mkBag(scene), bill: mkBill(scene), cup: mkCupN(scene) };
 for (const k in PR) PR[k].visible = false;
 const PV = new THREE.Vector3();
 const jointOf = (c, part, side = 1) => { const r = CH[c].rig; if (part === 'head') return r.head; if (part === 'neck') return r.neck; if (part === 'spine') return r.spine; if (part === 'foot') return r.legs.find((l) => l.s === side).ft; if (part === 'sh') return r.arms.find((a) => a.s === side).sh; if (part === 'el') return r.arms.find((a) => a.s === side).el; return r.arms.find((a) => a.s === side).hand; };
@@ -66,7 +66,7 @@ window.renderFrame = (f) => {
   applyLight(S.light || 'street', S.at || [0, 0, 2], null, 0, S.span || 9);
   H.update(w);
   for (const l of H.lights) l.intensity = (l.userData.base ?? 2.6) * (w.lampK ?? 1);
-  TXT.forEach((m, k) => { const o = opacityAt(S, hid, k, f); m.visible = (m === H.notice ? !!w.notice : true) && o > 0.01 && !m.userData.cut; m.material.transparent = true; m.material.opacity = o; });
+  TXT.forEach((m, k) => { const o = opacityAt(S, hid, k, f); m.visible = (m === H.notice ? !!w.notice : true) && (m.userData.gate ?? true) && o > 0.01 && !m.userData.cut; m.material.transparent = true; m.material.opacity = o; });
   const d = S.dof ? S.dof(f) : { c: 0 }, L = lookAt(f);
   look.cInf = d.c; look.focus = d.pt ? camera.position.distanceTo(new THREE.Vector3(...d.pt)) : 10;
   look.flash = L.flash || 0; Object.assign(look, T.look);

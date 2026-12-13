@@ -181,7 +181,33 @@ const means = (g, o, t) => { const k1 = backE(ss(t * 4)), k2 = backE(ss((t - 0.2
 /** closing lesson card in the top band */
 const endK = (g, o, t, tl) => { const k = ss(tl * 1.5); g.save(); g.globalAlpha = k; shade(g, 0, 640, 0.6, 0);
   txt(g, o.text, W / 2, (o.y ?? 300) - 40, 78, '#ffffff', 980); if (o.sub) { g.globalAlpha = k * ss(tl * 1.2 - 0.6); plain(g, o.sub, W / 2, (o.y ?? 300) + 60, 46, '#f4e8c8', 960, 'center', 'bold'); } g.restore(); };
-const KIND = { page, chip, bubble: bubbleK, call: callK, means, end: endK, app: appFrame, comments: commentSheet, toast, views: viewsChip, words, name: nameTag, dialog, analytics, profile, cap: capCard, stitch, counter };
+
+/** full-screen insert: remittance slips fan in one by one, then the total (optionally counting up) */
+const rcpt = (g, o, t, tl) => { const dur = Math.max(1, o.b - o.a) / 30, inK = ss(tl * 4), outK = ss((dur - tl) * 5), al = Math.min(inK, outK);
+  g.save(); g.globalAlpha = al; g.fillStyle = '#16121c'; g.fillRect(0, 0, W, Hh); g.globalAlpha = 1;
+  const items = o.items || [], n = items.length, cols = 3;
+  items.forEach((d, i) => { const k = backE(ss((t * 1.6 - i * 0.07) * 4)); if (k <= 0) return; const c = i % cols, r = Math.floor(i / cols);
+    const x = 70 + c * 320, y = 250 + r * 250, rot = ((i * 37) % 9 - 4) * 0.012; g.save(); g.globalAlpha = al; g.translate(x + 145, y + 105); g.rotate(rot); g.scale(k, k); g.translate(-145, -105);
+    g.fillStyle = '#fbf8ee'; rr(g, 0, 0, 290, 210, 14); g.fill(); g.fillStyle = '#2a8a5a'; rr(g, 0, 0, 290, 52, 14); g.fill(); g.fillRect(0, 30, 290, 22);
+    plain(g, 'PADALA', 18, 28, 30, '#ffffff', 250, 'left'); plain(g, 'P 25,000', 18, 100, 44, '#1d1420', 260, 'left'); plain(g, d, 18, 150, 30, '#5a5a66', 260, 'left', ''); plain(g, 'Dubai -> Pilipinas', 18, 186, 24, '#8a8a94', 260, 'left', '');
+    g.strokeStyle = '#2a8a5a'; g.lineWidth = 5; g.beginPath(); g.moveTo(222, 120); g.lineTo(240, 140); g.lineTo(270, 100); g.stroke(); g.restore(); });
+  const kt = ss((t - 0.55) * 4); if (kt > 0) { g.save(); g.globalAlpha = al * kt; g.fillStyle = 'rgba(20,16,28,0.9)'; rr(g, 70, 1330, W - 140, 300, 40); g.fill(); g.lineWidth = 8; g.strokeStyle = '#f2c230'; g.stroke();
+    let s = o.total; if (o.count) { const v = Math.round(o.count * ss((t - 0.55) * 2.4) / 1000) * 1000; s = 'P ' + v.toLocaleString('en-US'); }
+    plain(g, 'KABUUAN', W / 2, 1400, 46, '#f4e8c8', 800, 'center'); txt(g, s, W / 2, 1520, 120, '#f2c230', W - 220, { ow: 0 }); g.restore(); }
+  g.restore(); };
+/** full-screen insert: the land title, owner's name stamped in */
+const titleK = (g, o, t, tl) => { const dur = Math.max(1, o.b - o.a) / 30, inK = ss(tl * 4), outK = ss((dur - tl) * 5), al = Math.min(inK, outK);
+  g.save(); g.globalAlpha = al; g.fillStyle = '#16121c'; g.fillRect(0, 0, W, Hh);
+  const z = 1.0 + 0.05 * ss(t); g.translate(W / 2, Hh / 2); g.scale(z, z); g.translate(-W / 2, -Hh / 2);
+  g.fillStyle = '#f4ecd2'; rr(g, 80, 260, W - 160, 1400, 20); g.fill(); g.strokeStyle = '#8a6a2a'; g.lineWidth = 10; rr(g, 110, 290, W - 220, 1340, 12); g.stroke(); g.lineWidth = 3; rr(g, 130, 310, W - 260, 1300, 8); g.stroke();
+  plain(g, 'REPUBLIKA NG PILIPINAS', W / 2, 400, 40, '#5a4020', 800, 'center'); txt(g, 'TITULO NG LUPA', W / 2, 500, 84, '#3a2a14', 820, { ow: 0 });
+  plain(g, 'Transfer Certificate of Title', W / 2, 580, 34, '#6a5030', 800, 'center', '');
+  g.strokeStyle = 'rgba(90,70,40,0.35)'; g.lineWidth = 3; for (let y = 680; y < 1000; y += 52) { g.beginPath(); g.moveTo(190, y); g.lineTo(W - 190, y); g.stroke(); }
+  plain(g, 'Rehistradong may-ari:', W / 2, 1090, 46, '#5a4020', 800, 'center');
+  const k = backE(ss((t - 0.3) * 5)); if (k > 0) { g.save(); g.translate(W / 2, 1230); g.scale(k, k); txt(g, o.owner, 0, 0, 120, '#b8302a', 820, { ow: 0 }); g.restore(); }
+  const ks = ss((t - 0.5) * 6); if (ks > 0) { g.save(); g.globalAlpha = al * ks; g.translate(W - 280, 1480); g.rotate(-0.25); g.strokeStyle = '#c8302a'; g.lineWidth = 10; g.beginPath(); g.arc(0, 0, 100, 0, 7); g.stroke(); g.beginPath(); g.arc(0, 0, 78, 0, 7); g.stroke(); txt(g, 'TOTOO', 0, 0, 52, '#c8302a', 150, { ow: 0 }); g.restore(); }
+  g.restore(); };
+const KIND = { rcpt, title: titleK, page, chip, bubble: bubbleK, call: callK, means, end: endK, app: appFrame, comments: commentSheet, toast, views: viewsChip, words, name: nameTag, dialog, analytics, profile, cap: capCard, stitch, counter };
 export const drawOverlays = (g, f, items) => { const src = g.canvas.ownerDocument.getElementById('c');
   for (const o of items) { if (f < o.a || f > o.b) continue; const t = (f - o.a) / Math.max(1, o.b - o.a), tl = (f - o.a) / 30; const out = o.fadeOut ? ss((o.b - f) / 8) : 1;
     g.save(); g.globalAlpha = out; KIND[o.k](g, o, t, tl, src); g.restore(); } };

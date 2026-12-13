@@ -249,6 +249,38 @@ const mkHose = (mat, rA, rB, t0, t1) => {
 };
 
 // ---------------- character definitions ----------------
+// ---- "Ang Bahay ni Ate" outfits (all new) ----
+const badge = (g, x, y, t, bg, fg) => { g.fillStyle = bg; g.fillRect(x, y, 64, 22); g.strokeStyle = fg; g.lineWidth = 2; g.strokeRect(x, y, 64, 22); g.fillStyle = fg; g.font = 'bold 15px Arial'; g.textAlign = 'center'; g.fillText(t, x + 32, y + 16); };
+Object.assign(TEX, {
+  lizaC: () => plainTex('#9a86c8', (g, w, h) => { g.fillStyle = '#7a66a8'; g.beginPath(); g.moveTo(w * 0.42, 0); g.lineTo(w * 0.5, 34); g.lineTo(w * 0.58, 0); g.fill(); g.fillStyle = '#b8a8e0'; g.fillRect(0, h - 16, w, 16);
+    g.fillStyle = '#8a76b8'; g.fillRect(w * 0.33, h * 0.55, 46, 40); g.fillRect(w * 0.59, h * 0.55, 46, 40); g.fillStyle = '#f6f2fa'; g.fillRect(w * 0.6, h * 0.55 - 4, 4, 20); badge(g, w * 0.35, h * 0.24, 'LIZA', '#fbfbf6', '#5a3a8a'); }),
+  lizaY: () => plainTex('#3a8a9a', (g, w, h) => { g.fillStyle = '#f6f2e6'; g.fillRect(w * 0.44, 0, w * 0.12, 30); g.fillStyle = '#2a6a7a'; for (let x = 0; x < w; x += 22) g.fillRect(x, 0, 3, h); g.fillStyle = '#f6f2e6'; for (const y of [50, 90, 130, 170]) { g.beginPath(); g.arc(w * 0.5, y, 4, 0, 7); g.fill(); } g.fillStyle = '#c8a040'; g.fillRect(0, h - 22, w, 8); }),
+  lizaB: () => plainTex('#e8b030', (g, w, h) => { g.fillStyle = '#fbf6ea'; g.beginPath(); g.moveTo(w * 0.38, 0); g.quadraticCurveTo(w * 0.44, 44, w * 0.5, 50); g.quadraticCurveTo(w * 0.56, 44, w * 0.62, 0); g.fill(); g.strokeStyle = '#b07a18'; g.lineWidth = 3; g.stroke();
+    g.fillStyle = 'rgba(255,255,255,0.55)'; for (let i = 0; i < 60; i++) { const x = (i * 89) % w, y = 60 + (i * 41) % (h - 70); g.beginPath(); g.arc(x, y, 3, 0, 7); g.fill(); } g.fillStyle = '#7a4a1e'; g.fillRect(0, h - 30, w, 10); g.fillStyle = '#e8c870'; g.fillRect(w * 0.47, h - 33, w * 0.06, 16); }),
+  lizaT: () => plainTex('#7aa084', (g, w, h) => { g.fillStyle = '#fbfaf4'; g.beginPath(); g.moveTo(w * 0.39, 0); g.lineTo(w * 0.5, h * 0.62); g.lineTo(w * 0.61, 0); g.fill(); g.strokeStyle = '#5a7a62'; g.lineWidth = 5; g.beginPath(); g.moveTo(w * 0.38, 0); g.lineTo(w * 0.48, h * 0.66); g.moveTo(w * 0.62, 0); g.lineTo(w * 0.52, h * 0.66); g.stroke();
+    g.fillStyle = 'rgba(0,0,0,0.07)'; for (let y = 0; y < h; y += 8) g.fillRect(0, y, w, 2); g.fillStyle = '#f2d24a'; g.beginPath(); g.arc(w * 0.66, h * 0.36, 8, 0, 7); g.fill(); g.fillStyle = '#e8eee6'; for (const y of [h * 0.72, h * 0.86]) { g.beginPath(); g.arc(w * 0.54, y, 5, 0, 7); g.fill(); } }),
+  delia: () => plainTex('#2a4ab0', (g, w, h) => { g.fillStyle = 'rgba(240,210,110,0.9)'; for (let i = 0; i < 140; i++) { const x = (i * 67) % w, y = (i * 29) % h; g.beginPath(); g.arc(x, y, 2.5, 0, 7); g.fill(); }
+    g.fillStyle = '#f2f2f8'; g.beginPath(); g.moveTo(w * 0.4, 0); g.lineTo(w * 0.5, 40); g.lineTo(w * 0.6, 0); g.fill(); g.fillStyle = '#e8c040'; for (let k = 0; k < 7; k++) { g.beginPath(); g.arc(w * 0.5 + (k - 3) * 13, 52 - Math.abs(k - 3) * 6, 6, 0, 7); g.fill(); } g.fillStyle = '#1a2a70'; g.fillRect(0, h * 0.68, w, 14); }),
+  deliaY: () => plainTex('#e8843a', (g, w, h) => { for (let i = 0; i < 60; i++) { const x = (i * 97) % w, y = (i * 53) % h; g.fillStyle = i % 2 ? '#fff0c8' : '#f8c8a0'; for (let k = 0; k < 6; k++) { g.beginPath(); g.ellipse(x + 7 * Math.cos(k * 1.05), y + 7 * Math.sin(k * 1.05), 5, 3, k * 1.05, 0, 7); g.fill(); } g.fillStyle = '#8a3a1a'; g.beginPath(); g.arc(x, y, 3, 0, 7); g.fill(); } g.fillStyle = '#fbf2e6'; g.fillRect(0, 0, w, 9); }),
+  deliaK: () => plainTex('#8a9098', (g, w, h) => { g.fillStyle = '#6a7078'; g.fillRect(0, 0, w, 10); g.fillStyle = '#fbfaf4'; g.beginPath(); g.arc(w * 0.5, -6, 40, 0, Math.PI); g.fill(); }),
+  apronK: () => canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#eef2e6'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(46,130,80,0.75)'; for (let x = 0; x < w; x += 28) g.fillRect(x, 0, 12, h); for (let y = 0; y < h; y += 28) g.fillRect(0, y, w, 12); g.fillStyle = '#2e8250'; g.fillRect(w * 0.35, h * 0.55, w * 0.3, h * 0.2); }),
+  kevinT: () => plainTex('#e8c020', (g, w, h) => { g.fillStyle = '#1a3a8a'; g.fillRect(0, 0, w * 0.14, h); g.fillRect(w * 0.86, 0, w * 0.14, h); g.beginPath(); g.arc(w * 0.5, -10, 44, 0, Math.PI); g.fill(); g.fillStyle = '#e8c020'; g.beginPath(); g.arc(w * 0.5, -14, 34, 0, Math.PI); g.fill();
+    g.fillStyle = '#1a3a8a'; g.font = 'bold 76px Arial Black'; g.textAlign = 'center'; g.fillText('11', w * 0.5, h * 0.72); }),
+  kevinB: () => plainTex('#17171c', (g, w, h) => { g.fillStyle = '#e83a6a'; g.font = 'bold 44px Arial Black'; g.textAlign = 'center'; g.fillText('KVN', w * 0.5, h * 0.62); g.fillStyle = '#3ad0e8'; g.fillRect(w * 0.36, h * 0.68, w * 0.28, 7);
+    g.strokeStyle = '#e8c040'; g.lineWidth = 6; g.setLineDash([7, 4]); g.beginPath(); g.arc(w * 0.5, -40, 88, 0.42, Math.PI - 0.42); g.stroke(); g.setLineDash([]); g.fillStyle = '#e8c040'; g.beginPath(); g.arc(w * 0.5, 52, 9, 0, 7); g.fill(); }),
+  kevinR: () => plainTex('#f07a1a', (g, w, h) => { g.fillStyle = '#2a2a30'; g.fillRect(0, h * 0.42, w, 22); g.fillStyle = '#e8e8e8'; g.fillRect(0, h * 0.42 + 8, w, 5); g.fillStyle = '#fbf6ea'; g.font = 'bold 26px Arial Black'; g.textAlign = 'center'; g.fillText('RIDER', w * 0.5, h * 0.33);
+    g.fillStyle = '#c85a0a'; g.fillRect(w * 0.49, 0, w * 0.02, h); }),
+  pacing: () => plainTex('#c8b0e0', (g, w, h) => { g.strokeStyle = '#fbf6fb'; g.lineWidth = 2; for (let y = 16; y < h; y += 26) { g.beginPath(); for (let x = 0; x <= w; x += 12) g.lineTo(x, y + 4 * Math.sin(x * 0.2)); g.stroke(); }
+    g.fillStyle = '#7a4a9a'; for (let i = 0; i < 24; i++) { const x = (i * 131) % w, y = 30 + (i * 61) % (h - 40); g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill(); g.fillStyle = i % 2 ? '#7a4a9a' : '#e8d070'; } g.fillStyle = '#fbf6fb'; g.fillRect(0, 0, w, 12); }),
+  kapA: () => plainTex('#f4f6f8', (g, w, h) => { g.fillStyle = '#1f4a9a'; g.fillRect(0, 0, w, 16); g.fillRect(w * 0.48, 0, w * 0.04, h); g.fillStyle = '#f2c230'; g.beginPath(); g.arc(w * 0.36, h * 0.34, 15, 0, 7); g.fill(); g.fillStyle = '#1f4a9a'; g.font = 'bold 12px Arial'; g.textAlign = 'center'; g.fillText('BRGY', w * 0.36, h * 0.34 + 4);
+    g.fillStyle = '#c83a3a'; g.fillRect(w * 0.62, h * 0.28, 10, 60); g.fillStyle = '#e8e8e8'; g.fillRect(w * 0.6, h * 0.5, 40, 28); g.fillStyle = '#1f4a9a'; g.fillRect(w * 0.6 + 4, h * 0.5 + 4, 32, 6); }),
+  patient: () => plainTex('#f2f2ee', (g, w, h) => { g.fillStyle = '#c8d8e8'; for (let x = 0; x < w; x += 30) g.fillRect(x, 0, 8, h); }),
+  kumA: () => plainTex('#e85a8a', (g, w, h) => { g.fillStyle = '#fbe0ea'; for (let y = 0; y < h; y += 30) for (let x = (y / 30) % 2 * 15; x < w; x += 30) { g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); } }),
+  kumB: () => plainTex('#3aa08a', (g, w, h) => { g.fillStyle = '#f2e8c0'; for (let x = 0; x < w; x += 40) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x + 20, h); g.lineTo(x + 28, h); g.lineTo(x + 8, 0); g.fill(); } }),
+  kumC: () => plainTex('#d8d0b0', (g, w, h) => { g.fillStyle = '#8a5a3a'; for (let y = 0; y < h; y += 22) g.fillRect(0, y, w, 6); g.fillStyle = '#f6f2e6'; g.beginPath(); g.moveTo(w * 0.42, 0); g.lineTo(w * 0.5, 26); g.lineTo(w * 0.58, 0); g.fill(); }),
+  stuA: () => plainTex('#3ab0b0', (g, w, h) => { g.fillStyle = '#2a8a8a'; g.beginPath(); g.moveTo(w * 0.42, 0); g.lineTo(w * 0.5, 30); g.lineTo(w * 0.58, 0); g.fill(); badge(g, w * 0.35, h * 0.26, 'TRAINEE', '#fbfbf6', '#1a5a5a'); }),
+});
+
 export const DEFS = {
   nanay: { h: 1.52, headR: 0.15, headS: [0.98, 1.03, 1], eyeK: 0.92, skin: '#b87a50', hair: 'bun', hairC: '#2a1e1a', iris: '#2a1a10', torso: 'nanayM', sleeve: '#2a8a8a', sleeveLen: 0.45, pants: 'slacks', pantsC: '#4a3a5a', shoe: '#f2c230', apron: 'apronY', apronTie: '#c89818', earring: true, thin: 0.98, belly: 1.04 },
   nanayHm: { h: 1.52, headR: 0.15, headS: [0.98, 1.03, 1], eyeK: 0.92, skin: '#b87a50', hair: 'bun', hairC: '#2a1e1a', iris: '#2a1a10', torso: 'nanayH', sleeve: '#e8806a', sleeveLen: 0.3, pants: 'skirt', skirtC: '#e8806a', pantsC: '#e8806a', shoe: '#b87a50', slipper: true, earring: true, thin: 0.98, belly: 1.04 },
@@ -329,6 +361,28 @@ export const DEFS = {
   c5: { h: 1.7, headR: 0.15, eyeK: 0.85, skin: '#a86c44', hair: 'neat', hairC: '#1d1a1e', iris: '#2a1a10', torso: 'leoShirt', sleeve: '#2f6f8a', sleeveLen: 0.45, pants: 'slacks', pantsC: '#23252e', shoe: '#222', belly: 1.1 },
   c6: { h: 1.56, headR: 0.15, eyeK: 0.92, skin: '#d8a67c', hair: 'pony', hairC: '#3a2a22', iris: '#2a1a10', torso: 'joyceTop', sleeve: '#3aa898', sleeveLen: 0.45, pants: 'skirt', skirtC: '#2a3a5a', pantsC: '#2a3a5a', shoe: '#222', earring: true },
 };
+// ---- "Ang Bahay ni Ate" cast (new outfits) ----
+Object.assign(DEFS, {
+  lizaY: { h: 1.54, headR: 0.15, eyeK: 1.06, skin: '#c8906a', hair: 'pony', hairC: '#1e1614', iris: '#3a2416', torso: 'lizaY', sleeve: '#3a8a9a', sleeveLen: 0.45, pants: 'jeans', pantsC: '#3a4a6a', shoe: '#f2f2f2', earring: true, thin: 0.9 },
+  lizaC: { h: 1.55, headR: 0.15, eyeK: 1.0, skin: '#c8906a', hair: 'bun', hairC: '#1e1614', iris: '#3a2416', torso: 'lizaC', sleeve: '#9a86c8', sleeveLen: 0.4, pants: 'slacks', pantsC: '#8a76b8', shoe: '#f2f2f2', watch: true, thin: 0.88 },
+  lizaB: { h: 1.55, headR: 0.15, eyeK: 1.0, skin: '#c8906a', hair: 'pony', hairC: '#1e1614', iris: '#3a2416', torso: 'lizaB', sleeve: '#e8b030', sleeveLen: 0.4, pants: 'skirt', skirtC: '#f2e8d4', pantsC: '#f2e8d4', shoe: '#8a5a2a', earring: true, watch: true, thin: 0.88 },
+  lizaT: { h: 1.55, headR: 0.15, eyeK: 1.0, skin: '#c8906a', hair: 'bun', hairC: '#1e1614', iris: '#3a2416', torso: 'lizaT', sleeve: '#7aa084', sleeveLen: 0.95, pants: 'slacks', pantsC: '#3a3a48', shoe: '#5a2a2a', earring: true, glasses: true, thin: 0.88 },
+  deliaY: { h: 1.53, headR: 0.155, eyeK: 0.9, browK: 1.25, skin: '#b88058', hair: 'bun', hairC: '#1e1618', iris: '#2a1a10', torso: 'deliaY', sleeve: '#e8843a', sleeveLen: 0.3, pants: 'skirt', skirtC: '#c8642a', pantsC: '#c8642a', shoe: '#6a3a2a', slipper: true, earring: true, belly: 1.06 },
+  delia: { h: 1.53, headR: 0.155, eyeK: 0.88, browK: 1.3, skin: '#b88058', hair: 'bun', hairC: '#2a1a14', iris: '#2a1a10', torso: 'delia', sleeve: '#2a4ab0', sleeveLen: 0.5, pants: 'skirt', skirtC: '#1a2a70', pantsC: '#1a2a70', shoe: '#e8c040', earring: true, watch: true, belly: 1.1 },
+  deliaK: { h: 1.52, headR: 0.155, eyeK: 0.9, browK: 1.2, skin: '#b88058', hair: 'bun', hairC: '#4a4044', iris: '#2a1a10', torso: 'deliaK', sleeve: '#8a9098', sleeveLen: 0.4, pants: 'skirt', skirtC: '#4a5a4a', pantsC: '#4a5a4a', shoe: '#6a4a2a', slipper: true, apron: 'apronK', apronTie: false, earring: true, belly: 1.08 },
+  kevinT: { h: 1.3, headR: 0.15, eyeK: 1.1, skin: '#c48a5e', hair: 'messy', hairC: '#1a1414', iris: '#2a1a10', torso: 'kevinT', sleeve: '#e8c020', sleeveLen: 0.12, pants: 'shorts', pantsC: '#1a3a8a', shoe: '#e83a3a', thin: 0.94 },
+  kevinB: { h: 1.7, headR: 0.15, headS: [0.96, 1.06, 1], eyeK: 0.9, browK: 1.15, skin: '#c48a5e', hair: 'capR', hairC: '#1a1414', iris: '#2a1a10', torso: 'kevinB', sleeve: '#17171c', sleeveLen: 0.4, pants: 'jeans', pantsC: '#5a6a8a', shoe: '#f2f2f2', watch: true, thin: 0.95 },
+  kevinR: { h: 1.7, headR: 0.15, headS: [0.96, 1.06, 1], eyeK: 0.9, skin: '#c48a5e', hair: 'messy', hairC: '#1a1414', iris: '#2a1a10', torso: 'kevinR', sleeve: '#f07a1a', sleeveLen: 0.95, pants: 'jeans', pantsC: '#2a2a34', shoe: '#2a2a2a', thin: 0.95 },
+  pacing: { h: 1.4, headR: 0.155, headS: [0.98, 1.02, 1], eyeK: 0.86, skin: '#a87450', hair: 'bun', hairC: '#e4e0dc', iris: '#2a1a10', torso: 'pacing', sleeve: '#c8b0e0', sleeveLen: 0.55, pants: 'skirt', skirtC: '#3a6a5a', pantsC: '#3a6a5a', shoe: '#4a3a2a', slipper: true, earring: true, belly: 1.05, thin: 0.95 },
+  kapA: { h: 1.64, headR: 0.155, headS: [0.98, 1.04, 1], eyeK: 0.86, skin: '#9a6440', hair: 'neat', hairC: '#9a9690', iris: '#2a1a10', torso: 'kapA', sleeve: '#f4f6f8', sleeveLen: 0.4, pants: 'slacks', pantsC: '#2a2e3a', shoe: '#1a1a1e', watch: true, belly: 1.14 },
+  patient: { h: 1.6, headR: 0.15, eyeK: 0.8, skin: '#c8a07a', hair: 'neat', hairC: '#d8d4d0', iris: '#2a1a10', torso: 'patient', sleeve: '#f2f2ee', sleeveLen: 0.9, pants: 'slacks', pantsC: '#e8e8e2', shoe: '#c8a07a', thin: 0.9 },
+  kumA: { h: 1.5, headR: 0.155, eyeK: 0.92, skin: '#d29a70', hair: 'bob', hairC: '#3a1a14', iris: '#2a1a10', torso: 'kumA', sleeve: '#e85a8a', sleeveLen: 0.3, pants: 'skirt', skirtC: '#5a2a4a', pantsC: '#5a2a4a', shoe: '#e8c040', earring: true, belly: 1.08 },
+  kumB: { h: 1.48, headR: 0.155, eyeK: 0.92, skin: '#b8784a', hair: 'pony', hairC: '#2a1a14', iris: '#2a1a10', torso: 'kumB', sleeve: '#3aa08a', sleeveLen: 0.35, pants: 'skirt', skirtC: '#2a3a4a', pantsC: '#2a3a4a', shoe: '#2a2a2a', glasses: true, belly: 1.05 },
+  kumC: { h: 1.64, headR: 0.155, eyeK: 0.88, skin: '#a86c44', hair: 'neat', hairC: '#2a2428', iris: '#2a1a10', torso: 'kumC', sleeve: '#d8d0b0', sleeveLen: 0.4, pants: 'slacks', pantsC: '#4a4a40', shoe: '#3a2a1e', belly: 1.12 },
+  stuA: { h: 1.5, headR: 0.15, eyeK: 1.04, skin: '#d29a70', hair: 'pony', hairC: '#231a16', iris: '#3a2416', torso: 'stuA', sleeve: '#3ab0b0', sleeveLen: 0.4, pants: 'slacks', pantsC: '#2a8a8a', shoe: '#f2f2f2', thin: 0.9 },
+  stuB: { h: 1.62, headR: 0.15, eyeK: 1.0, skin: '#b8784a', hair: 'messy', hairC: '#1a1414', iris: '#2a1a10', torso: 'stuA', sleeve: '#3ab0b0', sleeveLen: 0.4, pants: 'slacks', pantsC: '#2a8a8a', shoe: '#1a1a1e', thin: 0.94 },
+});
+
 const torsoTex = (k) => ({ kidShirt: TEX.kidShirt, barong: TEX.barong, duster: () => TEX.duster(false), dusterOld: () => TEX.duster(true), sando: TEX.sando }[k] || TEX[k] || (() => plainTex(k)))();
 
 /** build a rigged character; returns { root, rig, def, setPose(p) } */
@@ -351,7 +405,7 @@ export const makeChar = (key) => {
   const tMat = toon('#ffffff', torsoTex(d.torso));
   lathe([[0.001, 0], [tw * 0.98 * bel, 0], [tw * 1.06 * bel, tl * 0.25], [tw * 1.02 * Math.max(1, bel * 0.97), tl * 0.55], [tw * 1.12, tl * 0.82], [tw * 0.95, tl * 0.97], [0.05 * S, tl * 1.02], [0.001, tl * 1.03]], tMat, spine, [0, 0, 0], 0.72);
   if (d.apron) { const ap = toon('#ffffff', TEX[typeof d.apron === 'string' ? d.apron : 'apron']()); mesh(new THREE.CylinderGeometry(tw * 1.0 * bel, tw * 1.08 * bel, tl * 0.75, 24, 1, true, -0.95, 1.9), ap, spine, [0, tl * 0.3, 0.012], [1.03, 1, 0.78 * 1.04]);
-    mesh(new THREE.TorusGeometry(tw * 1.03 * bel, 0.012, 6, 32), toon(d.apronTie || '#e04a3a'), spine, [0, tl * 0.5, 0], [1, 1, 0.76], [Math.PI / 2, 0, 0]); }
+    if (d.apronTie !== false) mesh(new THREE.TorusGeometry(tw * 1.03 * bel, 0.012, 6, 32), toon(d.apronTie || '#e04a3a'), spine, [0, tl * 0.5, 0], [1, 1, 0.76], [Math.PI / 2, 0, 0]); }
   if (d.torso === 'barong') { mesh(new THREE.TorusGeometry(0.058 * S, 0.014, 8, 20), toon('#f4efe2'), spine, [0, tl * 1.0, 0.004], [1, 1, 0.9], [Math.PI / 2 - 0.25, 0, 0]); }
   if (d.towel) { const tm = toon(d.towel, null, { side: THREE.DoubleSide }); const tg = grp(spine, [tw * 0.62, tl * 1.0, 0]);
     mesh(new THREE.CylinderGeometry(0.07 * S, 0.07 * S, 0.1 * S, 16, 1, true, 0, Math.PI), tm, tg, [0, -0.005 * S, 0], [1, 1, 1.25], [0, Math.PI / 2, Math.PI / 2]);
