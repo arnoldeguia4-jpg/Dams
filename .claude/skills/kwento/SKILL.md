@@ -20,6 +20,7 @@ Proven on **"Maling Send"** (`shorts/d-wedding/`, 6:23, 72 lines, 5 voices). Out
 3. Write an **original** story with the same *kind* of conflict (never copy its characters, names, dialogue, scenes or look). Always: the **bida wins** in an exciting, satisfying ending (exposé at the right moment, karma for the villains, a bigger win for the hero, a warm final beat). Put the user's requested mark on the hero's outfit (e.g. letter **"D"** on chest; it was also the shop logo).
 
 ## Stage 2 — Script + per-voice ElevenLabs scripts
+- Line 1 (narrator) is the opening hook in the style of `references/hooks_cta_captions.md`; the last narrator line is a non-bait CTA.
 - Format like `references/example_script_maling_send.md`: numbered lines `**NN SPK:** [v3 tags] text`, scenes as headings, stage notes in (…) that are NOT read. 60–75 lines ≈ 5–6.5 min. 4–5 voices; small parts (pari, tita, bisita) share one voice.
 - Lines that replay a recording (voice message on speakers) reuse an earlier line; assemble adds the echo — tell the user they need not record them.
 - Then give **one copy-paste code block per character** (only that character's lines, in id order, with v3 tags), because the user records them in ElevenLabs one voice at a time and sends **one MP3** with the sections in a fixed order (DAN, BEA, MARCO, LIA, PARI). Ask them to keep a short pause between lines.
@@ -83,3 +84,4 @@ These are standing orders. Check every one on the stills sheet **before** the fu
 ## Stage 8 — Thumbnail + title pack
 - `python3 thumb.py`: built from rendered frames, **no stretching** (crop at the target aspect, never resize one axis), faces whole, the hero's letter visible, text in its own band (never over a face), font Luckiest Guy, auto-fit. Vertical 1080×1920 (key scene top + hero vs villain split) and YouTube 1280×720.
 - Give 5 Tagalog titles (one recommended), a description, hashtags and tags in copy-paste blocks.
+- **Hooks/CTA/caption/question (standing rule):** follow `references/hooks_cta_captions.md` — on-screen opening hook in the first 3 s, a non-bait CTA at the end (never "Type 1 kung…"/"Like kung…"), a moral caption with #DamsStudio, and an audience question. Add all four to every title pack.

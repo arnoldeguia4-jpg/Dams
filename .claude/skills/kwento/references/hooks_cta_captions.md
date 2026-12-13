@@ -1,0 +1,34 @@
+# Hooks, CTAs, captions, questions (user's standing guide, 2026-12-13)
+
+Apply to EVERY video (script opening, end card, title pack). Adapt the wording to the story; keep the style.
+
+## Opening hook — on screen while the narrator's first line plays
+Short, one sentence, creates a question. Examples:
+- "Iniwan siya ng lahat. Pero may isang hindi bumitaw."
+- "Akala niya, pera ang magpapasaya sa kanya."
+- "Ito ang huling text ni Tatay bago siya umalis."
+- "Pinahiya siya sa harap ng buong klase. Makalipas ang 10 taon..."
+- "Walang naniwala kay Dams. Hanggang sa dumating ang araw na iyon."
+Write the hook into the script (narrator line 1 or a hook chip in the first 3 s) and show it as an on-screen text card (auto-fit, never over a face).
+
+## CTA — NOT engagement bait
+Use one of these (or the same kind) at the end card / last narrator line and in the description:
+- "Kung naranasan mo rin 'to, i-share mo para sa mga kailangang makabasa."
+- "I-follow mo si Dams para sa susunod na kwento bukas."
+- "Sino ang naalala mo sa kwentong ito? I-tag mo siya."
+NEVER: "Type 1 kung umiyak ka", "Like kung mahal mo ang nanay mo" — engagement bait lowers distribution.
+
+## Caption (post text) — a short moral + hashtags, always #DamsStudio
+- "Hindi lahat ng mahirap ay walang alam. Minsan, sila pa ang pinakamayaman sa puso. #kwentongmayaral #kwentongpinoy #DamsStudio"
+- "💛 Ang tunay na kapatid, hindi ka sisingilin sa bawat tulong. Pero dapat ka ring marunong magbayad. #kwentongbuhay #pamilyangpinoy #DamsStudio"
+
+## Audience-facing question (pinned comment / end of description)
+- "Ikaw, papahiramin mo pa ba ang kapatid mo kahit hindi pa siya nakakabayad?"
+- "Ano ang pinakamahirap na sakripisyo na ginawa ng magulang mo para sa'yo?"
+- "Kung ikaw si Dams, ano ang gagawin mo?"
+
+## In the title pack, always add these sections
+1. Opening hook (2–3 options, recommended first)
+2. CTA (1 line, from the allowed kind)
+3. Caption (moral + hashtags incl. #DamsStudio)
+4. Audience question (2 options)
