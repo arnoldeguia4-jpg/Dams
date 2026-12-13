@@ -60,7 +60,7 @@ TKS('c_joy5', A(5) - 4, 'sala', 'day', 'joyH', -30, 1.05, 0.92, { dy: -0.05, fov
 // 6 the knock (yard, night), they come in (sala, night): Berta, Mang Caloy, Cheska
 SH('d_knock6', A(6) - 12, 'yard', 'night', [C(A(6) - 12, Y([0.9, 1.75, 4.4]), Y([0.1, 1.25, -1.6]), 44), C(at(6, 0.2), Y([0.75, 1.7, 3.6]), Y([0.1, 1.3, -1.6]), 42)], { lampK: 1.4 });
 SH('d_enter6', at(6, 0.21), 'sala', 'home', [C(at(6, 0.21), S_([1.4, 1.6, 4.4]), S_([2.6, 1.15, 0.5]), 46), C(at(6, 0.38), S_([1.0, 1.58, 4.0]), S_([1.1, 1.15, 0.5]), 44)], { night: true });
-TKS('d_caloy6', at(6, 0.42), 'sala', 'home', 'caloy', -8, 1.05, 0.94, { dy: -0.05, fov: 34, night: true });
+TKS('d_caloy6', at(6, 0.42), 'sala', 'home', 'caloy', -36, 1.05, 0.94, { dy: -0.05, fov: 34, night: true });
 TKS('d_cheska6', at(6, 0.63), 'sala', 'home', 'cheska', -40, 1.1, 0.95, { dy: -0.04, fov: 34, night: true });
 // 7-9 "two weeks lang"
 TKS('d_berta7', A(7) - 4, 'sala', 'home', 'berta', -50, 1.05, 0.92, { dy: -0.05, fov: 33, night: true });
@@ -107,7 +107,7 @@ TKS('m_joy38', A(38) - 3, 'sala', 'day', 'joyS', -55, 0.95, 0.84, { dy: -0.05, f
 TKS('m_den39', A(39) - 3, 'sala', 'day', 'dennis', -42, 1.0, 0.9, { dy: -0.05, fov: 33 });
 TKS('m_ber40', A(40) - 3, 'sala', 'day', 'berta', 30, 0.95, 0.8, { dy: -0.06, fov: 32, fx: { vig: 0.5 } });
 SH('m_deed41', A(41) - 4, 'sala', 'day', [C(A(41) - 4, S_([1.2, 1.5, 1.6]), S_([0.35, 1.1, -0.55]), 40), C(Bn(41), S_([1.1, 1.45, 1.4]), S_([0.35, 1.1, -0.55]), 38)]);
-TKS('m_joy42', A(42) - 4, 'sala', 'day', 'joyS', -55, 0.9, 0.82, { dy: -0.05, fov: 32 });
+TKS('m_joy42', A(42) - 4, 'sala', 'day', 'joyS', -150, 0.9, 0.82, { dy: -0.05, fov: 32 });
 // 43-45 Mang Caloy and the old key; the little door under the stairs
 SH('n_key43', A(43) - 6, 'sala', 'day', [C(A(43) - 6, S_([0.0, 1.65, 3.6]), S_([2.75, 1.25, 1.1]), 46), C(at(43, 0.55), S_([0.3, 1.6, 3.3]), S_([2.75, 1.25, 1.1]), 44)]);
 TKS('n_hand43', at(43, 0.56), 'sala', 'day', 'joyS', -15, 1.05, 0.95, { dy: -0.1, fov: 36 });
