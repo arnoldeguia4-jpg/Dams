@@ -859,8 +859,8 @@ export const build = () => {
 
   // ================= Bisita Ep2: sala additions, the store, the munisipyo, the car =================
   { const R = H.salaR; const st = H.stairDoor.parent;
-    H.boxIn = mkTatayBox(st, false); H.boxIn.position.set(1.62, 0.1, 0.02); H.boxIn.rotation.y = 0.1;
-    { const bk = tbox(0.6, 0.76, 0.02, toon('#2a1a10'), { parent: st, x: 1.62, y: 0.48, z: 0.41 }); bk.visible = true; H.stairHole = bk; }
+    H.boxIn = mkTatayBox(st, false); H.boxIn.position.set(1.62, 0.12, 0.27); H.boxIn.rotation.y = 0.1;
+    { const bk = tbox(0.6, 0.76, 0.02, toon('#2a1a10'), { parent: st, x: 1.62, y: 0.5, z: 0.428 }); bk.visible = true; H.stairHole = bk; }
     H.boxTable = mkTatayBox(R, true); H.boxTable.position.set(-0.95, 0.425, -0.52);
     H.boxClosedT = mkTatayBox(R, false); H.boxClosedT.position.set(-0.95, 0.425, -0.52);
     // dining table + chairs (front left of the sala)
@@ -869,8 +869,8 @@ export const build = () => {
     { const run = ctex(256, 64, (g, w, h) => { g.fillStyle = '#e8f0e0'; g.fillRect(0, 0, w, h); g.fillStyle = '#3a8a6a'; for (let x = 0; x < w; x += 24) g.fillRect(x, 0, 12, h); }); plane(1.3, 0.3, toon('#ffffff', run), { parent: dt, rx: -Math.PI / 2, y: 0.768 }); }
     const dchair = (x, z, ry) => { const c = group({ parent: R, x: -1.75 + x, z: 1.0 + z, ry }); const m = toon('#8a5a2e'); tbox(0.42, 0.04, 0.42, m, { parent: c, y: 0.45 }); for (const [a, b] of [[-0.18, -0.18], [0.18, -0.18], [-0.18, 0.18], [0.18, 0.18]]) tbox(0.04, 0.45, 0.04, m, { parent: c, x: a, y: 0.225, z: b }); tbox(0.42, 0.42, 0.04, m, { parent: c, y: 0.72, z: -0.19 }); return c; };
     H.dchairs = [dchair(-0.4, -0.62, 0), dchair(0.4, -0.62, 0), dchair(-0.98, 0.0, Math.PI / 2), dchair(0.98, 0.0, -Math.PI / 2)];
-    H.breakfast = group({ parent: dt, y: 0.77 }); for (const [x, z] of [[-0.4, -0.18], [0.4, -0.18], [-0.6, 0.12]]) { const pl = mkPlate(H.breakfast); pl.visible = true; pl.position.set(x, 0, z); const cp = mkCup(H.breakfast); cp.visible = true; cp.position.set(x + 0.17, 0, z - 0.02); }
-    { const br = mkBread(H.breakfast); br.visible = true; br.position.set(0.0, 0, 0.12); br.scale.setScalar(0.7); }
+    H.breakfast = group({ parent: dt, y: 0.77 }); for (const [x, z] of [[-0.05, -0.2], [0.4, -0.18], [0.55, 0.15]]) { const pl = mkPlate(H.breakfast); pl.visible = true; pl.position.set(x, 0, z); const cp = mkCup(H.breakfast); cp.visible = true; cp.position.set(x + 0.17, 0, z - 0.02); }
+    { const br = mkBread(H.breakfast); br.visible = true; br.position.set(0.12, 0, 0.14); br.scale.setScalar(0.7); }
     H.sigPaper = group({ parent: dt, x: -0.42, y: 0.772, z: -0.05 }); { const t = ctex(256, 340, (g, w, h) => { g.fillStyle = '#fbf8ee'; g.fillRect(0, 0, w, h); g.strokeStyle = '#a8c0e0'; g.lineWidth = 2; for (let y = 30; y < h; y += 26) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); } g.strokeStyle = '#1a2a6a'; g.lineWidth = 3;
         for (let r = 0; r < 6; r++) { const y0 = 40 + r * 50; g.beginPath(); g.moveTo(30, y0 + 10); for (let k = 0; k <= 40; k++) { const x = 30 + k * 4.6; g.lineTo(x, y0 + 10 - 12 * Math.sin(k * 0.55) * (k < 30 ? 1 : 0.4)); } g.stroke(); } });
       plane(0.24, 0.32, toon('#ffffff', t), { parent: H.sigPaper, rx: -Math.PI / 2, ry: 0.2 }); const pen = cyl(0.006, 0.006, 0.14, toon('#1a2a6a'), { parent: H.sigPaper, x: 0.1, y: 0.008, z: 0.05 }); pen.rotation.set(Math.PI / 2, 0, 0.6); }
@@ -878,7 +878,7 @@ export const build = () => {
       for (const [x, z] of [[-0.4, -0.2], [0.4, -0.2], [-0.62, 0.12], [0.62, 0.12]]) { const pl = mkPlate(H.dinner); pl.visible = true; pl.position.set(x, 0, z); } }
     bulb(R, -1.75, 2.75, 1.0, H, 1.2, '#ffe2b0', 6);
     // Migo's toy box with the hidden action cam (red REC light)
-    H.toyBox = group({ parent: R, x: 2.55, z: -1.05, ry: -0.55 }); { const tb = H.toyBox; tbox(0.56, 0.36, 0.38, toon('#e8463a'), { parent: tb, y: 0.18 }); tbox(0.58, 0.05, 0.4, toon('#f2c230'), { parent: tb, y: 0.37 });
+    H.toyBox = group({ parent: R, x: -2.85, z: 1.85, ry: 2.53 }); { const tb = H.toyBox; tbox(0.56, 0.36, 0.38, toon('#e8463a'), { parent: tb, y: 0.18 }); tbox(0.58, 0.05, 0.4, toon('#f2c230'), { parent: tb, y: 0.37 });
       for (const x of [-0.2, 0.2]) tbox(0.08, 0.08, 0.01, toon('#3a8ad0'), { parent: tb, x, y: 0.2, z: 0.192 }); const ball = sph(0.09, toon('#3ab06a'), { parent: tb, x: -0.14, y: 0.42, z: 0.02 }); const bear = sph(0.08, toon('#c8905a'), { parent: tb, x: 0.15, y: 0.44, z: -0.04 }); for (const s2 of [-1, 1]) sph(0.03, toon('#c8905a'), { parent: tb, x: 0.15 + s2 * 0.06, y: 0.51, z: -0.04 });
       const cam = group({ parent: tb, x: 0.03, y: 0.24, z: 0.19 }); tbox(0.09, 0.065, 0.03, toon('#1a1a1e'), { parent: cam }); cyl(0.022, 0.022, 0.02, toon('#4a5a6a'), { parent: cam, z: 0.02, rx: Math.PI / 2 }); H.recL = sph(0.009, unlit('#ff2020'), { parent: cam, x: 0.032, y: 0.022, z: 0.016, cast: false }); H.recL.userData.noND = true; H.toyCam = cam; }
     H.camHand = group({ parent: R }); }
@@ -937,9 +937,9 @@ export const build = () => {
     if (w.kits) { H.kits.visible = true; H.kits.position.set(...w.kits); } else H.kits.visible = false;
     if (w.motor) { const m = w.motor; H.motor.position.set(m[0], m[1] || 0, m[2]); H.motor.rotation.set(m[4] || 0, (m[3] || 0) * Math.PI / 180, m[5] || 0, 'YXZ'); }
 
-    if (H.boxIn) { const o = w.stairOpen || 0, a = o * 1.7; H.stairDoor.rotation.y = a; H.stairDoor.position.x = 1.62 - 0.31 + 0.31 * Math.cos(a); H.stairDoor.position.z = 0.43 + 0.31 * Math.sin(a);
-      H.boxIn.visible = w.boxIn !== false; H.stairHole.visible = o > 0.01; H.boxTable.visible = w.boxT === 'open'; H.boxClosedT.visible = w.boxT === 'closed';
-      H.dining.visible = !!w.dining; H.dchairs.forEach((c) => (c.visible = !!w.dining)); H.breakfast.visible = w.dining === 'bf'; H.sigPaper.visible = w.dining === 'bf'; H.dinner.visible = w.dining === 'dn';
+    if (H.boxIn) { const o = w.stairOpen || 0, a = o * 1.7; H.stairDoor.rotation.y = -a; H.stairDoor.position.x = 1.62 - 0.31 + 0.31 * Math.cos(a); H.stairDoor.position.z = 0.43 + 0.31 * Math.sin(a);
+      H.boxIn.visible = w.boxIn !== false && o > 0.05; H.stairHole.visible = o > 0.01; H.boxTable.visible = w.boxT === 'open'; H.boxClosedT.visible = w.boxT === 'closed';
+      H.dining.visible = !!w.dining; H.dchairs.forEach((c, i) => (c.visible = !!w.dining && i !== 2)); H.breakfast.visible = w.dining === 'bf'; H.sigPaper.visible = w.dining === 'bf'; H.dinner.visible = w.dining === 'dn';
       H.toyBox.visible = !!w.toyBox; H.recL.visible = !!w.rec && Math.floor((w.f || 0) / 15) % 2 === 0; }
     if (H.carY) { const c = w.carY; H.carY.visible = !!c; if (c) { H.carY.position.set(c[0], 0, c[1]); H.carY.rotation.y = (c[2] || 0) * Math.PI / 180; } }
   };

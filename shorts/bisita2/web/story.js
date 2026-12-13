@@ -1,7 +1,5 @@
-// "Ang mga Bisitang Hindi Umalis" Ep1 "Dalawang Linggo Lang Daw": shots, cameras, actors, props and overlays keyed to timing.js (30 fps).
-// Lines 12 and 29 are not in the cut (assemble.py SKIP). Narrator: Kuya Pedro Penduko. Character lines lip-flap (SPK).
-// Faces stay clear: big cards are full-screen inserts, chips in the top band, name tags in the bottom band; conversations are staged
-// along x so the close-up cameras sit on the open +z side and never look through another character.
+// "Ang mga Bisitang Hindi Umalis" Ep2 "Ang Kahon sa Ilalim ng Hagdan": shots, cameras, actors, props and overlays keyed to timing.js (30 fps).
+// Faces stay clear: big cards are full-screen inserts, chips in the top band, name tags in the bottom band; close-up cameras sit on the open side.
 import { ss, win, clamp, lerp } from './engine.js';
 import { LT, TOTAL as TT } from './timing.js';
 import { X } from './world.js';
@@ -29,145 +27,159 @@ const path = (f, fa, fb, pts, strideM = 1.1) => {
 const S_ = (p) => [X.sala + p[0], p[1], p[2]];         // Joy's sala (back wall z -2.5, front door on the right wall x 3.15, z 0.6)
 const ST = (p) => [X.studio + p[0], p[1], p[2]];       // Tatay's workshop -> Cheska's studio
 const Y = (p) => [X.yard + p[0], p[1], p[2]];          // the house front (z -2.0) and the gate (z 5.6)
-const K = (p) => [X.yard + 14 + p[0], p[1], p[2]];     // back of the house
-const Rm = (p) => [X.room + p[0], p[1], p[2]];         // Migo's small room (where Joy and Dennis now sleep)
-const P = (p) => [X.hosp + p[0], p[1], p[2]];          // hospital ward
+const N = (p) => [X.store + p[0], p[1], p[2]];         // Aling Nena's rice & load store (counter z -1.55, front faces +z)
+const M = (p) => [X.muni + p[0], p[1], p[2]];          // munisipyo records office (counter z -0.55)
 
-// ----- places -----
-const SOFA_L = [-1.45, 0, -1.45], SOFA_R = [-0.45, 0, -1.45], SEAT = 0.47;     // sofa seats (top 0.47)
-const CHAIR = [0.85, 0, -0.75];                                               // Lolo's kid chair (seat 0.32)
-const JOY_M = [1.4, 0, -1.05], MIGO_ST = [0.45, 0, -0.5];                      // family moment
-const JOY_N = [-0.35, 0, 0.6], DEN_N = [-0.95, 0, 0.15], BER_N = [1.0, 0, 0.55], CAL_N = [2.1, 0, 0.0], CHE_N = [1.9, 0, 1.25];  // the arrival (night)
-const BER_D = [-2.15, 0, -1.55];                                              // Berta at the master-bedroom door
-const JOY_IN = [1.0, 0, 0.5];                                                  // Joy home from duty, by the door
-const AG = [0.35, 0, -0.55], JOY_P = [2.6, 0, 0.8], CAL_P = [3.0, 0, 1.45];    // the agent, Joy peeking, Mang Caloy behind her
-const CHE_ST = [0, 0, -0.55], RING = [0.95, 0, 0.35], DESK = [-1.25, 0, -1.42], CHE_UP = [-0.9, 0, -0.55], JOY_ST = [0.55, 0, 0.35], BER_ST = [1.6, 0, 0.6];
-const STEP = [0.35, 0, -1.25];                                                // porch step (yard), seat 0.1
-const DEN_R = [0.35, 0, -0.85], JOY_R = [-0.45, 0, -0.75];                     // small room: Dennis on the stool, Joy beside him
-const CAL_33 = [-2.1, 0, -1.7];
+// ----- places (sala) -----
+const SOFA_L = [-1.45, 0, -1.45], SOFA_R = [-0.45, 0, -1.45], SEAT = 0.47;
+const JS = [1.75, 0, -0.85], CS = [1.0, 0, -0.1];                              // night: Joy by the little door, Mang Caloy
+const BCH = [-2.15, 0, 0.38], DCH = [-1.35, 0, 0.38], JCH = [-0.77, 0, 1.0];  // dining chairs: Berta, Dennis, Joy (side)
+const CHE_B = [-2.5, 0, 1.9];                                                // Cheska's live spot (breakfast)
+const JM2 = [1.7, 0, 0.35], MG = [1.0, 0, 0.15], MGH = [1.3, 0, 0.23];        // Joy home, Migo, the hug
+const CL41 = [0.5, 0, -0.6];
+const JKI = [-2.2, 0, -0.15];                                                  // Joy at the kitchen counter (Saturday)
+// store / munisipyo
+const NENA = [-0.45, 0, -2.15], JST = [0.65, 0, -0.8], CST = [1.1, 0, -0.15];
+const CLK = [0, 0, -1.05], JMU = [-0.55, 0, 0.2], CMU = [0.75, 0, 0.55];
+// yard
+const AGE = [0.6, 0, 0.2], BDOOR = [0.0, 0, -1.3];
+const LIVECAM = [C(0, S_([-2.05, 1.6, 4.9]), S_([-2.05, 1.15, 0.38]), 54)];
 
 // ===== shots =====
-// 1 hook: night, three visitors with suitcases at the door; then the Wi-Fi name and the forged deed (full-screen inserts)
-SH('a_hook1', 0, 'yard', 'night', [C(0, Y([0.9, 1.75, 5.2]), Y([0.1, 1.25, -1.6]), 44), C(at(1, 0.4), Y([0.75, 1.7, 4.2]), Y([0.1, 1.25, -1.6]), 42)], { lampK: 1.4 });
-// 2 Joy the night-shift nurse; the house; Tatay Ernesto's portrait
-SH('b_nurse2', A(2) - 10, 'hosp', 'hosp', [C(A(2) - 10, P([0.95, 1.55, 1.9]), P([-0.75, 1.0, -0.35]), 44), C(at(2, 0.44), P([0.7, 1.5, 1.5]), P([-0.75, 1.0, -0.35]), 42)], { lampK: 0.8 });
-SH('b_house2', at(2, 0.46), 'yard', 'day', [C(at(2, 0.46), Y([0.6, 1.4, 8.6]), Y([0.0, 2.6, -2.0]), 46), C(at(2, 0.7), Y([0.5, 1.5, 7.2]), Y([0.0, 2.7, -2.0]), 44)]);
-SH('b_photo2', at(2, 0.71), 'sala', 'day', [C(at(2, 0.71), S_([-0.95, 1.8, -0.2]), S_([-0.95, 1.85, -2.4]), 40), C(Bn(2) + 6, S_([-0.95, 1.85, -0.8]), S_([-0.95, 1.88, -2.4]), 38)]);
-// 3-5 the family; Migo in Lolo's chair
-SH('c_fam3', A(3) - 6, 'sala', 'day', [C(A(3) - 6, S_([0.5, 1.55, 4.4]), S_([0.45, 0.95, -1.0]), 48), C(Bn(3), S_([0.5, 1.5, 4.0]), S_([0.45, 0.95, -1.0]), 46)]);
-TKS('c_migo4', A(4) - 4, 'sala', 'day', 'migo', -15, 1.05, 0.92, { dy: -0.05, fov: 34 });
-TKS('c_joy5', A(5) - 4, 'sala', 'day', 'joyH', -30, 1.05, 0.92, { dy: -0.05, fov: 33 });
-// 6 the knock (yard, night), they come in (sala, night): Berta, Mang Caloy, Cheska
-SH('d_knock6', A(6) - 12, 'yard', 'night', [C(A(6) - 12, Y([0.9, 1.75, 4.4]), Y([0.1, 1.25, -1.6]), 44), C(at(6, 0.2), Y([0.75, 1.7, 3.6]), Y([0.1, 1.3, -1.6]), 42)], { lampK: 1.4 });
-SH('d_enter6', at(6, 0.21), 'sala', 'home', [C(at(6, 0.21), S_([1.4, 1.6, 4.4]), S_([2.6, 1.15, 0.5]), 46), C(at(6, 0.38), S_([1.0, 1.58, 4.0]), S_([1.1, 1.15, 0.5]), 44)], { night: true });
-TKS('d_caloy6', at(6, 0.42), 'sala', 'home', 'caloy', -36, 1.05, 0.94, { dy: -0.05, fov: 34, night: true });
-TKS('d_cheska6', at(6, 0.63), 'sala', 'home', 'cheska', -40, 1.1, 0.95, { dy: -0.04, fov: 34, night: true });
-// 7-9 "two weeks lang"
-TKS('d_berta7', A(7) - 4, 'sala', 'home', 'berta', -50, 1.05, 0.92, { dy: -0.05, fov: 33, night: true });
-TKS('d_den8', A(8) - 3, 'sala', 'home', 'dennis', 15, 1.0, 0.9, { dy: -0.05, fov: 33, night: true });
-TKS('d_joy9', A(9) - 3, 'sala', 'home', 'joyH', 50, 0.98, 0.9, { dy: -0.05, fov: 33, night: true });
-// 10-11 Berta takes the master bedroom
-SH('e_room10', A(10) - 6, 'sala', 'home', [C(A(10) - 6, S_([-0.6, 1.6, 3.6]), S_([-1.3, 1.1, -1.0]), 46), C(Bn(10), S_([-0.9, 1.6, 3.2]), S_([-1.8, 1.1, -1.4]), 44)], { night: true });
-TKS('e_berta11', A(11) - 4, 'sala', 'home', 'berta', 10, 1.05, 0.92, { dy: -0.05, fov: 33, night: true });
-// 13 the weeks become a year
-SH('f_year13', A(13) - 6, 'sala', 'day', [C(A(13) - 6, S_([-0.7, 1.5, 3.4]), S_([-0.95, 0.95, -1.4]), 44), C(Bn(13), S_([-0.8, 1.42, 2.4]), S_([-0.95, 0.95, -1.4]), 42)]);
-// 14-15 the workshop is now Cheska's studio; Tatay's tools in sacks out back
-SH('g_studio14', A(14) - 6, 'studio', 'home', [C(A(14) - 6, ST([0.3, 1.6, 3.4]), ST([0.1, 1.3, -1.2]), 46), C(at(14, 0.55), ST([0.2, 1.55, 2.8]), ST([0.1, 1.3, -1.2]), 44)], { lampK: 1.2 });
-SH('g_sacks14', at(14, 0.56), 'back', 'day', [C(at(14, 0.56), K([0.4, 1.35, 1.9]), K([2.1, 0.45, -0.9]), 42), C(Bn(14) + 6, K([0.9, 1.15, 1.2]), K([2.1, 0.4, -0.9]), 40)], { fx: { sat: 0.85, vig: 0.45 } });
-TKS('g_live15', A(15) - 4, 'studio', 'home', 'cheska', 18, 1.0, 0.9, { dy: -0.04, fov: 34, lampK: 1.2 });
-// 16 the bills (insert) -> Joy alone with them
-SH('h_bills16', A(16) - 4, 'sala', 'day', [C(A(16) - 4, S_([0.2, 1.45, 1.6]), S_([-0.45, 0.85, -1.3]), 40), C(Bn(16) + 6, S_([0.05, 1.35, 1.2]), S_([-0.45, 0.85, -1.3]), 38)]);
-// 17-21 the Wi-Fi
-SH('i_morning17', A(17) - 8, 'sala', 'day', [C(A(17) - 8, S_([-0.6, 1.6, 3.6]), S_([1.8, 1.1, 0.4]), 44), C(at(17, 0.6), S_([-0.4, 1.58, 3.2]), S_([1.2, 1.2, 0.4]), 42)]);
-TKS('i_joy18', A(18) - 4, 'sala', 'day', 'joyS', -95, 1.0, 0.9, { dy: -0.05, fov: 33 });
-TKS('i_berta19', A(19) - 3, 'sala', 'day', 'berta', 30, 1.0, 0.9, { dy: -0.05, fov: 33 });
-TKS('i_joy20', A(20) - 3, 'sala', 'day', 'joyS', -95, 0.95, 0.86, { dy: -0.05, fov: 32 });
-TKS('i_berta21', A(21) - 3, 'sala', 'day', 'berta', 25, 1.0, 0.9, { dy: -0.05, fov: 33 });
-// 22-24 the birthday: Joy comes home with a cake; Migo crying on the step with a piece of the chair
-SH('j_home22', A(22) - 8, 'yard', 'day', [C(A(22) - 8, Y([0.7, 1.55, 0.6]), Y([0.8, 1.25, 5.0]), 44), C(Bn(22), Y([0.7, 1.5, 0.3]), Y([0.8, 1.2, 3.0]), 42)]);
-SH('j_migo23', A(23) - 4, 'yard', 'day', [C(A(23) - 4, Y([-0.6, 1.55, 4.0]), Y([0.6, 0.8, -1.2]), 42), C(Bn(23), Y([-0.5, 1.45, 3.0]), Y([0.65, 0.8, -1.2]), 40)]);
-TKS('j_migo24', A(24) - 4, 'yard', 'day', 'migoP', -8, 1.0, 0.9, { dy: -0.04, fov: 34, kicks: [[at(24, 0.45), 0.012]] });
-// 25-28 the smashed chair, the post, the fight
-SH('k_edit25', A(25) - 6, 'studio', 'home', [C(A(25) - 6, ST([0.4, 1.35, 2.5]), ST([-0.5, 0.55, -0.5]), 44), C(at(25, 0.36), ST([0.3, 1.3, 2.0]), ST([-0.6, 0.6, -0.6]), 42)], { lampK: 1.2 });
-TKS('k_joy26', A(26) - 3, 'studio', 'home', 'joyS', -85, 0.98, 0.88, { dy: -0.05, fov: 33, lampK: 1.2, kicks: [[A(26) + 2, 0.02]] });
-TKS('k_che27', A(27) - 3, 'studio', 'home', 'cheska', 18, 1.0, 0.9, { dy: -0.04, fov: 33, lampK: 1.2 });
-TKS('k_ber28', A(28) - 3, 'studio', 'home', 'berta', -58, 1.0, 0.9, { dy: -0.05, fov: 33, lampK: 1.2 });
-// 30-33 that night: the talk; Mang Caloy heard it
-SH('l_room30', A(30) - 8, 'room', 'home', [C(A(30) - 8, Rm([0.0, 1.5, 2.5]), Rm([-0.05, 1.0, -0.7]), 46), C(Bn(30) + 4, Rm([0.0, 1.45, 2.2]), Rm([-0.05, 1.0, -0.7]), 44)], { lampK: 1.0 });
-TKS('l_joy31', A(31) - 4, 'room', 'home', 'joyH', 50, 1.0, 0.9, { dy: -0.05, fov: 33, lampK: 1.0 });
-TKS('l_den32', A(32) - 3, 'room', 'home', 'dennis', -12, 1.0, 0.9, { dy: -0.05, fov: 33, lampK: 1.0 });
-TKS('l_caloy33', A(33) - 6, 'sala', 'home', 'caloy', 18, 1.15, 0.95, { dy: -0.05, fov: 34, night: true });
-// 34-42 a week later, 2 PM: the agent, the Deed of Sale
-SH('m_gate34', A(34) - 8, 'yard', 'day', [C(A(34) - 8, Y([1.1, 1.6, 6.8]), Y([0.4, 1.2, -1.6]), 44), C(Bn(34), Y([1.0, 1.55, 5.2]), Y([0.3, 1.2, -1.6]), 42)]);
-SH('m_sala35', A(35) - 6, 'sala', 'day', [C(A(35) - 6, S_([-0.5, 1.55, 3.9]), S_([-0.45, 1.0, -1.0]), 46), C(at(35, 0.6), S_([-0.5, 1.5, 3.4]), S_([-0.45, 1.0, -1.0]), 44)]);
-TKS('m_peek35', at(35, 0.61), 'sala', 'day', 'joyS', -55, 1.05, 0.95, { dy: -0.05, fov: 33 });
-TKS('m_ag36', A(36) - 3, 'sala', 'day', 'agent', -75, 1.0, 0.9, { dy: -0.05, fov: 33 });
-TKS('m_ber37', A(37) - 3, 'sala', 'day', 'berta', 40, 1.0, 0.88, { dy: -0.05, fov: 33 });
-TKS('m_joy38', A(38) - 3, 'sala', 'day', 'joyS', -55, 0.95, 0.84, { dy: -0.05, fov: 32, kicks: [[A(38) + 4, 0.02]] });
-TKS('m_den39', A(39) - 3, 'sala', 'day', 'dennis', -42, 1.0, 0.9, { dy: -0.05, fov: 33 });
-TKS('m_ber40', A(40) - 3, 'sala', 'day', 'berta', 30, 0.95, 0.8, { dy: -0.06, fov: 32, fx: { vig: 0.5 } });
-SH('m_deed41', A(41) - 4, 'sala', 'day', [C(A(41) - 4, S_([1.2, 1.5, 1.6]), S_([0.35, 1.1, -0.55]), 40), C(Bn(41), S_([1.1, 1.45, 1.4]), S_([0.35, 1.1, -0.55]), 38)]);
-TKS('m_joy42', A(42) - 4, 'sala', 'day', 'joyS', -150, 0.9, 0.82, { dy: -0.05, fov: 32 });
-// 43-45 Mang Caloy and the old key; the little door under the stairs
-SH('n_key43', A(43) - 6, 'sala', 'day', [C(A(43) - 6, S_([0.0, 1.65, 3.6]), S_([2.75, 1.25, 1.1]), 46), C(at(43, 0.55), S_([0.3, 1.6, 3.3]), S_([2.75, 1.25, 1.1]), 44)]);
-TKS('n_hand43', at(43, 0.56), 'sala', 'day', 'joyS', -15, 1.05, 0.95, { dy: -0.1, fov: 36 });
-TKS('n_caloy44', A(44) - 4, 'sala', 'day', 'caloy', -80, 1.0, 0.9, { dy: -0.05, fov: 33 });
-SH('n_stair45', A(45) - 6, 'sala', 'day', [C(A(45) - 6, S_([1.0, 1.3, 1.6]), S_([2.62, 0.55, -1.57]), 42), C(at(45, 0.75), S_([2.25, 0.9, -0.3]), S_([2.62, 0.5, -1.57]), 40), C(TOTAL, S_([2.4, 0.8, -0.55]), S_([2.62, 0.5, -1.57]), 40)], { fx: { vig: 0.5, sat: 0.92 } });
+// 1 hook: midnight, Joy with the old key by the little door under the stairs; then the door itself
+SH('a_key1', 0, 'sala', 'home', [C(0, S_([1.15, 1.35, 1.5]), S_([1.95, 1.7, -1.3]), 44), C(at(1, 0.45), S_([1.3, 1.32, 1.0]), S_([1.95, 1.66, -1.3]), 42)], { night: true });
+SH('a_door1', at(1, 0.46), 'sala', 'home', [C(at(1, 0.46), S_([2.3, 0.9, 0.4]), S_([2.62, 0.5, -1.57]), 40), C(Bn(1) + 10, S_([2.45, 0.8, -0.3]), S_([2.62, 0.48, -1.57]), 38)], { night: true, fx: { vig: 0.5 } });
+// 2 recap: the in-laws took over; the smashed chair; the forged deed
+SH('b_sofa2', A(2) - 10, 'sala', 'day', [C(A(2) - 10, S_([-0.7, 1.5, 2.6]), S_([-0.95, 1.0, -1.45]), 46), C(at(2, 0.3), S_([-0.8, 1.42, 2.0]), S_([-0.95, 1.0, -1.45]), 44)]);
+SH('b_chair2', at(2, 0.31), 'studio', 'home', [C(at(2, 0.31), ST([0.5, 1.05, 2.2]), ST([0.15, 0.35, 0.75]), 40), C(at(2, 0.54), ST([0.4, 0.95, 1.8]), ST([0.15, 0.35, 0.75]), 38)], { lampK: 1.2, fx: { sat: 0.85, vig: 0.45 } });
+SH('b_deed2', at(2, 0.55), 'sala', 'day', [C(at(2, 0.55), S_([-0.95, 1.4, 1.6]), S_([-0.95, 0.8, -1.0]), 42)]);
+// 3-5 midnight: Joy and Mang Caloy at the little door
+SH('c_night3', A(3) - 10, 'sala', 'home', [C(A(3) - 10, S_([2.9, 1.75, 2.3]), S_([0.0, 1.0, -0.6]), 46), C(Bn(3), S_([2.9, 1.7, 2.0]), S_([1.2, 1.05, -0.6]), 46)], { night: true });
+TKS('c_joy4', A(4) - 4, 'sala', 'home', 'joyN', 0, 1.0, 0.92, { dy: -0.05, fov: 33, night: true });
+TKS('c_caloy5', A(5) - 4, 'sala', 'home', 'caloy2', 90, 1.05, 0.95, { dy: -0.05, fov: 33, night: true });
+TKS('c_two5', at(5, 0.56), 'sala', 'home', 'caloy2', 115, 0.95, 0.85, { dy: -0.05, fov: 33, night: true });
+// 6 the door opens; the carved box on the coffee table
+SH('c_open6', A(6) - 6, 'sala', 'home', [C(A(6) - 6, S_([3.05, 0.95, -0.4]), S_([2.62, 0.4, -1.85]), 44), C(at(6, 0.44), S_([3.0, 0.82, -0.7]), S_([2.62, 0.35, -1.85]), 40)], { night: true, fx: { vig: 0.5 } });
+SH('c_box6', at(6, 0.46), 'sala', 'home', [C(at(6, 0.46), S_([-0.95, 1.1, 0.3]), S_([-0.95, 0.45, -0.52]), 40), C(Bn(6) + 8, S_([-0.95, 0.98, 0.0]), S_([-0.95, 0.45, -0.52]), 36)], { night: true, fx: { vig: 0.45 } });
+// 7-12 what Tatay left: the title, the receipts, the letter
+SH('d_open7', A(7) - 4, 'sala', 'home', [C(A(7) - 4, S_([-0.95, 1.4, 1.6]), S_([-0.95, 0.78, -0.9]), 50), C(Bn(7), S_([-0.95, 1.38, 1.3]), S_([-0.95, 0.78, -0.9]), 48)], { night: true });
+TKS('d_joy8', A(8) - 3, 'sala', 'home', 'joyN', 20, 1.0, 0.9, { dy: -0.05, fov: 33, night: true });
+SH('d_rcpt9', A(9) - 4, 'sala', 'home', [C(A(9) - 4, S_([-0.95, 1.1, 0.3]), S_([-0.95, 0.45, -0.52]), 40)], { night: true });
+TKS('d_joy10', A(10) - 4, 'sala', 'home', 'joyN', 20, 1.0, 0.9, { dy: -0.05, fov: 33, night: true });
+SH('d_letter11', A(11) - 4, 'sala', 'home', [C(A(11) - 4, S_([-0.95, 1.1, 0.3]), S_([-0.95, 0.45, -0.52]), 40)], { night: true });
+TKS('d_cry11', at(11, 0.86), 'sala', 'home', 'joyN', 15, 0.92, 0.84, { dy: -0.05, fov: 32, night: true, fx: { warm: 0.3 } });
+TKS('d_caloy12', A(12) - 4, 'sala', 'home', 'caloy2', -20, 1.0, 0.9, { dy: -0.05, fov: 33, night: true });
+// 13-16 the breakfast livestream (the planted clue: Berta "practising penmanship")
+SH('e_bf13', A(13) - 8, 'sala', 'day', [C(A(13) - 8, S_([-1.2, 1.75, 4.6]), S_([-1.75, 1.0, 0.6]), 48), C(Bn(13), S_([-1.5, 1.7, 4.2]), S_([-1.8, 1.0, 0.6]), 46)]);
+SH('e_live14', A(14) - 4, 'sala', 'day', [C(A(14) - 4, S_([-2.05, 1.6, 4.9]), S_([-2.05, 1.15, 0.38]), 54), C(Bn(14), S_([-2.05, 1.58, 4.7]), S_([-2.05, 1.15, 0.38]), 53)]);
+TKS('e_berta15', A(15) - 3, 'sala', 'day', 'berta2', 20, 1.0, 0.9, { dy: -0.05, fov: 33 });
+SH('e_paper16', A(16) - 4, 'sala', 'day', [C(A(16) - 4, S_([-2.0, 1.3, 1.6]), S_([-2.17, 0.78, 0.95]), 36), C(Bn(16) + 10, S_([-2.05, 1.18, 1.35]), S_([-2.17, 0.78, 0.95]), 32)], { fx: { vig: 0.5 } });
+// 17-21 the "notary" is a rice & load store
+SH('f_walk17', A(17) - 8, 'store', 'day', [C(A(17) - 8, N([-2.2, 1.6, 4.8]), N([4.5, 1.2, 0.5]), 44), C(Bn(17), N([-0.8, 1.65, 4.6]), N([1.0, 1.25, -0.6]), 44)], { lampK: 0.6 });
+SH('f_sign18', A(18) - 4, 'store', 'day', [C(A(18) - 4, N([0.0, 1.9, 6.6]), N([0.0, 1.95, -1.1]), 48), C(Bn(18) + 6, N([0.0, 1.88, 6.3]), N([0.0, 1.92, -1.1]), 48)], { lampK: 0.6 });
+TKS('f_nena19', A(19) - 3, 'store', 'day', 'nena', 15, 1.0, 0.9, { dy: -0.05, fov: 33, lampK: 0.6 });
+TKS('f_joy20', A(20) - 3, 'store', 'day', 'joyT', -115, 0.98, 0.88, { dy: -0.05, fov: 33, lampK: 0.6, kicks: [[A(20) + 3, 0.015]] });
+TKS('f_nena21', A(21) - 3, 'store', 'day', 'nena', 15, 0.95, 0.88, { dy: -0.05, fov: 33, lampK: 0.6 });
+// 22-25 the munisipyo: no such notary
+TKS('g_muni22', A(22) - 8, 'muni', 'hosp', 'clerk', -5, 1.2, 1.0, { dy: -0.05, fov: 34, lampK: 1.0 });
+TKS('g_clerk23', A(23) - 3, 'muni', 'hosp', 'clerk', 10, 1.0, 0.92, { dy: -0.05, fov: 33, lampK: 1.0 });
+SH('g_list23', at(23, 0.22), 'muni', 'hosp', [C(at(23, 0.22), M([0.6, 1.45, 0.2]), M([0.75, 1.25, -0.75]), 36)], { lampK: 1.0 });
+TKS('g_clerk23b', at(23, 0.7), 'muni', 'hosp', 'clerk', -15, 0.95, 0.88, { dy: -0.05, fov: 33, lampK: 1.0 });
+TKS('g_caloy24', A(24) - 3, 'muni', 'hosp', 'caloy2', -60, 1.0, 0.9, { dy: -0.05, fov: 33, lampK: 1.0 });
+TKS('g_joy25', A(25) - 3, 'muni', 'hosp', 'joyT', 30, 1.0, 0.86, { dy: -0.05, fov: 33, lampK: 1.0 });
+// 26-31 home: Migo and Lolo's action cam; the hug
+SH('h_home26', A(26) - 8, 'sala', 'day', [C(A(26) - 8, S_([-0.6, 1.55, 3.4]), S_([1.6, 1.05, 0.2]), 44), C(Bn(26), S_([0.1, 1.45, 2.6]), S_([1.35, 0.95, 0.2]), 42)]);
+TKS('h_migo27', A(27) - 4, 'sala', 'day', 'migo2', 30, 1.0, 0.9, { dy: -0.04, fov: 34 });
+TKS('h_joy28', A(28) - 3, 'sala', 'day', 'joyT', -70, 1.0, 0.9, { dy: -0.05, fov: 33 });
+TKS('h_migo29', A(29) - 3, 'sala', 'day', 'migo2', 30, 0.95, 0.88, { dy: -0.04, fov: 34 });
+TKS('h_migo30', A(30) - 3, 'sala', 'day', 'migo2', 20, 0.9, 0.8, { dy: -0.04, fov: 33 });
+SH('h_hug31', A(31) - 6, 'sala', 'day', [C(A(31) - 6, S_([0.05, 1.4, 1.35]), S_([1.5, 1.15, 0.3]), 40), C(at(31, 0.6), S_([0.35, 1.38, 1.15]), S_([1.5, 1.18, 0.3]), 36)], { fx: { warm: 0.35 } });
+TKS('h_smile31', at(31, 0.62), 'sala', 'day', 'migo2', 15, 0.95, 0.85, { dy: -0.04, fov: 33, fx: { warm: 0.35 } });
+// 32-37 dinner: the plan, and the little red light
+SH('i_dinner32', A(32) - 8, 'sala', 'home', [C(A(32) - 8, S_([-1.15, 1.7, 4.3]), S_([-1.35, 0.95, 0.7]), 48), C(Bn(32), S_([-1.2, 1.65, 3.9]), S_([-1.35, 0.95, 0.7]), 46)], { night: true });
+TKS('i_berta33', A(33) - 3, 'sala', 'home', 'berta2', 35, 1.0, 0.9, { dy: -0.05, fov: 33, night: true });
+TKS('i_joy34', A(34) - 3, 'sala', 'home', 'joyT', -60, 1.0, 0.9, { dy: -0.05, fov: 33, night: true });
+TKS('i_den35', A(35) - 3, 'sala', 'home', 'dennis2', -15, 1.0, 0.9, { dy: -0.05, fov: 33, night: true });
+TKS('i_berta36', A(36) - 3, 'sala', 'home', 'berta2', 20, 0.98, 0.84, { dy: -0.05, fov: 33, night: true, fx: { vig: 0.5 } });
+SH('i_toy37', A(37) - 6, 'sala', 'home', [C(A(37) - 6, S_([-1.6, 1.05, 1.45]), S_([-2.8, 0.3, 1.75]), 44), C(at(37, 0.46), S_([-1.95, 0.85, 1.5]), S_([-2.78, 0.28, 1.72]), 36)], { night: true, fx: { vig: 0.55 } });
+SH('i_pov37', at(37, 0.48), 'sala', 'home', [C(at(37, 0.48), S_([-2.78, 0.85, 1.75]), S_([-1.75, 1.15, 0.38]), 60)], { night: true, fx: { sat: 0.8, vig: 0.5 } });
+// 38-41 midnight: the replay
+SH('j_phone38', A(38) - 8, 'sala', 'home', [C(A(38) - 8, S_([-0.3, 1.35, 1.2]), S_([-0.45, 1.05, -1.45]), 42), C(at(38, 0.42), S_([-0.35, 1.3, 0.7]), S_([-0.45, 1.08, -1.45]), 38)], { night: true, lampK: 0.6 });
+SH('j_replay38', at(38, 0.43), 'sala', 'day', [C(at(38, 0.43), S_([-2.05, 1.6, 4.9]), S_([-2.05, 1.15, 0.38]), 54), C(Bn(38) + 6, S_([-2.1, 1.45, 3.2]), S_([-2.15, 0.95, 0.6]), 40)]);
+TKS('j_joy39', A(39) - 3, 'sala', 'home', 'joyN', 10, 0.95, 0.86, { dy: -0.05, fov: 33, night: true, lampK: 0.6, kicks: [[A(39) + 3, 0.02]] });
+SH('j_sig39', at(39, 0.3), 'sala', 'day', [C(at(39, 0.3), S_([-2.0, 1.3, 1.6]), S_([-2.17, 0.78, 0.95]), 34)]);
+TKS('j_joy39b', at(39, 0.86), 'sala', 'home', 'joyN', 10, 0.9, 0.84, { dy: -0.05, fov: 32, night: true, lampK: 0.6 });
+SH('j_replay40', A(40) - 4, 'sala', 'day', [C(A(40) - 4, S_([-2.05, 1.6, 4.9]), S_([-2.05, 1.15, 0.38]), 54), C(Bn(40), S_([-2.05, 1.58, 4.5]), S_([-2.05, 1.15, 0.38]), 52)]);
+TKS('j_caloy41', A(41) - 4, 'sala', 'home', 'caloy2', -80, 1.0, 0.9, { dy: -0.05, fov: 33, night: true, lampK: 0.6 });
+// 42-46 Saturday: the black car, the agent, Berta; Joy smiles in the kitchen
+SH('k_car42', A(42) - 8, 'yard', 'day', [C(A(42) - 8, Y([4.2, 1.4, 6.4]), Y([-2.5, 0.9, 7.6]), 46), C(Bn(42), Y([4.0, 1.45, 6.2]), Y([0.0, 0.9, 7.5]), 46)]);
+TKS('k_ag43', A(43) - 4, 'yard', 'day', 'agent2', 170, 1.05, 0.95, { dy: -0.05, fov: 34 });
+TKS('k_ber44', A(44) - 3, 'yard', 'day', 'berta2', -10, 1.0, 0.9, { dy: -0.05, fov: 33 });
+SH('k_joy45', A(45) - 6, 'sala', 'day', [C(A(45) - 6, S_([-0.9, 1.5, 1.4]), S_([-2.25, 1.2, -0.2]), 42), C(at(45, 0.6), S_([-1.35, 1.45, 0.85]), S_([-2.22, 1.3, -0.15]), 36)]);
+TKS('k_smile45', at(45, 0.62), 'sala', 'day', 'joyK', -30, 0.95, 0.85, { dy: -0.05, fov: 32, fx: { warm: 0.25 } });
 
 export const SHOTS = SHOTS_;
 SHOTS.forEach((s, i) => { s.b = i + 1 < SHOTS.length ? SHOTS[i + 1].a - 1 : TOTAL; });
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
-export const TRANSITIONS = [[A(2) - 10, 'iris'], [A(6) - 12, 'zoom'], [A(13) - 6, 'whip'], [A(14) - 6, 'whip'], [A(17) - 8, 'zoom'], [A(22) - 8, 'iris'], [A(30) - 8, 'whip'], [A(34) - 8, 'zoom']];
+
+export const TRANSITIONS = [[A(2) - 10, 'iris'], [A(3) - 10, 'iris'], [A(13) - 8, 'zoom'], [A(17) - 8, 'whip'], [A(22) - 8, 'whip'], [A(26) - 8, 'zoom'], [A(32) - 8, 'iris'], [A(38) - 8, 'iris'], [A(42) - 8, 'zoom'], [A(45) - 6, 'whip']];
 export const lookAt = (f) => ({ flash: 0, fade: 0 });
 
 // ===== overlays =====
-const BILLS = [['KURYENTE', 'P 4,850', '#e8a020'], ['TUBIG', 'P 1,240', '#3a8ad0'], ['INTERNET', 'P 1,699', '#8a5ac8'], ['PAGKAIN', 'P 12,000', '#3aa05a'], ['RING LIGHT', 'P 2,499', '#ff5ab0'], ['GASUL', 'P 1,150', '#e8584a']];
+const RCPT = [['KAHOY', 'Narra at Yakal', '1996'], ['PAKO', '5 kilo', '1996'], ['YERO', '24 piraso', '1997'], ['SEMENTO', '40 sako', '1996'], ['BINTANA', 'Capiz', '1997'], ['HAGDAN', 'Narra', '1998']];
+const LETTER = ["Anak, kung binabasa mo 'to,", 'may nagtatangkang kumuha', 'ng bahay natin.', 'Huwag kang matakot.', 'Bawat pako rito, may resibo.', 'Bawat pader, may pangalan mo.'];
 export const OVERLAYS = [
-  { a: 4, b: at(1, 0.28), k: 'end', text: 'ANG MGA BISITANG HINDI UMALIS', sub: 'Episode 1: Dalawang Linggo Lang Daw', y: 300, fadeOut: true },
-  { a: at(1, 0.3), b: at(1, 0.62), k: 'wifi', ssid: "BERTA'S HOUSE" },
-  { a: at(1, 0.64), b: Bn(1) + 10, k: 'deed' },
-  { a: A(2) - 4, b: at(2, 0.28), k: 'chip', text: 'BATANGAS', col: '#7ad8ff', y: 300 },
-  { a: at(2, 0.1), b: at(2, 0.42), k: 'name', name: 'JOY', sub: 'nurse, night shift', col: '#5a8aff', y: 1660 },
-  { a: at(2, 0.74), b: Bn(2) + 4, k: 'name', name: 'TATAY ERNESTO', sub: 'karpintero, yumao na', col: '#e8b060', y: 1660 },
-  { a: A(3) + 2, b: at(3, 0.5), k: 'name', name: 'DENNIS', sub: 'ang asawa ni Joy', col: '#7ab0ff', y: 1660 },
-  { a: at(3, 0.52), b: Bn(3) + 6, k: 'name', name: 'MIGO', sub: 'pitong taong gulang', col: '#7ae07a', y: 1660 },
-  { a: A(6) - 10, b: at(6, 0.18), k: 'chip', text: 'ISANG GABI...', col: '#ffd88a', y: 300 },
-  { a: at(6, 0.26), b: at(6, 0.41), k: 'name', name: 'ALING BERTA', sub: 'ang nanay ni Dennis', col: '#ff5aa8', y: 1660 },
-  { a: at(6, 0.44), b: at(6, 0.62), k: 'name', name: 'MANG CALOY', sub: 'kaibigan ni Tatay Ernesto', col: '#e8b060', y: 1660 },
-  { a: at(6, 0.66), b: Bn(6) + 4, k: 'name', name: 'CHESKA', sub: '27, bunso, walang trabaho', col: '#c8a8ff', y: 1660 },
-  { a: at(13, 0.08), b: at(13, 0.3), k: 'chip', text: '2 LINGGO', col: '#f2c230', y: 300 },
-  { a: at(13, 0.32), b: at(13, 0.52), k: 'chip', text: '1 BUWAN', col: '#f2a030', y: 300 },
-  { a: at(13, 0.54), b: at(13, 0.74), k: 'chip', text: '6 NA BUWAN', col: '#f27a30', y: 300 },
-  { a: at(13, 0.76), b: Bn(13) + 8, k: 'chip', text: 'ISANG TAON', col: '#ff5a5a', y: 300 },
-  { a: A(15) - 2, b: Bn(15) + 4, k: 'live', v0: 1180, v1: 1460, user: 'chesk.vibes', cm: [['@marites_88', 'Ang ganda ng studio mo, Chesk!'], ['@kuya_jun', 'Kanino yung mga lumang gamit?']], cmAt: [0.25, 0.6] },
-  { a: at(16, 0.04), b: at(16, 0.72), k: 'bills', items: BILLS, total: 'SI JOY LANG' },
-  { a: at(17, 0.62), b: Bn(17) + 6, k: 'wifi', ssid: "BERTA'S HOUSE", old: 'JOY_FAMILY', wrong: 0.62 },
-  { a: A(22) - 6, b: at(22, 0.85), k: 'chip', text: 'IKA-7 KAARAWAN NI MIGO', col: '#7ae07a', y: 300 },
-  { a: at(25, 0.36), b: Bn(25) + 6, k: 'post', cap: 'Smashing old junk for good vibes!' },
-  { a: A(30) - 6, b: at(30, 0.9), k: 'chip', text: 'KINAGABIHAN', col: '#ffd88a', y: 300 },
-  { a: A(34) - 6, b: at(34, 0.45), k: 'chip', text: 'MAKALIPAS ANG ISANG LINGGO', col: '#f2c230', y: 300 },
-  { a: at(34, 0.48), b: Bn(34) + 4, k: 'chip', text: 'ALAS-DOS NG HAPON', col: '#ffd88a', y: 300 },
-  { a: A(41) - 2, b: Bn(41) + 8, k: 'deed', tag: 'HINDI KANYA!' },
-  { a: at(45, 0.74), b: TOTAL, k: 'next', ep: 'EPISODE 2', title: 'ANG KAHON SA ILALIM NG HAGDAN', sub: 'Ano ang iniwan ni Tatay Ernesto?' },
+  { a: 0, b: at(1, 0.56), k: 'hook', lines: ['BINEBENTA NA NILA', 'ANG BAHAY...', 'PERO MAY ITINAGO', 'SI TATAY.'] },
+  { a: at(1, 0.6), b: Bn(1) + 8, k: 'end', text: 'ANG MGA BISITANG HINDI UMALIS', sub: 'Episode 2: Ang Kahon sa Ilalim ng Hagdan', y: 300, fadeOut: true },
+  { a: A(2) - 4, b: at(2, 0.24), k: 'chip', text: 'NOONG NAKARAAN...', col: '#ffd88a', y: 300 },
+  { a: at(2, 0.56), b: Bn(2) + 8, k: 'deed', tag: 'PEKENG PIRMA!' },
+  { a: A(3) - 6, b: at(3, 0.6), k: 'chip', text: 'HATINGGABI', col: '#a8c8ff', y: 300 },
+  { a: at(7, 0.2), b: Bn(7) + 4, k: 'title', owner: 'JOY R. MENDOZA' },
+  { a: A(9) - 2, b: Bn(9) + 6, k: 'receipts', items: RCPT },
+  { a: A(11) - 2, b: at(11, 0.86), k: 'letter', lines: LETTER },
+  { a: A(13) - 6, b: at(13, 0.6), k: 'chip', text: 'KINAUMAGAHAN', col: '#ffd88a', y: 300 },
+  { a: A(14) - 2, b: Bn(14) + 4, k: 'live', v0: 2310, v1: 2875, user: 'chesk.vibes', cm: [['@kuya_jun', 'Good morning Chesk!'], ['@lablab.22', 'Ang sipag mag-sulat ni Tita!']], cmAt: [0.2, 0.55] },
+  { a: at(17, 0.45), b: Bn(17) + 4, k: 'chip', text: 'NOTARYO: ATTY. R. VILLAFUERTE', col: '#a8c8ff', y: 300 },
+  { a: A(19), b: at(19, 0.42), k: 'name', name: 'ALING NENA', sub: 'tindera ng bigas at load', col: '#e8a060', y: 1660 },
+  { a: A(22) - 6, b: at(22, 0.65), k: 'chip', text: 'MUNISIPYO', col: '#a8e0ff', y: 300 },
+  { a: at(23, 0.22), b: at(23, 0.7), k: 'list' },
+  { a: at(26, 0.55), b: Bn(26) + 4, k: 'chip', text: 'ACTION CAM: REGALO NI LOLO', col: '#7ae07a', y: 300 },
+  { a: A(32) - 6, b: at(32, 0.7), k: 'chip', text: 'HAPUNAN', col: '#ffd88a', y: 300 },
+  { a: at(37, 0.5), b: Bn(37) + 12, k: 'rec', t0: 1234 },
+  { a: A(38) - 6, b: at(38, 0.4), k: 'chip', text: 'HATINGGABI', col: '#a8c8ff', y: 300 },
+  { a: at(38, 0.44), b: Bn(38) + 6, k: 'replay', views: '52,184' },
+  { a: at(39, 0.31), b: at(39, 0.86), k: 'sig', tag: "PIRMA KO 'YAN!" },
+  { a: A(40) - 2, b: Bn(40) + 4, k: 'replay', views: '52,184' },
+  { a: A(42) - 6, b: at(42, 0.62), k: 'chip', text: 'SABADO, 10:00 NG UMAGA', col: '#ffd88a', y: 300 },
+  { a: at(43, 0.62), b: Bn(43) + 6, k: 'chip', text: '₱1,000,000 CASH', col: '#7ae07a', y: 300 },
+  { a: A(46) - 10, b: TOTAL, k: 'next', ep: 'EPISODE 3', title: 'ANG PIRMA', sub: 'Sino ang mahuhuli sa sarili niyang bibig?' },
 ];
 
 // ===== world state =====
 export const worldAt = (f) => { const S = shotAt(f), id = S.id;
   const night = S.night || S.light === 'night';
+  const bf = ['e_bf13', 'e_live14', 'e_berta15', 'e_paper16', 'j_replay38', 'j_sig39', 'j_replay40'].includes(id);
+  const dn = id.startsWith('i_');
+  const drive = ss(win(f, A(42) - 8, at(42, 0.72)));
   return { rain: 0, flood: false, coins: false, bread: false, garland: false, letter: false, cupDoor: false, deskCup: false, cat: null, kits: null, trike: null, cart: null, cart2: null, spill: false, baonGate: false,
     houseDay: !night, motor: [900, 0, 0, 0, 0, 0], bench: 1, jeep: null, cake: false, phoneStand: null,
     sopas: false, envs: false, money: false, coinsH: false, tinShelf: false, tinTable: false, fish: false, tarps: false, nbStall: false, medalWall: false, sick: false,
     party: false, banner2: false, noBanner: true, kakanin: false, school: false, trikeY: null, motorY: null,
-    night, salaDoor: id === 'd_enter6' ? 1 - ss(win(f, at(6, 0.38), at(6, 0.45))) * 0.0 : (id === 'i_morning17' ? clamp((f - (A(17) - 8)) / 12) * (1 - ss(win(f, at(17, 0.3), at(17, 0.45)))) : 0),
-    cases: id === 'e_room10' || id === 'e_berta11' || id.startsWith('d_caloy') || id.startsWith('d_cheska') || id === 'd_berta7' || id === 'd_den8' || id === 'd_joy9',
-    chairSala: f < A(22) - 8, papers: id === 'h_bills16' || f >= A(35) - 6, broken: S.set === 'studio' && f >= A(25) - 6, chairStudio: false, sacks: S.set === 'back',
-    lampK: S.lampK ?? (S.set === 'hosp' ? 0.8 : S.set === 'studio' ? 1.2 : S.set === 'yard' ? (night ? 1.4 : 0.0) : night ? 1.25 : 0.7) }; };
+    night, salaDoor: id === 'h_home26' ? clamp((f - (A(26) - 8)) / 10) * (1 - ss(win(f, at(26, 0.36), at(26, 0.5)))) : 0,
+    cases: false, chairSala: false, papers: false, broken: S.set === 'studio', chairStudio: false, sacks: false,
+    stairOpen: id === 'c_open6' ? ss(win(f, A(6), at(6, 0.32))) : (f > A(6) && f < A(13) - 8 ? 1 : 0),
+    boxIn: f < at(6, 0.46), boxT: f >= at(6, 0.46) && f < A(7) - 4 ? 'closed' : (f >= A(7) - 4 && f < A(13) - 8 ? 'open' : null),
+    dining: bf ? 'bf' : dn ? 'dn' : (id.startsWith('k_joy') || id === 'k_smile45') ? 'empty' : null,
+    toyBox: f >= A(32) - 8 && !bf, rec: f >= A(32) - 8,
+    carY: S.set === 'yard' && f >= A(42) - 8 ? [lerp(-14, -0.2, drive), 7.6, 0] : null,
+    lampK: S.lampK ?? (S.set === 'studio' ? 1.2 : S.set === 'yard' ? 0.0 : night ? 1.25 : 0.7) }; };
 
 // ===== actors =====
-const SPK = { 4: 'migo', 5: 'joyH', 7: 'berta', 8: 'dennis', 9: 'joyH', 11: 'berta', 15: 'cheska', 18: 'joyS', 19: 'berta', 20: 'joyS', 21: 'berta', 24: 'migoP', 26: 'joyS', 27: 'cheska', 28: 'berta',
-  31: 'joyH', 32: 'dennis', 36: 'agent', 37: 'berta', 39: 'dennis', 40: 'berta', 42: 'joyS', 44: 'caloy' };
+const SPK = { 4: 'joyN', 5: 'caloy2', 8: 'joyN', 11: 'joyN', 12: 'caloy2', 14: 'cheska2', 15: 'berta2', 19: 'nena', 20: 'joyT', 21: 'nena', 23: 'clerk', 24: 'caloy2', 25: 'joyT',
+  27: 'migo2', 28: 'joyT', 29: 'migo2', 30: 'migo2', 33: 'berta2', 34: 'joyT', 35: 'dennis2', 36: 'berta2', 39: 'joyN', 41: 'caloy2', 43: 'agent2', 44: 'berta2' };
 const talking = (c, f) => { for (const id in SPK) if (SPK[id] === c && f >= A(+id) && f <= Bn(+id)) return true; return false; };
 const PHONE = [0.95, 0.12, 1.65];
+const HUGJ = [0.75, 0.3, 0.9, 0.9];
 
 export const actorsAt = (f) => {
   const S = shotAt(f), id = S.id, set = S.set, L = [];
@@ -180,170 +192,148 @@ export const actorsAt = (f) => {
   const done = () => { for (const o of L) if (o.c && talking(o.c, f)) o.talk = f; return L; };
   const look = (o, from, to, lim = 32) => { o.head = headTo(from, o.ry, to, f, o.seed, lim); return o; };
   const rm = (pred) => { const i = L.findIndex(pred); if (i >= 0) L.splice(i, 1); };
-  const shake = (o, k = 1) => { o.head = [o.head[0] + 14 * k * Math.sin(f * 0.32), o.head[1], o.head[2]]; return o; };
-
-  // ---------------- YARD ----------------
-  if (set === 'yard') {
-    if (id === 'a_hook1' || id === 'd_knock6') {   // the three of them at the door, with suitcases (seen from the yard)
-      const be = stand('berta', Y([0.0, 0, -1.05]), 180, { seed: 2, armL: 'relax', armR: [1.35, 0.05, 0.75 + 0.25 * Math.max(0, Math.sin(f * 0.5))] });
-      const ca = stand('caloy', Y([0.75, 0, -0.55]), 195, { seed: 4, armL: 'relax', armR: [-0.15, 0.12, 0.15] }); prop('case2', 'caloy', 'hand', 1, [0, 0.0, -0.02], {});
-      const ch = stand('cheska', Y([-0.7, 0, -0.5]), 168, { seed: 5, armL: [-0.15, 0.12, 0.15], armR: 'phone' }); prop('case3', 'cheska', 'hand', -1, [0, 0.0, -0.02], {}); phone('cheska');
-      prop('case1', 'berta', 'hand', -1, [0, 0.0, -0.02], {}); be.armL = [-0.15, 0.12, 0.15];
-      return done();
-    }
-    if (id === 'b_house2') return done();
-    if (id === 'j_home22') {   // Joy comes home with a cake box, smiling
-      const jy = walk('joyS', A(22) - 8, Bn(22), [[0.8, 0, 5.4], [0.75, 0, 2.6]].map(Y), { seed: 1, ex: 'smile', armLw: 'carry', armRw: 'carry', armL: 'carry', armR: 'carry', stride: 0.95 });
-      prop('box', 'joyS', 'hand', 1, [-0.17, -0.02, 0.1], {});
-      return done();
-    }
-    if (id === 'j_migo23' || id === 'j_migo24') {
-      const mg = sit('migoP', Y(STEP), 15, 0.1, { seed: 3, ex: 'cry', armL: 'hug', armR: 'hug', lean: 0.12 }); mg.head = [0, 14, 0];
-      prop('plank', 'migoP', 'hand', 1, [-0.07, 0.03, 0.06], { rx: 0.2, rz: 0.15 });
-      const jp = id === 'j_migo23' ? walk('joyS', at(23, 0.25), at(23, 0.85), [[2.4, 0, 2.2], [1.05, 0, -0.55]].map(Y), { seed: 1, ex: 'shock', ry: face([1.05, 0, -0.55], STEP), armL: 'relax', armR: 'relax' }) : stand('joyS', Y([1.05, 0, -0.55]), face([1.05, 0, -0.55], STEP), { seed: 1, ex: 'sad', armL: 'relax', armR: 'chest' });
-      if (id === 'j_migo23' && f < at(23, 0.25)) { jp.x = Y([2.4])[0]; jp.z = 2.2; jp.ry = 190; }
-      if (id === 'j_migo24') { look(mg, STEP, [1.05, 0, -0.55], 30); mg.head[1] -= 6; }
-      if (!jp.moving && id === 'j_migo23') look(jp, [1.05, 0, -0.55], STEP, 30);
-      add({ p: 'box', at: Y([1.35, 0, -0.35]), ry: 20 });
-      return done();
-    }
-    if (id === 'm_gate34') {   // home early: she walks in quietly
-      walk('joyS', A(34) - 8, Bn(34) - 4, [[0.8, 0, 4.6], [0.45, 0, 1.2], [0.2, 0, -1.3]].map(Y), { seed: 1, ex: 'neutral', armLw: 'relax', armRw: 'relax', ry: 180, stride: 0.95 });
-      prop('bag', 'joyS', 'hand', -1, [0, -0.12, 0.0], {});
-      return done();
-    }
-    return done();
-  }
-
-  // ---------------- BACK OF THE HOUSE ----------------
-  if (set === 'back') return done();
-
-  // ---------------- HOSPITAL ----------------
-  if (set === 'hosp') {
-    add({ c: 'patient', x: P([-0.4])[0], y: 0.64, z: 0.62, ry: 0, rx: -90, seed: 9, ex: 'neutral', armL: 'down', armR: 'down', head: [0, 0, 0] });
-    const jy = stand('joyS', P([-1.12, 0, -0.25]), 90, { seed: 1, ex: 'warm', armL: 'hold', armR: [1.25, 0.1, 0.6 + 0.08 * Math.sin(f * 0.08)], lean: 0.12 }); jy.head = [-6, 16, 0];
-    if (f > at(2, 0.25)) { jy.armR = 'hold'; jy.armL = [1.0, 0.15, 1.1]; jy.ex = 'smile'; }
-    return done();
-  }
-
-  // ---------------- SMALL ROOM (night talk) ----------------
-  if (set === 'room') {
-    const dn = sit('dennis', Rm(DEN_R), -45, 0.46, { seed: 2, ex: 'neutral', armL: 'counter', armR: PHONE }); phone('dennis');
-    const jy = stand('joyH', Rm(JOY_R), 90, { seed: 1, ex: 'sad', armL: 'relax', armR: 'relax' }); look(jy, JOY_R, DEN_R, 22);
-    look(dn, DEN_R, JOY_R, 40); dn.head[1] += 4;
-    if (id === 'l_room30') { dn.head = [0, 18, 0]; if (f > at(30, 0.5)) look(dn, DEN_R, JOY_R, 40); }
-    if (id === 'l_joy31') { jy.ex = f > at(31, 0.7) ? 'stern' : 'sad'; jy.armR = f > at(31, 0.35) && f < at(31, 0.7) ? 'open' : 'chest'; jy.armL = 'relax'; }
-    if (id === 'l_den32') { dn.ex = 'stern'; dn.armR = 'relax'; dn.armL = f > at(32, 0.4) ? 'open' : 'counter'; rm((o) => o.p === 'phone'); add({ p: 'phone', at: Rm([0.3, 0.745, -0.35]), rx: -Math.PI / 2 }); }
-    return done();
-  }
-
-  // ---------------- STUDIO ----------------
-  if (set === 'studio') {
-    if (id === 'g_studio14' || id === 'g_live15') {
-      const ch = stand('cheska', ST(CHE_ST), face(CHE_ST, RING), { seed: 5, ex: 'grin', armL: 'hips', armR: 'wave' });
-      if (id === 'g_studio14') { ch.ex = 'smile'; ch.armR = f % 90 < 45 ? 'point' : 'open'; look(ch, CHE_ST, [-1.2, 0, -1.9], 40); }
-      if (id === 'g_live15') { ch.armR = f > at(15, 0.55) ? 'point' : 'wave'; if (f > at(15, 0.55)) { ch.ex = 'laugh'; } }
-      return done();
-    }
-    if (id === 'k_edit25') { const ch = sit('cheska', ST(DESK), 0, 0.47, { seed: 5, ex: 'grin', armL: 'counter', armR: 'counter', lean: 0.08 }); ch.head = [-10, 0, 0]; return done(); }
-    // 26-28: Joy holds the plank; Cheska has stood up; Berta at the side
-    const jy = stand('joyS', ST(JOY_ST), face(JOY_ST, CHE_UP), { seed: 1, ex: 'cry', armL: 'hold', armR: 'hold' }); prop('plank', 'joyS', 'hand', 1, [-0.08, 0.04, 0.06], { rx: 0.3 });
-    const ch = stand('cheska', ST(CHE_UP), face(CHE_UP, JOY_ST), { seed: 5, ex: 'grin', armL: 'hips', armR: 'relax' });
-    const be = stand('berta', ST(BER_ST), face(BER_ST, JOY_ST), { seed: 2, ex: 'laugh', armL: 'cross', armR: 'cross' });
-    if (id === 'k_joy26') { jy.ex = 'cry'; jy.armL = 'hold'; jy.armR = f > at(26, 0.4) ? 'point' : 'hold'; }
-    if (id === 'k_che27') { ch.ex = 'grin'; ch.armR = f > at(27, 0.5) ? 'point' : 'open'; ch.armL = 'hips'; }
-    if (id === 'k_ber28') { be.ex = 'laugh'; be.armR = f > at(28, 0.45) ? 'point' : 'mouth'; be.armL = 'hips'; look(be, BER_ST, JOY_ST, 30); }
-    return done();
-  }
+  const nod = (o, k = 1) => { o.head = [o.head[0], o.head[1] + 7 * k * Math.sin(f * 0.35), o.head[2]]; return o; };
 
   // ---------------- SALA ----------------
   if (set === 'sala') {
-    if (id === 'b_photo2') return done();
-    if (id === 'c_fam3' || id === 'c_migo4' || id === 'c_joy5') {
-      const dn = sit('dennis', S_(SOFA_R), 10, SEAT, { seed: 2, ex: 'neutral', armL: 'counter', armR: PHONE }); phone('dennis'); dn.head = [0, 16, 0];
-      const jy = stand('joyH', S_(JOY_M), -20, { seed: 1, ex: 'smile', armL: 'relax', armR: 'relax' }); look(jy, JOY_M, CHAIR, 35);
-      if (id === 'c_fam3') { const mg = stand('migo', S_(MIGO_ST), 30, { seed: 3, ex: 'laugh', armL: 'relax', armR: 'point' }); look(mg, MIGO_ST, CHAIR, 40); }
-      else { const mg = sit('migo', S_(CHAIR), -20, 0.32, { seed: 3, ex: 'laugh', armL: 'open', armR: 'open' }); if (id === 'c_migo4') { look(mg, CHAIR, JOY_M, 28); mg.armR = f > at(4, 0.5) ? 'wave' : 'open'; } else { mg.ex = 'smile'; look(mg, CHAIR, JOY_M, 30); }
-        if (id === 'c_joy5') { jy.ex = 'warm'; jy.armL = 'chest'; } }
+    if (id === 'a_key1' || id === 'a_door1') {
+      const jy = stand('joyN', S_(JS), 20, { seed: 1, ex: 'neutral', armL: 'relax', armR: [0.9, 0.15, 0.9] }); jy.head = [-4, -10, 0];
+      prop('key', 'joyN', 'hand', 1, [0, 0.035, 0.05], { rx: 1.2 });
+      if (f > at(1, 0.25)) { jy.ex = 'stern'; jy.head = [-14, -4, 0]; }
       return done();
     }
-    if (id === 'd_enter6' || id === 'd_caloy6' || id === 'd_cheska6' || id === 'd_berta7' || id === 'd_den8' || id === 'd_joy9') {
-      const jy = stand('joyH', S_(JOY_N), 90, { seed: 1, ex: 'shock', armL: 'relax', armR: 'relax' });
-      const dn = stand('dennis', S_(DEN_N), face(DEN_N, BER_N), { seed: 2, ex: 'smile', armL: 'relax', armR: 'relax' });
-      const be = id === 'd_enter6' ? walk('berta', at(6, 0.24), at(6, 0.38), [[3.0, 0, 0.6], BER_N].map(S_), { seed: 2, ex: 'grin', ry: -90, armLw: [-0.2, 0.14, 0.15], armRw: 'relax', armL: [-0.2, 0.14, 0.15], armR: 'wave' }) : stand('berta', S_(BER_N), -90, { seed: 2, ex: 'grin', armL: 'relax', armR: 'relax' });
-      if (id === 'd_enter6') { if (f < at(6, 0.24)) { be.x = S_([3.0])[0]; be.z = 0.6; be.ry = -90; } prop('case1', 'berta', 'hand', -1, [0, 0.0, -0.02], {}); }
-      const ca = stand('caloy', S_(CAL_N), face(CAL_N, JOY_N), { seed: 4, ex: 'sad', armL: 'relax', armR: 'relax' });
-      const ch = stand('cheska', S_(CHE_N), -70, { seed: 5, ex: 'grin', armL: 'relax', armR: 'phone' }); phone('cheska');
-      if (id === 'd_enter6' && f < at(6, 0.33)) { L.splice(L.indexOf(ca), 1); L.splice(L.indexOf(ch), 1); rm((o) => o.p === 'phone'); }
-      if (id === 'd_caloy6') { ca.ex = 'sad'; look(ca, CAL_N, JOY_N, 30); ca.armL = 'relax'; ca.armR = 'chest'; }
-      if (id === 'd_cheska6') { ch.ex = 'laugh'; ch.head = [0, 10, 0]; ch.armL = 'hips'; }
-      if (id === 'd_berta7') { be.ex = f > at(7, 0.5) ? 'grin' : 'smile'; be.armL = 'chest'; be.armR = f > at(7, 0.5) ? 'count' : 'open'; look(be, BER_N, JOY_N, 20); jy.ex = 'neutral'; }
-      if (id === 'd_den8') { look(dn, DEN_N, JOY_N, 40); dn.ex = 'smile'; dn.armL = 'open'; dn.armR = 'open'; dn.ry = face(DEN_N, JOY_N); }
-      if (id === 'd_joy9') { jy.ex = 'smile'; jy.armL = 'relax'; jy.armR = 'chest'; look(jy, JOY_N, BER_N, 20); be.ex = 'laugh'; }
-      if (id !== 'd_enter6') { look(jy, JOY_N, id === 'd_den8' ? DEN_N : BER_N, 30); }
+    if (id === 'b_sofa2' || id === 'b_deed2') {
+      const be = sit('berta2', S_(SOFA_L), 10, SEAT, { seed: 2, ex: 'laugh', armL: 'counter', armR: PHONE }); phone('berta2', 1, 'phone2');
+      const ch = sit('cheska2', S_(SOFA_R), -10, SEAT, { seed: 5, ex: 'grin', armL: 'counter', armR: 'phone' }); phone('cheska2'); ch.head = [0, -8, 0];
+      if (id === 'b_deed2') L.length = 0;
       return done();
     }
-    if (id === 'e_room10' || id === 'e_berta11') {
-      const jy = stand('joyH', S_([0.15, 0, 0.45]), -120, { seed: 1, ex: 'shock', armL: 'relax', armR: 'relax' });
-      const dn = stand('dennis', S_([0.85, 0, 0.1]), -110, { seed: 2, ex: 'neutral', armL: 'pocket', armR: 'pocket' });
-      const be = id === 'e_room10' ? walk('berta', A(10) - 6, Bn(10) - 6, [[0.7, 0, -0.3], [-1.85, 0, 0.15], BER_D].map(S_), { seed: 2, ex: 'grin', ry: face(BER_D, [0.15, 0, 0.45]), armLw: [-0.2, 0.14, 0.15], armRw: 'relax', armL: [-0.2, 0.14, 0.15], armR: 'hips' }) : stand('berta', S_(BER_D), face(BER_D, [0.15, 0, 0.45]), { seed: 2, ex: 'neutral', armL: [-0.2, 0.14, 0.15], armR: 'hips' });
-      prop('case1', 'berta', 'hand', -1, [0, 0.0, -0.02], {});
-      if (id === 'e_berta11') { be.ex = f > at(11, 0.5) ? 'grin' : 'neutral'; be.armR = f > at(11, 0.3) && f < at(11, 0.6) ? 'hips' : 'point'; look(be, BER_D, [0.15, 0, 0.45], 20); }
-      if (!be.moving) look(jy, [0.15, 0, 0.45], BER_D, 40);
+    if (id.startsWith('c_') && id !== 'c_box6') {   // midnight at the little door
+      const jy = id === 'c_night3' ? walk('joyN', A(3) - 6, Bn(3) - 8, [[-1.9, 0, -0.3], [0.6, 0, 0.25], JS].map(S_), { seed: 1, ex: 'neutral', ry: face(JS, CS), armLw: 'relax', armRw: [0.6, 0.15, 0.8], armR: [0.9, 0.15, 0.9] }) : stand('joyN', S_(JS), face(JS, CS), { seed: 1, ex: 'neutral', armL: 'relax', armR: [0.9, 0.15, 0.9] });
+      prop('key', 'joyN', 'hand', 1, [0, 0.035, 0.05], { rx: 1.2 });
+      const ca = stand('caloy2', S_(CS), face(CS, JS), { seed: 4, ex: 'sad', armL: 'relax', armR: 'relax' });
+      if (id === 'c_night3') { if (f < A(3) - 6) { const p0 = S_([-1.9, 0, -0.3]); jy.x = p0[0]; jy.z = p0[2]; jy.ry = 90; } ca.ry = 100; look(ca, CS, [jy.x - X.sala, 0, jy.z], 40); }
+      if (!jy.moving) look(jy, JS, CS, 30);
+      if (id === 'c_joy4') { jy.ex = 'shock'; jy.armL = 'chest'; }
+      if (id === 'c_caloy5' || id === 'c_two5') { ca.ex = f > at(5, 0.35) ? 'warm' : 'sad'; ca.armR = f > at(5, 0.4) && f < at(5, 0.85) ? 'point' : 'chest'; jy.ex = 'sad'; if (id === 'c_two5') ca.armR = 'open'; }
+      if (id === 'c_open6') { jy.ry = face(JS, [2.62, 0, -1.57]); jy.ex = 'shock'; jy.armR = 'reach'; look(jy, JS, [2.62, 0, -1.57], 20); ca.ry = face(CS, [2.62, 0, -1.57]); ca.ex = 'warm'; rm((o) => o.p === 'key'); }
       return done();
     }
-    if (id === 'f_year13') {   // a year: Berta on the sofa with the remote, Cheska shooting selfies
-      const be = sit('berta', S_(SOFA_L), 10, SEAT, { seed: 2, ex: 'laugh', armL: 'counter', armR: PHONE }); phone('berta');
-      const ch = sit('cheska', S_(SOFA_R), -10, SEAT, { seed: 5, ex: 'grin', armL: 'counter', armR: 'phone' }); phone('cheska', 1, 'phone2'); ch.head = [0, -8, 0];
+    if (id === 'c_box6' || id.startsWith('d_')) {   // on the sofa, the box on the coffee table
+      const jy = sit('joyN', S_(SOFA_R), -8, SEAT, { seed: 1, ex: 'shock', armL: 'counter', armR: 'counter', lean: 0.1 }); jy.head = [-14, -8, 0];
+      const ca = sit('caloy2', S_(SOFA_L), 12, SEAT, { seed: 4, ex: 'warm', armL: 'counter', armR: 'counter' }); look(ca, SOFA_L, SOFA_R, 30);
+      if (id === 'd_open7') { jy.ex = f > at(7, 0.1) ? 'moved' : 'shock'; jy.armR = 'reach'; }
+      if (id === 'd_joy8') { jy.ex = 'moved'; jy.armR = 'hold'; jy.armL = 'hold'; jy.head = [-10, 0, 0]; prop('paper', 'joyN', 'hand', 1, [-0.04, 0.02, 0.08], { rx: -1.1 }); }
+      if (id === 'd_rcpt9') { jy.armR = 'reach'; }
+      if (id === 'd_joy10') { jy.ex = 'shock'; jy.armR = 'hold'; jy.armL = 'relax'; jy.head = [-8, 0, 0]; prop('letter', 'joyN', 'hand', 1, [-0.03, 0.03, 0.06], { rx: -1.0 }); }
+      if (id === 'd_letter11' || id === 'd_cry11') { jy.ex = 'cry'; jy.armR = 'hold'; jy.armL = 'hold'; jy.head = [-12, 0, 0]; prop('letter', 'joyN', 'hand', 1, [-0.03, 0.03, 0.06], { rx: -1.0 }); }
+      if (id === 'd_cry11') { jy.head = [-6 + 2 * Math.sin(f * 0.05), 0, 0]; jy.ex = f > at(11, 0.95) ? 'moved' : 'cry'; }
+      if (id === 'd_caloy12') { ca.ex = f > at(12, 0.6) ? 'warm' : 'sad'; ca.armR = f > at(12, 0.6) ? 'chest' : 'counter'; ca.armL = f > at(12, 0.6) ? 'reach' : 'counter'; jy.ex = 'moved'; look(jy, SOFA_R, SOFA_L, 30); }
       return done();
     }
-    if (id === 'h_bills16') {
-      const jy = sit('joyS', S_(SOFA_R), 0, SEAT, { seed: 1, ex: 'sad', armL: 'counter', armR: 'face', lean: 0.15 }); jy.head = [10, 0, 0];
+    if (id.startsWith('e_') || id === 'j_replay38' || id === 'j_sig39' || id === 'j_replay40') {   // breakfast livestream (and its replay)
+      const be = sit('berta2', S_(BCH), 0, SEAT, { seed: 2, ex: 'neutral', armL: 'counter', armR: [1.25, 0.05, 0.55 + 0.06 * Math.sin(f * 0.7)], lean: 0.12 }); be.head = [-16, 0, 0];
+      const dn = sit('dennis2', S_(DCH), -5, SEAT, { seed: 2, ex: 'neutral', armL: 'counter', armR: PHONE }); phone('dennis2', 1, 'phone2'); dn.head = [-12, 6, 0];
+      const ch = stand('cheska2', S_(CHE_B), face(CHE_B, [-2.05, 0, 4.9]), { seed: 5, ex: 'grin', armL: 'wave', armR: 'phone' }); phone('cheska2');
+      ch.armL = f % 70 < 35 ? 'wave' : 'open'; if (f > at(14, 0.55) && f < Bn(14)) { ch.ex = 'laugh'; ch.armL = 'point'; }
+      if (id === 'e_berta15') { be.ex = 'stern'; be.head = [0, 0, 0]; look(be, BCH, CHE_B, 40); be.armR = 'counter'; be.armL = f > at(15, 0.3) ? 'point' : 'counter'; ch.ex = 'grin'; }
+      if (id === 'e_paper16') { be.head = [-18, 0, 0]; }
       return done();
     }
-    if (id === 'i_morning17' || id === 'i_joy18' || id === 'i_berta19' || id === 'i_joy20' || id === 'i_berta21') {
-      const be = sit('berta', S_(SOFA_L), 15, SEAT, { seed: 2, ex: 'neutral', armL: 'counter', armR: PHONE }); phone('berta', 1, 'phone2');
-      const jy = id === 'i_morning17' ? walk('joyS', A(17) - 4, at(17, 0.45), [[3.0, 0, 0.6], JOY_IN].map(S_), { seed: 1, ex: 'neutral', ry: face(JOY_IN, SOFA_L), armLw: 'relax', armRw: 'relax', armR: PHONE }) : stand('joyS', S_(JOY_IN), face(JOY_IN, SOFA_L), { seed: 1, ex: 'neutral', armL: 'relax', armR: PHONE });
-      if (id === 'i_morning17' && f < A(17) - 4) { jy.x = S_([3.0])[0]; jy.z = 0.6; jy.ry = -90; }
-      prop('bag', 'joyS', 'hand', -1, [0, -0.12, 0.0], {});
-      if (!jy.moving) { phone('joyS'); jy.head = [-6, 12, 0]; jy.ex = id === 'i_morning17' ? 'shock' : jy.ex; }
-      look(be, SOFA_L, [0.6, 0, -1.0], 40);
-      if (id === 'i_joy18') { jy.ex = 'shock'; jy.armR = 'relax'; jy.armL = 'relax'; look(jy, JOY_IN, SOFA_L, 30); rm((o) => o.p === 'phone'); jy.armR = f > at(18, 0.5) ? 'open' : PHONE; if (f <= at(18, 0.5)) phone('joyS'); }
-      if (id === 'i_berta19') { be.ex = 'stern'; look(be, SOFA_L, JOY_IN, 40); be.armR = 'counter'; be.armL = f > at(19, 0.5) ? 'point' : 'counter'; rm((o) => o.p === 'phone2'); }
-      if (id === 'i_joy20') { jy.ex = 'sad'; jy.armR = 'chest'; jy.armL = 'relax'; look(jy, JOY_IN, SOFA_L, 30); rm((o) => o.p === 'phone'); }
-      if (id === 'i_berta21') { be.ex = f > at(21, 0.5) ? 'grin' : 'stern'; look(be, SOFA_L, JOY_IN, 40); be.armL = 'wave'; be.armR = 'counter'; rm((o) => o.p === 'phone2'); }
-      return done();
-    }
-    if (id === 'l_caloy33') {
-      const ca = stand('caloy', S_(CAL_33), 18, { seed: 4, ex: 'sad', armL: 'relax', armR: 'relax' }); ca.head = [0, 18, 0];
-      if (f > at(33, 0.55)) { ca.head = [0, 8, 0]; shake(ca); }
-      return done();
-    }
-    if (id.startsWith('m_') || id.startsWith('n_')) {
-      const be = sit('berta', S_(SOFA_L), 15, SEAT, { seed: 2, ex: 'grin', armL: 'counter', armR: 'counter' }); look(be, SOFA_L, AG, 35);
-      const dn = sit('dennis', S_(SOFA_R), -10, SEAT, { seed: 2, ex: 'neutral', armL: 'counter', armR: 'counter' }); look(dn, SOFA_R, AG, 35);
-      const ag = stand('agent', S_(AG), face(AG, [-0.95, 0, -1.45]), { seed: 6, ex: 'smile', armL: 'hold', armR: 'hold' }); prop('folder', 'agent', 'hand', 1, [-0.1, 0.06, 0.08], { rx: -0.9 });
-      const peek = id !== 'm_sala35' && !id.startsWith('n_');
-      const jy = stand('joyS', S_(JOY_P), -110, { seed: 1, ex: 'shock', armL: 'relax', armR: 'chest' }); look(jy, JOY_P, SOFA_L, 30);
-      prop('bag', 'joyS', 'hand', -1, [0, -0.12, 0.0], {});
-      if (id === 'm_sala35') { L.splice(L.indexOf(jy), 1); rm((o) => o.p === 'bag'); ag.armR = f % 80 < 40 ? 'open' : 'hold'; }
-      if (id === 'm_ag36') { ag.ex = 'smile'; ag.armL = 'hold'; ag.armR = f > at(36, 0.5) ? 'count' : 'open'; }
-      if (id === 'm_ber37' || id === 'm_ber40' || id === 'm_deed41') { be.armR = 'offer'; prop('paper', 'berta', 'hand', 1, [-0.04, 0.02, 0.08], { rx: -1.1 }); }
-      if (id === 'm_ber37') { be.ex = 'laugh'; be.lean = 0.1; }
-      if (id === 'm_joy38' || id === 'm_joy42') { jy.ex = id === 'm_joy42' ? 'cry' : 'shock'; jy.armR = 'mouth'; }
-      if (id === 'm_den39') { dn.ex = 'sad'; look(dn, SOFA_R, SOFA_L, 40); dn.armL = 'open'; dn.armR = 'counter'; }
-      if (id === 'm_ber40') { be.ex = 'stern'; be.lean = 0.16; look(be, SOFA_L, SOFA_R, 40); }
-      if (id.startsWith('n_')) {   // Mang Caloy came in behind her; she turns
-        jy.ry = face(JOY_P, CAL_P); jy.ex = 'cry'; jy.armR = 'relax'; look(jy, JOY_P, CAL_P, 20);
-        const ca = stand('caloy', S_(CAL_P), face(CAL_P, JOY_P), { seed: 4, ex: 'warm', armL: 'relax', armR: 'reach' }); look(ca, CAL_P, JOY_P, 20);
-        if (id === 'n_key43') { if (f > at(43, 0.35)) { ca.armR = 'offer'; prop('key', 'caloy', 'hand', 1, [0, 0.03, 0.06], { rx: 0.2 }); } jy.ex = f > at(43, 0.35) ? 'shock' : 'cry'; }
-        if (id === 'n_hand43' || id === 'n_caloy44') { jy.armR = 'offer'; jy.armL = 'relax'; rm((o) => o.p === 'bag'); prop('key', 'joyS', 'hand', 1, [0, 0.035, 0.05], { rx: 1.2 }); ca.armR = 'relax'; ca.armL = 'relax'; ca.ex = 'warm'; jy.ex = 'moved'; }
-        if (id === 'n_caloy44') { ca.armR = f > at(44, 0.55) ? 'point' : 'chest'; }
-        if (id === 'n_hand43') { jy.armR = [0.9, 0.15, 0.9]; }
+    if (id.startsWith('h_')) {   // home: Migo and the action cam
+      const jy = id === 'h_home26' ? walk('joyT', A(26) - 4, at(26, 0.36), [[3.0, 0, 0.6], JM2].map(S_), { seed: 1, ex: 'smile', ry: face(JM2, MG), armLw: 'relax', armRw: 'relax' }) : stand('joyT', S_(JM2), face(JM2, MG), { seed: 1, ex: 'warm', armL: 'relax', armR: 'relax' });
+      if (id === 'h_home26' && f < A(26) - 4) { const p0 = S_([3.0, 0, 0.6]); jy.x = p0[0]; jy.z = p0[2]; jy.ry = -90; }
+      prop('bag', 'joyT', 'hand', -1, [0, -0.12, 0.0], {});
+      const mg = id === 'h_home26' ? walk('migo2', at(26, 0.3), at(26, 0.55), [[-0.4, 0, -0.7], MG].map(S_), { seed: 3, ex: 'smile', ry: face(MG, JM2), armLw: 'relax', armRw: [0.8, 0.1, 0.9], armR: 'offer', run: true, stride: 0.8 }) : stand('migo2', S_(MG), face(MG, JM2), { seed: 3, ex: 'neutral', armL: 'relax', armR: 'offer' });
+      if (id === 'h_home26' && f < at(26, 0.3)) { const p0 = S_([-0.4, 0, -0.7]); mg.x = p0[0]; mg.z = p0[2]; }
+      prop('cam', 'migo2', 'hand', 1, [0, 0.03, 0.05], {});
+      if (!mg.moving) look(mg, MG, JM2, 35); if (!jy.moving) look(jy, JM2, MG, 35);
+      if (id === 'h_migo27') { mg.ex = 'stern'; mg.armR = 'offer'; mg.armL = f > at(27, 0.55) ? 'point' : 'relax'; jy.ex = 'shock'; }
+      if (id === 'h_joy28') { jy.ex = 'warm'; jy.lean = 0.12; jy.armR = 'reach'; jy.head = [jy.head[0], -14, 0]; }
+      if (id === 'h_migo29') { mg.ex = 'proud'; mg.armR = 'offer'; mg.armL = 'chest'; nod(mg, 0.6); }
+      if (id === 'h_migo30') { mg.ex = 'sad'; mg.armR = 'offer'; mg.armL = 'relax'; mg.head = [mg.head[0], -12, 0]; }
+      if (id === 'h_hug31' || id === 'h_smile31') {
+        L.length = 0;
+        const j2 = stand('joyT', S_(JM2), face(JM2, MGH), { seed: 1, ex: 'moved', armL: HUGJ, armR: HUGJ, lean: 0.18 }); j2.head = [0, -16, 0];
+        const m2 = stand('migo2', S_(MGH), face(MGH, JM2), { seed: 3, ex: 'cry', armL: 'hug', armR: 'hug', lean: 0.06 }); m2.head = [55, 10, 8];
+        if (id === 'h_smile31') { m2.ex = 'smile'; m2.ry = face(MGH, JM2) - 45; m2.armL = 'relax'; m2.armR = 'relax'; m2.lean = 0; j2.armL = 'relax'; j2.armR = 'relax'; j2.ex = 'warm'; look(m2, MGH, [1.4, 0, 2.0], 30); }
       }
-      if (id === 'n_stair45') { L.length = 0; }
       return done();
     }
+    if (id.startsWith('i_')) {   // dinner
+      const be = sit('berta2', S_(BCH), 15, SEAT, { seed: 2, ex: 'smile', armL: 'counter', armR: 'counter' });
+      const dn = sit('dennis2', S_(DCH), -5, SEAT, { seed: 2, ex: 'neutral', armL: 'counter', armR: 'counter' });
+      const jy = sit('joyT', S_(JCH), -90, SEAT, { seed: 1, ex: 'neutral', armL: 'counter', armR: 'counter' });
+      look(be, BCH, JCH, 40); look(dn, DCH, JCH, 30); look(jy, JCH, BCH, 10);
+      if (id === 'i_berta33') { be.ex = f > at(33, 0.5) ? 'grin' : 'smile'; be.armR = f > at(33, 0.4) ? 'point' : 'open'; }
+      if (id === 'i_joy34') { jy.ex = 'smile'; jy.armR = 'chest'; nod(jy, 0.5); }
+      if (id === 'i_den35' || id === 'i_berta36' || id === 'i_toy37' || id === 'i_pov37') {   // Joy has gone to the kitchen
+        rm((o) => o.c === 'joyT');
+        dn.ry = -20; look(dn, DCH, BCH, 40); dn.ex = 'sad'; dn.lean = 0.12; be.ry = 20; look(be, BCH, DCH, 40); be.ex = 'stern';
+        if (id === 'i_berta36' || id === 'i_pov37') { be.lean = 0.15; be.armR = f > at(36, 0.6) ? 'count' : 'counter'; be.ex = f > at(36, 0.55) ? 'grin' : 'stern'; }
+      }
+      if (id === 'i_toy37') L.length = 0;
+      return done();
+    }
+    if (id === 'j_phone38' || id === 'j_joy39' || id === 'j_joy39b' || id === 'j_caloy41') {
+      const jy = sit('joyN', S_(SOFA_R), 0, SEAT, { seed: 1, ex: 'neutral', armL: 'counter', armR: PHONE, lean: 0.08 }); phone('joyN'); jy.head = [-14, 0, 0];
+      if (id === 'j_joy39') { jy.ex = 'shock'; jy.armL = 'mouth'; jy.head = [-6, 0, 0]; }
+      if (id === 'j_joy39b') { jy.ex = 'stern'; jy.head = [-2, 0, 0]; }
+      if (id === 'j_caloy41') {
+        const ca = walk('caloy2', A(41) - 4, at(41, 0.25), [[1.6, 0, 0.4], CL41].map(S_), { seed: 4, ex: 'stern', ry: face(CL41, SOFA_R), armLw: 'relax', armRw: 'relax' });
+        if (!ca.moving) { look(ca, CL41, SOFA_R, 30); ca.armR = f > at(41, 0.5) ? 'point' : 'chest'; }
+        jy.ex = 'moved'; look(jy, SOFA_R, CL41, 35); jy.armR = 'counter'; rm((o) => o.p === 'phone');
+      }
+      return done();
+    }
+    if (id === 'k_joy45' || id === 'k_smile45') {
+      const jy = stand('joyK', S_(JKI), 25, { seed: 1, ex: 'neutral', armL: 'wipe', armR: 'wipe' }); jy.head = [-10, 0, 0];
+      if (f > at(45, 0.55)) { jy.ex = 'smile'; jy.head = [0, 14, 0]; jy.armL = 'relax'; jy.armR = 'relax'; }
+      if (f > A(46) - 10) { jy.ex = 'proud'; }
+      return done();
+    }
+    return done();
+  }
+
+  // ---------------- STUDIO (recap: the smashed chair) ----------------
+  if (set === 'studio') return done();
+
+  // ---------------- STORE ----------------
+  if (set === 'store') {
+    const nn = stand('nena', N(NENA), 15, { seed: 7, ex: 'smile', armL: 'counter', armR: 'counter' }); look(nn, NENA, JST, 25);
+    const jy = id === 'f_walk17' ? walk('joyT', A(17) - 8, Bn(17) - 6, [[6.2, 0, 0.7], [2.0, 0, 0.3], JST].map(N), { seed: 1, ex: 'neutral', ry: face(JST, NENA), armLw: 'relax', armRw: 'relax' }) : stand('joyT', N(JST), face(JST, NENA), { seed: 1, ex: 'neutral', armL: 'relax', armR: 'relax' });
+    const ca = id === 'f_walk17' ? walk('caloy2', A(17) - 2, Bn(17) - 2, [[7.0, 0, 1.2], [2.6, 0, 0.8], CST].map(N), { seed: 4, ex: 'neutral', ry: face(CST, NENA), armLw: 'relax', armRw: 'relax' }) : stand('caloy2', N(CST), face(CST, NENA), { seed: 4, ex: 'neutral', armL: 'relax', armR: 'relax' });
+    prop('folder', 'joyT', 'hand', -1, [0, -0.06, 0.05], { rx: 0.2 });
+    if (!jy.moving) look(jy, JST, NENA, 25); if (!ca.moving) look(ca, CST, NENA, 25);
+    if (id === 'f_nena19') { nn.ex = f > at(19, 0.5) ? 'neutral' : 'smile'; nn.armR = f > at(19, 0.5) ? 'point' : 'open'; nn.armL = 'counter'; }
+    if (id === 'f_joy20') { jy.ex = 'shock'; jy.armR = 'mouth'; }
+    if (id === 'f_nena21') { nn.ex = 'grin'; nod(nn, 1); nn.armR = f > at(21, 0.55) ? 'point' : 'open'; jy.ex = 'shock'; }
+    return done();
+  }
+
+  // ---------------- MUNISIPYO ----------------
+  if (set === 'muni') {
+    const ck = stand('clerk', M(CLK), 0, { seed: 8, ex: 'neutral', armL: 'counter', armR: 'counter' }); look(ck, CLK, JMU, 30);
+    const jy = stand('joyT', M(JMU), face(JMU, CLK), { seed: 1, ex: 'neutral', armL: 'relax', armR: 'relax' }); look(jy, JMU, CLK, 25);
+    const ca = stand('caloy2', M(CMU), face(CMU, CLK), { seed: 4, ex: 'neutral', armL: 'relax', armR: 'relax' }); look(ca, CMU, CLK, 25);
+    prop('folder', 'joyT', 'hand', -1, [0, -0.06, 0.05], { rx: 0.2 });
+    if (id === 'g_muni22' || id === 'g_list23') { ck.ry = 35; ck.head = [10, -6, 0]; ck.armR = 'reach'; }
+    if (id === 'g_clerk23') { ck.ex = 'neutral'; ck.armR = 'open'; }
+    if (id === 'g_clerk23b') { ck.ex = 'smile'; ck.armR = 'offer'; jy.ex = 'shock'; }
+    if (id === 'g_caloy24') { ca.ry = face(CMU, JMU); look(ca, CMU, JMU, 30); ca.ex = 'stern'; ca.armR = f > at(24, 0.4) ? 'point' : 'open'; jy.ry = face(JMU, CMU); }
+    if (id === 'g_joy25') { jy.ry = face(JMU, CMU); look(jy, JMU, CMU, 30); jy.ex = f > at(25, 0.6) ? 'proud' : 'stern'; jy.armR = f > at(25, 0.35) && f < at(25, 0.75) ? 'count' : 'relax'; ca.ry = face(CMU, JMU); look(ca, CMU, JMU, 30); ca.ex = 'shock'; }
+    return done();
+  }
+
+  // ---------------- YARD (Saturday) ----------------
+  if (set === 'yard') {
+    const be = stand('berta2', Y(BDOOR), face(BDOOR, AGE), { seed: 2, ex: 'grin', armL: 'relax', armR: 'relax' });
+    if (id === 'k_car42') { be.ex = 'grin'; be.armR = f > at(42, 0.7) ? 'wave' : 'relax'; look(be, BDOOR, [-1.6, 0, 7.6], 40); return done(); }
+    const ag = walk('agent2', A(43) - 6, at(43, 0.55), [[0.85, 0, 5.2], AGE].map(Y), { seed: 6, ex: 'smile', ry: face(AGE, BDOOR), armLw: 'relax', armRw: 'relax', armL: 'relax', armR: 'relax' });
+    prop('folder', 'agent2', 'hand', -1, [0, -0.06, 0.05], { rx: 0.2 });
+    if (id === 'k_ag43' && !ag.moving) { ag.armR = 'open'; ag.ex = 'grin'; look(ag, AGE, BDOOR, 30); }
+    if (id === 'k_ber44') { ag.armR = 'relax'; be.ex = 'laugh'; be.armR = 'wave'; be.armL = f > at(44, 0.5) ? 'open' : 'relax'; look(be, BDOOR, AGE, 30); }
+    else look(be, BDOOR, [ag.x - X.yard, 0, ag.z], 40);
     return done();
   }
   return done();
