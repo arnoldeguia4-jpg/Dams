@@ -20,6 +20,7 @@ Proven on **"Maling Send"** (`shorts/d-wedding/`, 6:23, 72 lines, 5 voices). Out
 3. Write an **original** story with the same *kind* of conflict (never copy its characters, names, dialogue, scenes or look). Always: the **bida wins** in an exciting, satisfying ending (exposé at the right moment, karma for the villains, a bigger win for the hero, a warm final beat). Put the user's requested mark on the hero's outfit (e.g. letter **"D"** on chest; it was also the shop logo).
 
 ## Stage 2 — Script + per-voice ElevenLabs scripts
+- **Retention (standing rule, see `references/hooks_cta_captions.md`):** conflict/emotion + a BIG on-screen hook text on the first frame (readable on mute); something new every 5–8 s; plant an early clue that pays off at the twist; fast in conflict, hold 1–2 s on emotional beats.
 - Line 1 (narrator) is the opening hook in the style of `references/hooks_cta_captions.md`; the last narrator line is a non-bait CTA.
 - Format like `references/example_script_maling_send.md`: numbered lines `**NN SPK:** [v3 tags] text`, scenes as headings, stage notes in (…) that are NOT read. 60–75 lines ≈ 5–6.5 min. 4–5 voices; small parts (pari, tita, bisita) share one voice.
 - Lines that replay a recording (voice message on speakers) reuse an earlier line; assemble adds the echo — tell the user they need not record them.

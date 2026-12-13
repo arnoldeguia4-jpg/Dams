@@ -32,3 +32,26 @@ NEVER: "Type 1 kung umiyak ka", "Like kung mahal mo ang nanay mo" — engagement
 2. CTA (1 line, from the allowed kind)
 3. Caption (moral + hashtags incl. #DamsStudio)
 4. Audience question (2 options)
+
+# Retention rules (user's guide, 2026-12-13 — standing orders)
+
+## First 2–3 seconds = most important
+Viewers decide here to scroll or watch. Put the conflict, the question or the emotion in it right away.
+A BIG on-screen hook text on the very FIRST frame (readable on mute, auto-fit, not over a face) that tells the story.
+Stronger opening lines (style to follow):
+- "Hindi pinapasok si Lola sa restaurant. Hindi nila alam kung sino siya."
+- "Ikinahiya niya ang tatay niyang tricycle driver sa graduation niya."
+- "Nagpautang siya sa kapatid. Pero siya pa ang lumabas na masama."
+- "Pinagtawanan nila ang baon ni Bunso. Pero kinabukasan, sila ang humingi."
+- "Umuwi ang OFW na si Nanay. Pero walang sumundo sa kanya sa airport."
+No slow intro, logo or scenery before the hook.
+
+## Watch time / story progression
+Something new happens every 5–8 seconds: a new shot, a new line, a new reaction, a new overlay.
+Check `work/timing.json` + the shot list: no shot or static stretch longer than ~8 s without a cut, a reaction or a camera move.
+
+## Rewatch potential
+Plant a small clue early (a prop, a line, a detail in the background) that gains meaning at the twist/ending. Note the clue and its payoff in the script.
+
+## Pacing
+Fast in conflict (short gaps, quick cuts). Slow in emotional beats: hold 1–2 s on the crying, the shocked villain, the big reveal (add `gap_after` in assemble + a held close-up).
