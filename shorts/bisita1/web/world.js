@@ -59,7 +59,7 @@ export const mkOpenPk = (parent) => { const p = new THREE.Group(); parent.add(p)
   const red = toon('#e0242c', null, { emissive: new THREE.Color('#4a0006') }); const s = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.003, 6, 20, Math.PI * 1.4), red); s.rotation.x = Math.PI / 2; s.position.set(-0.15, 0.008, 0.1); p.add(s);
   return p; };
 
-export const X = { room: 0, street: 40, hosp: 80, work: 120, house: 160, hall: 200, roof: 240, resto: 280, office: 320, mall: 360, recep: 400, bakery: 440, school: 480, gate: 520, prin: 560, cls: 600, mkt: 640, yard: 680, dubai: 720 };
+export const X = { room: 0, street: 40, hosp: 80, work: 120, house: 160, hall: 200, roof: 240, resto: 280, office: 320, mall: 360, recep: 400, bakery: 440, school: 480, gate: 520, prin: 560, cls: 600, mkt: 640, yard: 680, dubai: 720, sala: 760, studio: 800 };
 export const mkNotebook = (parent) => { const p = new THREE.Group(); parent.add(p); const b = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.012, 0.22), toon('#2a5a8a')); b.castShadow = true; p.add(b);
   const pg = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.014, 0.21), toon('#f6f2e4')); pg.position.y = -0.002; p.add(pg); const st = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.013, 0.22), toon('#c8a030')); st.position.set(-0.065, 0.001, 0); p.add(st); p.visible = false; return p; };
 export const mkList = (parent) => { const p = new THREE.Group(); parent.add(p); const c = document.createElement('canvas'); c.width = 128; c.height = 384; const g = c.getContext('2d'); g.fillStyle = '#fbf8f0'; g.fillRect(0, 0, 128, 384); g.fillStyle = '#5a5a6a'; for (let y = 20; y < 370; y += 22) { g.fillRect(10, y, 60 + (y * 7) % 40, 5); g.fillRect(96, y, 22, 5); }
@@ -264,6 +264,28 @@ export const mkPhoneStand = (parent) => { const p = new THREE.Group(); parent.ad
   const leg = (r) => { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 1.05, 6), m); l.position.set(0.12 * Math.sin(r), 0.5, 0.12 * Math.cos(r)); l.rotation.set(0.12 * Math.cos(r), 0, -0.12 * Math.sin(r)); p.add(l); };
   [0, 2.1, 4.2].forEach(leg); const ph = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.15, 0.012), toon('#1a1c22')); ph.position.y = 1.1; p.add(ph); const sc = new THREE.Mesh(new THREE.PlaneGeometry(0.066, 0.135), unlit('#e0405a')); sc.position.set(0, 1.1, -0.0065); sc.rotation.y = Math.PI; p.add(sc);
   const ring = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.012, 8, 24), unlit('#fff4dc')); ring.position.y = 1.1; ring.position.z = 0.01; p.add(ring); p.visible = false; return p; };
+
+// ---- "Ang mga Bisitang Hindi Umalis" props ----
+export const mkKey = (parent) => { const p = new THREE.Group(); parent.add(p); const m = toon('#c8a040', null, { emissive: new THREE.Color('#2a1a00') });
+  const r = new THREE.Mesh(new THREE.TorusGeometry(0.022, 0.007, 8, 18), m); p.add(r); const sh = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.07, 0.006), m); sh.position.y = -0.055; p.add(sh);
+  for (const y of [-0.075, -0.088]) { const t = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.007, 0.006), m); t.position.set(0.01, y, 0); p.add(t); }
+  const tag = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.045, 0.003), toon('#e8dcc0')); tag.position.set(-0.03, 0.03, 0); tag.rotation.z = 0.4; p.add(tag); p.visible = false; return p; };
+export const mkPlank = (parent) => { const p = new THREE.Group(); parent.add(p); const w = toon('#b8834a');
+  const a = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.42, 0.025), w); a.castShadow = true; p.add(a); const b = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.05, 0.022), w); b.position.y = 0.12; p.add(b);
+  const c = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.045, 0.022), toon('#a8743e')); c.position.set(-0.02, 0.0, 0); p.add(c);
+  const sp = new THREE.Mesh(new THREE.ConeGeometry(0.02, 0.07, 4), w); sp.position.set(0.0, -0.24, 0); sp.rotation.z = Math.PI; p.add(sp); p.visible = false; return p; };
+export const mkFolder = (parent) => { const p = new THREE.Group(); parent.add(p); const f = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.32, 0.012), toon('#2a4a8a')); f.castShadow = true; p.add(f);
+  const pg = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.3, 0.004), toon('#fbf8ee')); pg.position.z = 0.008; p.add(pg); const st = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.02, 0.002), toon('#3a3a4a')); st.position.set(0, 0.1, 0.011); p.add(st); p.visible = false; return p; };
+export const mkSuitcase = (parent, col = '#c8287a') => { const p = new THREE.Group(); parent.add(p); const b = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.6, 0.22), toon(col)); b.position.y = -0.42; b.castShadow = true; p.add(b);
+  for (const y of [-0.3, -0.54]) { const r = new THREE.Mesh(new THREE.BoxGeometry(0.43, 0.03, 0.23), toon('#2a2a30')); r.position.y = y; p.add(r); }
+  const h = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.3, 0.03), toon('#3a3a40')); h.position.y = -0.0; p.add(h); for (const x of [-0.15, 0.15]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.03, 10), toon('#1a1a1e')); w.rotation.z = Math.PI / 2; w.position.set(x, -0.74, 0.08); p.add(w); } p.visible = false; return p; };
+const loloChair = (parent, broken = false) => { const g = group({ parent }); const w = toon('#b8834a'), dk = toon('#8a5a2e');
+  if (!broken) { tbox(0.36, 0.04, 0.34, w, { parent: g, y: 0.3 }); for (const [a, b] of [[-0.15, -0.14], [0.15, -0.14], [-0.15, 0.14], [0.15, 0.14]]) tbox(0.04, 0.3, 0.04, dk, { parent: g, x: a, y: 0.15, z: b });
+    for (const a of [-0.15, 0.15]) tbox(0.04, 0.38, 0.04, dk, { parent: g, x: a, y: 0.5, z: -0.15 }); tbox(0.34, 0.06, 0.03, w, { parent: g, y: 0.66, z: -0.15 }); tbox(0.34, 0.05, 0.03, w, { parent: g, y: 0.5, z: -0.15 });
+    const st = ctex(128, 64, (c, W, Hh) => { c.fillStyle = '#b8834a'; c.fillRect(0, 0, W, Hh); c.fillStyle = '#7a4a1e'; c.beginPath(); for (let k = 0; k < 10; k++) { const r = k % 2 ? 10 : 24, a = k * Math.PI / 5; c.lineTo(W / 2 + r * Math.sin(a), Hh / 2 - r * Math.cos(a)); } c.fill(); });
+    plane(0.12, 0.06, toon('#ffffff', st), { parent: g, y: 0.66, z: -0.133 }); }
+  else { [[0, 0.02, 0.1, 0.3, 0.36, 0.04, 0.34], [0.32, 0.02, -0.1, 1.2, 0.04, 0.04, 0.3], [-0.3, 0.02, 0.05, -0.6, 0.04, 0.04, 0.3], [0.1, 0.02, -0.32, 0.1, 0.34, 0.06, 0.03], [-0.2, 0.02, -0.25, 2.0, 0.04, 0.04, 0.38], [0.25, 0.02, 0.28, -1.0, 0.04, 0.04, 0.3]].forEach(([x, y, z, ry, a, b, c2]) => tbox(a, b, c2, w, { parent: g, x, y: y + b / 2, z, ry })); }
+  return g; };
 export const build = () => {
   const H = { texts: [], lights: [], bulbs: [], props: {} };
   const root = group();
@@ -646,9 +668,9 @@ export const build = () => {
     plane(40, 30, toon('#ffffff', conc), { parent: Y, rx: -Math.PI / 2, y: 0.002, z: 3 });
     const grass = T.leaf(); grass.repeat.set(4, 6); for (const sx of [-1, 1]) plane(4, 9, toon('#ffffff', grass), { parent: Y, rx: -Math.PI / 2, x: sx * 6.6, y: 0.004, z: 1.5 });
     // house body: front face at z = -2.0
-    const paint = T.wall('#a6d8c4'), trim = toon('#fbfaf2'), glass = toon('#3a5a7a'), dk = toon('#2a2a30');
+    const paint = T.wall('#f2dcae'), trim = toon('#fbfaf2'), glass = toon('#3a5a7a'), dk = toon('#2a2a30');
     tbox(7.2, 5.6, 4, toon('#ffffff', paint), { parent: Y, y: 2.8, z: -4.0, tm: 2 });
-    tbox(7.4, 0.18, 0.12, trim, { parent: Y, y: 2.9, z: -1.96 }); tbox(7.6, 0.3, 4.4, toon('#b8443a'), { parent: Y, y: 5.72, z: -4.0 });
+    tbox(7.4, 0.18, 0.12, trim, { parent: Y, y: 2.9, z: -1.96 }); tbox(7.6, 0.3, 4.4, toon('#4a5a7a'), { parent: Y, y: 5.72, z: -4.0 });
     // front door (glass sliding) + windows with grills
     tbox(1.7, 2.25, 0.06, glass, { parent: Y, y: 1.13, z: -1.97 }); tbox(1.86, 0.12, 0.1, trim, { parent: Y, y: 2.3, z: -1.95 }); for (const sx of [-0.88, 0, 0.88]) tbox(0.08, 2.25, 0.09, trim, { parent: Y, x: sx, y: 1.13, z: -1.95 });
     const winG = (x, y, w, h) => { tbox(w, h, 0.05, glass, { parent: Y, x, y, z: -1.97 }); tbox(w + 0.14, 0.1, 0.12, trim, { parent: Y, x, y: y - h / 2 - 0.04, z: -1.93 }); tbox(w + 0.14, 0.08, 0.1, trim, { parent: Y, x, y: y + h / 2 + 0.03, z: -1.94 });
@@ -727,6 +749,90 @@ export const build = () => {
     photo(R, -0.4, 1.75, -1.52, (g, w, h) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.fillStyle = '#c33a2c'; g.fillRect(0, 0, w, 44); g.fillStyle = '#444'; for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) g.fillRect(8 + c * 18, 56 + r * 26, 12, 16); g.strokeStyle = '#c33a2c'; g.lineWidth = 3; for (let k = 0; k < 20; k++) { const c = k % 7, r = Math.floor(k / 7); g.beginPath(); g.moveTo(8 + c * 18, 56 + r * 26); g.lineTo(20 + c * 18, 72 + r * 26); g.stroke(); } }, 0.3, 0.4);
     bulb(R, 0.2, 2.35, -0.1, H, 1.5, '#ffe2b0', 6);
   }
+
+  // ================= "ANG MGA BISITANG HINDI UMALIS": Joy's sala (stairs + box under them) and Tatay's old workshop (Cheska's studio) =================
+  { const R = room(root, X.sala, 6.4, 5.0, 2.9, T.wall('#efe0b8'), T.wood(), [6, 5]); H.salaR = R;
+    tbox(6.4, 0.12, 0.04, toon('#8a5a32'), { parent: R, y: 0.06, z: -2.42 });
+    // windows on the back wall (day / night)
+    H.salaWD = windowAt(R, 0.35, 1.65, -2.42, 0.95, 0.85, winDay()); H.salaWN = windowAt(R, 0.35, 1.65, -2.41, 0.95, 0.85, winNightP());
+    // bedroom door (back left) + a second door
+    for (const [x, c] of [[-2.55, '#8a5a32']]) { const d = group({ parent: R, x, z: -2.4 }); tbox(0.95, 2.1, 0.06, toon('#ffffff', T.wood()), { parent: d, y: 1.05 }); tbox(1.05, 0.08, 0.08, toon(c), { parent: d, y: 2.12 }); sph(0.035, toon('#e8c84a'), { parent: d, x: 0.36, y: 1.0, z: 0.05 }); }
+    // the teal sofa (seat top 0.45, z -1.3) + coffee table + rug
+    { const so = group({ parent: R, x: -0.95, z: -1.55 }); const tl = toon('#2a8a8a'), td = toon('#1f6a6a');
+      tbox(2.1, 0.3, 0.75, td, { parent: so, y: 0.2 }); for (const x of [-0.5, 0.5]) tbox(0.98, 0.12, 0.66, tl, { parent: so, x, y: 0.41, z: 0.05 }); tbox(2.1, 0.62, 0.2, tl, { parent: so, y: 0.62, z: -0.3 }); for (const x of [-1.0, 1.0]) tbox(0.16, 0.55, 0.75, td, { parent: so, x, y: 0.42 });
+      for (const [x, c] of [[-0.75, '#f2c230'], [0.78, '#e8584a']]) { const pl = tbox(0.32, 0.3, 0.1, toon(c), { parent: so, x, y: 0.62, z: -0.14 }); pl.rotation.x = -0.2; } }
+    { const rug = ctex(256, 160, (g, w, h) => { g.fillStyle = '#c84a3a'; g.fillRect(0, 0, w, h); g.strokeStyle = '#f2d08a'; g.lineWidth = 6; g.strokeRect(10, 10, w - 20, h - 20); g.fillStyle = '#f2d08a'; for (let k = 0; k < 5; k++) { g.beginPath(); g.moveTo(40 + k * 44, h / 2); g.lineTo(62 + k * 44, h / 2 - 22); g.lineTo(84 + k * 44, h / 2); g.lineTo(62 + k * 44, h / 2 + 22); g.fill(); } });
+      plane(2.2, 1.4, toon('#ffffff', rug), { parent: R, rx: -Math.PI / 2, x: -0.95, y: 0.006, z: -0.45 });
+      const ct = group({ parent: R, x: -0.95, z: -0.5 }); tbox(1.0, 0.05, 0.55, toon('#ffffff', T.wood()), { parent: ct, y: 0.4 }); for (const [a, b] of [[-0.44, -0.22], [0.44, -0.22], [-0.44, 0.22], [0.44, 0.22]]) tbox(0.05, 0.4, 0.05, toon('#6a4428'), { parent: ct, x: a, y: 0.2, z: b });
+      H.salaPapers = group({ parent: ct, y: 0.43 }); for (let k = 0; k < 3; k++) tbox(0.2, 0.004, 0.28, toon(k % 2 ? '#fbf8ee' : '#f2ead4'), { parent: H.salaPapers, x: -0.25 + k * 0.08, z: 0.02 * k, ry: k * 0.2 });
+      const mug = cyl(0.04, 0.035, 0.09, toon('#f2f2ee'), { parent: ct, x: 0.3, y: 0.47 }); }
+    // Tatay Ernesto's portrait above the sofa
+    photo(R, -0.95, 1.9, -2.4, (g, w, h) => { g.fillStyle = '#d8cfb8'; g.fillRect(0, 0, w, h); g.fillStyle = '#6a6a60'; g.fillRect(30, 130, 100, 80); g.fillStyle = '#a8724a'; g.beginPath(); g.arc(80, 88, 34, 0, 7); g.fill(); g.fillStyle = '#e4e0da'; g.beginPath(); g.arc(80, 74, 35, Math.PI, 0); g.fill();
+      g.fillStyle = '#3a2a22'; g.fillRect(64, 102, 32, 6); for (const x of [68, 92]) { g.beginPath(); g.arc(x, 88, 3.5, 0, 7); g.fill(); } g.strokeStyle = '#3a2a22'; g.lineWidth = 3; g.beginPath(); g.arc(80, 108, 9, 0.3, Math.PI - 0.3); g.stroke(); g.fillStyle = '#e8c040'; g.save(); g.translate(112, 120); g.rotate(0.6); g.fillRect(-4, -26, 8, 52); g.restore(); }, 0.46, 0.58);
+    { const rb = group({ parent: R, x: -0.95, y: 2.25, z: -2.36 }); for (const s2 of [-1, 1]) tbox(0.2, 0.04, 0.01, toon('#1a1a1e'), { parent: rb, x: s2 * 0.08, rz: s2 * 0.5 }); }
+    photo(R, -2.0, 1.75, -2.4, family, 0.26, 0.32); photo(R, 0.1, 2.35, -2.4, (g, w, h) => { g.fillStyle = '#fbf8f0'; g.fillRect(0, 0, w, h); g.fillStyle = '#2a8a8a'; g.beginPath(); g.arc(80, 100, 50, 0, 7); g.fill(); g.fillStyle = '#fbf8f0'; g.font = 'bold 40px Arial'; g.textAlign = 'center'; g.fillText('RN', 80, 114); }, 0.2, 0.24);
+    // router on a small cabinet (blinking lights)
+    { const cb = group({ parent: R, x: 0.4, z: -2.15 }); tbox(0.62, 0.7, 0.38, toon('#ffffff', T.wood()), { parent: cb, y: 0.35 }); tbox(0.3, 0.05, 0.2, toon('#f2f2ee'), { parent: cb, y: 0.73 }); for (const x of [-0.11, 0.11]) cyl(0.006, 0.006, 0.18, toon('#2a2a30'), { parent: cb, x, y: 0.84, z: -0.06 });
+      H.routerL = []; for (let k = 0; k < 4; k++) { const l = sph(0.009, unlit(k === 3 ? '#3ae86a' : '#3ad8e8'), { parent: cb, x: -0.1 + k * 0.065, y: 0.745, z: 0.102, cast: false }); l.userData.noND = true; H.routerL.push(l); }
+      const pl = group({ parent: cb, x: -0.2, y: 0.7 }); cyl(0.07, 0.05, 0.14, toon('#e8e2d2'), { parent: pl, y: 0.07 }); for (let k = 0; k < 5; k++) { const l = sph(0.07, toon('#3f8a3a'), { parent: pl, x: 0.05 * Math.cos(k * 1.3), y: 0.2 + 0.03 * (k % 2), z: 0.05 * Math.sin(k * 1.3) }); l.scale.set(1, 0.7, 1); } }
+    // staircase along the back right, the little cabinet door under it (Ep2's box)
+    { const st = group({ parent: R, x: 1.0, z: -2.0 }); const sm = toon('#ffffff', T.wood()), rm = toon('#7a4a24');
+      for (let i = 0; i < 9; i++) tbox(0.24, (i + 1) * 0.29, 0.85, sm, { parent: st, x: i * 0.24 + 0.12, y: (i + 1) * 0.145 });
+      for (let i = 0; i < 9; i++) tbox(0.25, 0.03, 0.87, toon('#6a4428'), { parent: st, x: i * 0.24 + 0.12, y: (i + 1) * 0.29 + 0.012 });
+      for (let i = 0; i < 9; i += 2) cyl(0.018, 0.018, 0.85, rm, { parent: st, x: i * 0.24 + 0.12, y: (i + 1) * 0.29 + 0.44, z: 0.4 });
+      const rl = tbox(2.25, 0.05, 0.06, rm, { parent: st, x: 1.08, y: 1.15 + 0.29 * 4.5 * 0.86 - 0.42, z: 0.4 }); rl.rotation.z = Math.atan2(0.29, 0.24) * 0.98;
+      H.stairDoor = group({ parent: st, x: 1.62, y: 0.0, z: 0.43 }); tbox(0.62, 0.78, 0.03, toon('#8a5a2e'), { parent: H.stairDoor, y: 0.5 }); tbox(0.52, 0.66, 0.01, toon('#9a6a3a'), { parent: H.stairDoor, y: 0.5, z: 0.018 });
+      sph(0.022, toon('#d8b040'), { parent: H.stairDoor, x: 0.22, y: 0.5, z: 0.03 }); tbox(0.012, 0.03, 0.01, toon('#1a1a1a'), { parent: H.stairDoor, x: 0.22, y: 0.45, z: 0.03 }); }
+    // fridge + counter (left wall)
+    { const fr = group({ parent: R, x: -2.82, z: -1.0 }); tbox(0.68, 1.75, 0.66, toon('#e8eef2'), { parent: fr, y: 0.875 }); tbox(0.02, 0.5, 0.04, toon('#9aa4ac'), { parent: fr, x: 0.35, y: 1.25, z: 0.2 }); tbox(0.69, 0.02, 0.67, toon('#c0c8cc'), { parent: fr, y: 1.15 });
+      for (const [x, y, c] of [[0.35, 1.5, '#e8584a'], [0.35, 1.38, '#f2c230'], [0.35, 1.6, '#3ab0e8']]) tbox(0.01, 0.07, 0.07, toon(c), { parent: fr, x, y, z: -0.1 });
+      const cn = group({ parent: R, x: -2.85, z: 0.35 }); tbox(0.62, 0.9, 1.4, toon('#ffffff', T.wood()), { parent: cn, y: 0.45 }); tbox(0.66, 0.05, 1.44, toon('#e8e2d2'), { parent: cn, y: 0.92 });
+      mkPot(cn, 0.14, '#c8ccd0', null, true).position.set(0, 0.95, -0.3); const rc = group({ parent: cn, y: 0.95, z: 0.35 }); tbox(0.25, 0.22, 0.3, toon('#f2f2ee'), { parent: rc, y: 0.11 }); }
+    // front door (right wall, z 0.6) on a hinge: w.salaDoor 0 closed .. 1 open
+    { tbox(0.12, 0.1, 1.1, toon('#6a4428'), { parent: R, x: 3.15, y: 2.15, z: 0.6 }); H.salaDoorP = group({ parent: R, x: 3.14, z: 0.1 }); tbox(0.06, 2.08, 0.98, toon('#ffffff', T.wood()), { parent: H.salaDoorP, y: 1.04, z: 0.49 }); sph(0.035, toon('#e8c84a'), { parent: H.salaDoorP, x: -0.05, y: 1.0, z: 0.85 });
+      plane(0.9, 2.0, unlit('#cfe4f2'), { parent: R, x: 3.22, y: 1.0, z: 0.6, ry: -Math.PI / 2 }); }
+    // Lolo's wooden kid chair
+    H.loloChair = loloChair(R); H.loloChair.position.set(0.85, 0, -0.75); H.loloChair.rotation.y = -0.35;
+    // suitcases (night of the knock / first night)
+    H.cases = group({ parent: R, x: 2.2, z: -0.8 }); [['#c8287a', 0], ['#3a8ad0', 0.48], ['#f2c230', 0.96]].forEach(([c, x]) => { const sc = mkSuitcase(H.cases, c); sc.visible = true; sc.position.set(x - 0.48, 0.8, 0); });
+    bulb(R, -0.95, 2.75, -0.4, H, 1.4, '#ffe2b0', 7); bulb(R, 1.6, 2.75, -0.6, H, 1.1, '#ffe2b0', 6);
+  }
+  { const R = room(root, X.studio, 4.6, 3.8, 2.7, T.wood(), T.wood(), [5, 4]); H.studioR = R;
+    // pegboard with empty tool outlines (the tools are gone)
+    { const pb = ctex(512, 256, (g, w, h) => { g.fillStyle = '#c8a878'; g.fillRect(0, 0, w, h); g.fillStyle = '#8a6a44'; for (let y = 10; y < h; y += 20) for (let x = 10; x < w; x += 20) g.fillRect(x, y, 4, 4);
+        g.strokeStyle = '#3a2a1a'; g.lineWidth = 4; g.setLineDash([10, 6]); g.strokeRect(40, 40, 28, 150); g.strokeRect(30, 40, 50, 30); g.strokeRect(120, 60, 120, 40); g.beginPath(); g.moveTo(130, 100); g.lineTo(240, 100); g.lineTo(240, 170); g.closePath(); g.stroke(); g.strokeRect(290, 40, 20, 160); g.strokeRect(350, 50, 120, 24); g.strokeRect(360, 120, 26, 100); g.strokeRect(420, 120, 26, 100); g.setLineDash([]); });
+      plane(1.5, 0.75, toon('#ffffff', pb), { parent: R, x: -1.2, y: 1.6, z: -1.82 }); }
+    // pink LED strip + neon sign + fairy lights
+    tbox(4.4, 0.04, 0.03, unlit('#ff5ab0'), { parent: R, y: 2.55, z: -1.8, cast: false }); for (const sx of [-1, 1]) tbox(0.03, 2.4, 0.03, unlit('#ff5ab0'), { parent: R, x: sx * 2.2, y: 1.35, z: -1.8, cast: false });
+    H.neon = plane(1.6, 0.42, new THREE.MeshBasicMaterial({ map: ctex(1024, 270, (g, W, Hh) => { g.fillStyle = '#1a1020'; g.fillRect(0, 0, W, Hh); g.shadowColor = '#ff5ab0'; g.shadowBlur = 30; g.fillStyle = '#ffb8e0'; g.textAlign = 'center'; g.textBaseline = 'middle'; fitText(g, 'CHESK STUDIO', W / 2, Hh / 2, W * 0.86, Hh * 0.62); }) }), { parent: R, x: 0.55, y: 2.05, z: -1.8 }); H.texts.push(H.neon);
+    for (let k = 0; k < 16; k++) { const l = sph(0.025, unlit(['#fff2a0', '#ffb8e0', '#a8e8ff'][k % 3]), { parent: R, x: -0.4 + k * 0.13, y: 1.62 + 0.06 * Math.sin(k * 0.8), z: -1.78, cast: false }); l.userData.noND = true; }
+    // old workbench in the corner (Tatay's), a half-covered wooden sign
+    { const wb = group({ parent: R, x: 1.55, z: -1.45 }); tbox(1.1, 0.06, 0.6, toon('#ffffff', T.wood()), { parent: wb, y: 0.85 }); for (const [a, b] of [[-0.5, -0.25], [0.5, -0.25], [-0.5, 0.25], [0.5, 0.25]]) tbox(0.07, 0.85, 0.07, toon('#5a3a1e'), { parent: wb, x: a, y: 0.42, z: b });
+      tbox(0.9, 0.04, 0.5, toon('#e8dcf0'), { parent: wb, y: 0.9 }); for (let k = 0; k < 4; k++) tbox(0.16, 0.22, 0.04, toon(['#ff7ab8', '#b89ae8', '#f2c230', '#fbf8f4'][k]), { parent: wb, x: -0.35 + k * 0.22, y: 1.03, z: -0.1 });
+      H.oldSign = plane(0.9, 0.24, new THREE.MeshBasicMaterial({ map: sign('KARPINTERIA NI ERNESTO', null, 0.9, 0.24, '#8a5a2e', '#f2e0b8') }), { parent: R, x: 1.55, y: 1.45, z: -1.82 }); H.texts.push(H.oldSign); }
+    // ring light + phone tripod (off to the side of the shooting spot) + desk with laptop
+    { const rl = group({ parent: R, x: 0.95, z: 0.35, ry: -0.5 }); cyl(0.012, 0.012, 1.45, toon('#2a2a30'), { parent: rl, y: 0.72 }); for (let k = 0; k < 3; k++) { const lg = cyl(0.008, 0.008, 0.4, toon('#2a2a30'), { parent: rl, x: 0.12 * Math.cos(k * 2.1), y: 0.15, z: 0.12 * Math.sin(k * 2.1) }); lg.rotation.set(0.5 * Math.sin(k * 2.1), 0, -0.5 * Math.cos(k * 2.1)); }
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.03, 10, 40), unlit('#fffaf0')); ring.position.y = 1.55; rl.add(ring); ring.userData.noND = true;
+      const ph = tbox(0.07, 0.14, 0.01, toon('#1a1c22'), { parent: rl, y: 1.55, z: 0.01 }); }
+    { const dk = group({ parent: R, x: -1.25, z: -0.95 }); tbox(1.1, 0.05, 0.55, toon('#f6f2fa'), { parent: dk, y: 0.74 }); for (const [a, b] of [[-0.5, -0.24], [0.5, -0.24], [-0.5, 0.24], [0.5, 0.24]]) cyl(0.02, 0.02, 0.74, toon('#c8c0d0'), { parent: dk, x: a, z: b, y: 0.37 });
+      const lp = group({ parent: dk, y: 0.77, z: 0.05 }); tbox(0.36, 0.015, 0.25, toon('#d8d8e0'), { parent: lp }); const scr = group({ parent: lp, z: -0.12, y: 0.0 }); scr.rotation.x = -0.25; tbox(0.36, 0.24, 0.012, toon('#d8d8e0'), { parent: scr, y: 0.12 });
+      const scrT = ctex(256, 170, (g, w, h) => { g.fillStyle = '#1a1424'; g.fillRect(0, 0, w, h); g.fillStyle = '#ff5ab0'; g.fillRect(10, 10, w - 20, 100); g.fillStyle = '#3ad8e8'; for (let k = 0; k < 8; k++) g.fillRect(10 + k * 30, 125, 24, 30); });
+      plane(0.33, 0.21, unlit('#ffffff', scrT), { parent: scr, y: 0.12, z: -0.008, ry: Math.PI });
+      sph(0.03, toon('#ff7ab8'), { parent: scr, y: 0.14, z: 0.008 });
+      const ch = group({ parent: R, x: -1.25, z: -1.42 }); tbox(0.44, 0.05, 0.42, toon('#ff9ac8'), { parent: ch, y: 0.45 }); tbox(0.44, 0.5, 0.06, toon('#ff9ac8'), { parent: ch, y: 0.72, z: -0.22 }); cyl(0.03, 0.03, 0.42, toon('#c8c0d0'), { parent: ch, y: 0.22 }); cyl(0.2, 0.2, 0.03, toon('#c8c0d0'), { parent: ch, y: 0.02 }); }
+    // fluffy rug + beanbag
+    { const rg = cyl(0.8, 0.8, 0.02, toon('#fbe8f4'), { parent: R, y: 0.01, z: 0.1, seg: 32 }); rg.castShadow = false; const bb = sph(0.32, toon('#b89ae8'), { parent: R, x: -1.7, y: 0.22, z: 0.75 }); bb.scale.set(1, 0.7, 1); }
+    // the broken chair (after the smash)
+    H.chairBroken = loloChair(R, true); H.chairBroken.position.set(0.15, 0, 0.75); H.chairBroken.visible = false;
+    H.chairStudio = loloChair(R); H.chairStudio.position.set(0.0, 0, -0.55); H.chairStudio.visible = false;
+    bulb(R, 0, 2.55, 0, H, 1.5, '#ffe8f4', 7);
+  }
+  // back of the house: sacks of Tatay's tools
+  { H.sacks = group({ parent: root, x: X.yard + 14 }); [[1.9, -1.2, 0], [2.4, -0.9, 0.6], [2.1, -0.55, -0.3]].forEach(([x, z, r]) => { const sk = mkSack(H.sacks); sk.position.set(x, 0.15, z); sk.rotation.y = r; });
+    const hm = mkHammer(H.sacks); hm.visible = true; hm.position.set(2.0, 0.42, -1.15); hm.rotation.z = 0.5; const saw = tbox(0.04, 0.4, 0.12, toon('#9aa4ac'), { parent: H.sacks, x: 2.45, y: 0.5, z: -0.95, rz: -0.3 }); tbox(0.06, 0.12, 0.05, toon('#a8743a'), { parent: H.sacks, x: 2.38, y: 0.72, z: -0.95 });
+    const lvl = tbox(0.5, 0.05, 0.05, toon('#f2c230'), { parent: H.sacks, x: 1.6, y: 0.03, z: -0.6, ry: 0.4 }); }
+  // porch light for the night knock
+  bulb(root, X.yard, 2.55, -1.6, H, 1.6, '#ffd8a0', 7);
   H.update = (w) => {
     H.rainAt(w.f || 0, w.rain || 0, w.rainX ?? X.street);
     if (H.winHD) { H.winHD.visible = !!w.houseDay; H.winHN.visible = !w.houseDay; }
@@ -743,9 +849,13 @@ export const build = () => {
     if (H.cake) { H.cake.visible = !!w.cake; H.phoneStand.visible = !!w.phoneStand; if (w.phoneStand) H.phoneStand.position.set(...w.phoneStand); }
     if (H.medalWall) { H.medalWall.visible = !!w.medalWall; H.sick.visible = !!w.sick; }
     if (H.fish) { H.fish.visible = w.fish !== false; H.tarps.forEach((t) => (t.visible = !!w.tarps)); H.nbStall.visible = !!w.nbStall; }
-    if (H.yardG) { H.banner1.userData.gate = !w.banner2; H.banner2.userData.gate = !!w.banner2; H.school.userData.gate = !!w.school; H.balloons.visible = w.party !== false && !w.banner2; H.party.visible = w.party !== false; H.kakanin.visible = !!w.kakanin; H.schoolSet.visible = !!w.school;
+    if (H.yardG) { H.banner1.userData.gate = !w.banner2 && !w.noBanner; H.banner2.userData.gate = !!w.banner2; H.school.userData.gate = !!w.school; H.balloons.visible = w.party !== false && !w.banner2; H.party.visible = w.party !== false; H.kakanin.visible = !!w.kakanin; H.schoolSet.visible = !!w.school;
       const t = w.trikeY; H.trikeY.visible = !!t; if (t) { H.trikeY.position.set(t[0], 0, t[1]); H.trikeY.rotation.y = (t[2] || 0) * Math.PI / 180; }
       const m = w.motorY; H.motorY.visible = !!m; if (m) { H.motorY.position.set(m[0], 0, m[1]); H.motorY.rotation.y = (m[2] || 0) * Math.PI / 180; } }
+
+    if (H.salaR) { const n = !!w.night; H.salaWD.visible = !n; H.salaWN.visible = n; H.salaDoorP.rotation.y = -(w.salaDoor || 0) * 1.35; H.cases.visible = !!w.cases; H.loloChair.visible = w.chairSala !== false; H.salaPapers.visible = !!w.papers;
+      H.routerL.forEach((l, k) => { l.visible = ((Math.floor((w.f || 0) / (5 + k * 2)) + k) % 3) !== 0; });
+      H.chairBroken.visible = !!w.broken; H.chairStudio.visible = !!w.chairStudio; H.sacks.visible = !!w.sacks; }
     if (w.kits) { H.kits.visible = true; H.kits.position.set(...w.kits); } else H.kits.visible = false;
     if (w.motor) { const m = w.motor; H.motor.position.set(m[0], m[1] || 0, m[2]); H.motor.rotation.set(m[4] || 0, (m[3] || 0) * Math.PI / 180, m[5] || 0, 'YXZ'); }
   };
