@@ -63,3 +63,17 @@ Fast in conflict (short gaps, quick cuts). Slow in emotional beats: hold 1–2 s
 - **Ending:** the twist or payoff, then the moral in ONE line.
 For long-form (3–6 min) keep the same order: hook in 0–3 s, the situation and pain up to ~20 s, the first test/turning point by ~50 s. After that, keep escalating (a new event every 5–8 s). Finish with twist/payoff → one-line aral → CTA.
 For series episodes: each episode follows the structure and ends on a cliffhanger; the final episode gets the payoff and the aral.
+
+# Titles / reel captions — search-friendly (user's rule, 2026-12-13)
+Use the natural words people type in search. Sentence structure to copy:
+  `<Category phrase>: <who + conflict in plain words>. <short call or question>. <3–5 hashtags>`
+Samples from the user:
+- "Kwentong may aral: Ang anak na ikinahiya ang sariling ina. Panoorin hanggang dulo. #kwentongmayaral #kwentongpinoy"
+- "Tagalog cartoon story tungkol sa magkapatid at utang. Sino ang tama? #kwentongbuhay #pinoycartoon"
+Pattern notes:
+- Open with a searchable category: "Kwentong may aral:", "Tagalog cartoon story tungkol sa …", "Kwentong buhay:", "Kwentong pamilya:".
+- Then the relationship + conflict in everyday words (anak/ina, magkapatid, mag-asawa, biyenan/manugang, utang, bahay, mana).
+- End with a short "Panoorin hanggang dulo." or a question ("Sino ang tama?", "Ikaw, ano ang gagawin mo?").
+- No clickbait in ALL CAPS, no emoji walls. Series: add "| Episode N" after the title.
+Hashtags: ONLY 3–5 per post, all relevant. Pool: #kwentongmayaral #kwentongpinoy #pinoycartoon #kwentongbuhay #pamilyangpinoy #aralsabuhay #DamsStudio (always include #DamsStudio). Never stack 20 unrelated hashtags.
+The 5 titles in every title pack use this structure; the recommended one + its caption are given ready to paste.

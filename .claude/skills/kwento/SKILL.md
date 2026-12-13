@@ -86,4 +86,5 @@ These are standing orders. Check every one on the stills sheet **before** the fu
 ## Stage 8 — Thumbnail + title pack
 - `python3 thumb.py`: built from rendered frames, **no stretching** (crop at the target aspect, never resize one axis), faces whole, the hero's letter visible, text in its own band (never over a face), font Luckiest Guy, auto-fit. Vertical 1080×1920 (key scene top + hero vs villain split) and YouTube 1280×720.
 - Give 5 Tagalog titles (one recommended), a description, hashtags and tags in copy-paste blocks.
+- **Titles/captions (standing rule):** search-friendly sentence `Kwentong may aral: <who + conflict>. Panoorin hanggang dulo.` / `Tagalog cartoon story tungkol sa <…>. Sino ang tama?` and ONLY 3–5 relevant hashtags incl. #DamsStudio (see `references/hooks_cta_captions.md`).
 - **Hooks/CTA/caption/question (standing rule):** follow `references/hooks_cta_captions.md` — on-screen opening hook in the first 3 s, a non-bait CTA at the end (never "Type 1 kung…"/"Like kung…"), a moral caption with #DamsStudio, and an audience question. Add all four to every title pack.
