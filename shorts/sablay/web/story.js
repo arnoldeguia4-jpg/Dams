@@ -147,7 +147,7 @@ export const OVERLAYS = [
   { a: at(24, 0.5), b: at(25, 0.25), k: 'call', name: 'MAMA', pick: 0.55, y: 300 },
   { a: A(27) - 8, b: at(27, 0.4), k: 'board' },
   { a: at(28, 0.35), b: at(29, 0.2), k: 'call', name: 'KOOPERATIBA', pick: 0.6, y: 300 },
-  { a: at(31, 0.2), b: Bn(31) + 6, k: 'loan' },
+  { a: at(31, 0.2), b: Bn(31) + 6, k: 'loan', tag: '' },
   { a: at(37, 0.5), b: Bn(37) + 10, k: 'photo', cap: ' ' },
 ];
 
