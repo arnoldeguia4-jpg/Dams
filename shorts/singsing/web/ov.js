@@ -388,7 +388,31 @@ const bridgeK = (g, o, t, tl) => { g.save(); const sk = o.style === 'sketch'; in
     g.fillStyle = 'rgba(255,240,180,0.25)'; g.beginPath(); g.arc(900, 200, 120, 0, 7); g.fill(); }
   g.restore(); };
 
-const KIND = { bridge: bridgeK, loan: loanK, board: boardK, photo: photoK, hook: hookK, receipts: receiptsK, letter: letterK, list: listK, rec: recK, replay: replayK, sig: sigK, wifi: wifiK, deed: deedK, live: liveK, post: postK, bills: billsK, next: nextK, rcpt, title: titleK, page, chip, bubble: bubbleK, call: callK, means, end: endK, app: appFrame, comments: commentSheet, toast, views: viewsChip, words, name: nameTag, dialog, analytics, profile, cap: capCard, stitch, counter };
+/** Pawn ticket (Ang Singsing ng Tatay): o.stamp 'REMATADO' adds a red stamp; o.hl circles the date */
+const ticketK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#12100c');
+  g.save(); g.translate(W / 2, Hh / 2); g.rotate(-0.02); g.translate(-W / 2, -Hh / 2); g.fillStyle = '#fbf3d8'; g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 30; rr(g, 110, 330, W - 220, 1180, 14); g.fill(); g.shadowBlur = 0;
+  g.fillStyle = '#2a6a5a'; rr(g, 110, 330, W - 220, 170, 14); g.fill(); g.fillRect(110, 440, W - 220, 60);
+  txt(g, 'SANGLAAN', W / 2, 395, 78, '#f2d870', 760, { ow: 0 }); plain(g, 'PAWN TICKET  No. 04117', W / 2, 465, 34, '#e8f2ec', 760, 'center');
+  const row = (y, k, v, big) => { plain(g, k, 170, y, 34, '#6a5a3a', 300, 'left'); plain(g, v, 450, y, big ? 44 : 38, '#1d1a14', 470, 'left'); g.strokeStyle = 'rgba(60,50,30,0.25)'; g.lineWidth = 3; g.beginPath(); g.moveTo(170, y + 34); g.lineTo(W - 170, y + 34); g.stroke(); };
+  row(600, 'PANGALAN:', 'RAMIL DELA CRUZ'); row(690, 'PETSA:', 'HUNYO 9'); row(780, 'SANGLA 1:', 'Singsing na ginto'); plain(g, '(mana sa yumaong ama)', 450, 830, 28, '#6a5a3a', 470, 'left', 'italic');
+  row(900, 'SANGLA 2:', 'Set ng gamit'); plain(g, 'pangkarpintero', 450, 950, 34, '#1d1a14', 470, 'left');
+  g.fillStyle = '#efe2b8'; rr(g, 170, 1030, W - 340, 140, 18); g.fill(); plain(g, 'HALAGA', W / 2, 1065, 30, '#6a5a3a', 600, 'center'); txt(g, '₱30,000', W / 2, 1130, 84, '#1d1a14', 600, { ow: 0 });
+  plain(g, 'Lagda ng nagsangla:', 170, 1260, 30, '#6a5a3a', 400, 'left', ''); g.strokeStyle = '#1d2a6a'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); for (let x = 0; x <= 260; x += 6) g.lineTo(520 + x, 1265 - 22 * Math.sin(x * 0.06) * Math.cos(x * 0.021)); g.stroke();
+  if (o.hl) { const k = ss((t - o.hl) * 4); if (k > 0) { g.strokeStyle = '#d82a2a'; g.lineWidth = 8; g.beginPath(); g.ellipse(560, 690, 170, 52, -0.03, -1.5, -1.5 + 6.4 * k); g.stroke(); } }
+  if (o.stamp) { const k = backE(ss((t - (o.st ?? 0.35)) * 5)); if (k > 0.01) { g.save(); g.translate(W / 2 + 120, 1380); g.rotate(-0.22); g.scale(k, k); g.strokeStyle = '#d82a2a'; g.lineWidth = 10; rr(g, -260, -66, 520, 132, 14); g.stroke(); txt(g, o.stamp, 0, 4, 78, '#d82a2a', 480, { ow: 0 }); g.restore(); } }
+  g.restore(); g.restore(); };
+/** Andrea's dream-house sketch on drafting paper */
+const houseK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#1c2a3a');
+  g.save(); g.translate(W / 2, Hh / 2 - 40); g.rotate(-0.025); g.fillStyle = '#eef4fb'; g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 30; g.fillRect(-470, -560, 940, 1120); g.shadowBlur = 0;
+  g.strokeStyle = 'rgba(80,120,190,0.22)'; g.lineWidth = 2; for (let x = -470; x <= 470; x += 40) { g.beginPath(); g.moveTo(x, -560); g.lineTo(x, 560); g.stroke(); } for (let y = -560; y <= 560; y += 40) { g.beginPath(); g.moveTo(-470, y); g.lineTo(470, y); g.stroke(); }
+  const k = ss(tl * 0.8); g.strokeStyle = '#1f3f7a'; g.lineWidth = 6; g.lineCap = 'round'; g.lineJoin = 'round'; const seg = (a, b, c, d, from) => { const u = ss((k - from) * 4); if (u <= 0) return; g.beginPath(); g.moveTo(a, b); g.lineTo(a + (c - a) * u, b + (d - b) * u); g.stroke(); };
+  seg(-330, 300, 330, 300, 0); seg(-330, 300, -330, -20, 0.05); seg(330, 300, 330, -20, 0.05); seg(-380, -20, 0, -260, 0.12); seg(380, -20, 0, -260, 0.12); seg(-380, -20, 380, -20, 0.12);
+  seg(-60, 300, -60, 120, 0.25); seg(60, 300, 60, 120, 0.25); seg(-60, 120, 60, 120, 0.25); g.strokeRect && k > 0.35 && (g.strokeRect(-260, 40, 120, 100), g.strokeRect(140, 40, 120, 100));
+  if (k > 0.45) { g.strokeStyle = '#2a6a3a'; seg(-330, 120, -470, 120, 0.45); seg(-470, 120, -470, 300, 0.45); for (let x = -460; x < -340; x += 24) { g.beginPath(); g.moveTo(x, 120); g.lineTo(x, 60); g.stroke(); } }
+  if (k > 0.55) { g.strokeStyle = '#3a8a3a'; for (const [x, r] of [[400, 60], [440, 40], [-420, 50]]) { g.beginPath(); g.arc(x, 260, r * ss((k - 0.55) * 3), 0, 7); g.stroke(); } }
+  g.font = 'italic bold 52px "Comic Sans MS", "Segoe Print", cursive'; g.fillStyle = '#1f3f7a'; g.textAlign = 'center'; g.fillText('Bahay natin', 0, -400); g.font = 'italic 34px "Comic Sans MS", cursive'; g.fillText('terrace', -400, 30); g.fillText('hardin', 400, 360); g.fillText('- Arki', 300, -320);
+  g.restore(); g.restore(); };
+const KIND = { ticket: ticketK, house: houseK, bridge: bridgeK, loan: loanK, board: boardK, photo: photoK, hook: hookK, receipts: receiptsK, letter: letterK, list: listK, rec: recK, replay: replayK, sig: sigK, wifi: wifiK, deed: deedK, live: liveK, post: postK, bills: billsK, next: nextK, rcpt, title: titleK, page, chip, bubble: bubbleK, call: callK, means, end: endK, app: appFrame, comments: commentSheet, toast, views: viewsChip, words, name: nameTag, dialog, analytics, profile, cap: capCard, stitch, counter };
 export const drawOverlays = (g, f, items) => { const src = g.canvas.ownerDocument.getElementById('c');
   for (const o of items) { if (f < o.a || f > o.b) continue; const t = (f - o.a) / Math.max(1, o.b - o.a), tl = (f - o.a) / 30; const out = o.fadeOut ? ss((o.b - f) / 8) : 1;
     g.save(); g.globalAlpha = out; KIND[o.k](g, o, t, tl, src); g.restore(); } };

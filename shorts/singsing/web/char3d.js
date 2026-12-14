@@ -582,6 +582,63 @@ Object.assign(DEFS, {
   kimH: { ...KIM, h: 1.58, hair: 'hatW', torso: 'kimB', sleeve: '#1f2f5a', sleeveLen: 1, pants: 'plain', pantsC: '#1f2f5a', shoe: '#d8b050', watch: true },
 });
 
+// ---- "Ang Singsing ng Tatay" outfits (all new) ----
+const collar = (g, w, c, s = 46) => { g.fillStyle = c; for (const k of [-1, 1]) { g.beginPath(); g.moveTo(w * 0.5 + k * 4, 0); g.lineTo(w * 0.5 + k * s * 0.7, s * 0.75); g.lineTo(w * 0.5 + k * s * 1.15, 0); g.fill(); } };
+const btns = (g, x, c, ys = [60, 105, 150, 195]) => { g.fillStyle = c; for (const y of ys) { g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill(); } };
+const pocket = (g, x, y, c, edge) => { g.fillStyle = c; g.fillRect(x, y, 44, 40); g.fillStyle = edge; g.fillRect(x, y, 44, 8); };
+const pin = (g, x, y, c = '#e8c050') => { g.fillStyle = c; g.fillRect(x, y, 40, 12); g.fillStyle = '#2a2a30'; g.fillRect(x + 4, y + 4, 32, 3); };
+Object.assign(TEX, {
+  ramW: () => plainTex('#6a7a4a', (g, w, h) => { g.fillStyle = '#5a6a3a'; g.beginPath(); g.ellipse(w * 0.5, 0, 48, 24, 0, 0, Math.PI); g.fill(); for (let k = 0; k < 3; k++) { g.fillStyle = '#4a5a2e'; g.fillRect(w * 0.42 + k * 16, 22, 4, 26); }
+    pocket(g, w * 0.32, 70, '#5a6a3a', '#4a5a2e'); g.fillStyle = '#e8c050'; g.fillRect(w * 0.34, 62, 4, 22); g.fillStyle = '#d83a2a'; g.fillRect(w * 0.37, 58, 4, 26);
+    g.fillStyle = '#7a4a22'; g.fillRect(0, h - 46, w, 30); g.fillStyle = '#c89a3a'; g.fillRect(w * 0.47, h - 44, 26, 26); g.fillStyle = '#5a3418'; for (const x of [0.2, 0.68]) g.fillRect(w * x, h - 30, 50, 30); }),
+  ramL: () => plainTex('#eeeae0', (g, w, h) => { g.fillStyle = '#b8784a'; g.beginPath(); g.ellipse(w * 0.5, 0, 70, 52, 0, 0, Math.PI); g.fill(); for (const x of [0.18, 0.82]) { g.fillStyle = '#b8784a'; g.fillRect(w * x - 30, 0, 60, 30); }
+    g.fillStyle = 'rgba(160,140,100,0.35)'; for (let i = 0; i < 9; i++) { g.beginPath(); g.ellipse((i * 97) % w, 80 + (i * 53) % 150, 18, 10, 0, 0, 7); g.fill(); } g.fillStyle = '#c83a2a'; g.beginPath(); g.moveTo(w * 0.38, 0); g.lineTo(w * 0.5, 40); g.lineTo(w * 0.62, 0); g.fill(); }),
+  ramP: () => plainTex('#cfe0f2', (g, w, h) => { g.strokeStyle = 'rgba(40,80,150,0.45)'; g.lineWidth = 5; for (let x = 0; x < w; x += 24) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); } for (let y = 0; y < h; y += 24) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+    collar(g, w, '#e8f0fa'); btns(g, w * 0.5, '#f4f4f0'); pocket(g, w * 0.3, 70, 'rgba(255,255,255,0.35)', 'rgba(40,80,150,0.5)'); g.fillStyle = '#3a2a1e'; g.fillRect(0, h - 34, w, 18); g.fillStyle = '#b8b8c0'; g.fillRect(w * 0.47, h - 36, 28, 22); }),
+  ramB: () => plainTex('#2a2220', (g, w, h) => { g.fillStyle = '#f6f2ea'; g.beginPath(); g.moveTo(w * 0.4, 0); g.lineTo(w * 0.5, h * 0.6); g.lineTo(w * 0.6, 0); g.fill(); g.fillStyle = '#8a5a2e'; g.beginPath(); g.moveTo(w * 0.48, 18); g.lineTo(w * 0.52, 18); g.lineTo(w * 0.535, h * 0.55); g.lineTo(w * 0.5, h * 0.62); g.lineTo(w * 0.465, h * 0.55); g.fill();
+    g.fillStyle = '#1a1414'; for (const k of [-1, 1]) { g.beginPath(); g.moveTo(w * 0.5 + k * 52, 0); g.lineTo(w * 0.5 + k * 12, h * 0.6); g.lineTo(w * 0.5 + k * 66, h * 0.32); g.fill(); } g.fillStyle = '#c8a050'; for (const y of [h * 0.7, h * 0.86]) { g.beginPath(); g.arc(w * 0.5, y, 6, 0, 7); g.fill(); }
+    g.fillStyle = '#c8a050'; g.beginPath(); g.moveTo(w * 0.5 - 76, 70); g.lineTo(w * 0.5 - 62, 56); g.lineTo(w * 0.5 - 48, 70); g.lineTo(w * 0.5 - 62, 84); g.fill(); g.fillStyle = '#f6f2ea'; g.fillRect(w * 0.5 + 58, 64, 30, 8); }),
+  andC: () => plainTex('#f2a8b8', (g, w, h) => { collar(g, w, '#fbf6f2'); btns(g, w * 0.5, '#fbf6f2', [60, 100]); pin(g, w * 0.6, 64); g.fillStyle = '#d87890'; g.fillRect(0, 0, w, 10); }),
+  andS: () => plainTex('#f2d25a', (g, w, h) => { const fl = (x, y) => { g.fillStyle = '#fbfaf2'; for (let k = 0; k < 5; k++) { const a = k * 1.256; g.beginPath(); g.arc(x + 9 * Math.cos(a), y + 9 * Math.sin(a), 7, 0, 7); g.fill(); } g.fillStyle = '#e8784a'; g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill(); };
+    for (let i = 0; i < 16; i++) fl((i * 113) % w, 30 + (i * 71) % (h - 40)); g.fillStyle = '#e8b830'; g.beginPath(); g.ellipse(w * 0.5, 0, 50, 26, 0, 0, Math.PI); g.fill(); g.strokeStyle = '#fbfaf2'; g.lineWidth = 3; g.beginPath(); g.ellipse(w * 0.5, 0, 54, 30, 0, 0, Math.PI); g.stroke(); }),
+  andA: () => plainTex('#1c1c24', (g, w, h) => { g.fillStyle = '#fbfaf6'; g.beginPath(); g.moveTo(w * 0.38, 0); g.lineTo(w * 0.5, h * 0.55); g.lineTo(w * 0.62, 0); g.fill(); g.fillStyle = '#0e0e14'; for (const k of [-1, 1]) { g.beginPath(); g.moveTo(w * 0.5 + k * 60, 0); g.lineTo(w * 0.5 + k * 14, h * 0.55); g.lineTo(w * 0.5 + k * 70, h * 0.3); g.fill(); }
+    g.fillStyle = '#d8c070'; g.beginPath(); g.arc(w * 0.5, h * 0.66, 7, 0, 7); g.fill(); g.fillStyle = '#e0c8a0'; g.fillRect(w * 0.5 + 64, 70, 26, 6); }),
+  andL: () => plainTex('#7a2a3a', (g, w, h) => { g.fillStyle = '#e8dcc8'; g.beginPath(); g.moveTo(w * 0.4, 0); g.lineTo(w * 0.5, h * 0.5); g.lineTo(w * 0.6, 0); g.fill(); g.fillStyle = '#5a1a28'; for (const k of [-1, 1]) { g.beginPath(); g.moveTo(w * 0.5 + k * 56, 0); g.lineTo(w * 0.5 + k * 12, h * 0.5); g.lineTo(w * 0.5 + k * 66, h * 0.28); g.fill(); }
+    g.fillStyle = '#c8a8a0'; for (const y of [h * 0.62, h * 0.8]) { g.beginPath(); g.arc(w * 0.5, y, 6, 0, 7); g.fill(); } g.fillStyle = 'rgba(255,255,255,0.12)'; g.fillRect(w * 0.2, h * 0.7, 40, 6); }),
+  milT: () => plainTex('#9ad8c0', (g, w, h) => { collar(g, w, '#fbfbf6', 40); g.fillStyle = '#6ab8a0'; g.fillRect(w * 0.49, 30, 6, h); btns(g, w * 0.5 + 3, '#fbfbf6', [70, 120, 170]); g.fillStyle = '#e8584a'; g.beginPath(); g.moveTo(w * 0.47, 6); g.lineTo(w * 0.53, 6); g.lineTo(w * 0.5, 30); g.fill();
+    pin(g, w * 0.62, 70, '#f2f2ee'); idLace(g, w, h, '#2a8a6a'); }),
+  milW: () => plainTex('#fbfaf4', (g, w, h) => { g.fillStyle = '#efe6d8'; for (let y = 20; y < h; y += 36) for (let x = (y / 36 % 2) * 18; x < w; x += 36) { g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); } g.strokeStyle = '#e8d8c0'; g.lineWidth = 4; for (let x = 0; x < w; x += 22) { g.beginPath(); g.arc(x, 4, 10, 0, Math.PI); g.stroke(); } }),
+  milB: () => plainTex('#2a7a5a', (g, w, h) => { g.fillStyle = '#f2ece0'; g.beginPath(); g.moveTo(w * 0.42, 0); g.lineTo(w * 0.5, 40); g.lineTo(w * 0.58, 0); g.fill(); g.fillStyle = '#1f5a42'; for (const k of [-1, 1]) g.fillRect(w * 0.5 + k * 40 - (k < 0 ? 20 : 0), 0, 20, h);
+    g.fillStyle = '#f2ece0'; for (let y = 50; y < h; y += 46) { g.beginPath(); g.arc(w * 0.5 - 30, y, 5, 0, 7); g.fill(); } g.fillStyle = '#e8c050'; g.beginPath(); g.arc(w * 0.5, 52, 8, 0, 7); g.fill(); }),
+  paoB: () => plainTex('#7a1e2e', (g, w, h) => { g.fillStyle = '#16161c'; g.beginPath(); g.moveTo(w * 0.38, 0); g.lineTo(w * 0.5, h * 0.62); g.lineTo(w * 0.62, 0); g.fill(); g.fillStyle = '#5a1420'; for (const k of [-1, 1]) { g.beginPath(); g.moveTo(w * 0.5 + k * 58, 0); g.lineTo(w * 0.5 + k * 14, h * 0.62); g.lineTo(w * 0.5 + k * 70, h * 0.3); g.fill(); }
+    g.fillStyle = '#e8e2d2'; g.beginPath(); g.moveTo(w * 0.5 + 60, 62); g.lineTo(w * 0.5 + 92, 62); g.lineTo(w * 0.5 + 80, 80); g.fill(); g.fillStyle = '#c8c8d0'; g.fillRect(w * 0.5 - 4, h * 0.72, 8, 8); }),
+  ernV: () => plainTex('#3a5a8a', (g, w, h) => { vest(g, w, h, '#f2862a'); g.fillStyle = '#2a2a30'; g.fillRect(w * 0.3, 50, 34, 44); g.fillStyle = '#fbfbf6'; g.fillRect(w * 0.31, 56, 28, 4); }),
+  ysaD: () => plainTex('#c8a8e8', (g, w, h) => { g.fillStyle = '#fbfaf4'; g.beginPath(); g.ellipse(w * 0.5, 0, 60, 34, 0, 0, Math.PI); g.fill(); g.fillStyle = '#c8a8e8'; g.beginPath(); g.ellipse(w * 0.5, 0, 46, 22, 0, 0, Math.PI); g.fill();
+    g.fillStyle = '#f2c84a'; for (let i = 0; i < 10; i++) { const x = (i * 89) % w, y = 50 + (i * 61) % (h - 60); g.beginPath(); for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5 - Math.PI / 2, r = k % 2 ? 4 : 10; g.lineTo(x + r * Math.cos(a), y + r * Math.sin(a)); } g.fill(); } g.fillStyle = '#e86a9a'; g.fillRect(0, h - 40, w, 12); }),
+  apronBake: () => plainTex('#fbf6ee', (g, w, h) => { g.fillStyle = '#e87a8a'; for (let x = 0; x < w; x += 28) g.fillRect(x, 0, 12, 14); g.fillStyle = '#c8584a'; g.fillStyle = '#c8884a'; g.beginPath(); g.ellipse(w * 0.5, h * 0.48, 40, 16, -0.3, 0, 7); g.fill(); g.strokeStyle = '#f6e0b8'; g.lineWidth = 3; for (const k of [-1, 0, 1]) { g.beginPath(); g.moveTo(w * 0.5 + k * 18 - 6, h * 0.48 - 8); g.lineTo(w * 0.5 + k * 18 + 6, h * 0.48 + 8); g.stroke(); } g.fillStyle = '#f2c8d0'; g.fillRect(w * 0.38, h * 0.62, 90, 50); }),
+  toolBelt: () => plainTex('#8a5a2e', (g, w, h) => { g.fillStyle = '#6a4220'; for (const x of [0.12, 0.38, 0.62]) { g.fillRect(w * x, h * 0.45, 90, h * 0.55); } g.fillStyle = '#c8c8d0'; g.fillRect(w * 0.15, h * 0.2, 8, 70); g.fillStyle = '#f2c230'; g.fillRect(w * 0.42, h * 0.3, 30, 18); g.fillStyle = '#3a2410'; g.fillRect(0, 0, w, 18); }),
+});
+const RAM = { h: 1.7, headR: 0.152, headS: [0.97, 1.05, 1], eyeK: 0.9, skin: '#a86c44', hairC: '#1a1414', iris: '#2a1a10' };
+const AND = { h: 1.56, headR: 0.148, eyeK: 1.06, skin: '#d8a07a', hairC: '#2a1a14', iris: '#3a2416', thin: 0.88, earring: true };
+const MIL = { h: 1.54, headR: 0.15, eyeK: 1.0, skin: '#c48a5e', hairC: '#1a1210', iris: '#2a1a10', thin: 0.92, earring: true };
+Object.assign(DEFS, {
+  ramW: { ...RAM, hair: 'messy', torso: 'ramW', sleeve: '#6a7a4a', sleeveLen: 0.35, pants: 'jeans', pantsC: '#3a4a64', shoe: '#6a4a2a', towel: '#e8e2d0' },
+  ramL: { ...RAM, hair: 'messy', torso: 'ramL', sleeve: '#a86c44', sleeveLen: 0.05, pants: 'jeans', pantsC: '#4a5468', shoe: '#5a4a3a', towel: '#f2f0e6' },
+  ramP: { ...RAM, hair: 'neat', torso: 'ramP', sleeve: '#cfe0f2', sleeveLen: 0.4, pants: 'slacks', pantsC: '#8a7a5a', shoe: '#3a2a1e' },
+  ramG: { ...RAM, hair: 'neat', torso: 'barong', sleeve: '#f4efe2', sleeveLen: 1, pants: 'slacks', pantsC: '#1a1a22', shoe: '#1a1a1e' },
+  ramB: { ...RAM, hair: 'neat', hairC: '#2a2426', torso: 'ramB', sleeve: '#2a2220', sleeveLen: 1, pants: 'slacks', pantsC: '#2a2220', shoe: '#5a3418', watch: true },
+  ramH: { ...RAM, hair: 'neat', hairC: '#2a2426', torso: 'ramP', sleeve: '#cfe0f2', sleeveLen: 0.4, pants: 'slacks', pantsC: '#5a4a3a', shoe: '#5a3418', watch: true },
+  andC: { ...AND, hair: 'pony', torso: 'andC', sleeve: '#f2a8b8', sleeveLen: 0.35, pants: 'slacks', pantsC: '#2a2a34', shoe: '#1a1a1e', apron: 'apronBake', apronTie: '#e87a8a', headband: '#e87a8a' },
+  andS: { ...AND, hair: 'pony', torso: 'andS', sleeve: '#f2d25a', sleeveLen: 0.3, pants: 'jeans', pantsC: '#3a4a74', shoe: '#fbfaf4' },
+  andA: { ...AND, hair: 'bob', torso: 'andA', sleeve: '#1c1c24', sleeveLen: 1, pants: 'skirt', skirtC: '#1c1c24', pantsC: '#1c1c24', shoe: '#b01e2a', pearls: true, watch: true },
+  andL: { ...AND, hair: 'bob', hairC: '#3a2a24', torso: 'andL', sleeve: '#7a2a3a', sleeveLen: 1, pants: 'slacks', pantsC: '#2a2228', shoe: '#3a2a24', glasses: true },
+  milT: { ...MIL, hair: 'bun', torso: 'milT', sleeve: '#9ad8c0', sleeveLen: 0.35, pants: 'skirt', skirtC: '#2a3a3a', pantsC: '#2a3a3a', shoe: '#1a1a1e' },
+  milW: { ...MIL, hair: 'bun', torso: 'milW', sleeve: '#fbfaf4', sleeveLen: 0.5, pants: 'skirt', skirtC: '#fbfaf4', pantsC: '#fbfaf4', shoe: '#f2f0e8', gown: true, pearls: true, headband: '#f2b8c6' },
+  milB: { ...MIL, hair: 'bun', torso: 'milB', sleeve: '#2a7a5a', sleeveLen: 0.8, pants: 'skirt', skirtC: '#e8dcc8', pantsC: '#e8dcc8', shoe: '#8a5a2e', watch: true },
+  paoB: { h: 1.76, headR: 0.148, headS: [0.96, 1.06, 1], eyeK: 0.88, browK: 1.2, skin: '#d8a882', hair: 'neat', hairC: '#120e0e', iris: '#2a1a10', torso: 'paoB', sleeve: '#7a1e2e', sleeveLen: 1, pants: 'slacks', pantsC: '#16161c', shoe: '#5a2a1a', watch: true, thin: 0.92 },
+  ern: { h: 1.64, headR: 0.158, eyeK: 0.84, browK: 1.35, skin: '#9a6440', hair: 'hatY', hairC: '#3a3438', iris: '#2a1a10', torso: 'ernV', sleeve: '#3a5a8a', sleeveLen: 0.35, pants: 'jeans', pantsC: '#3a3a44', shoe: '#5a3a1e', belly: 1.2 },
+  ysa: { h: 1.2, headR: 0.15, eyeK: 1.15, skin: '#c48a5e', hair: 'pony', hairC: '#1a1210', iris: '#2a1a10', torso: 'ysaD', sleeve: '#c8a8e8', sleeveLen: 0.25, pants: 'skirt', skirtC: '#c8a8e8', pantsC: '#c8a8e8', shoe: '#e86a9a', headband: '#f2c84a' },
+});
 const torsoTex = (k) => ({ kidShirt: TEX.kidShirt, barong: TEX.barong, duster: () => TEX.duster(false), dusterOld: () => TEX.duster(true), sando: TEX.sando }[k] || TEX[k] || (() => plainTex(k)))();
 
 /** build a rigged character; returns { root, rig, def, setPose(p) } */
