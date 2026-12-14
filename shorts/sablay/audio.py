@@ -102,24 +102,32 @@ def musicbox(t0, t1, notes, step=0.42, g=0.1):
 mbox = [72, 76, 79, 76, 77, 74, 71, 74, 72, 76, 79, 84, 81, 77, 79, 76]
 # Ep2: mystery hook -> the box and Tatay's letter (tender) -> breakfast vlog (light) -> the hunt (pulse) -> Migo (warm)
 #      -> the dinner plan (tension) -> the replay (reveal) -> Saturday (sly groove) -> cliffhanger
-sustain(0.1, A(3) - 0.4, [38, 45, 50, 53], 0.2, 600)                                # hook + recap
-sustain(A(3) - 0.4, A(7) - 0.3, [40, 47, 52, 55], 0.16, 650)                        # midnight, the little door
-musicbox(A(6), A(7) - 0.5, [69, 72, 76, 72, 74, 71, 68, 71], 0.55, 0.035)
-pianoline(A(7) - 0.3, A(13) - 0.5, warm, 1.35, 0.26)                                # what Tatay left, the letter
-musicbox(A(11), B(12), mbox, 0.6, 0.03)
-groove(A(13) - 0.5, A(17) - 0.5, 104, win, None, True, 0.11, 'light')              # breakfast vlog
-sustain(AT(16, 0.0), A(17) - 0.5, [41, 48, 53], 0.12, 700)
-groove(A(17) - 0.5, A(26) - 0.5, 92, plot, None, True, 0.11, 'light')              # the store, the munisipyo
-sustain(A(23) - 0.2, A(26) - 0.5, [38, 45, 50], 0.12, 650)
-pianoline(A(26) - 0.5, A(32) - 0.5, warm, 1.25, 0.28)                              # Migo and the action cam
-musicbox(A(30), B(31), mbox, 0.6, 0.035)
-sustain(A(32) - 0.5, A(38) - 0.5, [40, 46, 52], 0.18, 650)                         # the dinner plan
-sustain(A(36), A(38) - 0.5, [39, 46, 51], 0.1, 900)
-sustain(A(38) - 0.5, A(42) - 0.5, [38, 45, 50, 53], 0.2, 600)                      # the replay
-sustain(AT(39, 0.3), A(42) - 0.5, [45, 52, 57, 60], 0.12, 900)
-groove(A(42) - 0.5, A(45) - 0.3, 100, plot, None, True, 0.1, 'light')              # Saturday, the car
-sustain(A(45) - 0.3, N / SR - 0.5, [45, 52, 57, 60], 0.18, 900)                   # Joy smiles: cliffhanger
-musicbox(A(46), N / SR - 1.2, [69, 72, 76, 72, 74, 71, 68, 71], 0.55, 0.035)
+# Sablay: sad hook -> home favoritism (thin piano) -> graduation alone (music box), Isko's clap (warm swell)
+#   -> the motorcycle (sly groove) -> rainy night (dark pad) -> Lolo (tender) -> Manila (pulse) -> karinderya/years (warm piano)
+#   -> Christmas (sad box) -> success (brass) -> the loan (suspense) -> party (light groove) -> exposé (drone, stop) -> last medal (warm)
+sustain(0.1, A(2) - 0.4, [38, 45, 50, 53], 0.2, 600)
+pianoline(A(2) - 0.4, A(6) - 0.4, sad, 1.4, 0.22)
+musicbox(A(6), AT(7, 0.4), mbox, 0.6, 0.03)
+sustain(A(6), AT(7, 0.45), [41, 48, 53], 0.12, 700)
+pianoline(AT(7, 0.45), A(9) - 0.4, warm, 1.25, 0.28)
+groove(A(9) - 0.4, A(14) - 0.4, 96, plot, None, True, 0.09, 'light')
+sustain(A(11), A(14) - 0.4, [40, 46, 52], 0.12, 700)
+sustain(A(14) - 0.4, A(18) - 0.3, [38, 45, 50, 53], 0.2, 550)
+pianoline(A(18) - 0.3, A(21) - 0.4, warm, 1.4, 0.26)
+sustain(A(21) - 0.4, A(22) - 0.3, [40, 47, 52], 0.18, 600)
+pianoline(A(22) - 0.3, A(24) - 0.3, warm, 1.2, 0.24)
+musicbox(A(24) - 0.2, A(27) - 0.4, [69, 72, 76, 72, 74, 71, 68, 71], 0.55, 0.03)
+sustain(A(24) - 0.2, A(27) - 0.4, [41, 48, 53], 0.12, 700)
+groove(A(27) - 0.4, A(28) - 0.4, 104, win, melV, True, 0.12, 'full')
+sustain(A(28) - 0.4, A(33) - 0.4, [38, 45, 50, 53], 0.2, 600)
+sustain(AT(31, 0.2), A(33) - 0.4, [39, 46, 51], 0.1, 900)
+groove(A(33) - 0.4, A(36) - 0.2, 100, win, None, True, 0.09, 'light')
+sustain(A(36) - 0.2, AT(39, 0.98), [38, 45, 50, 53], 0.2, 600)
+sustain(A(37), AT(39, 0.98), [45, 52, 57, 60], 0.12, 900)
+sustain(A(40) - 0.2, A(43) - 0.3, [40, 47, 52, 55], 0.16, 650)
+pianoline(A(43) - 0.3, A(45) - 0.4, sad, 1.35, 0.24)
+pianoline(A(45) - 0.4, N / SR - 0.3, warm, 1.25, 0.3)
+musicbox(A(47), N / SR - 1.0, mbox, 0.6, 0.03)
 
 def whoosh(d=0.45):
     n = int(d * SR); x = rng.standard_normal(n); t = np.arange(n) / n
@@ -242,33 +250,47 @@ def ring(t0, t1, g=0.06):                                                   # ph
         n = int(0.9 * SR); tt = np.arange(n) / SR; x = (np.sin(2 * np.pi * 880 * tt) + np.sin(2 * np.pi * 1320 * tt)) * ((tt * 12) % 1 < 0.5) * env(n, 0.01, 0.1) * 0.4
         put(sfx, x, t, g); t += 2.0
 TT = N / SR
-for i in (2, 3, 13, 17, 22, 26, 32, 38, 42, 45): put(sfx, whoosh(), A(i) - 0.45, 0.06)      # scene changes
-put(sfx, crickets(A(2) - 0.5), 0.0, 0.04); put(sfx, impact(), 0.05, 0.05)
-put(sfx, crickets(A(13) - A(3) + 0.4), A(3) - 0.5, 0.04); steps(A(3) - 0.2, B(3) - 0.3, 0.55, 0.025)
-put(sfx, click(), A(6) - 0.1, 0.08); put(sfx, door(True), A(6) + 0.1, 0.05)                # key, little door
-lid(A(7) - 0.1, 0.08)                                                    # the lid opens
-put(sfx, sparkle(1.2), A(7) + 0.2, 0.03); put(sfx, paper(), AT(7, 0.18), 0.06)
-for k in range(6): put(sfx, paper(), AT(9, 0.04 + k * 0.1), 0.05)                     # receipts
-put(sfx, paper(), A(10) + 0.1, 0.06); put(sfx, paper(), A(11) - 0.1, 0.05)
-put(sfx, birds(A(17) - A(13)), A(13) - 0.3, 0.03); rooster(A(13) + 0.3, 0.05)
-put(sfx, sparkle(1.0), A(14) - 0.3, 0.03); taps(A(14), AT(14, 0.6), 0.015); put(sfx, pen(), AT(14, 0.7), 0.05)
-for k in range(3): put(sfx, pen(), AT(16, 0.1 + k * 0.25), 0.05)
-put(sfx, murmur(A(22) - A(17), 0.18), A(17) - 0.3, 0.05); steps(A(17) - 0.2, B(17) - 0.2, 0.5, 0.035)
-put(sfx, motor(3.0), AT(17, 0.3), 0.02)
-put(sfx, murmur(A(26) - A(22), 0.12), A(22) - 0.3, 0.04); taps(AT(23, 0.22), AT(23, 0.4), 0.02)
-put(sfx, impact(), AT(23, 0.42), 0.05); put(sfx, pop(), AT(23, 0.62), 0.04)
-put(sfx, birds(A(32) - A(26)), A(26) - 0.3, 0.03); put(sfx, door(True), A(26) - 0.2, 0.05); steps(A(26), AT(26, 0.36), 0.5, 0.035)
-steps(AT(26, 0.3), AT(26, 0.55), 0.3, 0.03)
-put(sfx, crickets(A(42) - A(32)), A(32) - 0.4, 0.04)
-for k in range(5): put(sfx, click() * 0.6, A(32) + 0.4 + k * 1.3, 0.03)                     # spoons
-beeps(A(37), B(37), 0.025); put(sfx, ding() * 0.5, AT(37, 0.48), 0.04)                  # REC
-put(sfx, buzz(0.4), A(38) + 0.2, 0.03); put(sfx, impact(), A(39) + 0.05, 0.06); heartbeat(A(39), B(39), 0.8, 0.05)
-put(sfx, pen(), AT(39, 0.35), 0.05); put(sfx, impact(), AT(39, 0.62), 0.05)
-put(sfx, door(True), A(41) - 0.2, 0.04); steps(A(41) - 0.1, AT(41, 0.25), 0.55, 0.03)
-put(sfx, birds(TT - A(42)), A(42) - 0.4, 0.04); put(sfx, motor(4.5), A(42) - 0.3, 0.05)
-put(sfx, door(False), AT(42, 0.8), 0.05); steps(A(43) - 0.2, AT(43, 0.55), 0.5, 0.04)
-put(sfx, ding() * 0.5, AT(43, 0.62), 0.04)
-put(sfx, splash() * 0.4, A(45) + 0.2, 0.03); put(sfx, impact(), AT(45, 0.62), 0.05)
+for i in (2, 6, 9, 14, 18, 21, 24, 27, 28, 31, 33, 43, 45): put(sfx, whoosh(), A(i) - 0.45, 0.06)      # scene changes
+put(sfx, impact(), 0.05, 0.05); put(sfx, motor(3.0), AT(1, 0.55), 0.03)
+put(sfx, birds(A(3) - A(2)), A(2) - 0.3, 0.025); put(sfx, crickets(A(6) - A(3)), A(3) - 0.4, 0.035)
+for k in range(4): put(sfx, pen(), AT(3, 0.1 + k * 0.12), 0.04)
+put(sfx, murmur(A(9) - A(6), 0.15), A(6) - 0.3, 0.04)
+put(sfx, applause(2.0, 200) * 0.5, A(6) + 0.3, 0.03)
+put(sfx, impact() * 0.5, AT(7, 0.3), 0.03)
+for k in range(10): put(sfx, click(), AT(7, 0.45) + k * 0.36, 0.07)                       # Isko's loud clap
+steps(AT(7, 0.74), A(8), 0.45, 0.035); put(sfx, sparkle(1.2), AT(8, 0.42), 0.03)
+put(sfx, birds(A(14) - A(9)), A(9) - 0.3, 0.03); put(sfx, motor(2.5, True), A(9) - 0.2, 0.03)
+put(sfx, impact(), A(13) + 0.1, 0.04)
+put(sfx, rain(A(18) - A(14) + 0.3), A(14) - 0.4, 0.06); put(sfx, thunder(), A(14) + 0.3, 0.05)
+for k in range(8): put(sfx, swish() * 0.5, A(15) + k * 0.7, 0.03)                       # wiping
+put(sfx, gasp(), A(16) - 0.1, 0.04); put(sfx, door(True), AT(14, 0.3), 0.04)
+put(sfx, rain(A(21) - A(18)) * 0.5, A(18) - 0.3, 0.05); steps(A(18) - 0.1, AT(18, 0.7), 0.55, 0.03)
+put(sfx, paper(), AT(19, 0.35), 0.05)
+put(sfx, rain(AT(21, 0.55) - A(21) + 0.4), A(21) - 0.4, 0.06)
+put(sfx, murmur(A(23) - AT(21, 0.55), 0.15), AT(21, 0.55), 0.04); put(sfx, ding() * 0.4, AT(21, 0.56), 0.03)
+for k in range(10): put(sfx, click() * 0.5, A(23) + 0.3 + k * 0.6, 0.03)                 # dishes
+put(sfx, crickets(A(27) - AT(23, 0.32)), AT(23, 0.32), 0.03)
+for k in range(3): put(sfx, pen(), AT(23, 0.4 + k * 0.08), 0.04)
+ring(AT(24, 0.5), AT(24, 0.85), 0.05); put(sfx, laugh(2.0, 10) * 0.6, A(25), 0.02)
+put(sfx, click(), B(25) + 0.1, 0.06)
+put(sfx, sparkle(1.5), A(27) - 0.2, 0.04); put(sfx, cheer(2.0) * 0.5, AT(27, 0.15), 0.02)
+put(sfx, murmur(A(28) - AT(27, 0.42), 0.18), AT(27, 0.42), 0.04)
+taps(A(28), AT(28, 0.35), 0.02); ring(AT(28, 0.35), AT(29, 0.05), 0.05)
+put(sfx, impact(), A(30) + 0.05, 0.06); heartbeat(A(30), B(30) + 0.5, 0.8, 0.05)
+steps(A(31) - 0.2, AT(31, 0.15), 0.5, 0.035); put(sfx, paper(), AT(31, 0.2), 0.06)
+put(sfx, impact(), AT(31, 0.45), 0.05); put(sfx, impact(), AT(31, 0.75), 0.05)
+put(sfx, birds(A(33) - A(32)), A(32) - 0.3, 0.03); put(sfx, motor(3.0), A(32) - 0.3, 0.04)
+put(sfx, murmur(A(37) - A(33), 0.22), A(33) - 0.3, 0.05); put(sfx, laugh(2.0, 14) * 0.5, AT(33, 0.4), 0.02)
+put(sfx, applause(3.0, 320), A(35) - 0.1, 0.05); put(sfx, laugh(1.5, 12) * 0.5, A(36) + 0.2, 0.015)
+steps(A(37) + 0.2, AT(37, 0.42), 0.5, 0.035); put(sfx, paper(), AT(37, 0.45), 0.05); put(sfx, sparkle(1.2), AT(37, 0.5), 0.03)
+put(sfx, impact(), A(38) + 0.05, 0.06); put(sfx, gasp(18, 1.2), A(39) + 0.1, 0.04)
+put(sfx, impact(), AT(41, 0.45), 0.05); put(sfx, gasp(18, 1.2), AT(41, 0.5), 0.03)
+put(sfx, impact(), A(42) + 0.05, 0.05)
+put(sfx, birds(A(44) - A(43)), A(43) - 0.3, 0.03); put(sfx, motor(4.0), AT(43, 0.3), 0.05)
+put(sfx, murmur(N / SR - A(45), 0.12), A(45) - 0.3, 0.03)
+for k in range(12): put(sfx, click(), AT(46, 0.45) + k * 0.34, 0.07)                       # Isko again
+put(sfx, applause(4.0, 300), AT(47, 0.2), 0.04); put(sfx, sparkle(1.5), AT(47, 0.15), 0.03)
+put(sfx, applause(5.0, 320), A(49) - 0.2, 0.04)
 os.makedirs('out', exist_ok=True)
 for name, x in (('music', music), ('sfx', sfx)):
     x = x / max(1e-9, np.abs(x).max()) * 0.9
