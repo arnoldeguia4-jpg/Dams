@@ -363,7 +363,32 @@ const photoK = (g, o, t, tl, src) => { g.save(); const al = insertBg(g, o, t, tl
   g.fillStyle = 'rgba(120,80,30,0.12)'; g.fillRect(-390, -580, 780, 910);
   g.font = 'italic bold 54px "Comic Sans MS", "Segoe Print", cursive'; g.fillStyle = '#3a2a1a'; g.textAlign = 'center'; g.fillText(o.cap || 'Graduation, 2016', 0, 430);
   g.restore(); };
-const KIND = { loan: loanK, board: boardK, photo: photoK, hook: hookK, receipts: receiptsK, letter: letterK, list: listK, rec: recK, replay: replayK, sig: sigK, wifi: wifiK, deed: deedK, live: liveK, post: postK, bills: billsK, next: nextK, rcpt, title: titleK, page, chip, bubble: bubbleK, call: callK, means, end: endK, app: appFrame, comments: commentSheet, toast, views: viewsChip, words, name: nameTag, dialog, analytics, profile, cap: capCard, stitch, counter };
+/** Kim's bridge: o.style 'sketch' (pencil drawing in her notebook) or 'built' (the finished bridge over the river, sunny) */
+const bridgeK = (g, o, t, tl) => { g.save(); const sk = o.style === 'sketch'; insertBg(g, o, t, tl, sk ? '#2a2018' : '#8ac8f0');
+  const cx = W / 2, cy = Hh / 2;
+  if (sk) { g.fillStyle = '#fbf6e4'; g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 30; g.save(); g.translate(cx, cy - 40); g.rotate(-0.03); g.fillRect(-470, -560, 940, 1120); g.shadowBlur = 0;
+    g.strokeStyle = 'rgba(90,140,200,0.35)'; g.lineWidth = 2; for (let y = -500; y < 560; y += 44) { g.beginPath(); g.moveTo(-470, y); g.lineTo(470, y); g.stroke(); }
+    g.strokeStyle = 'rgba(220,80,80,0.5)'; g.beginPath(); g.moveTo(-380, -560); g.lineTo(-380, 560); g.stroke();
+    const k = ss(tl * 0.9); g.strokeStyle = '#3a3a48'; g.lineWidth = 6; g.lineCap = 'round'; g.lineJoin = 'round';
+    g.beginPath(); g.moveTo(-400, 120); g.lineTo(-400 + 800 * k, 120); g.stroke();
+    if (k > 0.3) { g.beginPath(); g.arc(0, 330, 330, Math.PI * 1.17, Math.PI * (1.17 + 0.66 * ss((k - 0.3) / 0.7))); g.stroke(); }
+    if (k > 0.5) for (let x = -300; x <= 300; x += 60) { const yy = 330 - Math.sqrt(Math.max(0, 330 * 330 - x * x)); g.beginPath(); g.moveTo(x, 120); g.lineTo(x, Math.max(120, yy)); g.stroke(); }
+    g.strokeStyle = '#4a7ac8'; g.lineWidth = 5; for (let i = 0; i < 4; i++) { g.beginPath(); for (let x = -420; x <= 420; x += 20) g.lineTo(x, 300 + i * 50 + 10 * Math.sin(x * 0.05 + i + t * 2)); g.stroke(); }
+    g.strokeStyle = '#3a3a48'; g.lineWidth = 6; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * 400, 120); g.lineTo(s * 400, 320); g.stroke(); }
+    g.font = 'italic bold 52px "Comic Sans MS", "Segoe Print", cursive'; g.fillStyle = '#2a2a38'; g.textAlign = 'center'; g.fillText('Tulay ng Purok Tres', 0, -300); g.font = 'italic 40px "Comic Sans MS", cursive'; g.fillText('- Kim, 16', 200, -220);
+    g.restore(); }
+  else { const sky = g.createLinearGradient(0, 0, 0, Hh); sky.addColorStop(0, '#5aa8e8'); sky.addColorStop(0.55, '#cfe8f6'); sky.addColorStop(0.56, '#6aa84a'); sky.addColorStop(1, '#3a7a3a'); g.fillStyle = sky; g.fillRect(0, 0, W, Hh);
+    g.fillStyle = 'rgba(255,255,255,0.9)'; for (const [x, y, r] of [[200, 300, 60], [270, 290, 80], [800, 420, 70], [880, 400, 50]]) { g.beginPath(); g.arc(x + 20 * Math.sin(t * 0.3), y, r, 0, 7); g.fill(); }
+    g.fillStyle = '#3a8ad0'; g.fillRect(0, 1160, W, 340); g.strokeStyle = 'rgba(255,255,255,0.6)'; g.lineWidth = 4; for (let i = 0; i < 6; i++) { g.beginPath(); for (let x = 0; x <= W; x += 30) g.lineTo(x, 1200 + i * 50 + 8 * Math.sin(x * 0.03 + t * 3 + i)); g.stroke(); }
+    g.fillStyle = '#c8c4bc'; g.fillRect(-10, 1040, W + 20, 60); g.fillStyle = '#a8a49c'; g.fillRect(-10, 1100, W + 20, 26);
+    g.fillStyle = '#b8b4ac'; for (const x of [260, 540, 820]) { g.fillRect(x - 30, 1126, 60, 320); }
+    g.strokeStyle = '#e8e4dc'; g.lineWidth = 10; g.beginPath(); g.moveTo(-10, 980); g.lineTo(W + 10, 980); g.stroke(); g.lineWidth = 8; for (let x = 0; x <= W; x += 60) { g.beginPath(); g.moveTo(x, 980); g.lineTo(x, 1040); g.stroke(); }
+    const k = ss(tl * 1.2); g.fillStyle = '#d83a3a'; g.fillRect(W / 2 - 300, 900, 600 * (1 - 0.5 * k), 18); g.fillRect(W / 2 + 300 - 600 * 0.5 * k, 900, 600 * 0.5 * k, 18);
+    g.fillStyle = '#f2862a'; for (const [x, c] of [[340, '#f28a1e'], [470, '#f8f8f4'], [610, '#f2c230'], [740, '#2a7ad0']]) { g.fillStyle = c; g.beginPath(); g.arc(x, 890, 26, Math.PI, 0); g.fill(); }
+    g.fillStyle = 'rgba(255,240,180,0.25)'; g.beginPath(); g.arc(900, 200, 120, 0, 7); g.fill(); }
+  g.restore(); };
+
+const KIND = { bridge: bridgeK, loan: loanK, board: boardK, photo: photoK, hook: hookK, receipts: receiptsK, letter: letterK, list: listK, rec: recK, replay: replayK, sig: sigK, wifi: wifiK, deed: deedK, live: liveK, post: postK, bills: billsK, next: nextK, rcpt, title: titleK, page, chip, bubble: bubbleK, call: callK, means, end: endK, app: appFrame, comments: commentSheet, toast, views: viewsChip, words, name: nameTag, dialog, analytics, profile, cap: capCard, stitch, counter };
 export const drawOverlays = (g, f, items) => { const src = g.canvas.ownerDocument.getElementById('c');
   for (const o of items) { if (f < o.a || f > o.b) continue; const t = (f - o.a) / Math.max(1, o.b - o.a), tl = (f - o.a) / 30; const out = o.fadeOut ? ss((o.b - f) / 8) : 1;
     g.save(); g.globalAlpha = out; KIND[o.k](g, o, t, tl, src); g.restore(); } };

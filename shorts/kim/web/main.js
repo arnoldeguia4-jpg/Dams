@@ -1,4 +1,4 @@
-// "Ang Sablay ni Nica" frame renderer: 3D characters (char3d.js) + sets (world.js), then 2D phone/app overlays (ov.js) on canvas #o.
+// "Puro Lalaki ang Barkada" frame renderer: 3D characters (char3d.js) + sets (world.js), then 2D phone/app overlays (ov.js) on canvas #o.
 import { THREE, camera, applyLight, LIGHTS, look, renderAll, setCam, camFromKeys, kick } from './engine.js';
 import { mkMedal, mkPhotoP, mkNotebook, mkPlate } from './world.js';
 import { build, mkPhone, mkPaper, mkBag, mkMic, mkBox, mkEnvelope, mkBill, mkKey, mkPlank, mkFolder, mkSuitcase, mkLetter, mkReceipt, mkMoney, mkTatayBox } from './world.js';
@@ -25,7 +25,7 @@ LIGHTS.mktE = { az: -20, el: 30, sun: '#ffc890', si: 1.3, sky: '#c8a8a0', gnd: '
 LIGHTS.mktN = { az: -25, el: 45, sun: '#c0c8f0', si: 0.9, sky: '#8a90b8', gnd: '#3a3440', hi: 1.15, top: '#10142e', hor: '#2a3060', fog: [25, 120], card: [0.95, 0.93, 1], sat: 1.0, gain: 1.0 };
 const H = build();
 const CH = {}; import { DEFS } from './char3d.js';
-for (const k of ['nicaG', 'nicaN', 'nicaA', 'nicaC', 'jomarJ', 'jomarL', 'rudyP', 'coraM', 'loloA', 'bining', 'isko', 'iskoO', 'offc', 'paoloV', 'gM', 'gF', 'c1', 'c2', 'c3', 'c4', 'c5', 'lola', 'lolo', 'nanayJ', 'tonyo']) CH[k] = makeChar(k);
+for (const k of ['kimT', 'kimC', 'kimG', 'kimB', 'kimH', 'nanayD', 'nanayL', 'kuyaT', 'kuyaO', 'titoB', 'luding', 'bogsT', 'bogsE', 'migsT', 'migsE', 'dodongT', 'dodongE', 'jepoyT', 'jepoyE', 'c1', 'c2', 'c3', 'c4', 'c5', 'gM', 'gF', 'lola', 'lolo', 'nanayJ', 'tonyo', 'kevinB', 'kevinR', 'dennis', 'sB']) CH[k] = makeChar(k);
 import { scene } from './engine.js';
 const mkCupN = (parent) => { const p = new THREE.Group(); parent.add(p); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.04, 0.1, 16), new THREE.MeshToonMaterial({ color: '#f2f2ee' })); c.position.y = 0.05; p.add(c); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.025, 16), new THREE.MeshToonMaterial({ color: '#d83a2a' })); b.position.y = 0.075; p.add(b); return p; };
 const mkCamP = (parent) => { const p = new THREE.Group(); parent.add(p); const b = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.065, 0.03), new THREE.MeshToonMaterial({ color: '#1a1a1e' })); p.add(b); const l = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.02, 14), new THREE.MeshToonMaterial({ color: '#4a5a6a' })); l.rotation.x = Math.PI / 2; l.position.z = 0.02; p.add(l); p.visible = false; return p; };
