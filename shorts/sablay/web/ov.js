@@ -323,7 +323,47 @@ const sigK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#100e14');
   const kc = ss((t - 0.45) * 4); if (kc > 0) { g.save(); g.strokeStyle = '#e02a2a'; g.lineWidth = 12; g.lineCap = 'round'; g.beginPath(); g.ellipse(W / 2, 900, 430, 640, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * kc); g.stroke(); g.restore(); }
   if (o.tag) { const kk = backE(ss((t - 0.62) * 5)); if (kk > 0) { g.save(); g.translate(W / 2, 1720); g.scale(kk, kk); g.fillStyle = '#e02a2a'; rr(g, -400, -70, 800, 140, 36); g.fill(); txt(g, o.tag, 0, 0, 72, '#fff', 740, { ow: 0 }); g.restore(); } }
   g.restore(); };
-const KIND = { hook: hookK, receipts: receiptsK, letter: letterK, list: listK, rec: recK, replay: replayK, sig: sigK, wifi: wifiK, deed: deedK, live: liveK, post: postK, bills: billsK, next: nextK, rcpt, title: titleK, page, chip, bubble: bubbleK, call: callK, means, end: endK, app: appFrame, comments: commentSheet, toast, views: viewsChip, words, name: nameTag, dialog, analytics, profile, cap: capCard, stitch, counter };
+
+// ---- "Ang Sablay ni Nica" inserts ----
+/** cooperative loan form: forged co-maker signature, then the oath-taking photo with the same date */
+const loanK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#0f1410');
+  g.save(); g.translate(W / 2, Hh / 2); g.rotate(0.012); g.translate(-W / 2, -Hh / 2); g.fillStyle = '#f6f4ea'; rr(g, 90, 180, W - 180, 1180, 10); g.fill(); g.restore();
+  g.fillStyle = '#2a7a4a'; g.fillRect(90, 180, W - 180, 110); txt(g, 'KOOPERATIBA NG SAN ISIDRO', W / 2, 236, 56, '#fff', 820, { ow: 0 });
+  txt(g, 'LOAN AGREEMENT', W / 2, 360, 64, '#1d1a14', 820, { ow: 0 });
+  const row = (k, v, y, big) => { plain(g, k, 150, y, 34, '#5a5040', 360, 'left'); plain(g, v, 430, y, big ? 44 : 38, '#1d1a14', 520, 'left'); };
+  row('BORROWER:', 'RODOLFO A. REYES', 450); row('CO-MAKER:', 'NICA A. REYES', 520); row('HALAGA:', '₱1,500,000.00', 590, true); row('PETSA:', 'MARSO 18, 2024', 660, true);
+  g.strokeStyle = 'rgba(40,36,28,0.3)'; g.lineWidth = 4; for (let y = 730; y < 900; y += 42) { g.beginPath(); g.moveTo(150, y); g.lineTo(W - 150 - ((y * 7) % 110), y); g.stroke(); }
+  g.strokeStyle = '#1d1a14'; g.lineWidth = 3; g.beginPath(); g.moveTo(150, 1180); g.lineTo(480, 1180); g.moveTo(600, 1180); g.lineTo(930, 1180); g.stroke(); plain(g, 'Lagda ng Borrower', 315, 1215, 28, '#5a5040', 320, 'center', ''); plain(g, 'Lagda ng Co-maker', 765, 1215, 28, '#5a5040', 320, 'center', '');
+  const sg = (x0, k, amp, f1) => { g.save(); g.strokeStyle = '#1a2a6a'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); const n = Math.floor(60 * k); for (let i = 0; i <= n; i++) { const u = i / 60, x = x0 + u * 280, y = 1150 - amp * Math.sin(u * f1) * (1 - u * 0.5) - 8 * Math.sin(u * 5); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); g.restore(); };
+  sg(180, 1, 24, 13); sg(625, cl(t * 5), 30, 21);
+  const kc = ss((t - 0.22) * 4); if (kc > 0) { g.save(); g.strokeStyle = '#e02a2a'; g.lineWidth = 12; g.lineCap = 'round'; g.beginPath(); g.ellipse(765, 1145, 200, 85, 0.04, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * kc); g.stroke(); g.restore();
+    if (kc > 0.95) { const kk = backE(ss((t - 0.4) * 5)); g.save(); g.translate(700, 1000); g.scale(kk, kk); g.fillStyle = '#e02a2a'; rr(g, -260, -52, 520, 104, 30); g.fill(); txt(g, o.tag || "HINDI KO PIRMA 'YAN!", 0, 0, 52, '#fff', 480, { ow: 0 }); g.restore(); } }
+  const kp = backE(ss((t - 0.5) * 3.5)); if (kp > 0) { g.save(); g.translate(W / 2, 1560); g.rotate(-0.035); g.scale(kp, kp);
+    g.fillStyle = '#fbfbf8'; rr(g, -420, -200, 840, 400, 12); g.fill(); g.fillStyle = '#2a3a5a'; g.fillRect(-390, -170, 300, 300); g.fillStyle = '#f2e8d4'; g.beginPath(); g.arc(-240, -50, 52, 0, 7); g.fill(); g.fillStyle = '#1e1612'; g.beginPath(); g.arc(-240, -66, 54, Math.PI, 0); g.fill(); g.fillStyle = '#f2e8d4'; rr(g, -320, 10, 160, 120, 40); g.fill(); g.fillStyle = '#d8a830'; g.beginPath(); g.arc(-215, 50, 12, 0, 7); g.fill();
+    g.strokeStyle = '#f2c230'; g.lineWidth = 6; g.beginPath(); g.moveTo(-180, -120); g.lineTo(-150, -150); g.stroke();
+    plain(g, 'OATH-TAKING NG MGA BAGONG CPA', 130, -110, 32, '#1d1a14', 470, 'center'); plain(g, 'PICC, MAYNILA', 130, -50, 34, '#5a5040', 470, 'center', '');
+    const hl = ss((t - 0.62) * 5); g.fillStyle = `rgba(255,220,60,${0.85 * hl})`; rr(g, -70, 10, 400, 70, 12); g.fill(); plain(g, 'MARSO 18, 2024', 130, 46, 44, '#1d1a14', 420, 'center');
+    plain(g, 'NICA A. REYES, CPA', 130, 120, 30, '#2a7a4a', 470, 'center'); g.restore(); }
+  g.restore(); };
+/** PRC board result with Nica at no. 4 */
+const boardK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#0d1420');
+  g.fillStyle = '#fbfbf8'; rr(g, 80, 260, W - 160, 1240, 24); g.fill(); g.fillStyle = '#1f3a7a'; g.fillRect(80, 260, W - 160, 150); txt(g, 'PRC', W / 2, 315, 54, '#fff', 800, { ow: 0 }); plain(g, 'CPA LICENSURE EXAMINATION — RESULTA', W / 2, 375, 32, '#e8eefa', 860, 'center');
+  plain(g, 'MGA NANGUNA (TOP 10)', W / 2, 470, 38, '#1d1420', 860, 'center');
+  const N = [['1.', 'DELA CRUZ, MARIA L.', '93.20%'], ['2.', 'SANTIAGO, PAULO R.', '92.85%'], ['3.', 'LIM, ANGELICA T.', '92.10%'], ['4.', 'REYES, NICA A.', '91.40%'], ['5.', 'BAUTISTA, JOHN M.', '90.95%'], ['6.', 'GARCIA, LEA P.', '90.60%']];
+  N.forEach(([n, nm, sc], i) => { const y = 560 + i * 110, me = i === 3, k = ss((t - 0.12 * i) * 6); if (k <= 0) return; g.save(); g.globalAlpha = k;
+    if (me) { const hk = ss((t - 0.45) * 4); g.fillStyle = `rgba(255,214,60,${0.9 * hk})`; rr(g, 110, y - 48, W - 220, 96, 16); g.fill(); }
+    plain(g, n, 140, y, 40, '#1d1420', 80, 'left'); plain(g, nm, 220, y, me ? 46 : 40, '#1d1420', 560, 'left', me ? 'bold' : ''); plain(g, sc, W - 140, y, 40, '#3a4a6a', 200, 'right', ''); g.restore(); });
+  const ks = backE(ss((t - 0.55) * 4)); if (ks > 0) { g.save(); g.translate(W / 2, 1330); g.rotate(-0.07); g.scale(ks, ks); g.strokeStyle = '#2a9a4a'; g.lineWidth = 12; rr(g, -250, -80, 500, 160, 20); g.stroke(); txt(g, 'PASADO!', 0, 0, 100, '#2a9a4a', 460, { ow: 0 }); g.restore(); }
+  g.restore(); };
+/** the current 3D picture as an old printed photo (sepia, white border, handwritten caption) */
+const photoK = (g, o, t, tl, src) => { g.save(); const al = insertBg(g, o, t, tl, '#14100c');
+  const k = 0.92 + 0.08 * ss(tl * 2), z = 1 + 0.04 * ss(t); g.translate(W / 2, Hh / 2 - 60); g.rotate(-0.04); g.scale(k * z, k * z);
+  g.fillStyle = '#f6f0e0'; g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 30; g.fillRect(-430, -620, 860, 1180); g.shadowBlur = 0;
+  g.filter = 'sepia(0.75) contrast(1.05) brightness(1.02)'; g.drawImage(src, 90, 300, 900, 1050, -390, -580, 780, 910); g.filter = 'none';
+  g.fillStyle = 'rgba(120,80,30,0.12)'; g.fillRect(-390, -580, 780, 910);
+  g.font = 'italic bold 54px "Comic Sans MS", "Segoe Print", cursive'; g.fillStyle = '#3a2a1a'; g.textAlign = 'center'; g.fillText(o.cap || 'Graduation, 2016', 0, 430);
+  g.restore(); };
+const KIND = { loan: loanK, board: boardK, photo: photoK, hook: hookK, receipts: receiptsK, letter: letterK, list: listK, rec: recK, replay: replayK, sig: sigK, wifi: wifiK, deed: deedK, live: liveK, post: postK, bills: billsK, next: nextK, rcpt, title: titleK, page, chip, bubble: bubbleK, call: callK, means, end: endK, app: appFrame, comments: commentSheet, toast, views: viewsChip, words, name: nameTag, dialog, analytics, profile, cap: capCard, stitch, counter };
 export const drawOverlays = (g, f, items) => { const src = g.canvas.ownerDocument.getElementById('c');
   for (const o of items) { if (f < o.a || f > o.b) continue; const t = (f - o.a) / Math.max(1, o.b - o.a), tl = (f - o.a) / 30; const out = o.fadeOut ? ss((o.b - f) / 8) : 1;
     g.save(); g.globalAlpha = out; KIND[o.k](g, o, t, tl, src); g.restore(); } };
