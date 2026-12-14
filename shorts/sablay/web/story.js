@@ -144,29 +144,11 @@ export const lookAt = (f) => ({ flash: 0, fade: 0 });
 
 // ===== overlays =====
 export const OVERLAYS = [
-  { a: 0, b: at(1, 0.5), k: 'hook', lines: ['WALANG DUMALO SA', 'GRADUATION NIYA...', 'PERO SI BUNSO,', 'BINILHAN NG MOTOR.'] },
-  { a: at(1, 0.6), b: Bn(1) + 8, k: 'end', text: 'ANG SABLAY NI NICA', sub: 'Isang kwentong may aral', y: 300, fadeOut: true },
-  { a: at(3, 0.62), b: Bn(3) + 6, k: 'chip', text: 'VALEDICTORIAN', col: '#f2c230', y: 300 },
-  { a: A(6) - 6, b: at(6, 0.5), k: 'chip', text: 'GRADUATION DAY', col: '#ffd88a', y: 300 },
-  { a: A(8) + 4, b: at(8, 0.5), k: 'name', name: 'MANG ISKO', sub: 'janitor ng paaralan', col: '#7ab0e8', y: 1660 },
-  { a: at(10, 0.45), b: Bn(10) + 4, k: 'chip', text: '₱4,000 / BUWAN LANG', col: '#7ae07a', y: 300 },
-  { a: A(14) - 6, b: at(14, 0.5), k: 'chip', text: 'KINAGABIHAN', col: '#a8c8ff', y: 300 },
-  { a: A(19) + 4, b: Bn(19), k: 'chip', text: '₱2,500 MULA SA LUMANG RADYO', col: '#7ae07a', y: 300 },
-  { a: A(21) - 6, b: at(21, 0.45), k: 'chip', text: 'MAYNILA', col: '#a8c8ff', y: 300 },
-  { a: A(23) - 4, b: at(23, 0.3), k: 'chip', text: 'LIMANG TAON', col: '#ffd88a', y: 300 },
-  { a: A(24) - 6, b: at(24, 0.9), k: 'chip', text: 'PASKO', col: '#ff8a8a', y: 300 },
   { a: at(24, 0.5), b: at(25, 0.25), k: 'call', name: 'MAMA', pick: 0.55, y: 300 },
   { a: A(27) - 8, b: at(27, 0.4), k: 'board' },
-  { a: at(27, 0.6), b: Bn(27) + 6, k: 'chip', text: '30 BRANCHES', col: '#7ae07a', y: 300 },
   { a: at(28, 0.35), b: at(29, 0.2), k: 'call', name: 'KOOPERATIBA', pick: 0.6, y: 300 },
-  { a: at(31, 0.2), b: Bn(31) + 6, k: 'loan', tag: "HINDI KO PIRMA 'YAN!" },
-  { a: A(32) + 4, b: Bn(32), k: 'chip', text: 'BAGONG PICKUP NI JOMAR', col: '#ff8a8a', y: 300 },
-  { a: A(33) - 6, b: at(33, 0.7), k: 'chip', text: 'IKA-85 KAARAWAN NI LOLO ANDOY', col: '#ffd88a', y: 1720 },
-  { a: at(37, 0.5), b: Bn(37) + 10, k: 'photo', cap: 'Graduation, 2016' },
-  { a: A(43) - 6, b: at(43, 0.45), k: 'chip', text: 'KINABUKASAN', col: '#ffd88a', y: 300 },
-  { a: A(45) - 6, b: at(45, 0.4), k: 'chip', text: 'MAKALIPAS ANG ILANG BUWAN', col: '#ffd88a', y: 300 },
-  { a: A(49), b: Bn(49) + 10, k: 'end', text: 'HINDI DUGO ANG SUKATAN NG PAMILYA', sub: "kundi kung sino ang tumayo para sa 'yo", y: 300, fadeOut: true },
-  { a: A(50), b: TOTAL, k: 'end', text: 'MAY MANG ISKO KA BA?', sub: 'I-share para sa kanya  •  I-follow si Dams', y: 300 },
+  { a: at(31, 0.2), b: Bn(31) + 6, k: 'loan' },
+  { a: at(37, 0.5), b: Bn(37) + 10, k: 'photo', cap: ' ' },
 ];
 
 // ===== world state =====
