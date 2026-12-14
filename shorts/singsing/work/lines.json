@@ -1,0 +1,352 @@
+[
+ {
+  "id": 1,
+  "spk": "and",
+  "text": "Architect na ako, Ramil. Ikaw, karpintero ka pa rin. Wala ka na sa plano ko."
+ },
+ {
+  "id": 2,
+  "spk": "ram",
+  "text": "Iyan ang huling sinabi sa akin ni Andrea. Ang babaeng minahal ko nang anim na taon."
+ },
+ {
+  "id": 3,
+  "spk": "ram",
+  "text": "Hindi niya alam na ang mga kamay na ikinahiya niya, ang nagsangla ng singsing ng yumao kong tatay, para lang makapag-review siya."
+ },
+ {
+  "id": 4,
+  "spk": "ram",
+  "text": "Labindalawang taon bago niya nalaman ang totoo. At sa asawa ko pa niya narinig."
+ },
+ {
+  "id": 5,
+  "spk": "ram",
+  "text": "Ako si Ramil. Karpintero. Tuwing umaga, martilyo at lagari ang hawak ko sa construction site sa Marikina."
+ },
+ {
+  "id": 6,
+  "spk": "ram",
+  "text": "Si Andrea naman, cashier sa isang bakery sa umaga, at estudyante ng architecture sa gabi. Sabay kaming nangarap sa isang maliit na paupahan."
+ },
+ {
+  "id": 7,
+  "spk": "and",
+  "text": "Ramil, tingnan mo! Ito ang bahay natin balang-araw. May terrace, may maliit na hardin. Ako ang magdidisenyo, ikaw ang gagawa."
+ },
+ {
+  "id": 8,
+  "spk": "ram",
+  "text": "Sige, Arki. Basta ako ang magpapako ng bawat tabla."
+ },
+ {
+  "id": 9,
+  "spk": "ram",
+  "text": "Nang maka-graduate siya, isang bagay na lang ang kulang. Ang review para sa board exam."
+ },
+ {
+  "id": 10,
+  "spk": "and",
+  "text": "Trenta mil ang review, Ramil. Saan tayo kukuha niyan? Tatlong araw na lang ang deadline."
+ },
+ {
+  "id": 11,
+  "spk": "ram",
+  "text": "Wala akong ipon. Ang meron lang ako, ang mga gamit ko sa trabaho... at ang singsing ng tatay ko. Iyon lang ang naiwan niya sa akin."
+ },
+ {
+  "id": 12,
+  "spk": "ram",
+  "text": "Kinabukasan, pumasok ako sa isang maliit na sanglaan sa kanto."
+ },
+ {
+  "id": 13,
+  "spk": "mil",
+  "text": "Magandang umaga po. Isasangla po ba ninyo ito? Singsing, at mga gamit sa pagkakarpintero?"
+ },
+ {
+  "id": 14,
+  "spk": "ram",
+  "text": "Oo. Lahat na. Kailangan ko ng trenta mil ngayon din."
+ },
+ {
+  "id": 15,
+  "spk": "mil",
+  "text": "Sir... sigurado po kayo? Pati po ang mga gamit ninyo sa trabaho?"
+ },
+ {
+  "id": 16,
+  "spk": "ram",
+  "text": "Para sa pangarap ng mahal ko. Matutubos ko rin 'yan."
+ },
+ {
+  "id": 17,
+  "spk": "ram",
+  "text": "Mila ang pangalan ng teller. Hindi ko alam noon, na siya pala ang magiging pinakamahalagang tao sa buhay ko."
+ },
+ {
+  "id": 18,
+  "spk": "ram",
+  "text": "Pag-uwi ko, iniabot ko kay Andrea ang pera."
+ },
+ {
+  "id": 19,
+  "spk": "and",
+  "text": "Ramil! Saan galing 'to?"
+ },
+ {
+  "id": 20,
+  "spk": "ram",
+  "text": "Bonus galing sa contractor. Natapos kasi namin nang maaga ang proyekto."
+ },
+ {
+  "id": 21,
+  "spk": "and",
+  "text": "Salamat, mahal! Pangako, kapag architect na ako, ipagpapatayo kita ng sarili mong talyer."
+ },
+ {
+  "id": 22,
+  "spk": "ram",
+  "text": "Wala na akong gamit. Kaya ang tanging trabahong natira sa akin, magbuhat ng hollow blocks at semento, sa ilalim ng init ng araw."
+ },
+ {
+  "id": 23,
+  "spk": "ern",
+  "text": "Ramil! Nasaan ang mga gamit mo? Karpintero ka, bakit ka nagbubuhat?"
+ },
+ {
+  "id": 24,
+  "spk": "ram",
+  "text": "Ayos lang po, Boss Ernie. Basta may trabaho."
+ },
+ {
+  "id": 25,
+  "spk": "ram",
+  "text": "Gabi-gabi, dumadaan ako sa sanglaan para magbayad ng kaunting tubo. Para hindi maremata ang singsing."
+ },
+ {
+  "id": 26,
+  "spk": "mil",
+  "text": "Kuya Ramil, kumain na po ba kayo? Sobra po ang baon ko. Sa inyo na po itong pandesal."
+ },
+ {
+  "id": 27,
+  "spk": "ram",
+  "text": "Hindi alam ni Andrea. At hindi ko rin sinabi."
+ },
+ {
+  "id": 28,
+  "spk": "ram",
+  "text": "Dumating ang araw ng board exam. Naghintay ako sa labas ng gate, mula umaga hanggang hapon."
+ },
+ {
+  "id": 29,
+  "spk": "ram",
+  "text": "At nang lumabas ang resulta... pumasa siya."
+ },
+ {
+  "id": 30,
+  "spk": "and",
+  "text": "Ramil! Architect na ako! Architect na ako!"
+ },
+ {
+  "id": 31,
+  "spk": "ram",
+  "text": "Nagkaroon ng salo-salo sa isang mamahaling restaurant, kasama ang mga bago niyang kasamahan sa firm."
+ },
+ {
+  "id": 32,
+  "spk": "pao",
+  "text": "Pare, ikaw ba ang boyfriend? Bakit ganyan ang kamay mo? Puro kalyo. Ano'ng trabaho mo?"
+ },
+ {
+  "id": 33,
+  "spk": "ram",
+  "text": "Karpintero ako."
+ },
+ {
+  "id": 34,
+  "spk": "pao",
+  "text": "Karpintero! Andrea, seryoso ka? Ikaw ang magdo-drawing, siya ang magbubuhat?"
+ },
+ {
+  "id": 35,
+  "spk": "ram",
+  "text": "Tumawa silang lahat. Hindi tumawa si Andrea. Pero hindi rin niya ako ipinagtanggol. Yumuko lang siya."
+ },
+ {
+  "id": 36,
+  "spk": "ram",
+  "text": "Kinabukasan, nakaimpake na ang mga gamit niya."
+ },
+ {
+  "id": 37,
+  "spk": "and",
+  "text": "Architect na ako, Ramil. Ikaw, karpintero ka pa rin. Wala ka na sa plano ko."
+ },
+ {
+  "id": 38,
+  "spk": "ram",
+  "text": "Gusto kong sabihin ang totoo. Ang singsing. Ang mga gamit. Ang hollow blocks."
+ },
+ {
+  "id": 39,
+  "spk": "ram",
+  "text": "Pero kung sasabihin ko, mananatili siya dahil sa utang na loob. Hindi dahil sa pagmamahal."
+ },
+ {
+  "id": 40,
+  "spk": "ram",
+  "text": "Sige, Andrea. Itayo mo ang pangarap mo."
+ },
+ {
+  "id": 41,
+  "spk": "ram",
+  "text": "Lumipas ang tatlong buwan. Hindi ko na nabayaran ang tubo. Naremata ang singsing ng tatay ko, pati ang mga gamit ko."
+ },
+ {
+  "id": 42,
+  "spk": "ram",
+  "text": "Pero isang gabi, may kumatok sa paupahan ko. May dala siyang lumang kahon. Ang mga gamit ko."
+ },
+ {
+  "id": 43,
+  "spk": "mil",
+  "text": "Binili ko po sa remata, Kuya. Hindi po bagay sa isang karpintero ang walang martilyo."
+ },
+ {
+  "id": 44,
+  "spk": "ram",
+  "text": "Mila... bakit mo ginawa 'to?"
+ },
+ {
+  "id": 45,
+  "spk": "mil",
+  "text": "Kasi po nakita ko kung paano kayo magmahal. Sayang po kung ang mga kamay na 'yan, hihinto lang."
+ },
+ {
+  "id": 46,
+  "spk": "ram",
+  "text": "Mula noon, gumawa ako ng mga silya at mesa mula sa mga tirang kahoy. Si Mila ang nagbebenta online."
+ },
+ {
+  "id": 47,
+  "spk": "ram",
+  "text": "Isang mesa, naging sampu. Ang sampu, naging isang daan. Pagkalipas ng dalawang taon, ikinasal kami ni Mila."
+ },
+ {
+  "id": 48,
+  "spk": "ram",
+  "text": "At sa araw ng kasal namin, may isinuot siya sa daliri ko."
+ },
+ {
+  "id": 49,
+  "spk": "mil",
+  "text": "Ramil... ito ang singsing ng tatay mo. Hinanap ko sa auction. Matagal ko nang itinatago."
+ },
+ {
+  "id": 50,
+  "spk": "ram",
+  "text": "Iyon ang unang beses na umiyak ako mula nang umalis si Andrea. Pero ngayon, sa saya na."
+ },
+ {
+  "id": 51,
+  "spk": "ram",
+  "text": "Labindalawang taon ang lumipas. Ang maliit na pwesto, naging Ramil's Woodworks. Tatlong pabrika. Dalawandaang manggagawa."
+ },
+ {
+  "id": 52,
+  "spk": "ram",
+  "text": "Si Mila ang humahawak ng pera. At may anak kaming babae, si Ysa."
+ },
+ {
+  "id": 53,
+  "spk": "ysa",
+  "text": "Papa! May bisita po! Architect daw po!"
+ },
+ {
+  "id": 54,
+  "spk": "ram",
+  "text": "Si Andrea. Hawak niya ang plano ng isang malaking hotel. Kailangan nila ng supplier ng lahat ng muwebles, at ang huling pag-asa ng firm nila, ang kumpanya ko."
+ },
+ {
+  "id": 55,
+  "spk": "and",
+  "text": "Ramil...? Ikaw... ikaw ang may-ari nito?"
+ },
+ {
+  "id": 56,
+  "spk": "and",
+  "text": "Nalulugi ang firm namin. Iniwan na ako ni Paolo. Kung hindi namin makuha ang supplier, sarado na kami."
+ },
+ {
+  "id": 57,
+  "spk": "ram",
+  "text": "Pag-uusapan natin 'yan, Andrea. Umupo ka."
+ },
+ {
+  "id": 58,
+  "spk": "mil",
+  "text": "Bago kayo mag-usap... may dapat kang makita, Andrea."
+ },
+ {
+  "id": 59,
+  "spk": "mil",
+  "text": "Ito ang tiket ng sanglaan. Petsa, tatlong araw bago ang deadline ng review mo. Singsing ng tatay niya. Lahat ng gamit niya sa trabaho. Trenta mil."
+ },
+ {
+  "id": 60,
+  "spk": "and",
+  "text": "Hindi... sabi niya, bonus 'yon... galing sa contractor..."
+ },
+ {
+  "id": 61,
+  "spk": "mil",
+  "text": "Walang bonus, Andrea. Nagbuhat siya ng hollow blocks sa ilalim ng araw, para makatayo ka sa entablado ng mga architect."
+ },
+ {
+  "id": 62,
+  "spk": "and",
+  "text": "Ramil... ako pala ang wala sa plano. Patawarin mo ako."
+ },
+ {
+  "id": 63,
+  "spk": "ram",
+  "text": "Wala kang utang sa akin, Andrea. Pinili kong ibigay 'yon. At pumasa ka. Sapat na sa akin 'yon."
+ },
+ {
+  "id": 64,
+  "spk": "ram",
+  "text": "Ang hotel mo, gagawin namin. Bayaran mo nang tama, gagawin namin nang tama. Iyon lang."
+ },
+ {
+  "id": 65,
+  "spk": "and",
+  "text": "Salamat, Ramil. Salamat, Mila."
+ },
+ {
+  "id": 66,
+  "spk": "ram",
+  "text": "Umalis si Andrea na may kontrata, pero mabigat ang dibdib. Ako naman, umuwi sa bahay na ako mismo ang gumawa. May terrace. May maliit na hardin."
+ },
+ {
+  "id": 67,
+  "spk": "ysa",
+  "text": "Papa, ano po ang pinakamahalagang gamit ng karpintero?"
+ },
+ {
+  "id": 68,
+  "spk": "ram",
+  "text": "Ang puso, anak. Ang martilyo, nabibili. Ang taong handang maghintay sa'yo, hindi."
+ },
+ {
+  "id": 69,
+  "spk": "ram",
+  "text": "Ang tunay na pagmamahal, hindi laging sinasabi. Minsan, isinasangla nang tahimik. At minsan, ang taong tahimik na tumulong sa'yo, siya pala ang tunay na plano para sa'yo."
+ },
+ {
+  "id": 70,
+  "spk": "ram",
+  "text": "Kung ikaw si Ramil, sasabihin mo ba ang totoo bago umalis si Andrea? I-comment mo sa baba."
+ }
+]
