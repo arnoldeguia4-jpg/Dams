@@ -343,7 +343,64 @@ const stampsK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#120e10');
     plain(g, 'ATTY. R. VILLAFUERTE', 0, -40, 34, '#2a4ab0', 360, 'center'); plain(g, 'NOTARY PUBLIC', 0, 6, 30, '#2a4ab0', 360, 'center', ''); plain(g, 'Doc. No. ' + (101 + i * 7), 0, 52, 26, '#2a4ab0', 360, 'center', ''); g.restore(); }
   const ks = backE(ss((t - 0.6) * 5)); if (ks > 0) { g.save(); g.translate(W / 2, 1560); g.scale(ks, ks); g.rotate(-0.06); g.fillStyle = '#e02a2a'; rr(g, -380, -80, 760, 160, 30); g.fill(); txt(g, o.tag || 'GAWA-GAWA LANG!', 0, 0, 70, '#fff', 700, { ow: 0 }); g.restore(); }
   g.restore(); };
-const KIND = { sig2: sig2K, stamps: stampsK, hook: hookK, receipts: receiptsK, letter: letterK, list: listK, rec: recK, replay: replayK, sig: sigK, wifi: wifiK, deed: deedK, live: liveK, post: postK, bills: billsK, next: nextK, rcpt, title: titleK, page, chip, bubble: bubbleK, call: callK, means, end: endK, app: appFrame, comments: commentSheet, toast, views: viewsChip, words, name: nameTag, dialog, analytics, profile, cap: capCard, stitch, counter };
+// ===== Ep4 overlays =====
+const stampC = (g, x, y, r, col, a, b, rot = -0.2) => { g.save(); g.translate(x, y); g.rotate(rot); g.strokeStyle = col; g.lineWidth = 9; g.beginPath(); g.arc(0, 0, r, 0, 7); g.stroke(); g.lineWidth = 4; g.beginPath(); g.arc(0, 0, r * 0.8, 0, 7); g.stroke(); txt(g, a, 0, -r * 0.12, r * 0.42, col, r * 1.45, { ow: 0 }); if (b) plain(g, b, 0, r * 0.38, r * 0.2, col, r * 1.4, 'center'); g.restore(); };
+const tagK = (g, o, t, at, y) => { if (!o.tag) return; const kk = backE(ss((t - at) * 5)); if (kk <= 0) return; g.save(); g.translate(W / 2, y); g.scale(kk, kk); g.fillStyle = '#e02a2a'; rr(g, -420, -72, 840, 144, 36); g.fill(); txt(g, o.tag, 0, 0, 66, '#fff', 780, { ow: 0 }); g.restore(); };
+/** building permit, 2019, in Ernesto Mendoza's name */
+const permitK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#10141a');
+  g.save(); g.translate(W / 2, Hh / 2); g.rotate(0.012); g.translate(-W / 2, -Hh / 2); g.fillStyle = '#f4f2ea'; rr(g, 90, 210, W - 180, 1400, 10); g.fill(); g.strokeStyle = '#2a5a8a'; g.lineWidth = 8; rr(g, 120, 240, W - 240, 1340, 6); g.stroke(); g.restore();
+  plain(g, 'REPUBLIKA NG PILIPINAS • TANGGAPAN NG INHINYERO', W / 2, 320, 28, '#3a4a5a', 820, 'center', ''); txt(g, 'BUILDING PERMIT', W / 2, 420, 92, '#1f3a6a', 820, { ow: 0 }); plain(g, 'Permit Blg. 2019-0347', W / 2, 500, 34, '#5a6a7a', 700, 'center', '');
+  const rows = [['URI NG GAWA:', 'Ikalawang palapag ng bahay'], ['MAY-ARI:', o.owner || 'ERNESTO MENDOZA'], ['PETSA:', o.date || 'Marso 4, 2019'], ['KONTRATISTA:', 'Ernesto Mendoza (sariling gawa)']];
+  rows.forEach(([a, b], i) => { const k = ss((t * 1.5 - i * 0.12) * 4); if (k <= 0) return; g.save(); g.globalAlpha = k; const y = 640 + i * 150; plain(g, a, 170, y, 36, '#5a6a7a', 330, 'left'); plain(g, b, 170, y + 60, i === 1 || i === 2 ? 56 : 42, i === 1 || i === 2 ? '#1d1420' : '#2a3a4a', W - 340, 'left'); g.strokeStyle = 'rgba(40,60,90,0.25)'; g.lineWidth = 3; g.beginPath(); g.moveTo(170, y + 100); g.lineTo(W - 170, y + 100); g.stroke(); g.restore(); });
+  const ks = backE(ss((t - 0.35) * 5)); if (ks > 0) { g.save(); g.translate(W - 290, 1380); g.scale(ks, ks); stampC(g, 0, 0, 130, '#2a8a4a', 'APRUBADO', '2019'); g.restore(); }
+  const kc = ss((t - 0.45) * 4); if (kc > 0) { g.save(); g.strokeStyle = '#e02a2a'; g.lineWidth = 10; g.beginPath(); g.ellipse(470, 1000, 330, 70, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * kc); g.stroke(); g.restore(); }
+  tagK(g, o, t, 0.6, 1720); g.restore(); };
+/** two receipts side by side: Lazaro's (new hardware) vs Tatay's handwritten */
+const rcpt2K = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#14110e');
+  const card = (x, y, rot, k, fn) => { if (k <= 0) return; g.save(); g.globalAlpha = Math.min(1, k); g.translate(x + 220, y + 330); g.rotate(rot); g.scale(backE(k), backE(k)); g.translate(-220, -330); fn(); g.restore(); };
+  card(70, 260, -0.03, ss(t * 4), () => { g.fillStyle = '#fbfbf6'; rr(g, 0, 0, 440, 660, 10); g.fill(); g.fillStyle = '#c8302a'; rr(g, 0, 0, 440, 90, 10); g.fill(); txt(g, 'RESIBO NI LAZARO', 220, 46, 40, '#fff', 400, { ow: 0 });
+    plain(g, 'LUCKY STAR HARDWARE', 220, 140, 32, '#1d1420', 400, 'center'); plain(g, 'Petsa: Marso 12, 2025', 220, 196, 28, '#3a3a46', 400, 'center', '');
+    [['Semento, 80 sako', '₱24,000'], ['Bakal, 120 piraso', '₱61,000'], ['Kahoy at plywood', '₱48,000'], ['Labor', '₱167,000']].forEach(([a, b], i) => { plain(g, a, 30, 270 + i * 56, 26, '#3a3a46', 260, 'left', ''); plain(g, b, 410, 270 + i * 56, 26, '#1d1420', 150, 'right'); });
+    plain(g, 'KABUUAN: ₱300,000', 220, 520, 34, '#1d1420', 400, 'center'); const ks = ss((t - 0.32) * 5); if (ks > 0) { g.save(); g.globalAlpha = ks; stampC(g, 300, 600, 70, '#6a3ab0', 'EST.', 'NOB 2026', 0.25); g.restore(); } });
+  card(570, 300, 0.035, ss((t - 0.12) * 4), () => { g.fillStyle = '#f2e6c4'; rr(g, 0, 0, 440, 660, 10); g.fill(); g.fillStyle = '#2a6a4a'; rr(g, 0, 0, 440, 90, 10); g.fill(); txt(g, 'RESIBO NI TATAY', 220, 46, 40, '#fff', 400, { ow: 0 });
+    plain(g, 'Sulat-kamay ni Ernesto', 220, 140, 30, '#2a2a5a', 400, 'center', 'italic bold'); plain(g, 'Marso 2019', 220, 196, 30, '#2a2a5a', 400, 'center', 'italic');
+    ['Semento — 60 sako', 'Kahoy na narra', 'Pako at bisagra', 'Yero, 30 piraso'].forEach((a, i) => plain(g, a, 40, 280 + i * 56, 28, '#2a2a5a', 380, 'left', 'italic'));
+    g.strokeStyle = '#2a2a5a'; g.lineWidth = 3; g.beginPath(); for (let k = 0; k <= 30; k++) g.lineTo(140 + k * 6, 580 - 12 * Math.sin(k * 0.7)); g.stroke(); plain(g, 'E. Mendoza', 220, 620, 26, '#2a2a5a', 300, 'center', 'italic'); });
+  const kc = ss((t - 0.42) * 4); if (kc > 0) { g.save(); g.strokeStyle = '#e02a2a'; g.lineWidth = 12; g.lineCap = 'round'; g.beginPath(); g.ellipse(370, 860, 120, 110, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * kc); g.stroke(); g.restore(); }
+  const kb = ss((t - 0.5) * 4); if (kb > 0) { g.save(); g.globalAlpha = kb; g.fillStyle = 'rgba(16,12,20,0.92)'; rr(g, 80, 1060, W - 160, 300, 36); g.fill(); g.strokeStyle = '#f2c230'; g.lineWidth = 6; g.stroke();
+    plain(g, 'Binili raw: MARSO 2025', W / 2, 1140, 46, '#f4e8c8', 880, 'center'); plain(g, 'Nagbukas ang tindahan: NOBYEMBRE 2026', W / 2, 1220, 42, '#ff9a9a', 880, 'center'); plain(g, 'Ang permit ni Tatay: 2019', W / 2, 1295, 40, '#9ae8b0', 880, 'center'); g.restore(); }
+  tagK(g, o, t, 0.66, 1560); g.restore(); };
+/** Cheska's channel: banned */
+const banK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#0f0d16');
+  g.fillStyle = '#1d1c24'; rr(g, 140, 150, W - 280, 1600, 80); g.fill(); g.strokeStyle = '#3a3846'; g.lineWidth = 10; g.stroke(); g.fillStyle = '#18161e'; rr(g, 170, 240, W - 340, 1460, 40); g.fill();
+  g.fillStyle = '#ff5ab0'; g.beginPath(); g.arc(W / 2, 470, 110, 0, 7); g.fill(); g.fillStyle = '#2a2430'; g.beginPath(); g.arc(W / 2, 470, 96, 0, 7); g.fill(); plain(g, 'CV', W / 2, 474, 80, '#ffb8e0', 200, 'center');
+  plain(g, '@chesk.vibes', W / 2, 640, 48, '#fff', 680, 'center');
+  const f0 = 172000, n = Math.round(f0 * (1 - ss((t - 0.15) * 2.5))); plain(g, (n >= 1000 ? Math.round(n / 1000) + 'K' : n) + ' followers', W / 2, 710, 36, n ? '#c8c0d0' : '#ff6a8a', 680, 'center', '');
+  const k = backE(ss((t - 0.25) * 5)); if (k > 0) { g.save(); g.translate(W / 2, 1000); g.scale(k, k); g.fillStyle = '#2a1820'; rr(g, -330, -170, 660, 340, 36); g.fill(); g.strokeStyle = '#ff4a6a'; g.lineWidth = 6; g.stroke();
+    g.strokeStyle = '#ff4a6a'; g.lineWidth = 12; g.beginPath(); g.arc(0, -70, 52, 0, 7); g.stroke(); g.beginPath(); g.moveTo(-36, -34); g.lineTo(36, -106); g.stroke();
+    txt(g, 'NA-BAN ANG CHANNEL', 0, 30, 56, '#ff6a8a', 600, { ow: 0 }); plain(g, 'Dahilan: pekeng content at panloloko', 0, 100, 30, '#e8c8d0', 600, 'center', ''); g.restore(); }
+  const kf = ss((t - 0.55) * 4); if (kf > 0) { g.save(); g.globalAlpha = kf; g.fillStyle = '#26232e'; rr(g, 220, 1300, W - 440, 130, 30); g.fill(); plain(g, 'Hindi na maaaring mag-live.', W / 2, 1365, 36, '#c8c0d0', W - 500, 'center', ''); g.restore(); }
+  g.restore(); };
+/** the agreement before the Lupon: Berta signs in her own name */
+const pactK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#120f0c');
+  g.save(); g.translate(W / 2, Hh / 2); g.rotate(-0.01); g.translate(-W / 2, -Hh / 2); g.fillStyle = '#fbf8ee'; rr(g, 90, 220, W - 180, 1440, 10); g.fill(); g.restore();
+  txt(g, 'KASUNDUAN', W / 2, 340, 96, '#1d1a14', 820, { ow: 0 }); plain(g, 'Lupong Tagapamayapa, Barangay San Isidro', W / 2, 420, 30, '#5a5040', 820, 'center', '');
+  ['1. Babayaran ang lahat ng nagastos ni Joy.', '2. Hihingi ng tawad nang totoo.', '3. Wala nang pekeng papel. Kailanman.'].forEach((ln, i) => { const k = ss((t * 2 - i * 0.18) * 3); if (k <= 0) return; g.save(); g.globalAlpha = k; plain(g, ln, 160, 560 + i * 110, 40, '#2a2a30', W - 320, 'left', ''); g.restore(); });
+  g.strokeStyle = '#1d1a14'; g.lineWidth = 3; g.beginPath(); g.moveTo(240, 1240); g.lineTo(840, 1240); g.stroke(); plain(g, 'Lagda ni ALING BERTA (sariling pangalan)', W / 2, 1290, 32, '#5a5040', 820, 'center', '');
+  sigLine(g, 300, 1200, 480, cl((t - 0.3) * 2.2), false);
+  tagK(g, o, t, 0.72, 1500); g.restore(); };
+/** Wi-Fi renamed: BERTA'S HOUSE crossed out, BAHAY NI TATAY connected */
+const wifi2K = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#0f0d16');
+  g.fillStyle = '#1d1c24'; rr(g, 120, 140, W - 240, 1640, 80); g.fill(); g.strokeStyle = '#3a3846'; g.lineWidth = 10; g.stroke(); g.fillStyle = '#f4f4f8'; rr(g, 150, 230, W - 300, 1500, 40); g.fill();
+  plain(g, '9:41', 210, 290, 38, '#1d1420', 200, 'left'); txt(g, 'Pangalan ng Wi-Fi', 210, 400, 70, '#1d1420', 660, { ow: 0, align: 'left' });
+  g.fillStyle = '#ffffff'; rr(g, 180, 500, W - 360, 160, 28); g.fill(); plain(g, 'DATI', 220, 540, 28, '#9a9aa8', 300, 'left');
+  txt(g, "BERTA'S HOUSE", 220, 605, 58, '#9a7a86', 560, { ow: 0, align: 'left' }); const kx = ss((t - 0.12) * 5); if (kx > 0) { g.strokeStyle = '#e8326a'; g.lineWidth = 9; g.beginPath(); g.moveTo(210, 608); g.lineTo(210 + 560 * kx, 600); g.stroke(); }
+  const k = backE(ss((t - 0.3) * 4)); if (k > 0) { g.save(); g.translate(W / 2, 830); g.scale(k, k); g.translate(-W / 2, -830); g.fillStyle = '#e6f8ec'; rr(g, 180, 720, W - 360, 220, 28); g.fill(); g.strokeStyle = '#2a9a5a'; g.lineWidth = 6; g.stroke();
+    plain(g, 'BAGO', 220, 765, 28, '#2a9a5a', 300, 'left'); wifiI(g, 260, 885, 80, '#1d1420'); txt(g, 'BAHAY NI TATAY', 330, 850, 70, '#1f6a3a', 520, { ow: 0, align: 'left' });
+    const kc = ss((t - 0.5) * 4); if (kc > 0) { g.globalAlpha = kc; plain(g, '✓ Nakakonekta', 332, 905, 32, '#2a9a5a', 440, 'left'); } g.restore(); }
+  const kp = ss((t - 0.62) * 3); if (kp > 0) { g.save(); g.globalAlpha = kp; plain(g, 'Password: walang bisitang hindi umaalis', W / 2, 1100, 34, '#5a5a6a', 760, 'center', 'italic'); g.restore(); }
+  g.restore(); };
+const KIND = { permit: permitK, rcpt2: rcpt2K, ban: banK, pact: pactK, wifi2: wifi2K, sig2: sig2K, stamps: stampsK, hook: hookK, receipts: receiptsK, letter: letterK, list: listK, rec: recK, replay: replayK, sig: sigK, wifi: wifiK, deed: deedK, live: liveK, post: postK, bills: billsK, next: nextK, rcpt, title: titleK, page, chip, bubble: bubbleK, call: callK, means, end: endK, app: appFrame, comments: commentSheet, toast, views: viewsChip, words, name: nameTag, dialog, analytics, profile, cap: capCard, stitch, counter };
 export const drawOverlays = (g, f, items) => { const src = g.canvas.ownerDocument.getElementById('c');
   for (const o of items) { if (f < o.a || f > o.b) continue; const t = (f - o.a) / Math.max(1, o.b - o.a), tl = (f - o.a) / 30; const out = o.fadeOut ? ss((o.b - f) / 8) : 1;
     g.save(); g.globalAlpha = out; KIND[o.k](g, o, t, tl, src); g.restore(); } };
