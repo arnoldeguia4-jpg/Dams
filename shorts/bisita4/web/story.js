@@ -162,7 +162,7 @@ export const worldAt = (f) => { const S = shotAt(f), id = S.id;
     night, salaDoor: 0, cases: false, chairSala: false, papers: false, broken: false, chairStudio: false, sacks: false,
     stairOpen: 0, boxIn: false, boxT: null, dining: null, toyBox: true, rec: false, tvOn: false, nbFloor: false,
     deedCT: false, sigCT: false, carY: null,
-    rcptB: S.set === 'brgy' && (f >= at(1, 0.74) || id !== 'a_slap1' && id !== 'a_walk1'), boxB: S.set === 'brgy' && f >= at(11, 0.7), rcptT: S.set === 'brgy' && f >= at(12, 0.3),
+    rcptB: S.set === 'brgy' && (f >= at(1, 0.74) || id !== 'a_slap1' && id !== 'a_walk1'), boxB: S.set === 'brgy' && f >= at(11, 0.7) && id !== 'e_ber21' && id !== 'd_cal12', rcptT: S.set === 'brgy' && f >= at(12, 0.3),
     wb: S.set === 'site' ? (() => { const w = id === 'g_site27' ? path(f, A(27) - 6, at(27, 0.52), SITE_P, 0.8) : { x: SITE_P[2][0], z: SITE_P[2][2], ry: 70 }; const r = w.ry / D; return [w.x + 0.85 * Math.sin(r), w.z + 0.85 * Math.cos(r), w.ry]; })() : null,
     lampK: S.lampK ?? (S.set === 'yard' ? (night ? 1.0 : 0.0) : night ? 1.25 : 0.7) }; };
 
@@ -268,7 +268,7 @@ export const actorsAt = (f) => {
   if (set === 'mkt') {
     const SP = [-5.4, 0, -0.42], CU = [-4.7, 0, 0.55];
     const ch = stand('cheskaK', MK(SP), 25, { seed: 5, ex: 'shy', armL: 'relax', armR: 'offer' });
-    const cu = walk('kumA', A(26) - 8, at(26, 0.4), [[-2.6, 0, 1.4], CU].map(MK), { seed: 7, ex: 'smile', ry: face(CU, SP), armLw: 'relax', armRw: 'relax' });
+    const cu = walk('kumA', A(26) - 8, at(26, 0.4), [[-5.6, 0, 1.9], CU].map(MK), { seed: 7, ex: 'smile', ry: face(CU, SP), armLw: 'relax', armRw: 'relax' });
     if (!cu.moving) { look(cu, CU, SP, 30); look(ch, SP, CU, 40); ch.armR = f > at(26, 0.55) ? 'offer' : 'hold'; prop('bilao', 'cheskaK', 'hand', 1, [-0.12, 0.02, 0.12], { s: 0.55 }); if (f > at(26, 0.7)) { ch.ex = 'smile'; ch.armL = 'wave'; } }
     return done();
   }
