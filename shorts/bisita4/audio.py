@@ -100,29 +100,33 @@ def musicbox(t0, t1, notes, step=0.42, g=0.1):
     t = t0; k = 0
     while t < t1 - 0.3: put(music, bell(NOTE(notes[k % len(notes)] + 12), 1.2), t, g); t += step; k += 1
 mbox = [72, 76, 79, 76, 77, 74, 71, 74, 72, 76, 79, 84, 81, 77, 79, 76]
-# Ep3: confession hook -> recap -> Saturday arrival (sly groove) -> the live (tension) -> Joy (hope) -> signature test (pulse)
-#      -> lawyer + kapitan -> confession (dead stop) -> TV replay -> Dennis chooses (piano) -> family (warm) -> night call (drone)
-sustain(0.1, A(2) - 0.4, [38, 45, 50, 53], 0.2, 600)                                 # flash-forward confession
+# Ep4: hook (drone) -> recap -> the hearing (tension pulse) -> box & permit (hope) -> contractor cracks (dead stop after 17)
+#      -> agreement (pad) -> karma (light comic groove) -> workshop (warm piano) -> birthday (happy groove) -> gate (tender) -> WiFi + photo (music box) -> ending (warm)
+bday = [(48, [60, 64, 67]), (45, [57, 60, 64]), (41, [57, 60, 65]), (43, [55, 59, 62])]
+melB = [76, 76, 74, 72, 74, 76, 79, 76, 77, 76, 74, 72, 71, 72, 74, 76, 79, 81, 79, 76, 77, 74, 72, 71, 72, 74, 76, 74, 72, 71, 69, 67]
+sustain(0.1, A(2) - 0.4, [38, 45, 50, 53], 0.2, 600)                                 # hook: Berta's last card
 sustain(A(2) - 0.4, A(3) - 0.4, [40, 47, 52, 55], 0.15, 650)                         # recap
 musicbox(A(2), A(3) - 0.6, [69, 72, 76, 72, 74, 71, 68, 71], 0.55, 0.03)
-groove(A(3) - 0.4, A(6) - 0.4, 100, plot, None, True, 0.1, 'light')                  # Saturday, the buyer
-sustain(A(6) - 0.4, A(13) - 0.5, [40, 46, 52], 0.16, 650)                            # live, the notebook
-sustain(A(9), A(13) - 0.5, [39, 46, 51], 0.08, 900)
-pianoline(A(13) - 0.5, A(17) - 0.4, warm, 1.3, 0.24)                                 # Joy enters
-sustain(A(17) - 0.4, A(22) - 0.4, [38, 45, 50], 0.16, 650)                           # signature test
-sustain(AT(19, 0.0), A(22) - 0.4, [45, 52, 57], 0.08, 900)
-groove(A(22) - 0.4, A(26) - 0.3, 92, plot, None, True, 0.09, 'light')                # Caloy, Atty. Reyes, Kapitan
-sustain(A(24), A(26) - 0.3, [38, 45, 50], 0.1, 650)
-sustain(B(26) + 0.25, A(30) - 0.4, [40, 47, 52, 55], 0.14, 600)                      # after the confession (dead stop on 26)
-sustain(A(30) - 0.4, A(33) - 0.4, [38, 45, 50, 53], 0.15, 650)                       # Migo's video on the TV
-sustain(A(33) - 0.4, A(36) - 0.4, [39, 46, 51], 0.16, 800)                           # the stamps, the buyer walks
-pianoline(A(36) - 0.4, A(41) - 0.4, warm, 1.4, 0.26)                                 # Dennis chooses Joy
-sustain(A(41) - 0.4, A(44) - 0.4, [45, 52, 57, 60], 0.12, 900)                       # the decision
-pianoline(A(44) - 0.4, A(45) - 0.4, win, 1.1, 0.26)                                  # family
-musicbox(A(44), A(45) - 0.6, mbox, 0.5, 0.035)
-sustain(A(45) - 0.4, N / SR - 0.5, [36, 43, 48], 0.2, 500)                           # night call: one more card
-sustain(A(46), N / SR - 0.5, [37, 44], 0.08, 800)
-
+sustain(A(3) - 0.4, A(11) - 0.4, [38, 45, 50], 0.15, 650)                            # the hearing opens
+sustain(A(5), A(11) - 0.4, [39, 46, 51], 0.07, 900)
+pianoline(A(11) - 0.4, A(14) - 0.4, warm, 1.3, 0.22)                                 # Tatay's box, the receipts, the permit
+sustain(A(14) - 0.4, B(17) + 0.1, [38, 45, 50, 53], 0.17, 650)                      # the two receipts, the crack
+sustain(AT(15, 0.0), B(17) + 0.1, [39, 46, 51], 0.08, 900)
+sustain(A(18) + 0.3, A(22) - 0.4, [40, 47, 52, 55], 0.13, 600)                       # second fake paper, the agreement (dead stop after 17)
+pianoline(A(20), A(22) - 0.4, sad, 1.5, 0.16)
+groove(A(22) - 0.4, A(28) - 0.4, 96, plot, None, True, 0.08, 'light')                # karma montage
+pianoline(A(28) - 0.4, A(30) - 0.4, warm, 1.2, 0.22)                                 # first salary
+pianoline(A(30) - 0.4, A(34) - 0.4, warm, 1.4, 0.24)                                 # the workshop
+musicbox(A(31), A(34) - 0.6, mbox, 0.6, 0.025)
+groove(A(34) - 0.4, A(39) - 0.4, 112, bday, melB, True, 0.11, 'light')              # the birthday, the chair
+sparkle_at = AT(37, 0.0)
+sustain(A(39) - 0.4, A(45) - 0.4, [45, 52, 57, 60], 0.12, 900)                       # the gate
+pianoline(A(40), A(45) - 0.4, warm, 1.4, 0.2)
+musicbox(A(45), A(47) - 0.6, mbox, 0.55, 0.035)                                      # WiFi, Tatay's photo
+sustain(A(45) - 0.4, A(47) - 0.4, [36, 43, 48, 52], 0.1, 700)
+pianoline(A(47) - 0.4, N / SR - 0.5, win, 1.3, 0.26)                                 # ending
+musicbox(A(47), N / SR - 1.0, mbox, 0.5, 0.03)
+sustain(A(47) - 0.4, N / SR - 0.5, [36, 43, 48, 52], 0.12, 700)
 def whoosh(d=0.45):
     n = int(d * SR); x = rng.standard_normal(n); t = np.arange(n) / n
     lo = filt(x, lo=400, hi=3500); return lo * np.sin(np.pi * t) ** 2
@@ -244,33 +248,42 @@ def ring(t0, t1, g=0.06):                                                   # ph
         n = int(0.9 * SR); tt = np.arange(n) / SR; x = (np.sin(2 * np.pi * 880 * tt) + np.sin(2 * np.pi * 1320 * tt)) * ((tt * 12) % 1 < 0.5) * env(n, 0.01, 0.1) * 0.4
         put(sfx, x, t, g); t += 2.0
 TT = N / SR
-for i in (2, 3, 6, 13, 22, 30, 33, 36, 41, 45): put(sfx, whoosh(), A(i) - 0.45, 0.06)      # scene changes
-put(sfx, impact(), 0.05, 0.05); put(sfx, murmur(A(2) - 0.2, 0.12), 0.0, 0.03)
-put(sfx, crickets(A(3) - A(2) + 0.3), A(2) - 0.4, 0.035)
-put(sfx, birds(A(6) - A(3) + 0.4), A(3) - 0.4, 0.035); put(sfx, motor(4.0), A(3) - 0.3, 0.05)
-put(sfx, door(False), AT(3, 0.38), 0.05); steps(AT(3, 0.4), B(3), 0.5, 0.04)
-put(sfx, murmur(A(45) - A(6), 0.1), A(6) - 0.3, 0.03)
-put(sfx, ding() * 0.6, A(6) + 0.1, 0.04); put(sfx, pop(), A(7), 0.03)                          # going live
-put(sfx, impact(), AT(8, 0.7), 0.04); put(sfx, paper(), AT(9, 0.1), 0.07)                      # notebook falls
-steps(A(13) - 0.3, AT(13, 0.5), 0.5, 0.035); put(sfx, click() * 0.6, AT(13, 0.55), 0.04)       # tray
-put(sfx, gasp(10, 0.8), B(14) + 0.1, 0.04)
-put(sfx, paper(), A(17) + 0.1, 0.05); put(sfx, pen(), AT(18, 0.4), 0.06); put(sfx, pen(), AT(18, 0.6), 0.05)
-put(sfx, impact(), A(19) + 0.05, 0.05); put(sfx, gasp(8, 0.7), AT(20, 0.1), 0.03)
-put(sfx, knock(), A(22) - 0.2, 0.06); put(sfx, door(True), AT(22, 0.4), 0.05); steps(AT(22, 0.45), B(22), 0.5, 0.04)
-put(sfx, paper(), AT(24, 0.5), 0.05)
-heartbeat(A(26), B(26), 0.8, 0.05); put(sfx, gasp(16, 1.1), B(26) + 0.05, 0.06)                # the confession
-for k in range(6): put(sfx, pop() * 0.5, AT(27, 0.1 + k * 0.14), 0.025)                         # comments flood
-put(sfx, buzz(0.5), AT(29, 0.4), 0.03)
-put(sfx, click(), AT(31, 0.6), 0.06); beeps(A(32), B(32), 0.02)                                 # TV on, REC
-put(sfx, impact(), B(32) + 0.1, 0.05); put(sfx, gasp(12, 0.9), B(32) + 0.2, 0.04)
-for k in range(4): put(sfx, paper(), AT(33, 0.15 + k * 0.15), 0.05)                            # stamps
-steps(AT(35, 0.5), B(35) + 1.0, 0.5, 0.04); put(sfx, door(False), B(35) + 0.9, 0.05)          # Marco leaves
-put(sfx, gasp(6, 0.6), A(36) + 0.1, 0.03); steps(A(40) - 0.1, AT(40, 0.45), 0.5, 0.035)
-put(sfx, sparkle(1.4), AT(40, 0.5), 0.03)
-put(sfx, laugh(1.6, 6) * 0.5, AT(44, 0.5), 0.03); put(sfx, sparkle(1.2), A(44), 0.03)
-put(sfx, crickets(TT - A(45) + 0.4), A(45) - 0.4, 0.045)
-ring(A(45) + 0.6, AT(45, 0.8), 0.04); put(sfx, click(), AT(45, 0.85), 0.04)
-put(sfx, impact(), AT(46, 0.7), 0.05)
+for i in (2, 3, 22, 26, 27, 28, 30, 34, 39, 45, 47): put(sfx, whoosh(), A(i) - 0.45, 0.06)      # scene changes
+put(sfx, birds(A(1) * 0 + 3.8), 0.0, 0.03)
+steps(AT(1, 0.38), AT(1, 0.66), 0.5, 0.04); put(sfx, impact(), AT(1, 0.74), 0.06); put(sfx, paper(), AT(1, 0.75), 0.06)   # the receipts hit the table
+put(sfx, murmur(A(2) - AT(1, 0.36), 0.12), AT(1, 0.36), 0.025)
+put(sfx, crickets(A(3) - AT(2, 0.7) + 0.3), AT(2, 0.7), 0.035); ring(AT(2, 0.72), AT(2, 0.95), 0.03)
+put(sfx, murmur(A(22) - A(3), 0.1), A(3) - 0.3, 0.025)                                         # the barangay hall
+put(sfx, knock() * 0.8, A(4) - 0.2, 0.05); put(sfx, knock() * 0.8, A(4) - 0.05, 0.05)           # the Kapitan taps the table
+put(sfx, paper(), A(6) + 0.2, 0.06); put(sfx, impact() * 0.6, A(6) + 0.25, 0.04)
+put(sfx, paper(), AT(11, 0.5), 0.05); put(sfx, impact() * 0.5, AT(11, 0.7), 0.04)              # Tatay's box on the table
+for k in range(3): put(sfx, paper(), AT(12, 0.42 + k * 0.08), 0.05)
+put(sfx, paper(), AT(13, 0.28), 0.06); put(sfx, impact(), AT(13, 0.62), 0.05)                  # the permit, APRUBADO
+put(sfx, paper(), A(14) + 0.1, 0.05); put(sfx, impact(), AT(14, 0.45), 0.05)
+heartbeat(A(15), B(16), 0.8, 0.045); put(sfx, gasp(14, 1.0), AT(16, 0.4), 0.05)              # the contractor cracks
+put(sfx, impact(), A(17) + 0.05, 0.06); put(sfx, gasp(10, 0.8), B(17) + 0.1, 0.04)
+put(sfx, pen(), AT(21, 0.7), 0.06); put(sfx, pen(), AT(21, 0.85), 0.05)                       # she signs
+put(sfx, birds(A(26) - A(22) + 0.3), A(22) - 0.4, 0.02)
+fan = filt(rng.standard_normal(int((A(26) - A(22) + 0.5) * SR)), lo=200, hi=1800) * 0.25; put(sfx, fade(fan, 0.5, 0.5), A(22) - 0.3, 0.04)  # the electric fan
+put(sfx, buzz(0.6), A(24) + 0.1, 0.04); put(sfx, ding() * 0.5, AT(24, 0.4), 0.04)
+put(sfx, murmur(A(27) - A(26) + 0.3, 0.2), A(26) - 0.4, 0.05); coins(AT(26, 0.65), 5, 0.06)   # palengke, first sale
+for k in range(7): put(sfx, impact() * 0.25, A(27) + 0.6 + k * 1.3, 0.03)                     # construction thuds
+put(sfx, motor(A(28) - A(27), True) * 0.3, A(27) - 0.3, 0.02)
+put(sfx, door(True), A(28) - 0.3, 0.04); put(sfx, paper(), AT(28, 0.7), 0.05)
+put(sfx, birds(A(34) - A(30) + 0.3), A(30) - 0.4, 0.025)
+for k in range(10): put(sfx, swish(0.5) * 0.4, AT(31, 0.05) + k * 0.9, 0.025)                  # sanding
+put(sfx, knock() * 0.6, AT(30, 0.55), 0.05)                                                     # the hammer goes back on the wall
+put(sfx, birds(TT * 0 + A(45) - A(34) + 0.4), A(34) - 0.4, 0.03); put(sfx, murmur(A(45) - A(34), 0.15), A(34) - 0.3, 0.03)
+steps(A(35) - 0.1, AT(35, 0.8), 0.32, 0.04); put(sfx, laugh(1.4, 6) * 0.5, AT(35, 0.6), 0.03)
+put(sfx, swish(0.9), AT(36, 0.45), 0.06); put(sfx, sparkle(1.6), AT(36, 0.55), 0.04)            # the cloth comes off
+put(sfx, gasp(8, 0.8), A(37) - 0.1, 0.04); put(sfx, applause(2.2) * 0.5, AT(37, 0.6), 0.04); put(sfx, cheer(1.6) * 0.4, AT(37, 0.7), 0.03)
+steps(AT(39, 0.45), B(39), 0.5, 0.035)
+put(sfx, sparkle(1.3), AT(41, 0.4), 0.03); put(sfx, laugh(1.2, 5) * 0.4, AT(42, 0.3), 0.025)
+put(sfx, laugh(1.6, 8) * 0.5, AT(44, 0.5), 0.03); put(sfx, applause(1.6) * 0.4, B(44) + 0.1, 0.03)
+put(sfx, crickets(TT - A(45) + 0.4), A(45) - 0.4, 0.04)
+taps(AT(45, 0.2), AT(45, 0.55), 0.04); put(sfx, ding() * 0.6, AT(45, 0.6), 0.04)               # WiFi renamed
+put(sfx, sparkle(2.0), AT(46, 0.6), 0.03)
+put(sfx, laugh(2.0, 8) * 0.35, AT(47, 0.2), 0.02)
 os.makedirs('out', exist_ok=True)
 for name, x in (('music', music), ('sfx', sfx)):
     x = x / max(1e-9, np.abs(x).max()) * 0.9
