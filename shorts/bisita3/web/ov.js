@@ -323,7 +323,27 @@ const sigK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#100e14');
   const kc = ss((t - 0.45) * 4); if (kc > 0) { g.save(); g.strokeStyle = '#e02a2a'; g.lineWidth = 12; g.lineCap = 'round'; g.beginPath(); g.ellipse(W / 2, 900, 430, 640, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * kc); g.stroke(); g.restore(); }
   if (o.tag) { const kk = backE(ss((t - 0.62) * 5)); if (kk > 0) { g.save(); g.translate(W / 2, 1720); g.scale(kk, kk); g.fillStyle = '#e02a2a'; rr(g, -400, -70, 800, 140, 36); g.fill(); txt(g, o.tag, 0, 0, 72, '#fff', 740, { ow: 0 }); g.restore(); } }
   g.restore(); };
-const KIND = { hook: hookK, receipts: receiptsK, letter: letterK, list: listK, rec: recK, replay: replayK, sig: sigK, wifi: wifiK, deed: deedK, live: liveK, post: postK, bills: billsK, next: nextK, rcpt, title: titleK, page, chip, bubble: bubbleK, call: callK, means, end: endK, app: appFrame, comments: commentSheet, toast, views: viewsChip, words, name: nameTag, dialog, analytics, profile, cap: capCard, stitch, counter };
+// ===== Ep3 overlays =====
+const sigLine = (g, x0, y0, wd, k, shaky) => { g.save(); g.strokeStyle = '#1a2a6a'; g.lineWidth = 6; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); const n = Math.floor(70 * k);
+  for (let i = 0; i <= n; i++) { const u = i / 70, x = x0 + u * wd, y = y0 - 46 * Math.sin(u * 19) * (1 - u * 0.5) - 16 * Math.sin(u * 5) + (shaky ? 5 * Math.sin(i * 2.7) + 3 * Math.cos(i * 4.1) : 0); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); g.restore(); };
+/** two signatures side by side: the deed's copy (shaky) vs Joy's real one */
+const sig2K = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#100e14');
+  [[260, 'DEED OF SALE', true], [1040, 'PIRMA NI JOY, NGAYON', false]].forEach(([y, lab, sh], i) => { const k = ss((t - i * 0.22) * 3.5); if (k <= 0) return; g.save(); g.globalAlpha = k;
+    g.fillStyle = '#fbf8ee'; rr(g, 90, y, W - 180, 620, 16); g.fill(); g.fillStyle = sh ? '#c8302a' : '#2a7a4a'; rr(g, 90, y, W - 180, 96, 16); g.fill(); txt(g, lab, W / 2, y + 50, 50, '#fff', W - 260, { ow: 0 });
+    g.strokeStyle = '#c8c0b0'; g.lineWidth = 3; g.beginPath(); g.moveTo(170, y + 470); g.lineTo(W - 170, y + 470); g.stroke(); plain(g, 'Joy R. Mendoza', W / 2, y + 520, 36, '#7a7060', 600, 'center', '');
+    sigLine(g, 230, y + 400, 600, cl((t - i * 0.22) * 2.6), sh); g.restore(); });
+  const kc = ss((t - 0.62) * 5); if (kc > 0) { g.save(); g.strokeStyle = '#e02a2a'; g.lineWidth = 10; g.beginPath(); g.ellipse(W / 2, 640, 420, 150, 0, 0, Math.PI * 2 * kc); g.stroke(); g.restore(); }
+  if (o.tag) { const kk = backE(ss((t - 0.72) * 5)); if (kk > 0) { g.save(); g.translate(W / 2, 1770); g.scale(kk, kk); g.fillStyle = '#e02a2a'; rr(g, -400, -70, 800, 140, 36); g.fill(); txt(g, o.tag, 0, 0, 70, '#fff', 740, { ow: 0 }); g.restore(); } }
+  g.restore(); };
+/** the agent's notebook: a page full of fake "Atty. Villafuerte" stamps */
+const stampsK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#120e10');
+  g.save(); g.translate(W / 2, Hh / 2); g.rotate(0.02); g.translate(-W / 2, -Hh / 2); g.fillStyle = '#7a1e2a'; rr(g, 80, 200, W - 160, 1500, 22); g.fill(); g.fillStyle = '#f6f0e0'; rr(g, 110, 230, W - 220, 1440, 12); g.fill(); g.strokeStyle = 'rgba(120,140,180,0.35)'; g.lineWidth = 3; for (let y = 320; y < 1650; y += 70) { g.beginPath(); g.moveTo(130, y); g.lineTo(W - 130, y); g.stroke(); } g.restore();
+  for (let i = 0; i < 6; i++) { const k = backE(ss((t * 1.7 - i * 0.1) * 5)); if (k <= 0) continue; const c = i % 2, r = Math.floor(i / 2), x = 300 + c * 480, y = 450 + r * 360, rot = ((i * 29) % 7 - 3) * 0.05;
+    g.save(); g.translate(x, y); g.rotate(rot); g.scale(k, k); g.globalAlpha = 0.85; g.strokeStyle = '#2a4ab0'; g.lineWidth = 7; rr(g, -200, -110, 400, 220, 18); g.stroke(); g.lineWidth = 3; rr(g, -186, -96, 372, 192, 12); g.stroke();
+    plain(g, 'ATTY. R. VILLAFUERTE', 0, -40, 34, '#2a4ab0', 360, 'center'); plain(g, 'NOTARY PUBLIC', 0, 6, 30, '#2a4ab0', 360, 'center', ''); plain(g, 'Doc. No. ' + (101 + i * 7), 0, 52, 26, '#2a4ab0', 360, 'center', ''); g.restore(); }
+  const ks = backE(ss((t - 0.6) * 5)); if (ks > 0) { g.save(); g.translate(W / 2, 1560); g.scale(ks, ks); g.rotate(-0.06); g.fillStyle = '#e02a2a'; rr(g, -380, -80, 760, 160, 30); g.fill(); txt(g, o.tag || 'GAWA-GAWA LANG!', 0, 0, 70, '#fff', 700, { ow: 0 }); g.restore(); }
+  g.restore(); };
+const KIND = { sig2: sig2K, stamps: stampsK, hook: hookK, receipts: receiptsK, letter: letterK, list: listK, rec: recK, replay: replayK, sig: sigK, wifi: wifiK, deed: deedK, live: liveK, post: postK, bills: billsK, next: nextK, rcpt, title: titleK, page, chip, bubble: bubbleK, call: callK, means, end: endK, app: appFrame, comments: commentSheet, toast, views: viewsChip, words, name: nameTag, dialog, analytics, profile, cap: capCard, stitch, counter };
 export const drawOverlays = (g, f, items) => { const src = g.canvas.ownerDocument.getElementById('c');
   for (const o of items) { if (f < o.a || f > o.b) continue; const t = (f - o.a) / Math.max(1, o.b - o.a), tl = (f - o.a) / 30; const out = o.fadeOut ? ss((o.b - f) / 8) : 1;
     g.save(); g.globalAlpha = out; KIND[o.k](g, o, t, tl, src); g.restore(); } };

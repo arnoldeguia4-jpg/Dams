@@ -881,7 +881,24 @@ export const build = () => {
     H.toyBox = group({ parent: R, x: -2.85, z: 1.85, ry: 2.53 }); { const tb = H.toyBox; tbox(0.56, 0.36, 0.38, toon('#e8463a'), { parent: tb, y: 0.18 }); tbox(0.58, 0.05, 0.4, toon('#f2c230'), { parent: tb, y: 0.37 });
       for (const x of [-0.2, 0.2]) tbox(0.08, 0.08, 0.01, toon('#3a8ad0'), { parent: tb, x, y: 0.2, z: 0.192 }); const ball = sph(0.09, toon('#3ab06a'), { parent: tb, x: -0.14, y: 0.42, z: 0.02 }); const bear = sph(0.08, toon('#c8905a'), { parent: tb, x: 0.15, y: 0.44, z: -0.04 }); for (const s2 of [-1, 1]) sph(0.03, toon('#c8905a'), { parent: tb, x: 0.15 + s2 * 0.06, y: 0.51, z: -0.04 });
       const cam = group({ parent: tb, x: 0.03, y: 0.24, z: 0.19 }); tbox(0.09, 0.065, 0.03, toon('#1a1a1e'), { parent: cam }); cyl(0.022, 0.022, 0.02, toon('#4a5a6a'), { parent: cam, z: 0.02, rx: Math.PI / 2 }); H.recL = sph(0.009, unlit('#ff2020'), { parent: cam, x: 0.032, y: 0.022, z: 0.016, cast: false }); H.recL.userData.noND = true; H.toyCam = cam; }
-    H.camHand = group({ parent: R }); }
+    H.camHand = group({ parent: R });
+    // Ep3: flat TV on the back wall above the router cabinet (Migo plugs the action cam in)
+    { const tv = group({ parent: R, x: 0.4, y: 1.38, z: -2.4 }); tbox(0.96, 0.56, 0.04, toon('#17181c'), { parent: tv });
+      H.tvOff = plane(0.9, 0.5, toon('#22252c'), { parent: tv, z: 0.022 });
+      const img = ctex(512, 288, (g, w, h) => { g.fillStyle = '#2a2030'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffe2b0'; g.beginPath(); g.arc(w * 0.5, 30, 14, 0, 7); g.fill(); g.fillStyle = '#8a5a2e'; g.fillRect(40, 190, w - 80, 20); g.fillRect(70, 210, 14, 78); g.fillRect(w - 84, 210, 14, 78);
+        g.fillStyle = '#1f8a5a'; g.beginPath(); g.ellipse(170, 170, 52, 70, 0, 0, 7); g.fill(); g.fillStyle = '#c08a60'; g.beginPath(); g.arc(170, 86, 40, 0, 7); g.fill(); g.fillStyle = '#3a2a26'; g.beginPath(); g.arc(170, 74, 42, Math.PI, 0); g.fill();
+        g.fillStyle = '#7a7f88'; g.beginPath(); g.ellipse(340, 175, 50, 66, 0, 0, 7); g.fill(); g.fillStyle = '#b8804e'; g.beginPath(); g.arc(340, 96, 38, 0, 7); g.fill(); g.fillStyle = '#16121a'; g.beginPath(); g.arc(340, 84, 40, Math.PI, 0); g.fill();
+        g.fillStyle = '#ff2a2a'; g.beginPath(); g.arc(30, 28, 10, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = 'bold 24px Arial'; g.fillText('REC', 48, 37); g.fillStyle = 'rgba(255,255,255,0.08)'; for (let y = 0; y < h; y += 4) g.fillRect(0, y, w, 1); });
+      H.tvOn = plane(0.9, 0.5, unlit('#ffffff', img), { parent: tv, z: 0.024 }); H.tvOn.userData.noND = true; H.tvOn.visible = false;
+      H.tvCable = cyl(0.008, 0.008, 0.9, toon('#1a1a1e'), { parent: R, x: 0.62, y: 1.0, z: -2.33 }); H.tvCable.visible = false; }
+    // Ep3: the agent's little notebook under the coffee table
+    H.nbFloor = group({ parent: R, x: -0.52, y: 0.012, z: -0.66, ry: 0.5 }); tbox(0.11, 0.02, 0.15, toon('#7a1e2a'), { parent: H.nbFloor }); tbox(0.1, 0.021, 0.14, toon('#f6f0e0'), { parent: H.nbFloor, x: 0.006 }); H.nbFloor.visible = false;
+    // Ep3: the Deed of Sale + Joy's fresh signature on the coffee table
+    H.deedCT = group({ parent: R, x: -0.95, y: 0.43, z: -0.5 }); { const dT = ctex(256, 340, (g, w, h) => { g.fillStyle = '#fbf8ee'; g.fillRect(0, 0, w, h); g.fillStyle = '#2a2a30'; g.font = 'bold 22px Arial'; g.textAlign = 'center'; g.fillText('DEED OF SALE', w / 2, 36); g.fillStyle = '#9a9a9a'; for (let y = 60; y < 260; y += 16) g.fillRect(24, y, w - 48 - (y % 3) * 20, 5);
+        g.strokeStyle = '#1a2a6a'; g.lineWidth = 3; g.beginPath(); for (let k = 0; k <= 40; k++) g.lineTo(60 + k * 3.6, 300 - 12 * Math.sin(k * 0.55) + (k % 3) * 1.6); g.stroke(); g.strokeStyle = '#c8302a'; g.lineWidth = 3; g.beginPath(); g.arc(200, 296, 22, 0, 7); g.stroke(); });
+      plane(0.22, 0.29, toon('#ffffff', dT), { parent: H.deedCT, rx: -Math.PI / 2, x: -0.18, ry: 0.1 }); }
+    H.sigCT = group({ parent: R, x: -0.95, y: 0.432, z: -0.5 }); { const sT = ctex(256, 340, (g, w, h) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); g.strokeStyle = '#1a2a6a'; g.lineWidth = 4; g.beginPath(); for (let k = 0; k <= 40; k++) g.lineTo(60 + k * 3.6, 300 - 14 * Math.sin(k * 0.55)); g.stroke(); });
+      plane(0.22, 0.29, toon('#ffffff', sT), { parent: H.sigCT, rx: -Math.PI / 2, x: 0.12, ry: -0.08 }); const pen = cyl(0.006, 0.006, 0.14, toon('#1a2a6a'), { parent: H.sigCT, x: 0.28, y: 0.008, z: 0.05 }); pen.rotation.set(Math.PI / 2, 0, 0.6); } H.sigCT.visible = false; H.deedCT.visible = false; }
   // the rice & load store (Aling Nena) — street side, front faces +z
   { const G = group({ parent: root, x: X.store }); const conc = T.asphalt(); conc.repeat.set(6, 4); plane(30, 16, toon('#ffffff', conc), { parent: G, rx: -Math.PI / 2, z: 3 });
     const sw = T.tiles(); sw.repeat.set(12, 1); tbox(30, 0.12, 2.2, toon('#ffffff', sw), { parent: G, y: 0.06, z: -0.3 });
@@ -940,7 +957,8 @@ export const build = () => {
     if (H.boxIn) { const o = w.stairOpen || 0, a = o * 1.7; H.stairDoor.rotation.y = -a; H.stairDoor.position.x = 1.62 - 0.31 + 0.31 * Math.cos(a); H.stairDoor.position.z = 0.43 + 0.31 * Math.sin(a);
       H.boxIn.visible = w.boxIn !== false && o > 0.05; H.stairHole.visible = o > 0.01; H.boxTable.visible = w.boxT === 'open'; H.boxClosedT.visible = w.boxT === 'closed';
       H.dining.visible = !!w.dining; H.dchairs.forEach((c, i) => (c.visible = !!w.dining && i !== 2)); H.breakfast.visible = w.dining === 'bf'; H.sigPaper.visible = w.dining === 'bf'; H.dinner.visible = w.dining === 'dn';
-      H.toyBox.visible = !!w.toyBox; H.recL.visible = !!w.rec && Math.floor((w.f || 0) / 15) % 2 === 0; }
+      H.toyBox.visible = !!w.toyBox; H.recL.visible = !!w.rec && Math.floor((w.f || 0) / 15) % 2 === 0;
+      H.tvOn.visible = !!w.tvOn; H.tvOff.visible = !w.tvOn; H.tvCable.visible = !!w.tvOn; H.nbFloor.visible = !!w.nbFloor; H.deedCT.visible = !!w.deedCT; H.sigCT.visible = !!w.sigCT; }
     if (H.carY) { const c = w.carY; H.carY.visible = !!c; if (c) { H.carY.position.set(c[0], 0, c[1]); H.carY.rotation.y = (c[2] || 0) * Math.PI / 180; } }
   };
   return H;
