@@ -31,7 +31,7 @@ const L_ = at3(X.lorna), TY = at3(X.talyer), HL = at3(X.hall), MU = at3(X.muni),
 
 // ----- places (local to each set) -----
 // talyer: the crate, the bench by the front, the house door, the front, the white car on the street
-const CRATE = [-2.15, 0, -0.32], BENCH = [-1.95, 0, 1.75], N2 = [-0.95, 0, 2.05], AY2 = [-1.35, 0, 2.5], DOORT = [2.8, 0, 0.35], WORK = [1.08, 0, -0.95];
+const CRATE = [-2.15, 0, -0.32], BENCH = [-1.95, 0, 1.75], N2 = [-0.5, 0, 2.3], AY2 = [-1.35, 0, 2.5], DOORT = [2.8, 0, 0.35], WORK = [1.08, 0, -0.95];
 const RF = [0.05, 0, 0.8], DF = [0.6, 0, 2.15], RH0 = [0.4, 0, 1.5], AYH = [0.3, 0, 3.1], CELH = [-0.5, 0, 3.4], DXH = [1.3, 0, 3.3];
 // munisipyo: the free lawyer behind the counter; later the court lobby
 const ABM = [0.2, 0, -1.15], RCM = [0.1, 0, 0.15], RL = [0.0, 0, 0.55], AYL = [0.05, 0, 1.15], NL = [1.0, 0, 1.75], DXL = [-1.15, 0, 1.15];
@@ -146,7 +146,7 @@ export const worldAt = (f) => { const S = shotAt(f), id = S.id;
   const go = (f0, f1, x0, x1) => lerp(x0, x1, ss(win(f, f0, f1)));
   const anak = {
     car: ['a_car1', 'a_ayla2', 'a_rico3'].includes(id) ? [0.6, 5.0, 0] : id === 'c_sat17' ? [0.6, 5.0, 0] : id === 'c_away18' ? [go(at(18, 0.15), Bn(18), 0.6, 14), 5.0, 0]
-      : id === 'e_visit29' ? [go(A(29) - 10, at(29, 0.45), -11, 0.6), 5.0, 0] : (S.set === 'talyer' && id.startsWith('e_')) ? [0.6, 5.0, 0] : null,
+      : (S.set === 'talyer' && id.startsWith('e_')) ? [0.6, 5.0, 0] : null,
     door: id === 'b_door11' ? ss(win(f, A(11) - 6, at(11, 0.4))) : ['b_ayla12'].includes(id) ? 1 : 0,
     court: S.set === 'brgy', fday: S.set === 'hall' };
   return { rain: 0, flood: false, coins: false, bread: false, garland: false, letter: false, cupDoor: false, deskCup: false, cat: null, kits: null, cart: null, cart2: null, spill: false, baonGate: false,
@@ -205,8 +205,8 @@ export const actorsAt = (f) => {
         if (is('b_ayla15')) { a.ex = 'sad'; a.armR = 'reach'; } if (is('b_pinky16')) { r.ex = f % 90 < 55 ? 'moved' : 'grin'; a.ex = 'grin'; a.armR = 'reach'; r.armR = 'reach'; } } }
     if (is('c_sat17', 'c_away18')) { const r = stand('ricoW', TY(RH0), 15, { seed: 3, ex: 'sad', armL: 'relax', armR: is('c_away18') && f > at(18, 0.2) ? 'wave' : 'relax' });
       if (is('c_sat17')) { const d = stand('dexter', TY(DXH), face(DXH, [0.4, 0, 2.4]), { seed: 5, ex: 'smile', armL: 'pocket', armR: 'wave' });
-        const a = walk('aylaH', A(17) + 10, at(17, 0.85), [TY([0.3, 0, 1.0]), TY([0.75, 0, 2.6])], { seed: 6, ex: 'sad', armLw: 'hold', armRw: 'swing', ry: face([0.75, 0, 2.6], DXH), armL: 'hold' }); prop('jeep', 'aylaH', 'hand', -1, [0.05, 0.02, 0.06]);
-        if (f > at(17, 0.85)) look(a, [0.75, 0, 2.6], RH0, 60); } }
+        const a = walk('aylaH', A(17) + 10, at(17, 0.85), [TY([1.05, 0, 1.2]), TY([0.85, 0, 2.6])], { seed: 6, ex: 'sad', armLw: 'hold', armRw: 'swing', ry: face([0.85, 0, 2.6], DXH), armL: 'hold' }); prop('jeep', 'aylaH', 'hand', -1, [0.05, 0.02, 0.06]);
+        if (f > at(17, 0.85)) look(a, [0.85, 0, 2.6], RH0, 60); } }
     if (is('c_wait22')) { const r = sit('ricoW', TY(BENCH), 0, 0.47, { seed: 3, ex: 'sad', armL: 'hold', armR: 'hold', lean: 0.1 }); r.head = [-10, -8, 0]; }
     if (id.startsWith('e_')) { const arrive = is('e_visit29');
       const d = arrive ? walk('dexter', at(29, 0.5), Bn(29), [TY([0.9, 0, 3.6]), TY(DF)], { seed: 5, ex: 'sad', armLw: 'swing', armRw: 'swing', ry: face(DF, RF) }) : stand('dexter', TY(DF), face(DF, RF), { seed: 5, ex: 'sad', armL: 'relax', armR: 'relax' });
