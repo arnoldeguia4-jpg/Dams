@@ -400,7 +400,25 @@ const wifi2K = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#0f0d16');
     const kc = ss((t - 0.5) * 4); if (kc > 0) { g.globalAlpha = kc; plain(g, '✓ Nakakonekta', 332, 905, 32, '#2a9a5a', 440, 'left'); } g.restore(); }
   const kp = ss((t - 0.62) * 3); if (kp > 0) { g.save(); g.globalAlpha = kp; plain(g, 'Password: walang bisitang hindi umaalis', W / 2, 1100, 34, '#5a5a6a', 760, 'center', 'italic'); g.restore(); }
   g.restore(); };
-const KIND = { permit: permitK, rcpt2: rcpt2K, ban: banK, pact: pactK, wifi2: wifi2K, sig2: sig2K, stamps: stampsK, hook: hookK, receipts: receiptsK, letter: letterK, list: listK, rec: recK, replay: replayK, sig: sigK, wifi: wifiK, deed: deedK, live: liveK, post: postK, bills: billsK, next: nextK, rcpt, title: titleK, page, chip, bubble: bubbleK, call: callK, means, end: endK, app: appFrame, comments: commentSheet, toast, views: viewsChip, words, name: nameTag, dialog, analytics, profile, cap: capCard, stitch, counter };
+
+/** cassette tape insert: one big tape with Nanay's handwritten label; o.nums flips through the numbers, o.l1 the top line, o.tag a line under it */
+const cass = (g, cx, cy, s, l1, l2, tint = '#2a2a30') => { g.save(); g.translate(cx, cy); g.scale(s, s);
+  g.fillStyle = tint; rr(g, -380, -240, 760, 480, 34); g.fill(); g.fillStyle = 'rgba(255,255,255,0.08)'; rr(g, -360, -222, 720, 40, 16); g.fill();
+  g.fillStyle = '#f6eed6'; rr(g, -330, -200, 660, 250, 18); g.fill(); g.fillStyle = '#d84a3a'; g.fillRect(-330, -200, 660, 26); g.fillStyle = '#e8c04a'; g.fillRect(-330, 30, 660, 20);
+  g.strokeStyle = 'rgba(40,60,140,0.35)'; g.lineWidth = 3; for (const y of [-120, -60, 0]) { g.beginPath(); g.moveTo(-300, y); g.lineTo(300, y); g.stroke(); }
+  g.save(); g.rotate(-0.03); g.fillStyle = '#1f3a8a'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  let px = 74; g.font = `italic bold ${px}px Georgia`; while (g.measureText(l1).width > 580 && px > 20) { px -= 2; g.font = `italic bold ${px}px Georgia`; } g.fillText(l1, 0, -128);
+  px = 86; g.font = `italic bold ${px}px Georgia`; while (g.measureText(l2).width > 580 && px > 20) { px -= 2; g.font = `italic bold ${px}px Georgia`; } g.fillText(l2, 0, -38); g.restore();
+  g.fillStyle = '#1a1a1e'; rr(g, -220, 80, 440, 110, 50); g.fill(); for (const x of [-120, 120]) { g.fillStyle = '#f2f2ee'; g.beginPath(); g.arc(x, 135, 42, 0, 7); g.fill(); g.fillStyle = '#1a1a1e'; g.beginPath(); g.arc(x, 135, 22, 0, 7); g.fill();
+    g.fillStyle = '#f2f2ee'; for (let k = 0; k < 6; k++) { const a = k * 1.047; g.fillRect(x + Math.cos(a) * 20 - 3, 135 + Math.sin(a) * 20 - 3, 6, 6); } }
+  g.fillStyle = '#5a3a2a'; g.fillRect(-60, 110, 120, 50); g.restore(); };
+const tapeK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#120e14');
+  const nums = o.nums || [o.num || 1], i = Math.min(nums.length - 1, Math.floor(t * nums.length * 1.0001)), n = nums[i];
+  for (let k = 3; k >= 1; k--) cass(g, W / 2 + k * 18, 860 - k * 26, 1.05, '', '', ['#3a2a3a', '#2a3a4a', '#4a3a2a'][k - 1]);
+  const pop = nums.length > 1 ? backE(ss(((t * nums.length) % 1) * 4)) : backE(ss(t * 5)); cass(g, W / 2, 860, 1.05 * (0.92 + 0.08 * pop), o.l1 || 'Para kay Paolo', 'Linggo #' + n);
+  if (o.tag) { const k = ss((t - 0.25) * 4); if (k > 0) { g.globalAlpha *= k; txt(g, o.tag, W / 2, 1420, 66, '#ffd88a', 900, { ow: 0.14 }); } }
+  g.restore(); };
+const KIND = { tape: tapeK, permit: permitK, rcpt2: rcpt2K, ban: banK, pact: pactK, wifi2: wifi2K, sig2: sig2K, stamps: stampsK, hook: hookK, receipts: receiptsK, letter: letterK, list: listK, rec: recK, replay: replayK, sig: sigK, wifi: wifiK, deed: deedK, live: liveK, post: postK, bills: billsK, next: nextK, rcpt, title: titleK, page, chip, bubble: bubbleK, call: callK, means, end: endK, app: appFrame, comments: commentSheet, toast, views: viewsChip, words, name: nameTag, dialog, analytics, profile, cap: capCard, stitch, counter };
 export const drawOverlays = (g, f, items) => { const src = g.canvas.ownerDocument.getElementById('c');
   for (const o of items) { if (f < o.a || f > o.b) continue; const t = (f - o.a) / Math.max(1, o.b - o.a), tl = (f - o.a) / 30; const out = o.fadeOut ? ss((o.b - f) / 8) : 1;
     g.save(); g.globalAlpha = out; KIND[o.k](g, o, t, tl, src); g.restore(); } };

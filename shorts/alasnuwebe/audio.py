@@ -1,4 +1,4 @@
-# Synthesized stems for "Ang mga Bisitang Hindi Umalis" Ep3 "Ang Pirma": out/music.wav (score per scene) and out/sfx.wav, timed from work/timing.json.
+# Synthesized stems for "Alas-Nuwebe": out/music.wav (score per scene) and out/sfx.wav, timed from work/timing.json.
 import json, numpy as np, wave, os
 SR = 48000
 TM = json.load(open('work/timing.json')); LT = {int(k): v for k, v in TM['LT'].items()}
@@ -100,32 +100,29 @@ def musicbox(t0, t1, notes, step=0.42, g=0.1):
     t = t0; k = 0
     while t < t1 - 0.3: put(music, bell(NOTE(notes[k % len(notes)] + 12), 1.2), t, g); t += step; k += 1
 mbox = [72, 76, 79, 76, 77, 74, 71, 74, 72, 76, 79, 84, 81, 77, 79, 76]
-# Ep4: hook (drone) -> recap -> the hearing (tension pulse) -> box & permit (hope) -> contractor cracks (dead stop after 17)
-#      -> agreement (pad) -> karma (light comic groove) -> workshop (warm piano) -> birthday (happy groove) -> gate (tender) -> WiFi + photo (music box) -> ending (warm)
-bday = [(48, [60, 64, 67]), (45, [57, 60, 64]), (41, [57, 60, 65]), (43, [55, 59, 62])]
-melB = [76, 76, 74, 72, 74, 76, 79, 76, 77, 76, 74, 72, 71, 72, 74, 76, 79, 81, 79, 76, 77, 74, 72, 71, 72, 74, 76, 74, 72, 71, 69, 67]
-sustain(0.1, A(2) - 0.4, [38, 45, 50, 53], 0.2, 600)                                 # hook: Berta's last card
-sustain(A(2) - 0.4, A(3) - 0.4, [40, 47, 52, 55], 0.15, 650)                         # recap
-musicbox(A(2), A(3) - 0.6, [69, 72, 76, 72, 74, 71, 68, 71], 0.55, 0.03)
-sustain(A(3) - 0.4, A(11) - 0.4, [38, 45, 50], 0.15, 650)                            # the hearing opens
-sustain(A(5), A(11) - 0.4, [39, 46, 51], 0.07, 900)
-pianoline(A(11) - 0.4, A(14) - 0.4, warm, 1.3, 0.22)                                 # Tatay's box, the receipts, the permit
-sustain(A(14) - 0.4, B(17) + 0.1, [38, 45, 50, 53], 0.17, 650)                      # the two receipts, the crack
-sustain(AT(15, 0.0), B(17) + 0.1, [39, 46, 51], 0.08, 900)
-sustain(A(18) + 0.3, A(22) - 0.4, [40, 47, 52, 55], 0.13, 600)                       # second fake paper, the agreement (dead stop after 17)
-pianoline(A(20), A(22) - 0.4, sad, 1.5, 0.16)
-groove(A(22) - 0.4, A(28) - 0.4, 96, plot, None, True, 0.08, 'light')                # karma montage
-pianoline(A(28) - 0.4, A(30) - 0.4, warm, 1.2, 0.22)                                 # first salary
-pianoline(A(30) - 0.4, A(34) - 0.4, warm, 1.4, 0.24)                                 # the workshop
-musicbox(A(31), A(34) - 0.6, mbox, 0.6, 0.025)
-groove(A(34) - 0.4, A(39) - 0.4, 112, bday, melB, True, 0.11, 'light')              # the birthday, the chair
-sparkle_at = AT(37, 0.0)
-sustain(A(39) - 0.4, A(45) - 0.4, [45, 52, 57, 60], 0.12, 900)                       # the gate
-pianoline(A(40), A(45) - 0.4, warm, 1.4, 0.2)
-musicbox(A(45), A(47) - 0.6, mbox, 0.55, 0.035)                                      # WiFi, Tatay's photo
-sustain(A(45) - 0.4, A(47) - 0.4, [36, 43, 48, 52], 0.1, 700)
-pianoline(A(47) - 0.4, N / SR - 0.5, win, 1.3, 0.26)                                 # ending
-musicbox(A(47), N / SR - 1.0, mbox, 0.5, 0.03)
+# Alas-Nuwebe: hook (soft drone + music box) -> Hong Kong / the Sunday call (sad piano) -> "Boses ka lang" (stop) -> homecoming (warm, held back)
+#   -> forgetting (low pad) -> "Nandito ako!" (dead stop, heartbeat) -> the tapes (music box + piano) -> the answer (rising warm) -> ending (warm piano)
+lull = [72, 76, 79, 76, 74, 72, 71, 74, 72, 69, 67, 69, 72, 74, 72, 76]
+sustain(0.1, A(4) - 0.4, [40, 47, 52, 55], 0.14, 600)                                # hook: the dead phone
+musicbox(0.6, A(4) - 0.8, lull, 0.62, 0.022)
+pianoline(A(4) - 0.4, A(9) - 0.3, sad, 1.5, 0.16)                                    # Hong Kong, the Sunday call, Tatay
+sustain(A(4) - 0.4, A(9) - 0.3, [36, 43, 48], 0.07, 600)
+sustain(B(9) + 0.6, A(13) - 0.4, [38, 45, 50], 0.1, 550)                             # after "Boses ka lang"
+pianoline(A(13) - 0.4, A(18) - 0.4, warm, 1.4, 0.15)                                 # homecoming (polite, cool)
+sustain(A(18) - 0.4, A(26) - 0.4, [38, 45, 50, 53], 0.12, 600)                       # forgetting, the payphone, the doctor
+pianoline(A(22), A(26) - 0.4, sad, 1.6, 0.12)
+musicbox(A(23), B(24), lull, 0.7, 0.018)
+sustain(B(27) + 0.8, A(30) - 0.4, [36, 43, 48], 0.1, 500)                            # the yard, the shoebox (dead stop over 26-27)
+musicbox(A(30) - 0.2, A(35) - 0.6, lull, 0.6, 0.026)                                 # the tapes
+pianoline(A(30) - 0.2, A(35) - 0.4, sad, 1.4, 0.15)
+sustain(A(33), B(34) + 0.5, [40, 47, 52, 55], 0.1, 700)
+pianoline(A(35) - 0.4, A(38) - 0.2, warm, 1.2, 0.16)                                 # the plan, 9 PM
+sustain(A(37), A(38) - 0.1, [41, 48, 53, 57], 0.08, 900)
+pianoline(A(39) + 0.4, A(44) - 0.4, win, 1.3, 0.2)                                   # she is answered
+sustain(A(39) + 0.4, A(44) - 0.4, [36, 43, 48, 52], 0.12, 800)
+musicbox(A(41), A(44) - 0.6, lull, 0.55, 0.025)
+pianoline(A(44) - 0.4, N / SR - 0.5, warm, 1.4, 0.22)                                # every nine o'clock
+musicbox(A(45), N / SR - 1.0, lull, 0.6, 0.024)
 sustain(A(47) - 0.4, N / SR - 0.5, [36, 43, 48, 52], 0.12, 700)
 def whoosh(d=0.45):
     n = int(d * SR); x = rng.standard_normal(n); t = np.arange(n) / n
@@ -248,42 +245,43 @@ def ring(t0, t1, g=0.06):                                                   # ph
         n = int(0.9 * SR); tt = np.arange(n) / SR; x = (np.sin(2 * np.pi * 880 * tt) + np.sin(2 * np.pi * 1320 * tt)) * ((tt * 12) % 1 < 0.5) * env(n, 0.01, 0.1) * 0.4
         put(sfx, x, t, g); t += 2.0
 TT = N / SR
-for i in (2, 3, 22, 26, 27, 28, 30, 34, 39, 45, 47): put(sfx, whoosh(), A(i) - 0.45, 0.06)      # scene changes
-put(sfx, birds(A(1) * 0 + 3.8), 0.0, 0.03)
-steps(AT(1, 0.38), AT(1, 0.66), 0.5, 0.04); put(sfx, impact(), AT(1, 0.74), 0.06); put(sfx, paper(), AT(1, 0.75), 0.06)   # the receipts hit the table
-put(sfx, murmur(A(2) - AT(1, 0.36), 0.12), AT(1, 0.36), 0.025)
-put(sfx, crickets(A(3) - AT(2, 0.7) + 0.3), AT(2, 0.7), 0.035); ring(AT(2, 0.72), AT(2, 0.95), 0.03)
-put(sfx, murmur(A(22) - A(3), 0.1), A(3) - 0.3, 0.025)                                         # the barangay hall
-put(sfx, knock() * 0.8, A(4) - 0.2, 0.05); put(sfx, knock() * 0.8, A(4) - 0.05, 0.05)           # the Kapitan taps the table
-put(sfx, paper(), A(6) + 0.2, 0.06); put(sfx, impact() * 0.6, A(6) + 0.25, 0.04)
-put(sfx, paper(), AT(11, 0.5), 0.05); put(sfx, impact() * 0.5, AT(11, 0.7), 0.04)              # Tatay's box on the table
-for k in range(3): put(sfx, paper(), AT(12, 0.42 + k * 0.08), 0.05)
-put(sfx, paper(), AT(13, 0.28), 0.06); put(sfx, impact(), AT(13, 0.62), 0.05)                  # the permit, APRUBADO
-put(sfx, paper(), A(14) + 0.1, 0.05); put(sfx, impact(), AT(14, 0.45), 0.05)
-heartbeat(A(15), B(16), 0.8, 0.045); put(sfx, gasp(14, 1.0), AT(16, 0.4), 0.05)              # the contractor cracks
-put(sfx, impact(), A(17) + 0.05, 0.06); put(sfx, gasp(10, 0.8), B(17) + 0.1, 0.04)
-put(sfx, pen(), AT(21, 0.7), 0.06); put(sfx, pen(), AT(21, 0.85), 0.05)                       # she signs
-put(sfx, birds(A(26) - A(22) + 0.3), A(22) - 0.4, 0.02)
-fan = filt(rng.standard_normal(int((A(26) - A(22) + 0.5) * SR)), lo=200, hi=1800) * 0.25; put(sfx, fade(fan, 0.5, 0.5), A(22) - 0.3, 0.04)  # the electric fan
-put(sfx, buzz(0.6), A(24) + 0.1, 0.04); put(sfx, ding() * 0.5, AT(24, 0.4), 0.04)
-put(sfx, murmur(A(27) - A(26) + 0.3, 0.2), A(26) - 0.4, 0.05); coins(AT(26, 0.65), 5, 0.06)   # palengke, first sale
-for k in range(7): put(sfx, impact() * 0.25, A(27) + 0.6 + k * 1.3, 0.03)                     # construction thuds
-put(sfx, motor(A(28) - A(27), True) * 0.3, A(27) - 0.3, 0.02)
-put(sfx, door(True), A(28) - 0.3, 0.04); put(sfx, paper(), AT(28, 0.7), 0.05)
-put(sfx, birds(A(34) - A(30) + 0.3), A(30) - 0.4, 0.025)
-for k in range(10): put(sfx, swish(0.5) * 0.4, AT(31, 0.05) + k * 0.9, 0.025)                  # sanding
-put(sfx, knock() * 0.6, AT(30, 0.55), 0.05)                                                     # the hammer goes back on the wall
-put(sfx, birds(TT * 0 + A(45) - A(34) + 0.4), A(34) - 0.4, 0.03); put(sfx, murmur(A(45) - A(34), 0.15), A(34) - 0.3, 0.03)
-steps(A(35) - 0.1, AT(35, 0.8), 0.32, 0.04); put(sfx, laugh(1.4, 6) * 0.5, AT(35, 0.6), 0.03)
-put(sfx, swish(0.9), AT(36, 0.45), 0.06); put(sfx, sparkle(1.6), AT(36, 0.55), 0.04)            # the cloth comes off
-put(sfx, gasp(8, 0.8), A(37) - 0.1, 0.04); put(sfx, applause(2.2) * 0.5, AT(37, 0.6), 0.04); put(sfx, cheer(1.6) * 0.4, AT(37, 0.7), 0.03)
-steps(AT(39, 0.45), B(39), 0.5, 0.035)
-put(sfx, sparkle(1.3), AT(41, 0.4), 0.03); put(sfx, laugh(1.2, 5) * 0.4, AT(42, 0.3), 0.025)
-put(sfx, laugh(1.6, 8) * 0.5, AT(44, 0.5), 0.03); put(sfx, applause(1.6) * 0.4, B(44) + 0.1, 0.03)
-put(sfx, crickets(TT - A(45) + 0.4), A(45) - 0.4, 0.04)
-taps(AT(45, 0.2), AT(45, 0.55), 0.04); put(sfx, ding() * 0.6, AT(45, 0.6), 0.04)               # WiFi renamed
-put(sfx, sparkle(2.0), AT(46, 0.6), 0.03)
-put(sfx, laugh(2.0, 8) * 0.35, AT(47, 0.2), 0.02)
+def hiss(d, g=1.0): return fade(filt(rng.standard_normal(int(d * SR)), lo=2500, hi=9000) * 0.25 * g, 0.2, 0.3)
+def bellring(at, g=0.07):                                                   # an old phone bell: two short bursts
+    for k in range(2):
+        n = int(0.42 * SR); tt = np.arange(n) / SR; x = (np.sin(2 * np.pi * 1180 * tt) + 0.6 * np.sin(2 * np.pi * 1760 * tt)) * (np.sin(2 * np.pi * 22 * tt) > 0) * env(n, 0.005, 0.08) * 0.5
+        put(sfx, x, at + k * 0.5, g)
+def clunk(at, g=0.05): put(sfx, impact() * 0.4, at, g); put(sfx, click(), at + 0.02, g)
+for i in (4, 13, 18, 26, 28, 30, 35, 44, 47): put(sfx, whoosh(), A(i) - 0.45, 0.045)               # scene changes
+put(sfx, crickets(A(4) - 0.2), 0.0, 0.035)                                                         # night, the house
+clunk(AT(1, 0.6), 0.05)                                                                            # she lifts the dead handset
+put(sfx, crickets(A(6) - A(5) + 0.4), A(5) - 0.4, 0.03); coins(AT(5, 0.42), 3, 0.05)
+put(sfx, birds(AT(6, 0.47) - A(6) + 0.3), A(6) - 0.3, 0.025); put(sfx, motor(AT(6, 0.45) - A(6), True) * 0.3, A(6) - 0.2, 0.02)
+put(sfx, murmur(A(8) - A(7) + 0.3, 0.2), A(7) - 0.4, 0.035); put(sfx, applause(1.8) * 0.4, AT(7, 0.15), 0.025)    # Mother's Day program
+put(sfx, crickets(A(13) - A(8) + 0.4), A(8) - 0.4, 0.03); bellring(A(8) + 0.2, 0.05)
+put(sfx, impact() * 0.7, AT(10, 0.12), 0.06); steps(AT(10, 0.18), AT(10, 0.75), 0.42, 0.035)         # the handset slammed back, he walks off
+put(sfx, birds(A(17) - A(13)), A(13) - 0.4, 0.02); put(sfx, door(True), AT(13, 0.42), 0.04); put(sfx, laugh(1.4, 5) * 0.4, AT(13, 0.55), 0.025)
+put(sfx, click() * 0.6, AT(14, 0.6), 0.04); put(sfx, click() * 0.5, AT(15, 0.3), 0.03)              # spoon on the bowl
+put(sfx, crickets(A(18) - A(17) + 0.4), A(17) - 0.4, 0.03)
+put(sfx, birds(A(19) - A(18)), A(18) - 0.4, 0.02)
+put(sfx, crickets(A(21) - A(19) + 0.4), A(19) - 0.4, 0.035); steps(A(19) - 0.2, B(19), 0.36, 0.04)  # the search
+steps(A(20) - 0.2, AT(20, 0.5), 0.3, 0.04); coins(AT(20, 0.75), 2, 0.04)
+put(sfx, murmur(B(21) - A(21) + 0.5, 0.1), A(21) - 0.4, 0.02)                                       # clinic
+put(sfx, crickets(A(28) - A(22) + 0.4), A(22) - 0.4, 0.03); clunk(A(22) - 0.1, 0.04)
+put(sfx, paper() * 0.5, AT(25, 0.3), 0.04)                                                         # the blanket
+heartbeat(A(26), B(27), 0.85, 0.04); clunk(AT(26, 0.45), 0.06)
+put(sfx, crickets(A(30) - A(28) + 0.4), A(28) - 0.4, 0.045); put(sfx, door(True), A(28) - 0.2, 0.04); steps(A(28), AT(28, 0.5), 0.45, 0.035)
+put(sfx, crickets(A(35) - A(30) + 0.4), A(30) - 0.4, 0.025); put(sfx, paper(), AT(30, 0.2), 0.05)   # the box opens
+for k in range(6): put(sfx, click() * 0.5, AT(30, 0.45) + k * 0.35, 0.03)                           # tapes
+put(sfx, click(), A(32) - 0.5, 0.05); put(sfx, hiss(B(32) - A(32) + 0.8), A(32) - 0.4, 0.03)          # play: tape hiss under her voice
+put(sfx, click(), B(32) + 0.3, 0.04); put(sfx, click(), A(33) - 0.3, 0.04); put(sfx, hiss(B(33) - A(33) + 0.4, 0.6), A(33) - 0.2, 0.02)
+put(sfx, birds(A(36) - A(35)), A(35) - 0.4, 0.02); put(sfx, click(), AT(35, 0.25), 0.06)             # the cord clicks into the wall
+put(sfx, crickets(TT - A(36) + 0.2), A(36) - 0.4, 0.03)
+taps(AT(37, 0.4), AT(37, 0.7), 0.04)                                                               # he dials
+bellring(A(38) + 0.05, 0.08)                                                                       # KRING. KRING.
+clunk(A(39) - 0.1, 0.05)
+put(sfx, laugh(1.2, 3) * 0.4, AT(41, 0.6), 0.02); put(sfx, sparkle(1.4), AT(43, 0.5), 0.025)
+for i in (45,): bellring(A(i) + 0.1, 0.04)
+put(sfx, laugh(1.6, 4) * 0.35, AT(47, 0.3), 0.02)
 os.makedirs('out', exist_ok=True)
 for name, x in (('music', music), ('sfx', sfx)):
     x = x / max(1e-9, np.abs(x).max()) * 0.9

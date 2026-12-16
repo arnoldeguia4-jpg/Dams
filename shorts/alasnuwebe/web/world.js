@@ -59,7 +59,24 @@ export const mkOpenPk = (parent) => { const p = new THREE.Group(); parent.add(p)
   const red = toon('#e0242c', null, { emissive: new THREE.Color('#4a0006') }); const s = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.003, 6, 20, Math.PI * 1.4), red); s.rotation.x = Math.PI / 2; s.position.set(-0.15, 0.008, 0.1); p.add(s);
   return p; };
 
-export const X = { room: 0, street: 40, hosp: 80, work: 120, house: 160, hall: 200, roof: 240, resto: 280, office: 320, mall: 360, recep: 400, bakery: 440, school: 480, gate: 520, prin: 560, cls: 600, mkt: 640, yard: 680, dubai: 720, sala: 760, studio: 800, store: 840, muni: 880, shop: 920, brgy: 960, rent: 1000, site: 1040 };
+
+// ===== "Alas-Nuwebe" props =====
+export const mkHandset = (parent, col = '#e8dcc0') => { const p = new THREE.Group(); parent.add(p); const m = toon(col);
+  const b = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.2, 0.04), m); b.castShadow = true; p.add(b);
+  for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.03, 0.035, 14), m); e.position.set(0, s * 0.1, 0.022); e.rotation.x = Math.PI / 2; p.add(e); } p.visible = false; return p; };
+export const mkBunny = (parent) => { const p = new THREE.Group(); parent.add(p); const m = toon('#f6eef0'), pk = toon('#f2a0c0');
+  const b = new THREE.Mesh(new THREE.SphereGeometry(0.06, 14, 10), m); b.scale.set(1, 1.15, 0.9); p.add(b); const h = new THREE.Mesh(new THREE.SphereGeometry(0.045, 14, 10), m); h.position.y = 0.09; p.add(h);
+  for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.016, 8, 6), m); e.scale.set(1, 3.4, 0.8); e.position.set(s * 0.02, 0.16, 0); e.rotation.z = -s * 0.15; p.add(e); const i = new THREE.Mesh(new THREE.SphereGeometry(0.009, 8, 6), pk); i.scale.set(1, 3.4, 0.5); i.position.set(s * 0.02, 0.16, 0.011); i.rotation.z = -s * 0.15; p.add(i);
+    const ey = new THREE.Mesh(new THREE.SphereGeometry(0.007, 6, 6), toon('#1a1a1e')); ey.position.set(s * 0.016, 0.098, 0.04); p.add(ey); }
+  const n = new THREE.Mesh(new THREE.SphereGeometry(0.008, 6, 6), pk); n.position.set(0, 0.085, 0.045); p.add(n); p.visible = false; return p; };
+export const mkShoebox = (parent) => { const p = new THREE.Group(); parent.add(p); const b = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.13, 0.2), toon('#b8865a')); b.castShadow = true; p.add(b);
+  const l = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.03, 0.21), toon('#8a5a32')); l.position.y = 0.07; p.add(l); const s = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.035, 0.212), toon('#f2e6c8')); s.position.y = 0.07; p.add(s); p.visible = false; return p; };
+export const mkTape = (parent) => { const p = new THREE.Group(); parent.add(p); const b = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.064, 0.012), toon('#2a2a30')); p.add(b);
+  const l = new THREE.Mesh(new THREE.PlaneGeometry(0.086, 0.034), toon('#f6eed6')); l.position.set(0, 0.008, 0.0065); p.add(l); const r = new THREE.Mesh(new THREE.BoxGeometry(0.086, 0.004, 0.001), toon('#d84a3a')); r.position.set(0, 0.022, 0.007); p.add(r); p.visible = false; return p; };
+const tapeMesh = (parent, x, y, z, ry = 0, rx = -Math.PI / 2, c = '#2a2a30') => { const t = group({ parent, x, y, z, ry }); const b = tbox(0.1, 0.012, 0.064, toon(c), { parent: t });
+  plane(0.086, 0.034, toon('#f6eed6'), { parent: t, y: 0.0065, z: -0.008, rx }); tbox(0.086, 0.001, 0.004, toon('#d84a3a'), { parent: t, y: 0.0068, z: -0.022 }); return t; };
+
+export const X = { room: 0, street: 40, hosp: 80, work: 120, house: 160, hall: 200, roof: 240, resto: 280, office: 320, mall: 360, recep: 400, bakery: 440, school: 480, gate: 520, prin: 560, cls: 600, mkt: 640, yard: 680, dubai: 720, sala: 760, studio: 800, store: 840, muni: 880, shop: 920, brgy: 960, rent: 1000, site: 1040, lorna: 1080, kwarto: 1120, condo: 1160, hk: 1200 };
 export const mkNotebook = (parent) => { const p = new THREE.Group(); parent.add(p); const b = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.012, 0.22), toon('#2a5a8a')); b.castShadow = true; p.add(b);
   const pg = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.014, 0.21), toon('#f6f2e4')); pg.position.y = -0.002; p.add(pg); const st = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.013, 0.22), toon('#c8a030')); st.position.set(-0.065, 0.001, 0); p.add(st); p.visible = false; return p; };
 export const mkList = (parent) => { const p = new THREE.Group(); parent.add(p); const c = document.createElement('canvas'); c.width = 128; c.height = 384; const g = c.getContext('2d'); g.fillStyle = '#fbf8f0'; g.fillRect(0, 0, 128, 384); g.fillStyle = '#5a5a6a'; for (let y = 20; y < 370; y += 22) { g.fillRect(10, y, 60 + (y * 7) % 40, 5); g.fillRect(96, y, 22, 5); }
@@ -440,7 +457,7 @@ export const build = () => {
     const pod = group({ parent: G, x: 0, z: -5.6 }); H.podium = pod; tbox(0.8, 1.15, 0.5, toon('#5a3a1e'), { parent: pod, y: 1.0 + 0.575 }); cyl(0.008, 0.008, 0.35, toon('#2a2a2a'), { parent: pod, y: 2.3, z: 0.15, rx: 0.4 }); sph(0.035, toon('#2a2a2a'), { parent: pod, y: 2.46, z: 0.23 });
     for (const x of [-4.4, -3.4, 3.4]) { const fp = group({ parent: G, x, z: -5.4 }); cyl(0.2, 0.16, 0.4, toon('#c8b088'), { parent: fp, y: 1.2 }); for (let k = 0; k < 7; k++) sph(0.12, toon(k % 2 ? '#f2f2f2' : '#3f8a3a'), { parent: fp, x: 0.15 * Math.cos(k), y: 1.5 + 0.1 * (k % 3), z: 0.15 * Math.sin(k) }); }
     const ban = new THREE.Mesh(new THREE.PlaneGeometry(7.0, 1.3), new THREE.MeshBasicMaterial({ map: sign('MALIGAYANG PAGTATAPOS!', null, 7.0, 1.3, '#f4e8c8', '#8a2a3a'), fog: false }));
-    ban.position.set(0, 4.3, -8.3); G.add(ban); H.texts.push(ban);
+    ban.position.set(0, 4.3, -8.3); G.add(ban); H.texts.push(ban); H.gradBan = ban;
     for (const s of [-1, 1]) { const cur = tbox(1.5, 6.5, 0.1, toon('#a8283a'), { parent: G, x: s * 4.6, y: 3.25, z: -8.2 }); }
     { const cu = ctex(128, 256, (g, w, h) => { for (let x = 0; x < w; x += 16) { const gr = g.createLinearGradient(x, 0, x + 16, 0); gr.addColorStop(0, '#7a1a2a'); gr.addColorStop(0.5, '#b8303f'); gr.addColorStop(1, '#7a1a2a'); g.fillStyle = gr; g.fillRect(x, 0, 16, h); } }); for (const x of [5.2, 7.0]) tbox(1.5, 4.2, 0.12, toon('#ffffff', cu), { parent: G, x, y: 2.1, z: 9.15 }); tbox(3.6, 0.3, 0.2, toon('#5a1a22'), { parent: G, x: 6.1, y: 4.3, z: 9.15 }); }
     // chairs (rows) — crowd is placed by the story
@@ -905,8 +922,8 @@ export const build = () => {
     const wall = toon('#ffffff', T.wall('#f2c890')); tbox(9, 3.6, 0.3, wall, { parent: G, y: 1.8, z: -3.2, tm: 2 }); for (const x of [-1.75, 1.75]) tbox(0.3, 3.0, 2.0, wall, { parent: G, x, y: 1.5, z: -2.2 });
     for (const x of [-3.4, 3.4]) { tbox(2.4, 2.6, 0.3, wall, { parent: G, x, y: 1.3, z: -1.25 }); tbox(1.0, 0.9, 0.05, toon('#3a5a7a'), { parent: G, x, y: 1.6, z: -1.08 }); }
     const aw = T.awning(); aw.repeat.set(3, 1); tbox(3.8, 0.05, 1.2, toon('#ffffff', aw), { parent: G, y: 2.65, z: -0.85, rx: 0.18 });
-    H.storeSign = plane(3.4, 0.55, new THREE.MeshBasicMaterial({ map: sign('BIGASAN AT LOADING NI NENA', null, 3.4, 0.55, '#2a7a4a', '#fff6d8') }), { parent: G, y: 3.1, z: -1.08 }); H.texts.push(H.storeSign);
-    H.loadSign = plane(0.75, 0.42, new THREE.MeshBasicMaterial({ map: sign('LOAD DITO!', 'E-LOAD', 0.75, 0.42, '#f2c230', '#c82a2a') }), { parent: G, x: 2.25, y: 1.9, z: -1.08 }); H.texts.push(H.loadSign);
+    H.storeSign = plane(3.4, 0.55, new THREE.MeshBasicMaterial({ map: sign('TINDAHAN NI ALING SIONY', null, 3.4, 0.55, '#2a7a4a', '#fff6d8') }), { parent: G, y: 3.1, z: -1.08 }); H.texts.push(H.storeSign);
+    H.loadSign = plane(0.75, 0.42, new THREE.MeshBasicMaterial({ map: sign('TELEPONO', '₱5', 0.75, 0.42, '#f2c230', '#c82a2a') }), { parent: G, x: 2.25, y: 1.9, z: -1.08 }); H.texts.push(H.loadSign);
     tbox(3.2, 1.0, 0.45, toon('#3a8a5a'), { parent: G, y: 0.5, z: -1.55 }); tbox(3.3, 0.05, 0.55, toon('#e8dcc0'), { parent: G, y: 1.02, z: -1.55 });
     for (let r = 0; r < 3; r++) { tbox(3.1, 0.04, 0.35, toon('#8a5a32'), { parent: G, y: 1.35 + r * 0.45, z: -2.95 }); for (let k = 0; k < 12; k++) tbox(0.16, 0.24, 0.16, toon(['#e8463a', '#f2c230', '#3a8ad0', '#fbfaf2', '#3ab06a', '#c86ad0'][(k + r) % 6]), { parent: G, x: -1.4 + k * 0.255, y: 1.5 + r * 0.45, z: -2.92 }); }
     for (const [x, z, r] of [[-1.25, -0.7, 0.2], [-0.8, -0.65, -0.3], [1.2, -0.7, 0.1]]) { const sk = mkSack(G); sk.visible = true; sk.position.set(x, 0.15, z); sk.rotation.y = r; }
@@ -1038,6 +1055,105 @@ export const build = () => {
     H.chesSign = plane(1.4, 0.36, new THREE.MeshBasicMaterial({ map: sign('KAKANIN NI CHES', null, 1.4, 0.36, '#ffe0ee', '#b8245a') }), { parent: stall, y: 2.25, z: -0.05 }); H.texts.push(H.chesSign);
     bulb(stall, 0, 2.15, 0.25, H, 1.6, '#ffe2a8', 5); }
 
+  // ================= "ALAS-NUWEBE" =================
+  // Nanay Lorna's house: phone corner (back left), sofa (back right), dining table (front right), kitchen counter (left wall). Walking lane x -0.9..0.6 stays clear.
+  const seatC = (parent, x, z, ry, col = '#7a4a2a') => { const c = group({ parent, x, z, ry }); const m = toon(col); tbox(0.44, 0.05, 0.42, m, { parent: c, y: 0.455 }); tbox(0.44, 0.5, 0.05, m, { parent: c, y: 0.73, z: -0.2 });
+    for (const [a, b] of [[-0.19, -0.18], [0.19, -0.18], [-0.19, 0.18], [0.19, 0.18]]) tbox(0.04, 0.45, 0.04, m, { parent: c, x: a, y: 0.225, z: b }); return c; };
+  { const R = room(root, X.lorna, 7, 5.6, 2.8, T.wall('#ecd6ac'), T.wood(), [6, 5]); H.lornaR = R;
+    tbox(7, 0.9, 0.04, toon('#c89a6a'), { parent: R, y: 0.45, z: -2.7 }); tbox(7, 0.05, 0.06, toon('#8a5a32'), { parent: R, y: 0.92, z: -2.69 });
+    // night window (back wall), wall clock at nine, family photos
+    H.lornaWin = windowAt(R, -0.1, 1.6, -2.71, 1.2, 1.0, winNightP()); H.lornaWinD = windowAt(R, -0.1, 1.6, -2.705, 1.2, 1.0, winDay());
+    { const ck = group({ parent: R, x: -1.45, y: 2.08, z: -2.69 }); cyl(0.19, 0.19, 0.04, toon('#6a3a1e'), { parent: ck, rx: Math.PI / 2 }); cyl(0.165, 0.165, 0.045, toon('#fbf6e8'), { parent: ck, rx: Math.PI / 2 });
+      for (let k = 0; k < 12; k++) tbox(0.012, 0.03, 0.005, toon('#3a2a22'), { parent: ck, x: 0.14 * Math.sin(k * 0.5236), y: 0.14 * Math.cos(k * 0.5236), z: 0.025, rz: -k * 0.5236 });
+      tbox(0.13, 0.016, 0.006, toon('#1a1a1a'), { parent: ck, x: -0.06, z: 0.03 }); tbox(0.012, 0.15, 0.006, toon('#1a1a1a'), { parent: ck, y: 0.07, z: 0.032 }); sph(0.012, toon('#c8302a'), { parent: ck, z: 0.035 }); }
+    photo(R, -2.6, 1.75, -2.7, family); photo(R, 0.95, 1.85, -2.7, family, 0.26, 0.32);
+    // phone corner: little table, lamp, cream rotary phone (the cord goes to a wall jack; unplugged = the plug on the floor)
+    { const tb = group({ parent: R, x: -2.35, z: -2.25 }); tbox(0.55, 0.04, 0.45, toon('#ffffff', T.wood()), { parent: tb, y: 0.72 }); for (const [a, b] of [[-0.23, -0.18], [0.23, -0.18], [-0.23, 0.18], [0.23, 0.18]]) tbox(0.04, 0.7, 0.04, toon('#5a3a1e'), { parent: tb, x: a, y: 0.35, z: b });
+      tbox(0.5, 0.03, 0.4, toon('#f2ead8'), { parent: tb, y: 0.3 });
+      const lp = group({ parent: tb, x: -0.17, y: 0.74, z: -0.1 }); cyl(0.05, 0.06, 0.03, toon('#c8a060'), { parent: lp, y: 0.015 }); cyl(0.012, 0.012, 0.28, toon('#c8a060'), { parent: lp, y: 0.16 }); const sh = cyl(0.07, 0.11, 0.14, toon('#f6e2b8', null, { emissive: new THREE.Color('#6a4a20') }), { parent: lp, y: 0.33 }); sh.userData.noND = true;
+      H.landline = group({ parent: tb, x: 0.07, y: 0.74, z: 0.03 }); const ph = toon('#e8dcc0'); tbox(0.2, 0.07, 0.17, ph, { parent: H.landline, y: 0.035 }); tbox(0.18, 0.03, 0.12, ph, { parent: H.landline, y: 0.08, z: 0.01, rx: -0.2 });
+      cyl(0.05, 0.05, 0.012, toon('#fbf6ea'), { parent: H.landline, y: 0.08, z: 0.06, rx: -0.25 }); for (let k = 0; k < 10; k++) sph(0.006, toon('#3a3a3a'), { parent: H.landline, x: 0.035 * Math.cos(k * 0.6), y: 0.085, z: 0.06 + 0.035 * Math.sin(k * 0.6) });
+      H.handsetT = group({ parent: H.landline, y: 0.11, z: -0.02 }); tbox(0.2, 0.04, 0.045, ph, { parent: H.handsetT }); for (const s of [-1, 1]) cyl(0.03, 0.03, 0.03, ph, { parent: H.handsetT, x: s * 0.095, y: -0.01 });
+      for (let k = 0; k < 8; k++) sph(0.008, ph, { parent: tb, x: 0.17 + 0.015 * Math.sin(k * 1.6), y: 0.69 - k * 0.025, z: -0.15 + 0.015 * Math.cos(k * 1.6) });
+      H.plugIn = group({ parent: tb }); cyl(0.004, 0.004, 0.5, toon('#e8dcc0'), { parent: H.plugIn, x: 0.24, y: 0.42, z: -0.2 }); tbox(0.06, 0.08, 0.02, toon('#fbfaf6'), { parent: H.plugIn, x: 0.24, y: 0.4, z: -0.44 });
+      H.plugOut = group({ parent: tb }); tbox(0.06, 0.08, 0.02, toon('#fbfaf6'), { parent: H.plugOut, x: 0.24, y: 0.4, z: -0.44 }); tbox(0.03, 0.02, 0.05, toon('#e8dcc0'), { parent: H.plugOut, x: 0.3, y: 0.012, z: 0.25 }); cyl(0.004, 0.004, 0.66, toon('#e8dcc0'), { parent: H.plugOut, x: 0.26, y: 0.33, z: 0.24, rx: 0.15 }); }
+    // Nanay's armchair (faces +z), the blanket Tatay tucks around her
+    { const ac = group({ parent: R, x: -1.45, z: -2.05 }); H.armchair = ac; const m = toon('#8a4a5a'), wd = toon('#5a3a1e'); tbox(0.62, 0.12, 0.55, m, { parent: ac, y: 0.4 }); tbox(0.62, 0.62, 0.12, m, { parent: ac, y: 0.72, z: -0.24 });
+      for (const sx of [-1, 1]) { tbox(0.08, 0.22, 0.55, m, { parent: ac, x: sx * 0.35, y: 0.55 }); } for (const [a, b] of [[-0.27, -0.22], [0.27, -0.22], [-0.27, 0.22], [0.27, 0.22]]) tbox(0.05, 0.34, 0.05, wd, { parent: ac, x: a, y: 0.17, z: b });
+      tbox(0.5, 0.04, 0.4, toon('#f2d8e0'), { parent: ac, y: 0.48, z: 0.02 }); }
+    H.blanket = group({ parent: R, x: -1.45, y: 0.66, z: -1.86 }); { const bl = toon('#ffffff', ctex(128, 128, (g, w, h) => { g.fillStyle = '#4a7ab0'; g.fillRect(0, 0, w, h); g.fillStyle = '#f2e6c8'; for (let x = 0; x < w; x += 32) g.fillRect(x, 0, 10, h); for (let y = 0; y < h; y += 32) g.fillRect(0, y, w, 10); }));
+      const b1 = tbox(0.62, 0.05, 0.36, bl, { parent: H.blanket }); const b2 = tbox(0.62, 0.36, 0.05, bl, { parent: H.blanket, y: -0.18, z: 0.2 }); }
+    // sofa (back right), tarpaulin above it
+    { const sf = group({ parent: R, x: 2.0, z: -2.3 }); const m = toon('#4a7a6a'); tbox(1.9, 0.14, 0.78, m, { parent: sf, y: 0.36 }); tbox(1.9, 0.55, 0.16, m, { parent: sf, y: 0.68, z: -0.31 });
+      for (const sx of [-1, 1]) tbox(0.14, 0.3, 0.78, m, { parent: sf, x: sx * 0.95, y: 0.52 }); for (const sx of [-0.45, 0.45]) tbox(0.86, 0.06, 0.62, toon('#5a8a7a'), { parent: sf, x: sx, y: 0.45, z: 0.06 });
+      for (const [a, b] of [[-0.85, -0.3], [0.85, -0.3], [-0.85, 0.3], [0.85, 0.3]]) tbox(0.06, 0.29, 0.06, toon('#3a2a1e'), { parent: sf, x: a, y: 0.145, z: b }); sph(0.12, toon('#f2c84a'), { parent: sf, x: -0.7, y: 0.6, z: -0.15 }).scale.set(1, 0.9, 0.5); }
+    H.tarp = plane(2.4, 0.55, new THREE.MeshBasicMaterial({ map: sign('WELCOME HOME, NANAY LORNA!', null, 2.4, 0.55, '#c8302a', '#fff6d8') }), { parent: R, x: 2.05, y: 2.1, z: -2.7 }); H.texts.push(H.tarp);
+    // dining table (front right) with three chairs
+    { const dt = group({ parent: R, x: 1.7, z: 0.9 }); tbox(1.3, 0.05, 0.8, toon('#ffffff', T.wood()), { parent: dt, y: 0.75 }); for (const [a, b] of [[-0.6, -0.35], [0.6, -0.35], [-0.6, 0.35], [0.6, 0.35]]) tbox(0.06, 0.73, 0.06, toon('#5a3a1e'), { parent: dt, x: a, y: 0.365, z: b });
+      tbox(1.32, 0.012, 0.6, toon('#ffffff', ctex(128, 64, (g, w, h) => { g.fillStyle = '#f6efe0'; g.fillRect(0, 0, w, h); g.strokeStyle = '#d84a5a'; g.lineWidth = 3; for (let x = 0; x < w; x += 16) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); } })), { parent: dt, y: 0.78 });
+      H.lechon = group({ parent: dt, y: 0.79 }); cyl(0.3, 0.26, 0.03, toon('#f6f6f2'), { parent: H.lechon, y: 0.015 }); { const pg = sph(0.13, toon('#a8521e'), { parent: H.lechon, y: 0.12 }); pg.scale.set(2.0, 0.85, 1.0); sph(0.07, toon('#9a4a1a'), { parent: H.lechon, x: 0.26, y: 0.13 }); sph(0.025, toon('#c8302a'), { parent: H.lechon, x: 0.33, y: 0.12 });
+        for (let k = 0; k < 6; k++) sph(0.03, toon('#4a9a3a'), { parent: H.lechon, x: -0.25 + k * 0.1, y: 0.04, z: 0.2 * (k % 2 ? 1 : -1) }); }
+      H.champ = group({ parent: dt }); for (const x of [-0.42, 0.42]) { const bw = group({ parent: H.champ, x, y: 0.79 }); cyl(0.075, 0.05, 0.06, toon('#f6f6f2'), { parent: bw, y: 0.03 }); cyl(0.068, 0.068, 0.01, toon('#5a2a1a'), { parent: bw, y: 0.055 }); cyl(0.03, 0.03, 0.006, toon('#fbf6ea'), { parent: bw, x: 0.02, y: 0.062 }); }
+      H.tapeBox = group({ parent: dt, x: -0.05, y: 0.79, z: 0.05 }); { tbox(0.36, 0.12, 0.22, toon('#b8865a'), { parent: H.tapeBox, y: 0.06 }); tbox(0.37, 0.025, 0.23, toon('#8a5a32'), { parent: H.tapeBox, x: 0.32, y: 0.012, ry: 0.3 });
+        for (let r = 0; r < 3; r++) for (let k = 0; k < 5; k++) tapeMesh(H.tapeBox, -0.13 + k * 0.065, 0.1, -0.06 + r * 0.06, 0, -Math.PI / 2, ['#2a2a30', '#3a2a3a', '#2a3a4a'][(r + k) % 3]).rotation.x = -1.2; }
+      H.tapes = group({ parent: dt, y: 0.79 }); for (let k = 0; k < 9; k++) tapeMesh(H.tapes, -0.5 + (k % 5) * 0.12 + (k > 4 ? 0.06 : 0), 0.008 + (k > 4 ? 0.012 : 0), -0.25 + (k > 4 ? 0.1 : 0) + 0.02 * Math.sin(k), 0.2 * Math.sin(k * 3));
+      H.player = group({ parent: dt, x: 0.4, y: 0.79, z: -0.1, ry: -0.3 }); { tbox(0.3, 0.1, 0.12, toon('#2a2a30'), { parent: H.player, y: 0.05 }); for (const s of [-1, 1]) cyl(0.04, 0.04, 0.01, toon('#6a6a74'), { parent: H.player, x: s * 0.1, y: 0.05, z: 0.061, rx: Math.PI / 2 }); tbox(0.1, 0.05, 0.01, toon('#a8b0c0'), { parent: H.player, y: 0.05, z: 0.062 });
+        H.playerL = sph(0.008, unlit('#ff3a3a'), { parent: H.player, x: 0.12, y: 0.09, z: 0.062 }); tbox(0.02, 0.012, 0.03, toon('#c8c8d0'), { parent: H.player, x: -0.06, y: 0.106 }); } }
+    H.dchairsL = [seatC(R, 0.65, 0.9, Math.PI / 2), seatC(R, 2.75, 0.9, -Math.PI / 2), seatC(R, 1.7, 0.15, 0)];
+    // kitchen counter along the left wall (stove + pot)
+    { const kc = group({ parent: R, x: -3.15, z: 0.9 }); tbox(0.55, 0.88, 1.8, toon('#d8c8a8'), { parent: kc, y: 0.44 }); tbox(0.6, 0.04, 1.84, toon('#9a9a94'), { parent: kc, y: 0.9 }); for (const z of [-0.45, 0.45]) tbox(0.02, 0.6, 0.7, toon('#b8a888'), { parent: kc, x: 0.28, y: 0.45, z });
+      tbox(0.42, 0.08, 0.6, toon('#2a2a30'), { parent: kc, y: 0.96, z: -0.4 }); { const pt = mkPot(kc, 0.14, '#b8bec4', '#5a2a1a', true); pt.position.set(0, 1.0, -0.4); } for (let k = 0; k < 3; k++) cyl(0.035, 0.03, 0.12, toon(['#c8302a', '#f2c230', '#3a8a5a'][k]), { parent: kc, x: -0.1, y: 0.98, z: 0.3 + k * 0.12 });
+      tbox(0.3, 0.6, 1.6, toon('#c8b088'), { parent: kc, x: -0.12, y: 1.95 }); }
+    // door to the next room (right wall), front wall with the open front door
+    { const dr = group({ parent: R, x: 3.42, z: -0.7 }); tbox(0.05, 2.05, 0.92, toon('#7a4a2a'), { parent: dr, y: 1.03 }); tbox(0.06, 2.12, 1.04, toon('#5a3a1e'), { parent: dr, x: -0.005, y: 1.06 }); sph(0.03, toon('#e8c84a'), { parent: dr, x: -0.05, y: 1.0, z: 0.35 }); }
+    { const fw = toon('#ffffff', T.wall('#ecd6ac')); H.lornaFront = group({ parent: R }); const FG = H.lornaFront; tbox(3.0, 2.8, 0.15, fw, { parent: FG, x: -2.0, y: 1.4, z: 2.8, tm: 2 }); tbox(2.6, 2.8, 0.15, fw, { parent: FG, x: 2.2, y: 1.4, z: 2.8, tm: 2 }); tbox(1.4, 0.7, 0.15, fw, { parent: FG, x: 0.2, y: 2.45, z: 2.8 });
+      plane(1.4, 2.1, unlit('#141a30'), { parent: FG, x: 0.2, y: 1.05, z: 2.9, ry: Math.PI }); }
+    for (const [x, z] of [[-1.4, -1.2], [1.6, 0.4]]) bulb(R, x, 2.7, z, H, 1.5, '#ffd49a', 7); }
+
+  // Paolo's room ("ang kabilang kwarto"): bed along the back wall (front edge z -0.65, top 0.48), desk on the right wall
+  { const R = room(root, X.kwarto, 3.8, 3.4, 2.5, T.wall('#b8c8d8'), T.wood(), [4, 4]); H.kwartoR = R;
+    const bed = group({ parent: R, x: -0.7, z: -1.15 }); tbox(1.9, 0.3, 1.0, toon('#6a4a2a'), { parent: bed, y: 0.15 }); tbox(1.86, 0.16, 0.96, toon('#ffffff', ctex(128, 128, (g, w, h) => { g.fillStyle = '#8ab0d8'; g.fillRect(0, 0, w, h); g.fillStyle = '#a8c8e8'; for (let y = 0; y < h; y += 24) g.fillRect(0, y, w, 8); })), { parent: bed, y: 0.38 });
+    tbox(1.9, 0.6, 0.06, toon('#5a3a1e'), { parent: bed, y: 0.6, z: -0.5 }); for (const x of [-0.5, 0.2]) tbox(0.44, 0.1, 0.28, toon('#f2eee4'), { parent: bed, x, y: 0.5, z: -0.3 });
+    { const dk = group({ parent: R, x: 1.5, z: -0.9 }); tbox(0.5, 0.04, 1.0, toon('#ffffff', T.wood()), { parent: dk, y: 0.74 }); for (const [a, b] of [[-0.22, -0.45], [0.22, -0.45], [-0.22, 0.45], [0.22, 0.45]]) tbox(0.04, 0.72, 0.04, toon('#3a2a1e'), { parent: dk, x: a, y: 0.36, z: b });
+      for (let k = 0; k < 5; k++) tbox(0.2, 0.03, 0.28, toon(['#c8302a', '#2a6ab0', '#f2c230', '#3a8a5a', '#fbfaf2'][k]), { parent: dk, x: 0.05, y: 0.775 + k * 0.032, z: 0.3, ry: 0.1 * k });
+      const lp = group({ parent: dk, x: 0.1, y: 0.76, z: -0.35 }); cyl(0.06, 0.07, 0.02, toon('#2a2a30'), { parent: lp }); cyl(0.01, 0.01, 0.35, toon('#2a2a30'), { parent: lp, y: 0.17 }); cyl(0.05, 0.09, 0.1, toon('#f2e6c8', null, { emissive: new THREE.Color('#5a4a20') }), { parent: lp, y: 0.36 }); }
+    windowAt(R, 0.9, 1.55, -1.6, 0.8, 0.8, winNightP());
+    photo(R, -1.2, 1.7, -1.6, family, 0.3, 0.36);
+    { const ds = seatC(R, 0.95, -0.9, -Math.PI / 2, '#2a3a5a'); }
+    bulb(R, 0, 2.4, -0.2, H, 1.2, '#ffe0b0', 6); }
+
+  // Grace's condo in Manila: city window, small sofa, lamp
+  { const R = room(root, X.condo, 4.2, 3.6, 2.7, T.wall('#e4e6ea'), T.tiles(), [5, 4]); H.condoR = R;
+    windowAt(R, 0, 1.55, -1.7, 2.6, 1.5, winCity());
+    { const sf = group({ parent: R, x: -1.2, z: -1.3 }); const m = toon('#8a7a9a'); tbox(1.3, 0.14, 0.7, m, { parent: sf, y: 0.36 }); tbox(1.3, 0.5, 0.14, m, { parent: sf, y: 0.66, z: -0.28 }); for (const sx of [-1, 1]) tbox(0.12, 0.28, 0.7, m, { parent: sf, x: sx * 0.65, y: 0.5 }); }
+    { const lp = group({ parent: R, x: 1.5, z: -1.4 }); cyl(0.12, 0.14, 0.03, toon('#2a2a30'), { parent: lp }); cyl(0.012, 0.012, 1.5, toon('#2a2a30'), { parent: lp, y: 0.75 }); cyl(0.12, 0.2, 0.26, toon('#fbf2dc', null, { emissive: new THREE.Color('#6a5a30') }), { parent: lp, y: 1.55 }); }
+    { const pt = group({ parent: R, x: 1.7, z: 0.6 }); cyl(0.16, 0.13, 0.34, toon('#e8e2d2'), { parent: pt, y: 0.17 }); for (let k = 0; k < 7; k++) sph(0.15, toon('#3f8a4a'), { parent: pt, x: 0.1 * Math.cos(k), y: 0.5 + k * 0.08, z: 0.1 * Math.sin(k) }); }
+    bulb(R, 0, 2.6, 0, H, 1.3, '#fff2d8', 7); }
+
+  // Hong Kong flat (flashback): Madam's armchair, the side table, Lorna's little desk with the tape recorder
+  { const R = room(root, X.hk, 4.6, 4.0, 2.7, T.wall('#e8e0d0'), T.tiles(), [5, 5]); H.hkR = R;
+    windowAt(R, 0.2, 1.6, -1.9, 1.4, 1.1, winCity());
+    { const ac = group({ parent: R, x: 1.0, z: -1.2 }); const m = toon('#6a2a2a'), wd = toon('#3a2214'); tbox(0.6, 0.1, 0.55, m, { parent: ac, y: 0.41 }); tbox(0.6, 0.6, 0.1, m, { parent: ac, y: 0.74, z: -0.24 }); for (const sx of [-1, 1]) tbox(0.07, 0.22, 0.55, wd, { parent: ac, x: sx * 0.34, y: 0.56 });
+      for (const [a, b] of [[-0.26, -0.22], [0.26, -0.22], [-0.26, 0.22], [0.26, 0.22]]) tbox(0.05, 0.36, 0.05, wd, { parent: ac, x: a, y: 0.18, z: b }); }
+    { const st = group({ parent: R, x: 1.75, z: -1.25 }); tbox(0.4, 0.04, 0.4, toon('#3a2214'), { parent: st, y: 0.6 }); tbox(0.05, 0.6, 0.05, toon('#3a2214'), { parent: st, y: 0.3 }); cyl(0.07, 0.05, 0.06, toon('#f6f6f2'), { parent: st, y: 0.65 }); cyl(0.04, 0.04, 0.08, toon('#2a7a5a'), { parent: st, x: 0.12, y: 0.66 }); }
+    { const dk = group({ parent: R, x: -1.4, z: -0.85 }); tbox(0.8, 0.04, 0.45, toon('#ffffff', T.wood()), { parent: dk, y: 0.72 }); for (const [a, b] of [[-0.36, -0.19], [0.36, -0.19], [-0.36, 0.19], [0.36, 0.19]]) tbox(0.04, 0.7, 0.04, toon('#5a3a1e'), { parent: dk, x: a, y: 0.35, z: b });
+      H.recorder = group({ parent: dk, x: 0.05, y: 0.74 }); tbox(0.24, 0.07, 0.14, toon('#3a3a44'), { parent: H.recorder, y: 0.035 }); tbox(0.1, 0.04, 0.01, toon('#a8b0c0'), { parent: H.recorder, y: 0.04, z: 0.071 }); H.recL = sph(0.008, unlit('#ff3a3a'), { parent: H.recorder, x: 0.09, y: 0.072, z: 0.06 });
+      for (let k = 0; k < 3; k++) tapeMesh(dk, -0.26 + k * 0.05, 0.75 + k * 0.012, 0.05, 0.3 * k); const ph = photo(dk, 0.3, 0.9, -0.15, family, 0.14, 0.18); ph.rotation.x = -0.2; }
+    seatC(R, -1.4, -1.4, 0, '#3a5a7a');
+    { const cb = group({ parent: R, x: -2.0, z: 0.4 }); tbox(0.45, 1.6, 0.9, toon('#8a6a4a'), { parent: cb, y: 0.8 }); }
+    bulb(R, 0, 2.6, -0.5, H, 1.4, '#fff0d0', 7); }
+
+  // payphone on the front of Aling Siony's store
+  { const G = group({ parent: root, x: X.store - 2.6, y: 0, z: -1.02 }); H.payphone = G; const rd = toon('#c8302a'), dk = toon('#2a2a30');
+    tbox(0.34, 0.5, 0.14, rd, { parent: G, y: 1.45 }); tbox(0.24, 0.16, 0.012, toon('#d8dce0'), { parent: G, y: 1.48, z: 0.072 }); for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) tbox(0.04, 0.025, 0.008, toon('#fbfaf2'), { parent: G, x: -0.05 + c * 0.05, y: 1.36 - r * 0.035 + 0.0, z: 0.078 });
+    tbox(0.05, 0.012, 0.02, dk, { parent: G, x: 0.1, y: 1.64, z: 0.075 }); tbox(0.42, 0.04, 0.3, toon('#a8241e'), { parent: G, y: 1.75, z: 0.06 });
+    H.payHand = group({ parent: G, x: -0.2, y: 1.45, z: 0.06 }); tbox(0.045, 0.22, 0.045, dk, { parent: H.payHand }); for (let k = 0; k < 6; k++) sph(0.007, dk, { parent: G, x: -0.2 + 0.01 * Math.sin(k * 1.7), y: 1.32 - k * 0.03, z: 0.07 });
+    H.paySign = plane(0.5, 0.12, new THREE.MeshBasicMaterial({ map: sign('TELEPONO', null, 0.5, 0.12, '#fbfaf2', '#c8302a') }), { parent: G, y: 1.82, z: 0.05 }); H.texts.push(H.paySign);
+    const bn = group({ parent: root, x: X.store + 2.9, z: -0.7 }); H.storeBench = bn; tbox(1.3, 0.05, 0.36, toon('#ffffff', T.wood()), { parent: bn, y: 0.45 + 0.12 }); for (const x of [-0.55, 0.55]) tbox(0.06, 0.45, 0.32, toon('#5a3a1e'), { parent: bn, x, y: 0.345 }); }
+  // Mother's Day banner for the school hall
+  { const mb = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 0.8), new THREE.MeshBasicMaterial({ map: sign("HAPPY MOTHER'S DAY!", 'SAN ROQUE ELEMENTARY SCHOOL', 3.0, 0.8, '#ffe8f0', '#c8285a'), fog: false })); mb.position.set(X.hall, 3.05, -8.28); root.add(mb); H.texts.push(mb); H.mdayBan = mb; }
+  for (const [m, n] of [[H.carY, 'kotse'], [H.trike, 'tricycle'], [H.trikeY, 'tricycle2'], [H.motorY, 'motor']]) if (m) { m.name = n; (H.movers ||= []).push(m); }
+
   H.update = (w) => {
     H.rainAt(w.f || 0, w.rain || 0, w.rainX ?? X.street);
     if (H.winHD) { H.winHD.visible = !!w.houseDay; H.winHN.visible = !w.houseDay; }
@@ -1072,6 +1188,11 @@ export const build = () => {
     if (H.brgyR) { H.rcptPile.visible = !!w.rcptB; H.boxBrgy.visible = !!w.boxB; H.rcptT.visible = !!w.rcptT; H.fanBl.rotation.z = -(w.f || 0) * 0.9; H.banner3.userData.gate = !!w.banner3;
       H.cakeT.visible = !!w.bday; H.chairY.visible = !!w.chairY; const ct = w.clothT ?? 0; H.clothC.visible = !!w.bday && ct < 1; H.clothC.position.set(0.8 + 0.4 * ct, 1.0 * Math.sin(Math.PI * 0.5 * Math.min(ct, 1)), 1.3); H.clothC.rotation.z = -0.35 * ct; const sk = 1 - 0.75 * ct; H.clothC.scale.set(sk, sk * (1 - 0.3 * ct), sk);
       if (w.wb) { H.wb.visible = true; H.wb.position.set(w.wb[0], 0, w.wb[1]); H.wb.rotation.y = (w.wb[2] || 0) * Math.PI / 180; } else H.wb.visible = false; }
+
+    if (H.lornaR) { const ln = w.alas || {}; H.handsetT.visible = !ln.handUp; H.plugIn.visible = !!ln.plugged; H.plugOut.visible = !ln.plugged; H.blanket.visible = !!ln.blanket; H.tarp.userData.gate = !!ln.tarp;
+      H.lechon.visible = !!ln.lechon; H.champ.visible = !!ln.champ; H.tapeBox.visible = !!ln.tapeBox; H.tapes.visible = !!ln.tapes; H.player.visible = !!ln.player; H.playerL.visible = !!ln.player && Math.floor((w.f || 0) / 12) % 2 === 0;
+      const rg = ln.ring ? Math.sin((w.f || 0) * 2.2) * 0.02 * ((Math.floor((w.f || 0) / 20) % 2) ? 1 : 0) : 0; H.landline.rotation.z = rg; H.handsetT.position.y = 0.11 + Math.abs(rg) * 0.8;
+      H.payHand.visible = !ln.payUp; H.recL.visible = !!ln.rec && Math.floor((w.f || 0) / 15) % 2 === 0; H.mdayBan.userData.gate = !!ln.mday; H.lornaWin.visible = !!w.night; H.lornaFront.visible = !ln.noFront; H.lornaWinD.visible = !w.night; H.gradBan.userData.gate = !ln.mday; }
     if (H.carY) { const c = w.carY; H.carY.visible = !!c; if (c) { H.carY.position.set(c[0], 0, c[1]); H.carY.rotation.y = (c[2] || 0) * Math.PI / 180; } }
   };
   return H;
