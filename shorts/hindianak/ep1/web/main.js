@@ -1,6 +1,6 @@
-// "Alas-Nuwebe" frame renderer: 3D characters (char3d.js) + sets (world.js), then 2D phone/app overlays (ov.js) on canvas #o.
+// "Hindi Ko Siya Anak" frame renderer: 3D characters (char3d.js) + sets (world.js), then 2D phone/app overlays (ov.js) on canvas #o.
 import { THREE, camera, applyLight, LIGHTS, look, renderAll, setCam, camFromKeys, kick } from './engine.js';
-import { build, mkPhone, mkPaper, mkBag, mkMic, mkBox, mkEnvelope, mkBill, mkKey, mkPlank, mkFolder, mkSuitcase, mkLetter, mkReceipt, mkMoney, mkTatayBox, mkBilao, mkGiftNice, mkHammer, mkFrame, mkHandset, mkBunny, mkShoebox, mkTape } from './world.js';
+import { build, mkPhone, mkPaper, mkBag, mkMic, mkBox, mkEnvelope, mkBill, mkKey, mkPlank, mkFolder, mkSuitcase, mkLetter, mkReceipt, mkMoney, mkTatayBox, mkBilao, mkGiftNice, mkHammer, mkFrame, mkHandset, mkBunny, mkShoebox, mkTape, mkToyJeep, mkBottle, mkCone, mkDoll, mkShopBag, mkDrawing, mkCardF, mkGoldBag, mkMilk, mkBimpo, mkDnaEnv, mkBaby, mkWallet } from './world.js';
 import { drawOverlays } from './ov.js';
 import { makeChar, setPose } from './char3d.js';
 import * as STORY from './story.js';
@@ -24,7 +24,7 @@ LIGHTS.mktE = { az: -20, el: 30, sun: '#ffc890', si: 1.3, sky: '#c8a8a0', gnd: '
 LIGHTS.mktN = { az: -25, el: 45, sun: '#c0c8f0', si: 0.9, sky: '#8a90b8', gnd: '#3a3440', hi: 1.15, top: '#10142e', hor: '#2a3060', fog: [25, 120], card: [0.95, 0.93, 1], sat: 1.0, gain: 1.0 };
 const H = build();
 const CH = {}; import { DEFS } from './char3d.js';
-for (const k of ['lornaN', 'lornaR', 'lornaHK', 'paoloT', 'paoloG', 'paoloK', 'benN', 'benY', 'benR', 'graceK', 'graceN', 'liaN', 'doktora', 'amah']) CH[k] = makeChar(k);
+for (const k of ['ricoW', 'ricoY', 'ricoC', 'aylaS', 'aylaH', 'aylaU', 'aylaG', 'celineY', 'celineW', 'celineX', 'dexter', 'nanayC', 'doktora', 'abogada', 'socialW', 'hukom', 'lawyer', 'rider', 'momA', 'momB', 'dadA', 'dadB']) CH[k] = makeChar(k);
 import { scene } from './engine.js';
 const mkCupN = (parent) => { const p = new THREE.Group(); parent.add(p); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.04, 0.1, 16), new THREE.MeshToonMaterial({ color: '#f2f2ee' })); c.position.y = 0.05; p.add(c); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.025, 16), new THREE.MeshToonMaterial({ color: '#d83a2a' })); b.position.y = 0.075; p.add(b); return p; };
 const mkCamP = (parent) => { const p = new THREE.Group(); parent.add(p); const b = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.065, 0.03), new THREE.MeshToonMaterial({ color: '#1a1a1e' })); p.add(b); const l = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.02, 14), new THREE.MeshToonMaterial({ color: '#4a5a6a' })); l.rotation.x = Math.PI / 2; l.position.z = 0.02; p.add(l); p.visible = false; return p; };
@@ -37,6 +37,7 @@ const mkBlock = (parent) => { const p = new THREE.Group(); parent.add(p); const 
 const mkSandp = (parent) => { const p = new THREE.Group(); parent.add(p); const b = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.04, 0.08), T3('#8a5a2e')); p.add(b); const s2 = new THREE.Mesh(new THREE.BoxGeometry(0.125, 0.01, 0.085), T3('#c8a870')); s2.position.y = -0.024; p.add(s2); return p; };
 const PR = { phone: mkPhone(scene), phone2: mkPhone(scene), box: mkBox(scene), paper: mkPaper(scene), bag: mkBag(scene), bill: mkBill(scene), key: mkKey(scene), plank: mkPlank(scene), folder: mkFolder(scene), case1: mkSuitcase(scene, '#c8287a'), case2: mkSuitcase(scene, '#3a8ad0'), case3: mkSuitcase(scene, '#f2c230'), letter: mkLetter(scene), receipt: mkReceipt(scene), money: mkMoney(scene), tbox: mkTatayBox(scene, false), cam: mkCamP(scene), tray: mkTray(scene), nb: mkNb(scene), brief: mkBrief(scene), env: mkEnvelope(scene), bilao: mkBilao(scene), gift: mkGiftNice(scene), hammer: mkHammer(scene), frame: mkFrame(scene), plans: mkPlans(scene), block: mkBlock(scene), sandp: mkSandp(scene) };
 Object.assign(PR, { handset: mkHandset(scene), handsetB: mkHandset(scene, '#2a2a30'), bunny: mkBunny(scene), shoebox: mkShoebox(scene), tape: mkTape(scene), cell: mkPhone(scene) });
+Object.assign(PR, { jeep: mkToyJeep(scene), bottle: mkBottle(scene), cone: mkCone(scene), doll: mkDoll(scene), sbag: mkShopBag(scene), sbag2: mkShopBag(scene, '#2a8ac8'), drawing: mkDrawing(scene), cardF: mkCardF(scene), gbag: mkGoldBag(scene), milk: mkMilk(scene), bimpo: mkBimpo(scene), dna: mkDnaEnv(scene), baby: mkBaby(scene), wallet: mkWallet(scene), pansit: mkBilao(scene), cell2: mkPhone(scene) });
 for (const k in PR) PR[k].visible = false;
 const PV = new THREE.Vector3();
 const jointOf = (c, part, side = 1) => { const r = CH[c].rig; if (part === 'head') return r.head; if (part === 'neck') return r.neck; if (part === 'spine') return r.spine; if (part === 'foot') return r.legs.find((l) => l.s === side).ft; if (part === 'sh') return r.arms.find((a) => a.s === side).sh; if (part === 'el') return r.arms.find((a) => a.s === side).el; return r.arms.find((a) => a.s === side).hand; };

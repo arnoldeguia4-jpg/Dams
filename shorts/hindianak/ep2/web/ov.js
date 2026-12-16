@@ -419,6 +419,52 @@ const tapeK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#120e14');
   if (o.tag) { const k = ss((t - 0.25) * 4); if (k > 0) { g.globalAlpha *= k; txt(g, o.tag, W / 2, 1420, 66, '#ffd88a', 900, { ow: 0.14 }); } }
   g.restore(); };
 const KIND = { tape: tapeK, permit: permitK, rcpt2: rcpt2K, ban: banK, pact: pactK, wifi2: wifi2K, sig2: sig2K, stamps: stampsK, hook: hookK, receipts: receiptsK, letter: letterK, list: listK, rec: recK, replay: replayK, sig: sigK, wifi: wifiK, deed: deedK, live: liveK, post: postK, bills: billsK, next: nextK, rcpt, title: titleK, page, chip, bubble: bubbleK, call: callK, means, end: endK, app: appFrame, comments: commentSheet, toast, views: viewsChip, words, name: nameTag, dialog, analytics, profile, cap: capCard, stitch, counter };
+// ===== "Hindi Ko Siya Anak" inserts =====
+/** the DNA result: the paternity table, then 0% in red */
+const dnaK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#0e1014');
+  g.save(); g.translate(W / 2, Hh / 2); g.rotate(-0.01); g.translate(-W / 2, -Hh / 2); g.fillStyle = '#fbfbf8'; rr(g, 90, 220, W - 180, 1480, 10); g.fill(); g.restore();
+  g.fillStyle = '#2a5aa0'; g.fillRect(90, 220, W - 180, 150); txt(g, 'DNA TEST RESULT', W / 2, 315, 70, '#ffffff', 800, { ow: 0 });
+  plain(g, 'PATERNITY TEST REPORT', W / 2, 440, 40, '#2a3a5a', 800, 'center', 'bold');
+  const rows = [['Alleged Father', 'RICO DIZON'], ['Child', 'AYLA DIZON'], ['Markers tested', '24 loci'], ['Matching markers', '0 / 24']];
+  rows.forEach(([a, b], i) => { const y = 560 + i * 92; g.strokeStyle = 'rgba(40,50,80,0.25)'; g.lineWidth = 3; g.beginPath(); g.moveTo(150, y + 30); g.lineTo(W - 150, y + 30); g.stroke(); plain(g, a, 160, y, 36, '#5a6070', 420, 'left', ''); plain(g, b, W - 160, y, 38, '#1a2030', 440, 'right', 'bold'); });
+  plain(g, 'PROBABILITY OF PATERNITY', W / 2, 1060, 46, '#1a2030', 820, 'center', 'bold');
+  const k = cl((t - 0.3) * 3.2); if (k > 0) { const s = 0.7 + 0.3 * backE(k); g.save(); g.translate(W / 2, 1260); g.scale(s, s); g.globalAlpha *= k; txt(g, '0%', 0, 0, 240, '#d8202a', 600, { ow: 0 }); g.restore(); }
+  const k2 = cl((t - 0.55) * 3); if (k2 > 0) { g.save(); g.globalAlpha *= k2; g.translate(W / 2, 1500); g.rotate(-0.08); g.strokeStyle = '#d8202a'; g.lineWidth = 8; rr(g, -330, -70, 660, 140, 20); g.stroke(); txt(g, 'EXCLUDED', 0, 24, 84, '#d8202a', 600, { ow: 0 }); g.restore(); }
+  g.restore(); };
+/** Ayla's crayon drawing (family) and, later, the words under it */
+const drawK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#14110e');
+  g.save(); g.translate(W / 2, Hh / 2); g.rotate(0.015); g.translate(-W / 2, -Hh / 2); g.fillStyle = '#fbfaf2'; rr(g, 80, 240, W - 160, 1440, 6); g.fill(); g.restore();
+  g.save(); g.translate(0, 60); g.lineCap = 'round'; g.lineJoin = 'round';
+  const fig = (x, y, s, col, hair) => { g.lineWidth = 12 * s; g.fillStyle = '#f2c8a0'; g.strokeStyle = '#3a2a20'; g.beginPath(); g.arc(x, y, 60 * s, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#3a2a20'; for (const dx of [-20, 20]) { g.beginPath(); g.arc(x + dx * s, y - 6 * s, 7 * s, 0, 7); g.fill(); } g.beginPath(); g.arc(x, y + 14 * s, 26 * s, 0.2, Math.PI - 0.2); g.stroke();
+    if (hair) hair(x, y, s); g.strokeStyle = col; g.lineWidth = 16 * s; g.beginPath(); g.moveTo(x, y + 60 * s); g.lineTo(x, y + 260 * s); g.moveTo(x - 110 * s, y + 130 * s); g.lineTo(x + 110 * s, y + 130 * s); g.moveTo(x, y + 260 * s); g.lineTo(x - 70 * s, y + 400 * s); g.moveTo(x, y + 260 * s); g.lineTo(x + 70 * s, y + 400 * s); g.stroke(); };
+  fig(300, 520, 1.15, '#1f3f9a'); g.fillStyle = '#1a1a1a'; for (const dx of [-126, 126]) { g.beginPath(); g.arc(300 + dx, 520 + 150, 26, 0, 7); g.fill(); }
+  fig(560, 700, 0.75, '#9a6ad0', (x, y, s) => { g.strokeStyle = '#3a2a20'; g.lineWidth = 12 * s; for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(x + sd * 55 * s, y - 10 * s); g.lineTo(x + sd * (72 + (sd < 0 ? 0 : 10)) * s, y + (sd < 0 ? 60 : 100) * s); g.stroke(); g.fillStyle = '#d8202a'; g.beginPath(); g.arc(x + sd * 74 * s, y + (sd < 0 ? 66 : 106) * s, 14 * s, 0, 7); g.fill(); } });
+  fig(800, 560, 0.95, '#2a9a5a', (x, y, s) => { g.fillStyle = '#a8a4a8'; g.beginPath(); g.arc(x, y - 70 * s, 26 * s, 0, 7); g.fill(); }); g.strokeStyle = '#8a8a90'; g.lineWidth = 12; g.beginPath(); g.moveTo(900, 690); g.lineTo(950, 560); g.stroke(); g.beginPath(); g.arc(955, 545, 22, 0, 7); g.stroke();
+  g.fillStyle = '#f2c230'; g.beginPath(); g.arc(880, 330, 60, 0, 7); g.fill(); g.fillStyle = '#d8304a'; for (const [x, y] of [[170, 320], [600, 360]]) { g.beginPath(); g.arc(x - 22, y, 24, 0, 7); g.arc(x + 22, y, 24, 0, 7); g.fill(); g.beginPath(); g.moveTo(x - 46, y + 6); g.lineTo(x, y + 60); g.lineTo(x + 46, y + 6); g.fill(); }
+  plain(g, 'PAPA', 300, 1000, 54, '#1f3f9a', 300, 'center', 'bold'); plain(g, 'AKO', 560, 1080, 46, '#9a6ad0', 300, 'center', 'bold'); plain(g, 'LOLA', 800, 1000, 50, '#2a9a5a', 300, 'center', 'bold'); g.restore();
+  const L = o.lines || []; L.forEach((ln, i) => { const k = ss((t - (o.wordsAt ?? 0.3) - i * 0.12) * 4); if (k <= 0) return; g.save(); g.globalAlpha *= k; plain(g, ln, W / 2, 1290 + i * 96, 58, '#c8302a', W - 260, 'center', 'bold'); g.restore(); });
+  g.restore(); };
+/** the Father's Day card */
+const cardK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#16121c');
+  g.save(); g.translate(W / 2, Hh / 2); g.rotate(-0.02); g.translate(-W / 2, -Hh / 2); g.fillStyle = '#ffe8a0'; rr(g, 110, 230, W - 220, 1440, 20); g.fill(); g.strokeStyle = '#2a6ab0'; g.lineWidth = 14; rr(g, 140, 260, W - 280, 1380, 16); g.stroke(); g.restore();
+  txt(g, "HAPPY FATHER'S DAY!", W / 2, 400, 76, '#d8304a', 760, { ow: 0 });
+  g.save(); g.lineCap = 'round'; g.lineWidth = 16; g.fillStyle = '#f2c8a0'; g.strokeStyle = '#3a2a20'; g.beginPath(); g.arc(W / 2, 600, 80, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#3a2a20'; for (const dx of [-26, 26]) { g.beginPath(); g.arc(W / 2 + dx, 590, 9, 0, 7); g.fill(); } g.beginPath(); g.arc(W / 2, 612, 34, 0.2, Math.PI - 0.2); g.stroke();
+  g.strokeStyle = '#1f3f9a'; g.lineWidth = 22; g.beginPath(); g.moveTo(W / 2, 680); g.lineTo(W / 2, 900); g.moveTo(W / 2 - 150, 760); g.lineTo(W / 2 + 150, 760); g.moveTo(W / 2, 900); g.lineTo(W / 2 - 90, 1060); g.moveTo(W / 2, 900); g.lineTo(W / 2 + 90, 1060); g.stroke();
+  g.fillStyle = '#1a1a1a'; for (const dx of [-168, 168]) { g.beginPath(); g.arc(W / 2 + dx, 760, 34, 0, 7); g.fill(); } g.restore();
+  const L = o.lines || []; L.forEach((ln, i) => { const k = ss((t * (L.length + 1) - i - 0.3) * 2.4); if (k <= 0) return; g.save(); g.globalAlpha *= k; plain(g, ln, W / 2, 1180 + i * 92, 54, '#2a3a8a', W - 300, 'center', 'bold'); g.restore(); });
+  g.restore(); };
+/** the custody petition from their lawyer */
+const petK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#101216');
+  g.fillStyle = '#f8f6ee'; rr(g, 100, 220, W - 200, 1480, 8); g.fill();
+  plain(g, 'REPUBLIKA NG PILIPINAS', W / 2, 330, 34, '#3a3a46', 800, 'center', 'bold'); plain(g, 'FAMILY COURT', W / 2, 390, 40, '#1a1a24', 800, 'center', 'bold');
+  txt(g, 'PETISYON PARA SA', W / 2, 540, 66, '#1a1a24', 820, { ow: 0 }); txt(g, 'KUSTODIYA', W / 2, 630, 90, '#a8202a', 820, { ow: 0 });
+  plain(g, 'Petitioner:', 170, 780, 36, '#5a5a66', 400, 'left', ''); plain(g, 'DEXTER VILLAREAL', 460, 780, 40, '#1a1a24', 460, 'left', 'bold');
+  plain(g, 'Respondent:', 170, 860, 36, '#5a5a66', 400, 'left', ''); plain(g, 'RICO DIZON', 460, 860, 40, '#1a1a24', 460, 'left', 'bold');
+  plain(g, 'Minor:', 170, 940, 36, '#5a5a66', 400, 'left', ''); plain(g, 'AYLA DIZON, 7', 460, 940, 40, '#1a1a24', 460, 'left', 'bold');
+  g.strokeStyle = 'rgba(30,30,40,0.25)'; g.lineWidth = 4; for (let y = 1030; y < 1480; y += 50) { g.beginPath(); g.moveTo(170, y); g.lineTo(W - 170 - ((y * 13) % 140), y); g.stroke(); }
+  const k = cl((t - 0.45) * 3); if (k > 0) { g.save(); g.globalAlpha *= k; g.translate(W / 2 + 140, 1580); g.rotate(-0.1); g.strokeStyle = '#2a4aa0'; g.lineWidth = 7; rr(g, -230, -56, 460, 112, 14); g.stroke(); txt(g, 'RECEIVED', 0, 20, 70, '#2a4aa0', 420, { ow: 0 }); g.restore(); }
+  g.restore(); };
+Object.assign(KIND, { dna: dnaK, drawing: drawK, card: cardK, pet: petK });
 export const drawOverlays = (g, f, items) => { const src = g.canvas.ownerDocument.getElementById('c');
   for (const o of items) { if (f < o.a || f > o.b) continue; const t = (f - o.a) / Math.max(1, o.b - o.a), tl = (f - o.a) / 30; const out = o.fadeOut ? ss((o.b - f) / 8) : 1;
     g.save(); g.globalAlpha = out; KIND[o.k](g, o, t, tl, src); g.restore(); } };

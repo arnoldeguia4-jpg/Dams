@@ -168,6 +168,7 @@ const EXPR = {
   shy: { mouth: 'smile', lid: 0.35, brow: [0.004, -0.2], blush: 1 }, proud: { mouth: 'smile', lid: 0.3, brow: [0.006, 0.12] },
   hungry: { mouth: 'sad', lid: 0.3, brow: [0.002, -0.25] }, warm: { mouth: 'smile', lid: 0.3, brow: [0.004, -0.15], blush: 0.6 },
   moved: { mouth: 'wobble', lid: 0.35, brow: [0.008, -0.35], tears: true, blush: 0.5 },
+  sleep: { mouth: 'smile', lid: 0.92, brow: [0.004, -0.1], blush: 0.5 }, drowsy: { mouth: 'smile', lid: 0.6, brow: [0.004, -0.15], blush: 0.4 },
 };
 const drawFace = (g, ex, talk, skin) => {
   g.clearRect(0, 0, FACE_W, FACE_H);
@@ -643,6 +644,90 @@ Object.assign(DEFS, {
   amah: { h: 1.4, headR: 0.155, eyeK: 0.84, skin: '#e0b890', hair: 'bun', hairC: '#e8e6e2', iris: '#2a1a10', torso: 'amah', sleeve: '#8a1e2a', sleeveLen: 0.9, pants: 'plain', pantsC: '#2a2228', shoe: '#1a1a1e', glasses: true, belly: 1.04, thin: 0.95 },
 });
 
+// ===== "Hindi Ko Siya Anak" outfits =====
+const car = (g, x, y, c) => { g.fillStyle = c; g.fillRect(x - 12, y - 6, 24, 9); g.fillRect(x - 7, y - 12, 13, 7); g.fillStyle = '#2a2a30'; for (const s of [-1, 1]) { g.beginPath(); g.arc(x + s * 7, y + 4, 3.5, 0, 7); g.fill(); } };
+Object.assign(TEX, {
+  // Rico at the talyer: navy work shirt, white "RICO" name patch, two chest pockets, grease smudges
+  ricoW: () => plainTex('#23365e', (g, w, h) => { collar(g, w, '#1a2848', 44); btns(g, w * 0.5, [60, 100, 140, 180, 220], '#d8dce4', 4);
+    g.fillStyle = '#1a2848'; for (const x of [w * 0.36, w * 0.64]) g.fillRect(x - 26, 76, 52, 42); g.fillStyle = '#fbfbf6'; g.fillRect(w * 0.64 - 34, 48, 68, 22); g.strokeStyle = '#c8302a'; g.lineWidth = 2; g.strokeRect(w * 0.64 - 34, 48, 68, 22);
+    g.fillStyle = '#c8302a'; g.font = 'bold 17px Arial'; g.textAlign = 'center'; g.fillText('RICO', w * 0.64, 65); g.fillStyle = 'rgba(20,20,20,0.28)'; for (const [x, y, r] of [[w * 0.42, 170, 14], [w * 0.58, 200, 10], [w * 0.3, 210, 12]]) { g.beginPath(); g.ellipse(x, y, r, r * 0.6, 0.4, 0, 7); g.fill(); }
+    g.fillStyle = '#c8302a'; g.fillRect(w * 0.02, 150, 30, 70); }),
+  // young Rico: grey tee with a small chest pocket and a faded print on the back
+  ricoY: () => plainTex('#8a8e96', (g, w, h) => { g.fillStyle = '#7a7e86'; g.beginPath(); g.ellipse(w * 0.5, 0, 48, 22, 0, 0, Math.PI); g.fill(); g.fillStyle = '#7a7e86'; g.fillRect(w * 0.6, 64, 40, 40); g.fillStyle = '#6a6e76'; g.fillRect(w * 0.6, 64, 40, 6); }),
+  // court: the borrowed white polo (tight), collar, three buttons, a thin pen in the pocket
+  ricoC: () => plainTex('#f6f6f2', (g, w, h) => { collar(g, w, '#e2e2dc', 46); btns(g, w * 0.5, [56, 86, 116], '#b8b8b0', 4); g.strokeStyle = '#dcdcd4'; g.lineWidth = 3; g.strokeRect(w * 0.6, 70, 40, 40); g.fillStyle = '#2a5aa0'; g.fillRect(w * 0.6 + 8, 58, 5, 26);
+    g.strokeStyle = 'rgba(0,0,0,0.08)'; g.lineWidth = 2; for (const x of [w * 0.4, w * 0.6]) { g.beginPath(); g.moveTo(x, 130); g.lineTo(x + 20, 200); g.stroke(); } }),
+  // Ayla at home: lilac dress with little cars, white collar
+  aylaH: () => plainTex('#b89ad8', (g, w, h) => { for (let y = 40; y < h; y += 52) for (let x = ((y / 52) % 2) * 30 + 14; x < w; x += 60) car(g, x, y, ['#e8484a', '#f2c84a', '#4a8ad0'][(x + y) % 3]); g.fillStyle = '#fbfbf8'; g.beginPath(); g.ellipse(w * 0.5, 0, 56, 28, 0, 0, Math.PI); g.fill(); }),
+  // Ayla's school uniform: white blouse, blue ribbon tie, yellow ID lace with a card
+  aylaU: () => plainTex('#fbfbf8', (g, w, h) => { collar(g, w, '#eef0f4', 40); g.fillStyle = '#1f3f7a'; g.beginPath(); g.moveTo(w * 0.5, 40); g.lineTo(w * 0.46, 70); g.lineTo(w * 0.54, 70); g.fill(); g.fillRect(w * 0.48, 36, w * 0.04, 10);
+    g.strokeStyle = '#f2c230'; g.lineWidth = 6; g.beginPath(); g.moveTo(w * 0.4, 0); g.lineTo(w * 0.47, 120); g.moveTo(w * 0.6, 0); g.lineTo(w * 0.53, 120); g.stroke(); g.fillStyle = '#fbfaf2'; g.fillRect(w * 0.45, 118, w * 0.1, 50); g.fillStyle = '#2a6ab0'; g.fillRect(w * 0.45, 118, w * 0.1, 12); g.fillStyle = '#d8a67c'; g.fillRect(w * 0.47, 136, 18, 20); }),
+  // Ayla in the hospital: pale gown with tiny stars
+  aylaG: () => plainTex('#cfe4f2', (g, w, h) => { dots(g, w, h, '#a8c8e4', 4, 34); g.fillStyle = '#b8d4ea'; g.beginPath(); g.ellipse(w * 0.5, 0, 52, 24, 0, 0, Math.PI); g.fill(); }),
+  // young Celine: red spaghetti top under a denim jacket (open front)
+  celineY: () => plainTex('#4a6a9a', (g, w, h) => { g.fillStyle = '#d2283a'; g.fillRect(w * 0.4, 0, w * 0.2, h); g.fillStyle = '#d8b49a'; g.beginPath(); g.ellipse(w * 0.5, 0, 46, 24, 0, 0, Math.PI); g.fill(); g.strokeStyle = '#d2283a'; g.lineWidth = 3; for (const x of [w * 0.44, w * 0.56]) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 30); g.stroke(); }
+    g.fillStyle = '#3a5a88'; for (const x of [w * 0.4, w * 0.6]) g.fillRect(x - 3, 0, 6, h); g.strokeStyle = '#e8b84a'; g.setLineDash([5, 5]); g.lineWidth = 2; for (const x of [w * 0.39, w * 0.61]) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); } g.setLineDash([]); g.fillStyle = '#c8a040'; btns(g, w * 0.66, [80], '#c8a040', 5); btns(g, w * 0.34, [80], '#c8a040', 5); }),
+  // Celine back from abroad: white dress, gold belt and a gold necklace
+  celineW: () => plainTex('#fbfaf6', (g, w, h) => { g.fillStyle = '#d8b49a'; g.beginPath(); g.moveTo(w * 0.42, 0); g.lineTo(w * 0.5, 50); g.lineTo(w * 0.58, 0); g.fill(); g.strokeStyle = '#d8b040'; g.lineWidth = 3; g.beginPath(); g.arc(w * 0.5, 0, 34, 0.3, Math.PI - 0.3); g.stroke();
+    g.fillStyle = '#d8b040'; g.fillRect(0, h - 40, w, 12); g.fillStyle = '#e8eae4'; for (let x = 0; x < w; x += 40) g.fillRect(x, 0, 3, h - 40); }),
+  // Dexter: light-blue polo, navy collar tip, a small logo
+  dexter: () => plainTex('#9cc8ec', (g, w, h) => { collar(g, w, '#86b6de', 46); btns(g, w * 0.5, [52, 80], '#fbfbf8', 4); g.fillStyle = '#1f3f7a'; g.fillRect(w * 0.36, 0, w * 0.28, 5); g.fillStyle = '#1f3f7a'; g.beginPath(); g.arc(w * 0.62, 76, 7, 0, 7); g.fill(); g.fillStyle = '#86b6de'; g.fillRect(0, h - 14, w, 14); }),
+  // Nanay Carmen: green floral duster
+  nanayC: () => plainTex('#4a9a6a', (g, w, h) => { flowers(g, w, h, '#f2e6c8', 34); g.fillStyle = '#3a7a52'; g.beginPath(); g.ellipse(w * 0.5, 0, 50, 26, 0, 0, Math.PI); g.fill(); btns(g, w * 0.5, [44, 74], '#f2e6c8', 4); }),
+  // Nanay's checked apron
+  apronC: () => canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#f6efe0'; g.fillRect(0, 0, w, h); plaid(g, w, h, '#d84a5a', '#8a2a3a'); g.fillStyle = '#f6efe0'; g.fillRect(w * 0.3, h * 0.55, w * 0.4, h * 0.22); g.strokeStyle = '#c84a5a'; g.lineWidth = 3; g.strokeRect(w * 0.3, h * 0.55, w * 0.4, h * 0.22); }),
+  // Abogada: maroon blazer over cream blouse, gold pin
+  abogada: () => plainTex('#7a1e2e', (g, w, h) => { g.fillStyle = '#f4ead6'; g.beginPath(); g.moveTo(w * 0.42, 0); g.lineTo(w * 0.5, 110); g.lineTo(w * 0.58, 0); g.fill(); g.fillStyle = '#5a1420'; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(w * 0.5 + s * 30, 0); g.lineTo(w * 0.5 + s * 8, 110); g.lineTo(w * 0.5 + s * 50, 60); g.fill(); }
+    btns(g, w * 0.5, [140, 180], '#d8b040', 5); g.fillStyle = '#d8b040'; g.beginPath(); g.arc(w * 0.63, 70, 6, 0, 7); g.fill(); }),
+  // Social worker: beige blazer, teal top, an ID on a lace
+  socialW: () => plainTex('#cbb48e', (g, w, h) => { g.fillStyle = '#2a8a8a'; g.beginPath(); g.moveTo(w * 0.42, 0); g.lineTo(w * 0.5, 100); g.lineTo(w * 0.58, 0); g.fill(); g.fillStyle = '#b89c74'; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(w * 0.5 + s * 30, 0); g.lineTo(w * 0.5 + s * 8, 100); g.lineTo(w * 0.5 + s * 48, 56); g.fill(); }
+    g.strokeStyle = '#2a5aa0'; g.lineWidth = 5; g.beginPath(); g.moveTo(w * 0.43, 0); g.lineTo(w * 0.47, 112); g.moveTo(w * 0.57, 0); g.lineTo(w * 0.53, 112); g.stroke(); g.fillStyle = '#fbfaf2'; g.fillRect(w * 0.45, 110, w * 0.1, 48); g.fillStyle = '#2a5aa0'; g.fillRect(w * 0.45, 110, w * 0.1, 10); }),
+  // Hukom: black robe with a white collar band
+  hukom: () => plainTex('#141418', (g, w, h) => { g.fillStyle = '#fbfbf8'; g.fillRect(w * 0.46, 0, w * 0.08, 30); g.fillStyle = '#222228'; for (let x = 0; x < w; x += 32) g.fillRect(x, 60, 4, h); }),
+  // Celine's lawyer: charcoal suit, red tie
+  lawyer: () => plainTex('#2e3038', (g, w, h) => { g.fillStyle = '#f4f4f0'; g.beginPath(); g.moveTo(w * 0.43, 0); g.lineTo(w * 0.5, 90); g.lineTo(w * 0.57, 0); g.fill(); g.fillStyle = '#a8202a'; g.beginPath(); g.moveTo(w * 0.485, 10); g.lineTo(w * 0.515, 10); g.lineTo(w * 0.525, 90); g.lineTo(w * 0.5, 104); g.lineTo(w * 0.475, 90); g.fill(); btns(g, w * 0.5, [130], '#1a1a1e', 5); }),
+  // motorcycle rider + parents in the crowd
+  rider: () => plainTex('#e8862a', (g, w, h) => { g.fillStyle = '#c8682a'; g.fillRect(0, 90, w, 16); g.fillStyle = '#fbfbf8'; g.fillRect(0, 96, w, 4); }),
+  momA: () => plainTex('#e8708a', (g, w, h) => { flowers(g, w, h, '#fbe8ee', 40); }),
+  momB: () => plainTex('#5aa0c8', (g, w, h) => { collar(g, w, '#4a8ab0', 36); btns(g, w * 0.5, [50, 80, 110], '#fbfbf8', 4); }),
+  dadA: () => plainTex('#e8d8a8', (g, w, h) => { plaid(g, w, h, '#c8a85a', '#8a6a2a'); }),
+  dadB: () => plainTex('#3a7a5a', (g, w, h) => { collar(g, w, '#2a6a4a', 40); btns(g, w * 0.5, [50, 80], '#f2f2ee', 4); }),
+});
+HAIR.braids = (head, r, mat) => { mesh(new THREE.SphereGeometry(r * 1.06, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.55), mat, head, [0, r * 0.05, -r * 0.02], null, [-0.3, 0, 0]);
+  mesh(new THREE.SphereGeometry(r * 0.55, 20, 12), mat, head, [r * 0.1, r * 0.72, r * 0.5], [1.6, 0.35, 0.7], [0.5, 0, -0.1]);
+  const red = toon('#d8202a');
+  // two braids hanging behind the ears, the left one a bit higher (Rico's crooked braid)
+  for (const s of [-1, 1]) { const up = s < 0 ? 0.14 : 0; const x = s * r * 0.86, z = -r * 0.32;
+    for (let k = 0; k < 4; k++) mesh(new THREE.SphereGeometry(r * (0.2 - k * 0.018), 12, 8), mat, head, [x + s * r * 0.04 * k, -r * (0.15 + k * 0.27) + r * up, z - r * 0.06 * k], [1, 1.25, 1]);
+    const bw = -r * (0.15 + 4 * 0.27) + r * up + r * 0.12; for (const t of [-1, 1]) mesh(new THREE.ConeGeometry(r * 0.13, r * 0.22, 8), red, head, [x + s * r * 0.16 + t * r * 0.13, bw, z - r * 0.24], null, [0, 0, t * Math.PI / 2]);
+    mesh(new THREE.SphereGeometry(r * 0.06, 8, 6), red, head, [x + s * r * 0.16, bw, z - r * 0.24]); }
+  for (const s of [-1, 1]) mesh(new THREE.SphereGeometry(r * 0.3, 14, 10), mat, head, [s * r * 0.85, r * 0.12, -r * 0.1], [0.5, 1.15, 1]); };
+const RK = { h: 1.7, headR: 0.15, headS: [0.97, 1.05, 1], eyeK: 0.95, skin: '#b87a4e', hair: 'messy', hairC: '#16120f', iris: '#2a1a10', shoe: '#4a3020', thin: 0.96 };
+const AY = { headR: 0.15, eyeK: 1.16, skin: '#d8a67c', hair: 'braids', hairC: '#2a1c16', iris: '#3a2416', thin: 0.95 };
+Object.assign(DEFS, {
+  ricoW: { ...RK, torso: 'ricoW', sleeve: '#23365e', sleeveLen: 0.4, pants: 'jeans', pantsC: '#2f3f5e', shoe: '#5a3a1e' },
+  ricoY: { ...RK, eyeK: 0.98, torso: 'ricoY', sleeve: '#8a8e96', sleeveLen: 0.35, pants: 'jeans', pantsC: '#4a6a90', shoe: '#e8e8e4' },
+  ricoC: { ...RK, torso: 'ricoC', sleeve: '#f6f6f2', sleeveLen: 0.35, pants: 'slacks', pantsC: '#23252e', shoe: '#2a1e16', thin: 1.04 },
+  aylaS: { ...AY, h: 1.0, eyeK: 1.2, torso: 'aylaH', sleeve: '#b89ad8', sleeveLen: 0.3, pants: 'skirt', skirtC: '#b89ad8', pantsC: '#b89ad8', shoe: '#e8484a' },
+  aylaH: { ...AY, h: 1.14, torso: 'aylaH', sleeve: '#b89ad8', sleeveLen: 0.3, pants: 'skirt', skirtC: '#b89ad8', pantsC: '#b89ad8', shoe: '#e8484a' },
+  aylaU: { ...AY, h: 1.14, torso: 'aylaU', sleeve: '#fbfbf8', sleeveLen: 0.3, pants: 'skirt', skirtC: '#1f3f7a', pantsC: '#1f3f7a', shoe: '#1a1a1e' },
+  aylaG: { ...AY, h: 1.14, torso: 'aylaG', sleeve: '#cfe4f2', sleeveLen: 0.4, pants: 'plain', pantsC: '#cfe4f2', shoe: '#fbfbf8', slipper: true },
+  celineY: { h: 1.6, headR: 0.15, headS: [0.97, 1.04, 1], eyeK: 0.98, skin: '#d8b49a', hair: 'bob', hairC: '#3a2018', iris: '#3a2416', torso: 'celineY', sleeve: '#4a6a9a', sleeveLen: 0.95, pants: 'jeans', pantsC: '#1f2a44', shoe: '#e8e8e4', earring: true, thin: 0.9 },
+  celineW: { h: 1.62, headR: 0.15, headS: [0.97, 1.04, 1], eyeK: 0.98, skin: '#d8b49a', hair: 'bob', hairC: '#5a3020', iris: '#3a2416', torso: 'celineW', sleeve: '#fbfaf6', sleeveLen: 0.2, pants: 'skirt', skirtC: '#fbfaf6', pantsC: '#fbfaf6', shoe: '#d8b040', earring: true, pearls: true, thin: 0.88, shades: true },
+  celineX: { h: 1.62, headR: 0.15, headS: [0.97, 1.04, 1], eyeK: 0.98, skin: '#d8b49a', hair: 'bob', hairC: '#5a3020', iris: '#3a2416', torso: 'celineW', sleeve: '#fbfaf6', sleeveLen: 0.2, pants: 'skirt', skirtC: '#fbfaf6', pantsC: '#fbfaf6', shoe: '#d8b040', earring: true, pearls: true, thin: 0.88 },
+  dexter: { h: 1.74, headR: 0.15, headS: [0.96, 1.05, 1], eyeK: 0.9, skin: '#e0b48e', hair: 'neat', hairC: '#2a1e18', iris: '#2a1a10', torso: 'dexter', sleeve: '#9cc8ec', sleeveLen: 0.35, pants: 'slacks', pantsC: '#6a6e78', shoe: '#5a3420', watch: true, thin: 0.95 },
+  nanayC: { h: 1.5, headR: 0.155, headS: [0.98, 1.03, 1], eyeK: 0.9, skin: '#b87a4e', hair: 'bun', hairC: '#7a7276', iris: '#2a1a10', torso: 'nanayC', sleeve: '#4a9a6a', sleeveLen: 0.4, pants: 'skirt', skirtC: '#4a9a6a', pantsC: '#4a9a6a', shoe: '#c8584a', slipper: true, glasses: true, apron: 'apronC', apronTie: false, belly: 1.08, earring: true },
+  abogada: { h: 1.6, headR: 0.15, headS: [0.97, 1.04, 1], eyeK: 0.92, skin: '#c8946a', hair: 'bun', hairC: '#1a1414', iris: '#2a1a10', torso: 'abogada', sleeve: '#7a1e2e', sleeveLen: 0.95, pants: 'skirt', skirtC: '#2a2228', pantsC: '#2a2228', shoe: '#1a1a1e', glasses: true, earring: true, thin: 0.92 },
+  socialW: { h: 1.58, headR: 0.15, headS: [0.97, 1.04, 1], eyeK: 0.95, skin: '#d8a67c', hair: 'pony', hairC: '#2a1a14', iris: '#2a1a10', torso: 'socialW', sleeve: '#cbb48e', sleeveLen: 0.95, pants: 'plain', pantsC: '#3a3a44', shoe: '#5a3a22', earring: true, thin: 0.92 },
+  hukom: { h: 1.66, headR: 0.155, headS: [0.98, 1.04, 1], eyeK: 0.84, skin: '#b8845a', hair: 'neat', hairC: '#a8a4a8', iris: '#2a1a10', torso: 'hukom', sleeve: '#141418', sleeveLen: 1, pants: 'slacks', pantsC: '#141418', shoe: '#111', glasses: true, belly: 1.06 },
+  lawyer: { h: 1.72, headR: 0.15, headS: [0.97, 1.05, 1], eyeK: 0.86, skin: '#d0a07a', hair: 'neat', hairC: '#1a1414', iris: '#2a1a10', torso: 'lawyer', sleeve: '#2e3038', sleeveLen: 1, pants: 'slacks', pantsC: '#2e3038', shoe: '#111', watch: true },
+  rider: { h: 1.66, headR: 0.15, eyeK: 0.9, skin: '#a8704a', hair: 'cap', hairC: '#1a1414', iris: '#2a1a10', torso: 'rider', sleeve: '#e8862a', sleeveLen: 0.95, pants: 'jeans', pantsC: '#2f3f5e', shoe: '#2a2a2a' },
+  momA: { h: 1.56, headR: 0.15, eyeK: 0.95, skin: '#c8946a', hair: 'bob', hairC: '#2a1a14', iris: '#2a1a10', torso: 'momA', sleeve: '#e8708a', sleeveLen: 0.3, pants: 'plain', pantsC: '#3a3a50', shoe: '#c8584a', earring: true, thin: 0.92 },
+  momB: { h: 1.58, headR: 0.15, eyeK: 0.95, skin: '#e0b48e', hair: 'pony', hairC: '#3a2418', iris: '#2a1a10', torso: 'momB', sleeve: '#5aa0c8', sleeveLen: 0.35, pants: 'jeans', pantsC: '#2f3f5e', shoe: '#fbfbf8', thin: 0.92 },
+  dadA: { h: 1.68, headR: 0.15, eyeK: 0.9, skin: '#a8704a', hair: 'neat', hairC: '#1a1414', iris: '#2a1a10', torso: 'dadA', sleeve: '#e8d8a8', sleeveLen: 0.35, pants: 'slacks', pantsC: '#4a4a52', shoe: '#3a2a1e', belly: 1.05 },
+  dadB: { h: 1.7, headR: 0.15, eyeK: 0.9, skin: '#c8946a', hair: 'messy', hairC: '#1a1414', iris: '#2a1a10', torso: 'dadB', sleeve: '#3a7a5a', sleeveLen: 0.35, pants: 'jeans', pantsC: '#2f3f5e', shoe: '#e8e8e4' },
+});
+
 const torsoTex = (k) => ({ kidShirt: TEX.kidShirt, barong: TEX.barong, duster: () => TEX.duster(false), dusterOld: () => TEX.duster(true), sando: TEX.sando }[k] || TEX[k] || (() => plainTex(k)))();
 
 /** build a rigged character; returns { root, rig, def, setPose(p) } */
@@ -700,6 +785,7 @@ export const makeChar = (key) => {
   }
   if (d.glasses) { const gm = toon('#3a2a22'); for (const s of [-1, 1]) mesh(new THREE.TorusGeometry(eyeR * 1.2, R * 0.016, 6, 24), gm, head, [s * R * 0.37, R * 0.1, R * 0.98], [1, 0.85, 1]); mesh(capsule(R * 0.02, R * 0.12), gm, head, [0, R * 0.14, R * 1.0], null, [0, 0, Math.PI / 2]); }
   if (d.earring) for (const s of [-1, 1]) mesh(new THREE.SphereGeometry(R * 0.07, 10, 8), toon('#f2c94c'), head, [s * R * 0.98, -R * 0.32, R * 0.05]);
+  if (d.shades) { const sm = toon('#121216'); for (const s of [-1, 1]) mesh(new THREE.CylinderGeometry(R * 0.24, R * 0.24, R * 0.05, 20), sm, head, [s * R * 0.37, R * 0.1, R * 0.99], [1.05, 1, 0.85], [Math.PI / 2, 0, 0]); mesh(new THREE.BoxGeometry(R * 0.3, R * 0.04, R * 0.04), sm, head, [0, R * 0.16, R * 1.02]); }
   if (d.headband) mesh(new THREE.TorusGeometry(R * 1.1, R * 0.06, 8, 32, Math.PI), toon(d.headband), head, [0, R * 0.08, -R * 0.02], [1, 1, 1], [-0.42, 0, 0]);
   if (d.partyHat) { const ph = grp(head, [R * 0.1, R * 1.08, 0]); ph.rotation.z = -0.18; mesh(new THREE.ConeGeometry(R * 0.5, R * 1.1, 20), toon('#3ab0e8'), ph, [0, R * 0.5, 0]); mesh(new THREE.TorusGeometry(R * 0.5, R * 0.07, 6, 20), toon('#f2c230'), ph, [0, 0, 0], null, [Math.PI / 2, 0, 0]); mesh(new THREE.SphereGeometry(R * 0.14, 10, 8), toon('#e8326a'), ph, [0, R * 1.08, 0]); }
   { const n0 = head.children.length; HAIR[d.hair](head, R, hairM); head.children.slice(n0).forEach((m) => { m.castShadow = false; }); }
