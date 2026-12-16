@@ -14,3 +14,5 @@ ref/
 ref/
 lipsync_test.mp4
 work/seg/
+work/*.mp4
+work/concat.txt

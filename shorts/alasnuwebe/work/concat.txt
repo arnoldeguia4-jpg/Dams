@@ -1,0 +1,6 @@
+file 'seg/s0000.mp4'
+file 'seg/s2328.mp4'
+file 'seg/s3304.mp4'
+file 'seg/s5719.mp4'
+file 'seg/s6608.mp4'
+file 'seg/s8698.mp4'
