@@ -84,6 +84,34 @@ window.renderFrame = (f) => {
   OG.drawImage(document.getElementById('c'), 0, 0); drawOverlays(OG, f, STORY.OVERLAYS || []);
   return true;
 };
+
+// ---------- pass-through check (window.clipReport): nothing may go through a wall, furniture or another character ----------
+// solids = static set meshes (walls: taller than 1.6 m; furniture: the rest, above 0.3 m), with their world boxes.
+// characters = a 0.17 m circle around the feet from 0.3 m to 1.5 m; at least GAP between two characters.
+// vehicles and carts = H.movers (groups), their world boxes against the walls, furniture and characters.
+const GAP = 0.42, CR = 0.17;
+const OWN = new Set(); for (const k in CH) CH[k].root.traverse((o) => OWN.add(o)); for (const k in PR) PR[k].traverse((o) => OWN.add(o));
+const MOV = new Set(); for (const m of H.movers || []) m.traverse((o) => MOV.add(o));
+for (const t of TXT) OWN.add(t);
+const SOL = []; scene.updateMatrixWorld(true);
+scene.traverse((o) => { if (!o.isMesh || OWN.has(o) || MOV.has(o) || !o.geometry) return; const b = new THREE.Box3().setFromObject(o); const sz = b.getSize(new THREE.Vector3());
+  if (sz.y < 0.06 && (sz.x > 1.5 || sz.z > 1.5)) return;        // floors, roads, rugs
+  if (Math.max(sz.x, sz.y, sz.z) < 0.08 || b.max.y < 0.3 || b.min.y > 1.9) return;   // tiny things, things on the floor, ceilings and lamps
+  if (sz.x > 6 && sz.z > 6) return;                            // ground, sky domes
+  SOL.push({ o, b, wall: sz.y > 1.6, name: o.name || o.parent?.name || '' }); });
+const seen = (o) => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
+const inView = (x, y, z) => { V3.set(x, y, z); const c = V3.clone().applyMatrix4(camera.matrixWorldInverse); if (c.z > 0) return false; const q = V3.project(camera); return Math.abs(q.x) < 1 && Math.abs(q.y) < 1; };
+const circBox = (x, z, r, b, y0, y1) => { if (b.max.y < y0 || b.min.y > y1) return false; const dx = Math.max(b.min.x - x, 0, x - b.max.x), dz = Math.max(b.min.z - z, 0, z - b.max.z); return dx * dx + dz * dz < r * r; };
+window.clipReport = (f) => { window.renderFrame(f); const acts = actorsAt(f, H, CH).filter((a) => a.c && CH[a.c]); const out = [];
+  const vis = acts.filter((a) => inView(a.x, (a.y || 0) + 1.2, a.z));
+  for (const a of vis) { const sitting = a.mode === 'sit';
+    for (const s of SOL) { if (!s.wall && sitting) continue; if (Math.abs(s.b.min.x - a.x) > 6 && Math.abs(s.b.max.x - a.x) > 6) continue; if (!seen(s.o)) continue;
+      if (circBox(a.x, a.z, CR, s.b, (a.y || 0) + 0.3, (a.y || 0) + 1.5)) out.push(`${a.c} in ${s.wall ? 'WALL' : 'furniture'} ${s.name}@${s.b.min.x.toFixed(2)},${s.b.min.z.toFixed(2)}..${s.b.max.x.toFixed(2)},${s.b.max.z.toFixed(2)}`); }
+    for (const b of acts) if (b !== a && a.c < b.c) { const d = Math.hypot(a.x - b.x, a.z - b.z); if (d < GAP) out.push(`${a.c}~${b.c} ${d.toFixed(2)}m`); } }
+  for (const m of H.movers || []) { if (!seen(m)) continue; const mb = new THREE.Box3().setFromObject(m); const c = mb.getCenter(new THREE.Vector3()); if (!inView(c.x, c.y, c.z)) continue;
+    for (const s of SOL) if (seen(s.o) && s.b.intersectsBox(mb) && s.b.max.y > mb.min.y + 0.15) out.push(`${m.name || 'mover'} through ${s.wall ? 'WALL' : 'furniture'} ${s.name}`);
+    for (const a of acts) if (circBox(a.x, a.z, CR, mb, 0.3, 1.5)) out.push(`${m.name || 'mover'} through ${a.c}`); }
+  return [...new Set(out)]; };
 window.TOTAL = TOTAL;
 window.hideReport = () => STORY.SHOTS.map((S) => S.id + ":" + [...hideFor(S)].join(",") + " " + hideFor(S).frac.map((v, k) => v > 0 ? k + "=" + v : "").filter(Boolean).join(" "));
 window.ready = true;

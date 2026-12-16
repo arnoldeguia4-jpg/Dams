@@ -1,6 +1,7 @@
 // Procedural 3D toon characters: rigged meshes (hips, spine, neck, head, arms, legs) with 3D eyes, eyelids, brows,
 // a drawn mouth on a face shell, styled clothes from canvas textures. Ink outlines come from the engine's ND pass.
 import { THREE, toon, scene, clamp, lerp, blinkAt } from './engine.js';
+import { MO } from './mouth.js';
 
 const D2R = Math.PI / 180;
 const canvasTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); draw(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
@@ -153,6 +154,7 @@ const MOUTHS = {
   sad: (g) => { g.beginPath(); g.moveTo(104, 166); g.quadraticCurveTo(128, 148, 152, 166); g.stroke(); },
   open: (g) => { g.beginPath(); g.ellipse(128, 160, 15, 13, 0, 0, 7); g.fillStyle = '#5a1e22'; g.fill(); g.stroke(); g.fillStyle = '#e46a72'; g.beginPath(); g.ellipse(128, 167, 9, 5, 0, 0, 7); g.fill(); },
   talkA: (g) => { g.beginPath(); g.moveTo(104, 152); g.quadraticCurveTo(128, 186, 152, 152); g.quadraticCurveTo(128, 160, 104, 152); g.fillStyle = '#5a1e22'; g.fill(); g.stroke(); },
+  talkS: (g) => { g.beginPath(); g.moveTo(110, 156); g.quadraticCurveTo(128, 172, 146, 156); g.quadraticCurveTo(128, 160, 110, 156); g.fillStyle = '#5a1e22'; g.fill(); g.stroke(); },
   talkO: (g) => { g.beginPath(); g.ellipse(128, 158, 10, 11, 0, 0, 7); g.fillStyle = '#5a1e22'; g.fill(); g.stroke(); },
   wobble: (g) => { g.beginPath(); g.moveTo(104, 160); for (let i = 1; i <= 6; i++) g.lineTo(104 + i * 8, 160 + (i % 2 ? -4 : 3)); g.stroke(); },
   laugh: (g) => { g.beginPath(); g.moveTo(92, 144); g.quadraticCurveTo(128, 206, 164, 144); g.closePath(); g.fillStyle = '#5a1e22'; g.fill(); g.stroke(); g.fillStyle = '#fff'; g.fillRect(100, 146, 56, 9); g.fillStyle = '#e46a72'; g.beginPath(); g.ellipse(128, 174, 14, 7, 0, 0, 7); g.fill(); },
@@ -173,7 +175,8 @@ const drawFace = (g, ex, talk, skin) => {
   const bl = E.blush ?? 0.25; if (bl > 0) { g.fillStyle = `rgba(240,110,110,${0.35 * bl})`; for (const x of [66, 190]) { g.beginPath(); g.ellipse(x, 150, 20, 11, 0, 0, 7); g.fill(); } }
   if (E.tears) { g.fillStyle = 'rgba(120,190,255,0.85)'; for (const x of [70, 186]) { g.beginPath(); g.moveTo(x, 122); g.quadraticCurveTo(x - 8, 150, x, 160); g.quadraticCurveTo(x + 8, 150, x, 122); g.fill(); } }
   g.strokeStyle = '#4a1e1e'; g.lineWidth = 6; g.lineCap = 'round'; g.lineJoin = 'round';
-  let m = E.mouth; if (talk) m = ['talkA', 'talkO', 'smile', 'talkA'][talk % 4] || m; if (talk && m === 'smile') m = 'neutral';
+  // talk: 1 small, 2 open A, 3 round O, 4 closed between words (keeps a smile/sad shape, never a grin/laugh/open)
+  let m = E.mouth; if (talk) m = ['', 'talkS', 'talkA', 'talkO', ['smile', 'sad', 'neutral'].includes(m) ? m : 'neutral'][talk] || m;
   g.save(); g.translate(0, 46); MOUTHS[m](g); g.restore();
 };
 
@@ -737,13 +740,14 @@ export const setPose = (C, p) => {
   r.root.updateMatrixWorld(true); for (const h of r.hoses) h.update(r.root, h.chain);
   // head
   const hd = p.head || [0, 0, 0], idl = [3 * Math.sin(f * 0.03 + seed), 2 * Math.sin(f * 0.05 + seed * 2), 2 * Math.sin(f * 0.04 + seed * 3)];
-  const nod = p.talk !== undefined && p.talk !== false ? 3 * Math.sin(f * 0.35) : 0;
+  const nod = p.talk !== undefined && p.talk !== false ? 2.2 * Math.sin(f * 0.16) + (+MO[f] >= 2 ? 1.2 : 0) : 0;
   r.neck.rotation.set((hd[1] + idl[1] + nod) * D2R * 0.4, (hd[0] + idl[0]) * D2R * 0.4, 0);
   r.head.rotation.set((hd[1] + idl[1] + nod) * D2R * 0.6, (hd[0] + idl[0]) * D2R * 0.6, (hd[2] + idl[2]) * D2R);
   // face
   const ex = p.ex || 'neutral', E = EXPR[ex] || EXPR.neutral;
   const talking = p.talk !== undefined && p.talk !== false;
-  const tk = talking ? 1 + (((Math.floor(f / 3) + Math.floor(Math.sin(f * 1.7) * 2)) % 4) + 4) % 4 : 0;
+  // lip-sync from the voice track (tools/mouth.py): the mouth opens on syllables and closes on pauses
+  const tk = talking ? [4, 1, 2, 3][+(MO[f] || 0)] : 0;
   const fk = ex + '|' + tk;
   if (r.face.key !== fk) { drawFace(r.face.fg, ex, tk, C.def.skin); r.face.ftex.needsUpdate = true; r.face.key = fk; }
   const bl = p.blink ?? blinkAt(f, seed);
