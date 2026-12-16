@@ -268,9 +268,8 @@ export const actorsAt = (f) => {
   // ---------------- street ----------------
   if (set === 'street') {
     if (id === 'b_trike6') { const b = stand('benY', ST([-0.25, 0, -0.35]), 55, { seed: 5, ex: 'smile', armR: f % 80 < 45 ? 'wipe' : 'relax', armL: 'hips' }); }
-    if (id === 'e_search19') { const p = walk('paoloT', A(19) - 40, Bn(19) + 60, [ST([5, 0, -0.7]), ST([-4, 0, -0.7])], { seed: 3, ex: 'shock', armLw: 'swing', armRw: 'point', stride: 1.15 });
-      const b = walk('benN', A(19) - 40, Bn(19) + 60, [ST([5.6, 0, 0.1]), ST([-3.4, 0, 0.1])], { seed: 5, ex: 'sad', armLw: 'swing', armRw: 'swing', stride: 1.1 });
-      p.head = [30 * Math.sin(f * 0.03), 4, 0]; b.head = [-30 * Math.sin(f * 0.025), 4, 0]; }
+    if (id === 'e_search19') { const p = walk('paoloT', A(19) - 40, Bn(19) + 60, [ST([5, 0, 0.05]), ST([-4, 0, 0.05])], { seed: 3, ex: 'shock', armLw: 'swing', armRw: 'point', stride: 1.15 });
+      p.head = [30 * Math.sin(f * 0.03), 4, 0]; }
     return done();
   }
   // ---------------- school hall: Mother's Day ----------------
@@ -284,7 +283,7 @@ export const actorsAt = (f) => {
   // ---------------- yard (night) ----------------
   if (set === 'yard') {
     if (id === 'f_out28') { const p = walk('paoloT', A(28) - 6, at(28, 0.5), [Y([0.0, 0, -1.6]), Y([0.5, 0, 1.6])], { seed: 3, ex: 'cry', ry: 10, armLw: 'swing', armRw: 'swing', armL: 'face', armR: 'relax' });
-      const b = walk('benN', at(28, 0.4), Bn(28) + 4, [Y([-0.2, 0, -1.6]), Y([-0.3, 0, 0.95])], { seed: 5, ex: 'sad', ry: 40, armLw: 'carry', armRw: 'carry', armL: 'carry', armR: 'carry' }); if (f >= at(28, 0.4)) prop('shoebox', 'benN', 'hand', 1, [-0.1, 0.06, 0.08]); }
+      if (f >= at(28, 0.4)) { const b = walk('benN', at(28, 0.4), Bn(28) + 4, [Y([-0.2, 0, -1.6]), Y([-0.3, 0, 0.95])], { seed: 5, ex: 'sad', ry: 40, armLw: 'carry', armRw: 'carry', armL: 'carry', armR: 'carry' }); if (f >= at(28, 0.4)) prop('shoebox', 'benN', 'hand', 1, [-0.1, 0.06, 0.08]); } }
     if (id === 'f_tatay29') { const P2 = [0.5, 0, 1.6], B2 = [-0.3, 0, 0.95]; const p = stand('paoloT', Y(P2), face(P2, B2), { seed: 3, ex: 'cry', armL: 'relax', armR: f > at(29, 0.7) ? 'reach' : 'relax' });
       const b = stand('benN', Y(B2), face(B2, P2), { seed: 5, ex: 'sad', armL: 'offer', armR: 'offer' }); prop('shoebox', 'benN', 'hand', 1, [-0.12, 0.04, 0.1]); look(b, B2, P2, 30); }
     if (id === 'i_tatay45') { const b = stand('benN', Y([0.4, 0, 0.6]), 0, { seed: 5, ex: f % 90 < 60 ? 'grin' : 'laugh', armR: 'phone', armL: 'hips' }); ear('benN', 'cell'); }
