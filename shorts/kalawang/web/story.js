@@ -209,7 +209,7 @@ export const OVERLAYS = [
 
 // ===== world state =====
 export const worldAt = (f) => { const S = shotAt(f), id = S.id; const nt = S.night || S.light === 'night'; const V = vehAt(f, S);
-  const kal = { own: V.own, pick: V.pick, ownSpin: V.ownSpin, pickSpin: V.pickSpin, hin: S.set === 'talyer' && !id.startsWith('d'), college: S.set === 'gate' };
+  const kal = { own: V.own, pick: V.pick, ownSpin: V.ownSpin, pickSpin: V.pickSpin, hin: S.set === 'talyer', college: S.set === 'gate' };
   const climb = ['k', 'm', 'r', 'n', 'u', 'v', 'w', 'z'].includes(id[0]) && S.set === 'bundok';
   if (id === 't18b') kal.hood = ss(win(f, at(18, 0.62), at(18, 0.62) + 26)); else if (['t19', 't20a', 't20b', 't23a', 't23b'].includes(id)) kal.hood = 1;
   if (id === 't4' || id === 't19') kal.sparks = [X.talyer + 1.78, 0.6, 0.6];
