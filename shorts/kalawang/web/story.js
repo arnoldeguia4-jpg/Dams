@@ -1,6 +1,7 @@
-// "Hindi Ko Siya Anak" Ep2 "Ang Ama na Hindi Umalis": shots, cameras, actors, props and overlays keyed to timing.js (30 fps).
-// Faces stay clear: big cards are full-screen inserts, chips in the top band, name tags in the bottom band; close-up cameras sit on the face side.
-// Spacing: every character keeps >= 0.45 m from the others and >= 0.2 m from furniture and walls (checked with clip.mjs).
+// "Kalawang": shots, cameras, actors, vehicles and overlays keyed to timing.js (30 fps).
+// Sets: the mountain road (bundok: foot z +24 -> paved -> mud -> river -> Sitio Kalinaw at z -55), Lolo Ising's hinangan (talyer set),
+// the town street (drives with Bianca), the college gate (Lance arrives). Vehicles face +z locally; on the mountain they climb toward -z (ry 180).
+// Riders sit in the vehicles' seats (noClip: the body hides the legs). Close-up cameras sit on the face side of whoever talks.
 import { ss, win, clamp, lerp } from './engine.js';
 import { LT, TOTAL as TT } from './timing.js';
 import { X } from './world.js';
@@ -9,7 +10,8 @@ export const TOTAL = TT;
 const A = (id) => LT[id][0], Bn = (id) => LT[id][1];
 const at = (id, t) => Math.round(A(id) + (Bn(id) - A(id)) * t);
 const D = 180 / Math.PI;
-const face = (from, to) => Math.atan2(to[0] - from[0], to[2] - from[2]) * D;
+const P3 = (p) => (p.length === 2 ? [p[0], 0, p[1]] : p);
+const face = (a, b) => { const from = P3(a), to = P3(b); return Math.atan2(to[0] - from[0], to[2] - from[2]) * D; };
 const wrap = (a) => ((a + 540) % 360) - 180;
 const breath = (f, s) => [5 * Math.sin(f * 0.023 + s), 3 * Math.sin(f * 0.017 + s * 2), 0];
 const headTo = (pos, ry, to, f, s, lim = 32) => { const b = breath(f, s); return [clamp(wrap(face(pos, to) - ry), -lim, lim) + b[0], b[1], b[2]]; };
@@ -20,167 +22,243 @@ const TKS = (id, a, set, light, c, yaw, d0, d1, o = {}) => { const sh = { id, a,
   sh.track = (f) => { const t = ss(win(f, sh.a, sh.b)), d = lerp(d0, d1, t) * (o.k ?? 1.85), r = yaw / D; return { c, part: o.part || 'head', side: o.side, lo: [0, o.dy ?? -0.04, 0], off: [Math.sin(r) * d, o.up ?? 0.04, Math.cos(r) * d], fov: o.fov || 32 }; };
   SHOTS_.push(sh); };
 const TKC = (id, a, set, light, c, ry, side, d0, d1, o = {}) => TKS(id, a, set, light, c, ry + side * (o.deg ?? 30), d0, d1, { dy: -0.05, fov: 33, ...o });
-const path = (f, fa, fb, pts, strideM = 1.1) => {
+const path = (f, fa, fb, pts, strideM = 1.1, lin = false) => {
   const segs = []; let L = 0; for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][2] - pts[i - 1][2]); segs.push(d); L += d; }
-  const t = ss(win(f, fa, fb)), s = t * L; let acc = 0, i = 0; while (i < segs.length - 1 && acc + segs[i] < s) { acc += segs[i]; i++; }
+  const t0 = win(f, fa, fb), t = lin ? t0 : ss(t0), s = t * L; let acc = 0, i = 0; while (i < segs.length - 1 && acc + segs[i] < s) { acc += segs[i]; i++; }
   const u = segs[i] ? (s - acc) / segs[i] : 0, a = pts[i], b = pts[i + 1] || a;
-  return { x: lerp(a[0], b[0], u), y: lerp(a[1], b[1], u), z: lerp(a[2], b[2], u), ry: face(a, b), phase: s / strideM, moving: f > fa && f < fb };
+  return { x: lerp(a[0], b[0], u), y: lerp(a[1], b[1], u), z: lerp(a[2], b[2], u), ry: face(a, b), phase: s / strideM, s, moving: f > fa && f < fb };
 };
 const at3 = (x0) => (p) => [x0 + p[0], p[1], p[2]];
-const L_ = at3(X.lorna), TY = at3(X.talyer), HL = at3(X.hall), MU = at3(X.muni), MA = at3(X.mall), CO = at3(X.condo), BR = at3(X.brgy);
+const BK = at3(X.bundok), TY = at3(X.talyer), ST = at3(X.street), GA = at3(X.gate);
+const STEER = [1.0, 0.14, 0.75, 0.15];
 
-// ----- places (local to each set) -----
-// talyer: the crate, the bench by the front, the house door, the front, the white car on the street
-const CRATE = [-2.15, 0, -0.32], BENCH = [-1.95, 0, 1.75], N2 = [-0.5, 0, 2.3], AY2 = [-1.35, 0, 2.5], DOORT = [2.8, 0, 0.35], WORK = [1.08, 0, -0.95];
-const RF = [0.05, 0, 0.8], DF = [0.6, 0, 2.15], RH0 = [0.4, 0, 1.5], AYH = [0.3, 0, 3.1], CELH = [-0.5, 0, 3.4], DXH = [1.3, 0, 3.3];
-// munisipyo: the free lawyer behind the counter; later the court lobby
-const ABM = [0.2, 0, -1.15], RCM = [0.1, 0, 0.15], RL = [0.0, 0, 0.55], AYL = [0.05, 0, 1.15], NL = [1.0, 0, 1.75], DXL = [-1.15, 0, 1.15];
-// mall + condo + Rico's house
-const DXM = [-0.4, 0, -1.6], AYM = [0.35, 0, -1.5], AYC = [-1.45, 0, -1.25], DXC2 = [-0.88, 0, -1.25], DXP = [-0.2, 0, -0.45], SOFA = [1.55, 0, -2.12];
-// court (barangay hall dressed as Family Court)
-const HUK = [0, 0, -2.17], CL = [-0.78, 0, -0.55], LW = [-0.78, 0, 0.2], DXS0 = [-0.78, 0, 0.95], RC = [0.78, 0, -0.55], ABC = [0.78, 0, 0.2], SWP = [-1.55, 0, -1.15], NB = [2.85, 0, 0.6];
-const CLS = [-1.3, 0, -0.55], DXS = [-1.3, 0, 0.95];
-// Father's Day: Ayla beside the podium, Rico in the front row
-const AYP = [-0.9, 1.02, -5.5], AYE = [-0.9, 1.02, -5.18], RSEAT = [-1.5, 0, -2.63], NSEAT = [-2.5, 0, -2.63], RSTAGE = [-0.9, 0, -4.55];
-// stage climb: front steps at x -2.05 (4 steps, 0.255 m each); the hug on stage: Rico kneels facing +x, Ayla turns to him
-const RHUG = [-1.42, 1.02, -5.47], AHUG = [-1.1, 1.02, -5.33];
-const CLIMB = [[-1.5, 0, -3.05], [-1.65, 0, -3.22], [-2.05, 0, -3.45], [-2.05, 0, -3.6], [-2.05, 0.255, -3.8], [-2.05, 0.255, -3.92], [-2.05, 0.51, -4.12], [-2.05, 0.51, -4.24], [-2.05, 0.765, -4.44], [-2.05, 0.765, -4.56], [-2.05, 1.02, -4.76], [-2.0, 1.02, -5.3], RHUG];
-// the reunion hug in the court lobby: Rico kneels at RL facing +z, Ayla in his arms (a little to his right)
-const AYHUG = [-0.12, 0, 0.84];
-// Dexter's car (talyer): front door centre on the street side
-const CARF_IN = [0.95, 0, 4.55], CARF_OUT = [0.95, 0, 3.72];
-const night = { night: true, lampK: 1.15 };
+// ===== places (local to each set) =====
+// mountain: start line, people at the foot, the stuck pickup, the winch spot, the sitio
+const JS0 = [-1.3, 16.5], PS0 = [1.35, 16.5];
+const KP = [-3.0, 14.4], LP = [1.6, 12.9], BP = [2.55, 13.5], JP = [-0.9, 12.7], OP = [-1.95, 13.4], VA = [-3.7, 16.2], VB = [-4.0, 12.6], VC = [3.7, 15.0], KP2 = [3.3, 13.2];
+const PST = [1.2, -13.0], JW = [1.2, -21.4], LM = [2.65, -12.2], BM = [3.5, -12.6], JM2 = [2.6, -16.7], LM2 = [2.75, -15.65];
+const JT = [0, -54.0], KS = [-2.4, -55.6], JE = [0.3, -56.5], BE = [1.55, -56.25];
+// hinangan (talyer): the jeep inside, nose to +x; Lolo and Jun at the front
+const OWN_T = [X.talyer - 0.3, 0.6, 90], LW = [2.3, 0.62], J4 = [1.75, -0.75], J19 = [2.4, 1.2], L19 = [2.4, -0.05];
+// talyer street (day): the jeep parked; Jun behind it
+const OWN_D = [X.talyer + 0.6, 5.2, 90], J5 = [0.35, 3.72];
+// college gate
+const OWN_G = [X.gate - 3.0, -4.5, 180], PK_G = [0.2, -4.5], JG = [-2.45, -1.8], LG = [-1.05, -2.3], BG = [-0.15, -1.6], SA = [2.6, -1.7], SB = [3.35, -2.5], GU = [2.6, 0.25];
+// street flashback: the jeep parked, Jun at the hood
+const OWN_S = [X.street + 2.0, 1.0, 90], JS = [4.55, 1.3];
+
+// ===== vehicles =====
+const lin = (f, a, b) => clamp((f - a) / (b - a), 0, 1);
+// drive from p0 to p1 (set-local [x, z]) between fa and fb; ease: 0 linear, 1 ease-in (start), 2 ease-out (stop), 3 both
+const drv = (f, fa, fb, x0, p0, p1, ry, ease = 0) => { let t = lin(f, fa, fb); if (ease === 1) t = t * t; else if (ease === 2) t = 1 - (1 - t) * (1 - t); else if (ease === 3) t = ss(t);
+  const L = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]); return { v: [x0 + lerp(p0[0], p1[0], t), lerp(p0[1], p1[1], t), ry], s: L * t }; };
+const VX = X.bundok;
+const vehAt = (f, S) => { const id = S.id, o = { own: null, pick: null, ownSpin: 0, pickSpin: 0 }; const own = (d) => { o.own = d.v; o.ownSpin = d.s / 0.4; }, pick = (d) => { o.pick = d.v; o.pickSpin = d.s / 0.38; };
+  const still = (p, ry, x0 = VX) => ({ v: [x0 + p[0], p[1], ry], s: 0 });
+  switch (id) {
+    // hook: the climb, pickup ahead
+    case 'k1a': own(drv(f, 0, A(2) - 9, VX, [-1.3, 16], [-1.3, 4], 180)); pick(drv(f, 0, A(2) - 9, VX, [1.2, 6], [1.2, -5.5], 180)); break;
+    case 'k1b': own(drv(f, S.a, S.b, VX, [-1.0, 14], [-1.1, 3], 180)); pick(drv(f, S.a, S.b, VX, [1.0, 6], [0.9, -5.0], 180)); break;
+    case 'k2': case 'n40': pick(drv(f, S.a, S.b, VX, [1.2, 8], [1.2, -2], 180)); own(drv(f, S.a, S.b, VX, [-1.3, 18], [-1.3, 9], 180)); break;
+    case 'k3': own(drv(f, S.a, S.b, VX, [-1.3, 12], [-1.3, 0], 180)); break;
+    // the jeep at home and on the town street
+    case 't4': case 't18b': case 't19': case 't20a': case 't20b': case 't23a': case 't23b': o.own = OWN_T; break;
+    case 'd5a': case 'd5b': case 'd6': o.own = OWN_D; break;
+    case 's7a': case 's7b': case 's8': own(drv(f, A(7) - 8, Bn(8) + 10, X.street, [-20, 1.0], [12, 1.0], 90)); break;
+    case 's9': own(drv(f, S.a, S.b, X.street, [-9, 1.0], [5, 1.0], 90)); break;
+    case 's10': own(drv(f, S.a, S.b, X.street, [-2, 1.0], [7, 1.0], 90)); break;
+    case 's11': case 's12': o.own = [X.street - 6, 1.0, 90]; break;
+    case 'f21': case 'f22': o.own = OWN_S; break;
+    // college: the pickup drives in and parks beside the jeep
+    case 'g13a': case 'g13b': case 'g14a': case 'g14b': case 'g15': case 'g16': case 'g17': case 'g18a': o.own = OWN_G; pick(drv(f, A(13) - 6, at(13, 0.6), X.gate, [0.2, 9], PK_G, 180, 2)); break;
+    // the foot of the mountain
+    case 'm25a': case 'm25': case 'm26': case 'm27': case 'm28': case 'm29': case 'm30': case 'm31': case 'm32': case 'm33': case 'm34': case 'm35': case 'm36': case 'm37':
+      own(still(JS0, 180)); pick(still(PS0, 180)); break;
+    case 'm38': own(still(JS0, 180)); pick(drv(f, A(38) + 6, S.b + 30, VX, PS0, [1.35, 8], 180, 1)); break;
+    case 'r39': own(drv(f, S.a, S.b, VX, [-1.2, 14], [-1.2, 1], 180)); pick(drv(f, S.a, S.b, VX, [1.2, 6], [1.0, -5.5], 180)); break;
+    case 'r41': own(drv(f, S.a, at(41, 1) + 30, VX, [-1.3, 5], [-1.3, -5.5], 180, 2)); break;
+    // the mud
+    case 'u42': case 'u43': case 'u44': { const j = 0.03 * Math.sin(f * 1.7); o.pick = [VX + PST[0] + j * 0.5, PST[1], 180, 0, 0, j * 0.6]; o.pickSpin = f * 0.9; break; }
+    case 'u45a': own(still([-1.3, -6.5], 180)); o.pick = [VX + PST[0], PST[1], 180]; o.pickSpin = f * 0.9; break;
+    case 'u45b': own(drv(f, S.a + 10, S.b, VX, [-1.3, -6.5], [-1.3, -10.5], 180)); o.pick = [VX + PST[0], PST[1], 180]; o.pickSpin = f * 0.9; break;
+    case 'u46a': case 'u46b': own(drv(f, A(46) - 6, Bn(46) + 20, VX, [-1.3, -10.5], [-1.2, -18.5], 180)); o.pick = [VX + PST[0], PST[1], 180]; o.pickSpin = f * 0.5; break;
+    case 'u47a': own(drv(f, S.a, S.b, VX, [-0.8, -26.2], [-0.8, -32.5], 180)); break;
+    case 'u47b': own(drv(f, S.a, S.b + 20, VX, [0, -45], [0, -54], 180, 2)); break;
+    case 'v48': case 'v49a': case 'v49b': own(still(JT, 180)); break;
+    // back down to the stuck pickup (dusk)
+    case 'w50': own(drv(f, S.a, S.b - 20, VX, [1.2, -27], JW, 0, 2)); o.pick = [VX + PST[0], PST[1], 180]; break;
+    case 'w51a': own(still(JW, 0)); o.pick = [VX + PST[0], PST[1], 180]; break;
+    case 'w51b': own(still(JW, 0)); pick(drv(f, S.a + 8, S.b - 6, VX, PST, [1.2, -15.6], 180, 3)); o.pickSpin = -o.pickSpin; break;
+    case 'w52': case 'w53': case 'w54a': case 'w54b': case 'w54c': case 'w55a': case 'w55b': case 'w56': own(still(JW, 0)); o.pick = [VX + 1.2, -15.6, 180]; break;
+    // the sitio at night: Bianca at the doorless side, then the jeep leaves
+    case 'z57': case 'z58': case 'z59': case 'z60a': case 'z60b': own(still(JE, 0)); break;
+    case 'z61a': own(drv(f, S.a + 6, S.b + 40, VX, JE, [0.3, -42], 0, 1)); break;
+    case 'z61b': own(drv(f, S.a, S.b, VX, [0.3, -47], [0.3, -36], 0)); break;
+    case 'z62': own(drv(f, S.a, TOTAL, VX, [0.2, -24], [0.2, 2], 0, 2)); break;
+  }
+  return o; };
 
 // ===== shots =====
-// HOOK (no text): Ayla pulled toward the white car, reaching back for Papa
-SH('a_car1', 0, 'talyer', 'day', [C(0, TY([0.3, 1.5, 0.2]), TY([0.1, 1.0, 3.6]), 44), C(Bn(1), TY([0.35, 1.4, 0.8]), TY([0.15, 1.0, 3.5]), 40)], { fx: { sat: 0.85, vig: 0.5 } });
-TKS('a_ayla2', A(2) - 6, 'talyer', 'day', 'aylaH', 200, 0.72, 0.6, { fov: 32, fx: { sat: 0.85, vig: 0.5 }, kicks: [[A(2) + 6, 0.015]] });
-TKS('a_rico3', A(3) - 6, 'talyer', 'day', 'ricoW', 20, 0.8, 0.66, { fov: 34, fx: { sat: 0.8, vig: 0.55 } });
-// THE NIGHT HE ALMOST GIVES UP
-SH('b_recap4', A(4) - 10, 'talyer', 'night', [C(A(4) - 10, TY([-0.6, 1.3, 1.6]), TY([-2.1, 0.8, -0.35]), 44), C(Bn(4), TY([-1.3, 1.15, 0.75]), TY([-2.15, 0.85, -0.35]), 38)], { ...night, fx: { vig: 0.55 } });
-SH('b_letter5', A(5) - 6, 'talyer', 'day', [C(A(5) - 6, TY([0.0, 1.6, 1.0]), TY([1.05, 1.2, -0.9]), 42), C(Bn(5), TY([0.4, 1.6, 0.5]), TY([1.05, 1.25, -0.9]), 36)], { fx: { sat: 0.9 } });
-SH('b_muni6', A(6) - 8, 'muni', 'day', [C(A(6) - 8, MU([1.6, 1.6, 2.2]), MU([0.1, 1.2, -0.6]), 46), C(Bn(6), MU([1.2, 1.55, 1.6]), MU([0.1, 1.2, -0.6]), 42)]);
-TKC('b_abog7', A(7) - 4, 'muni', 'day', 'abogada', 0, 1, 0.85, 0.72, { deg: 22 });
-SH('b_bottle8', A(8) - 10, 'talyer', 'night', [C(A(8) - 10, TY([-1.5, 1.4, 4.6]), TY([-1.85, 0.9, 1.7]), 44), C(Bn(8), TY([-1.75, 1.25, 3.6]), TY([-1.9, 0.9, 1.75]), 38)], { ...night, fx: { vig: 0.55 } });
-TKC('b_rico9', A(9) - 4, 'talyer', 'night', 'ricoW', 20, 1, 0.7, 0.6, { deg: 15, ...night });
-TKC('b_nanay10', A(10) - 4, 'talyer', 'night', 'nanayC', face(N2, BENCH), 1, 0.8, 0.68, { deg: 35, ...night });
-SH('b_door11', A(11) - 6, 'talyer', 'night', [C(A(11) - 6, TY([-1.2, 1.4, 3.6]), TY([2.4, 0.95, 0.4]), 44), C(Bn(11), TY([-0.4, 1.3, 2.6]), TY([2.6, 0.9, 0.4]), 38)], { ...night });
-TKS('b_ayla12', A(12) - 4, 'talyer', 'night', 'aylaH', -75, 0.62, 0.55, { ...night, fov: 32, fx: { vig: 0.5 } });
-SH('b_drop13', A(13) - 8, 'talyer', 'night', [C(A(13) - 8, TY([-1.15, 1.1, 3.5]), TY([-1.9, 0.8, 1.8]), 46), C(Bn(13), TY([-1.2, 1.2, 3.6]), TY([-1.9, 0.9, 1.8]), 46)], { ...night, fx: { vig: 0.55 } });
-TKC('b_rico14', A(14) - 4, 'talyer', 'night', 'ricoW', face(BENCH, AY2), -1, 0.72, 0.6, { deg: 30, ...night, fx: { warm: 0.12 } });
-TKC('b_ayla15', A(15) - 6, 'talyer', 'night', 'aylaH', face(AY2, BENCH), 1, 0.62, 0.55, { deg: 30, ...night, fx: { warm: 0.15 } });
-SH('b_pinky16', A(16) - 4, 'talyer', 'night', [C(A(16) - 4, TY([-1.25, 1.2, 3.9]), TY([-1.6, 0.9, 2.05]), 38), C(Bn(16) + 10, TY([-1.3, 1.15, 3.5]), TY([-1.6, 0.92, 2.05]), 34)], { ...night, fx: { warm: 0.2 } });
-// THE SATURDAYS
-SH('c_sat17', A(17) - 10, 'talyer', 'day', [C(A(17) - 10, TY([2.6, 1.5, 3.8]), TY([0.6, 1.05, 2.0]), 46), C(Bn(17), TY([2.5, 1.45, 3.7]), TY([0.6, 1.05, 2.1]), 42)]);
-SH('c_away18', A(18) - 6, 'talyer', 'day', [C(A(18) - 6, TY([1.9, 1.45, 3.4]), TY([0.3, 1.25, 1.4]), 42), C(Bn(18), TY([1.7, 1.45, 3.3]), TY([0.35, 1.3, 1.5]), 38)], { fx: { sat: 0.85 } });
-SH('c_mall19', A(19) - 8, 'mall', 'mkt', [C(A(19) - 8, MA([0.0, 1.5, 1.2]), MA([0.0, 1.0, -1.6]), 46), C(Bn(19), MA([0.0, 1.4, 0.5]), MA([0.0, 1.0, -1.6]), 42)]);
-TKC('c_dex20', A(20) - 4, 'mall', 'mkt', 'dexter', face(DXM, AYM), -1, 0.78, 0.68, { deg: 35 });
-TKC('c_ayla21', A(21) - 4, 'mall', 'mkt', 'aylaH', face(AYM, DXM) + 70, 1, 0.6, 0.52, { deg: 0 });
-SH('c_wait22', A(22) - 6, 'talyer', 'day', [C(A(22) - 6, TY([-1.2, 1.35, 3.8]), TY([-1.95, 0.95, 1.75]), 42), C(Bn(22), TY([-1.5, 1.3, 3.2]), TY([-1.95, 0.95, 1.75]), 36)], { fx: { warm: 0.15, sat: 0.85 } });
-// THE FEVER
-TKC('d_condo23', A(23) - 10, 'condo', 'home', 'aylaH', 0, -1, 0.85, 0.72, { deg: 20, ...night, fx: { vig: 0.5 } });
-TKC('d_dex24', A(24) - 4, 'condo', 'home', 'dexter', face(DXP, AYC) + 40, -1, 0.75, 0.65, { deg: 15, ...night });
-TKS('d_rico25', A(25) - 6, 'lorna', 'home', 'ricoW', 15, 0.78, 0.66, { ...night, fov: 34, fx: { warm: 0.12 } });
-SH('d_sing26', A(26) - 6, 'condo', 'home', [C(A(26) - 6, CO([-0.6, 1.2, 0.9]), CO([-1.15, 0.8, -1.25]), 40), C(Bn(26), CO([-0.8, 1.1, 0.5]), CO([-1.2, 0.82, -1.25]), 34)], { ...night, fx: { warm: 0.2, vig: 0.5 } });
-TKC('d_dex27', A(27) - 4, 'condo', 'home', 'dexter', face(DXP, AYC) + 40, -1, 0.7, 0.62, { deg: 20, ...night });
-TKS('d_rico28', A(28) - 4, 'lorna', 'home', 'ricoW', 15, 0.7, 0.62, { ...night, fov: 32, fx: { warm: 0.15 } });
-// DEXTER'S CONFESSION
-SH('e_visit29', A(29) - 10, 'talyer', 'day', [C(A(29) - 10, TY([1.75, 1.55, -0.8]), TY([0.85, 1.1, 2.8]), 46), C(Bn(29), TY([1.45, 1.5, -0.2]), TY([0.75, 1.2, 2.3]), 40)]);
-TKC('e_dex30', A(30) - 4, 'talyer', 'day', 'dexter', face(DF, RF), -1, 0.8, 0.7, { deg: 28 });
-TKC('e_dex31', A(31) - 4, 'talyer', 'day', 'dexter', face(DF, RF), 1, 0.74, 0.64, { deg: 20 });
-TKC('e_rico32', A(32) - 4, 'talyer', 'day', 'ricoW', face(RF, DF), -1, 0.7, 0.62, { deg: 25, kicks: [[A(32) + 6, 0.015]] });
-TKC('e_dex33', A(33) - 4, 'talyer', 'day', 'dexter', face(DF, RF), -1, 0.7, 0.6, { deg: 22 });
-// THE HEARING
-SH('f_court34', A(34) - 10, 'brgy', 'day', [C(A(34) - 10, BR([0.0, 2.1, 2.4]), BR([0.0, 1.2, -1.6]), 50), C(at(34, 0.55), BR([0.0, 1.9, 1.9]), BR([0.0, 1.2, -1.6]), 46), C(Bn(34), BR([1.4, 1.35, 0.6]), BR([0.78, 1.15, -0.55]), 40)]);
-SH('f_cel35', A(35) - 4, 'brgy', 'day', [C(A(35) - 4, BR([0.4, 1.35, -1.3]), BR([-0.78, 1.0, -0.2]), 44), C(Bn(35), BR([0.3, 1.3, -1.1]), BR([-0.78, 1.05, -0.2]), 40)]);
-TKC('f_cel36', A(36) - 4, 'brgy', 'day', 'celineX', 90, -1, 0.78, 0.66, { deg: 40, dy: -0.08 });
-TKS('f_huk37', A(37) - 4, 'brgy', 'day', 'hukom', 0, 0.9, 0.78, { fov: 34 });
-TKC('f_sw38', A(38) - 4, 'brgy', 'day', 'socialW', 60, 1, 0.8, 0.7, { deg: 20 });
-SH('f_draw39', A(39) - 4, 'brgy', 'day', [C(A(39) - 4, BR([-0.6, 1.5, 0.3]), BR([-1.55, 1.3, -1.15]), 40), C(at(39, 0.2), BR([-0.75, 1.5, 0.0]), BR([-1.55, 1.35, -1.15]), 36)]);
-TKC('f_cry41', A(41) - 6, 'brgy', 'day', 'ricoC', -90, 1, 0.66, 0.56, { deg: 35, dy: -0.06, fx: { warm: 0.1 } });
-TKC('f_cel42', A(42) - 4, 'brgy', 'day', 'celineX', 90, 1, 0.75, 0.64, { deg: 30, kicks: [[A(42) + 6, 0.012]] });
-TKC('f_dex43', A(43) - 4, 'brgy', 'day', 'dexter', 45, 1, 0.85, 0.75, { deg: 15 });
-TKC('f_dex44', A(44) - 4, 'brgy', 'day', 'dexter', 45, -1, 0.75, 0.64, { deg: 10 });
-SH('f_room45', at(44, 0.75), 'brgy', 'day', [C(at(44, 0.75), BR([1.8, 1.6, 2.0]), BR([-0.6, 1.2, 0.2]), 46), C(Bn(44) + 10, BR([1.6, 1.55, 1.7]), BR([-0.6, 1.2, 0.2]), 44)]);
-TKC('f_dex45', A(45) - 4, 'brgy', 'day', 'dexter', 45, 1, 0.7, 0.62, { deg: 15 });
-TKC('f_cel46', A(46) - 2, 'brgy', 'day', 'celineX', 70, -1, 0.7, 0.6, { deg: 30, kicks: [[A(46) + 2, 0.02]] });
-TKC('f_dex47', A(47) - 4, 'brgy', 'day', 'dexter', 45, 1, 0.68, 0.6, { deg: 12 });
-SH('f_quiet48', A(48) - 6, 'brgy', 'day', [C(A(48) - 6, BR([0.0, 2.2, 2.4]), BR([-0.3, 1.1, -0.6]), 48), C(Bn(48), BR([-0.1, 2.0, 1.9]), BR([-0.5, 1.1, -0.6]), 44)], { fx: { sat: 0.85 } });
-TKS('f_huk49', A(49) - 4, 'brgy', 'day', 'hukom', -8, 0.85, 0.7, { fov: 34 });
-SH('f_rico49', at(49, 0.6), 'brgy', 'day', [C(at(49, 0.6), BR([-0.3, 1.35, -0.9]), BR([0.78, 1.2, -0.45]), 40), C(Bn(49) + 4, BR([-0.2, 1.35, -0.75]), BR([0.78, 1.22, -0.45]), 34)], { fx: { warm: 0.12 } });
-SH('f_out50', A(50) - 6, 'brgy', 'day', [C(A(50) - 6, BR([1.0, 1.6, 2.6]), BR([-0.9, 1.1, 0.6]), 46), C(Bn(50), BR([1.0, 1.55, 2.7]), BR([-0.5, 1.1, 2.0]), 46)], { fx: { sat: 0.75, vig: 0.5 } });
-// THE HALLWAY
-SH('g_run51', A(51) - 10, 'muni', 'day', [C(A(51) - 10, MU([0.9, 1.45, 4.2]), MU([0.0, 1.05, 1.0]), 46), C(Bn(51), MU([0.8, 1.4, 3.9]), MU([0.0, 1.05, 0.9]), 42)], { fx: { warm: 0.15 } });
-SH('g_ayla52', A(52) - 4, 'muni', 'day', [C(A(52) - 4, MU([-1.05, 1.35, -0.2]), MU([-0.2, 1.05, 0.82]), 40), C(Bn(52), MU([-0.98, 1.33, -0.1]), MU([-0.2, 1.06, 0.82]), 36)], { fx: { warm: 0.2 } });
-SH('g_rico53', A(53) - 4, 'muni', 'day', [C(A(53) - 4, MU([0.5, 1.32, 1.75]), MU([0.0, 1.15, 0.6]), 38), C(Bn(53), MU([0.45, 1.3, 1.62]), MU([0.0, 1.16, 0.6]), 34)], { fx: { warm: 0.2 } });
-SH('g_spin54', A(54) - 6, 'muni', 'day', [C(A(54) - 6, MU([0.4, 1.5, 3.4]), MU([0.0, 1.45, 0.4]), 46), C(Bn(54), MU([0.3, 1.55, 3.0]), MU([0.0, 1.5, 0.4]), 42)], { fx: { warm: 0.22 } });
-TKC('g_dex55', A(55) - 4, 'muni', 'day', 'dexter', face(DXL, RL), 1, 0.78, 0.68, { deg: 25 });
-TKC('g_rico56', A(56) - 4, 'muni', 'day', 'ricoC', face(RL, DXL) * 0.5, -1, 0.72, 0.62, { deg: 30, fx: { warm: 0.12 } });
-SH('g_deal57', A(57) - 6, 'muni', 'day', [C(A(57) - 6, MU([0.0, 1.5, 2.6]), MU([-0.45, 1.2, 0.85]), 40), C(Bn(58), MU([0.1, 1.6, 3.4]), MU([-0.3, 1.15, 0.85]), 46)], { fx: { warm: 0.2 } });
-// FATHER'S DAY
-SH('h_hall59', A(59) - 10, 'hall', 'hall', [C(A(59) - 10, HL([0.0, 2.4, 1.2]), HL([0.0, 2.2, -8.0]), 46), C(Bn(59), HL([0.0, 1.9, -1.0]), HL([-0.6, 1.8, -5.5]), 40)]);
-TKS('h_ayla60', A(60) - 4, 'hall', 'hall', 'aylaU', 10, 0.85, 0.72, { fov: 34 });
-TKS('h_rico60', at(60, 0.72), 'hall', 'hall', 'ricoW', 190, 0.8, 0.7, { fov: 34 });
-TKS('h_ayla61', A(61) - 4, 'hall', 'hall', 'aylaU', -8, 0.72, 0.6, { fov: 32, fx: { warm: 0.15 } });
-TKS('h_rico61', at(61, 0.78), 'hall', 'hall', 'ricoW', 175, 0.7, 0.6, { fov: 32, fx: { warm: 0.18 } });
-SH('h_up62', A(62) - 6, 'hall', 'hall', [C(A(62) - 6, HL([1.2, 1.7, -1.6]), HL([-1.7, 1.2, -3.6]), 46), C(at(62, 0.55), HL([0.8, 2.0, -2.4]), HL([-1.9, 1.9, -4.6]), 44), C(Bn(62), HL([0.2, 2.2, -3.4]), HL([-1.3, 2.0, -5.3]), 40)], { fx: { warm: 0.2 } });
-SH('h_hug63', A(63) - 6, 'hall', 'hall', [C(A(63) - 6, HL([-2.45, 2.4, -4.3]), HL([-1.2, 2.05, -5.25]), 42), C(Bn(63), HL([-2.35, 2.38, -4.45]), HL([-1.2, 2.07, -5.25]), 38)], { fx: { warm: 0.25 } });
-SH('h_end64', A(64) - 8, 'hall', 'hall', [C(A(64) - 8, HL([2.2, 2.0, -1.6]), HL([-0.9, 1.6, -5.0]), 46), C(A(65), HL([0.0, 2.4, 0.5]), HL([-0.5, 2.0, -6.0]), 48), C(TOTAL, HL([0.0, 4.0, 4.0]), HL([0.0, 2.6, -7.0]), 50)], { fx: { warm: 0.28, vig: 0.5 } });
+const day = 'day', MT = 'mktE';
+// HOOK (no text): the climb, the pickup ahead
+TKS('k1a', 0, 'bundok', MT, 'junR', 180, 1.0, 0.9, { fov: 34, fx: { sat: 0.95 } });
+SH('k1b', 105, 'bundok', MT, [C(105, BK([-0.3, 2.5, 19.8]), BK([-0.2, 1.0, 6])), C(A(2) - 9, BK([-0.4, 2.4, 8.6]), BK([-0.1, 1.0, -5]))]);
+TKS('k2', A(2) - 8, 'bundok', MT, 'lance', -118, 0.95, 0.85, { fov: 34, kicks: [[A(2) + 4, 0.012]] });
+TKC('k3', A(3) - 8, 'bundok', MT, 'junR', 180, 1, 0.95, 0.72, { deg: 22 });
+// THE JEEP
+SH('t4', A(4) - 10, 'talyer', 'night', [C(A(4) - 10, TY([1.2, 1.6, 4.8]), TY([0.9, 0.9, 0.2]), 46), C(Bn(4), TY([1.6, 1.45, 3.5]), TY([1.4, 0.85, 0.1]), 40)], { night: true });
+SH('d5a', A(5) - 6, 'talyer', day, [C(A(5) - 6, TY([4.2, 1.4, 8.6]), TY([0.6, 0.8, 5.0]), 44), C(at(5, 0.52), TY([-1.6, 1.7, 8.8]), TY([0.6, 0.8, 5.0]), 44)]);
+SH('d5b', at(5, 0.52), 'talyer', day, [C(at(5, 0.52), TY([0.1, 0.95, 7.1]), TY([-0.7, 0.8, 6.0]), 40), C(Bn(5), TY([0.6, 0.95, 6.9]), TY([-0.4, 0.82, 6.0]), 36)], { fx: { warm: 0.15 } });
+TKC('d6', A(6) - 4, 'talyer', day, 'jun', 0, 1, 0.85, 0.72, { deg: 25 });
+TKS('s7a', A(7) - 8, 'street', day, 'bianca', 58, 1.55, 1.3, { fov: 36, k: 1.85, dy: -0.15 });
+TKC('s7b', at(7, 0.62), 'street', day, 'bianca', 90, -1, 0.72, 0.64, { deg: 40, fx: { warm: 0.12 } });
+TKC('s8', A(8) - 4, 'street', day, 'bianca', 90, -1, 0.7, 0.62, { deg: 35, fx: { warm: 0.15 } });
+SH('s9', A(9) - 6, 'street', 'gloom', [C(A(9) - 6, ST([3.5, 1.5, 7.0]), ST([-2.5, 1.0, 1.0]), 46), C(Bn(9), ST([4.0, 1.4, 6.6]), ST([2.0, 1.0, 1.0]), 42)], { fx: { sat: 0.8 } });
+TKC('s10', A(10) - 4, 'street', 'gloom', 'bianca', 90, -1, 0.74, 0.64, { deg: 40, fx: { sat: 0.8 } });
+SH('s11', A(11) - 6, 'street', day, [C(A(11) - 6, ST([0.6, 1.5, 6.2]), ST([-4.5, 1.0, 0.6]), 44), C(Bn(11), ST([1.4, 1.5, 5.4]), ST([-1.6, 1.1, 0.0]), 40)], { fx: { sat: 0.9 } });
+TKS('s12', A(12) - 4, 'street', day, 'bianca', 62, 0.85, 0.75, { fov: 34, fx: { sat: 0.88 } });
+// LANCE
+SH('g13a', A(13) - 10, 'gate', day, [C(A(13) - 10, GA([5.6, 2.3, -6.8]), GA([-0.4, 0.9, -0.5]), 50), C(at(13, 0.6), GA([5.0, 2.0, -6.2]), GA([-0.8, 0.9, -3.4]), 46)]);
+SH('g13b', at(13, 0.6), 'gate', day, [C(at(13, 0.6), GA([3.1, 0.9, -2.7]), GA([1.14, 0.78, -3.15]), 52), C(Bn(13), GA([2.9, 0.88, -2.95]), GA([1.14, 0.78, -3.15]), 50)]);
+SH('g14a', A(14) - 4, 'gate', day, [C(A(14) - 4, GA([-1.75, 1.55, -0.9]), GA([-1.0, 1.1, -4.2]), 44), C(at(14, 0.5), GA([-1.7, 1.5, -1.1]), GA([-1.1, 1.15, -3.5]), 42)]);
+SH('g14b', at(14, 0.5), 'gate', day, [C(at(14, 0.5), GA([3.1, 1.55, -1.6]), GA([1.6, 1.15, -4.1]), 44), C(Bn(14) + 10, GA([2.8, 1.5, -1.3]), GA([1.0, 1.15, -2.8]), 42)]);
+TKC('g15', A(15) - 4, 'gate', day, 'bianca', face(BG, JG), -1, 0.78, 0.66, { deg: 25 });
+TKC('g16', A(16) - 4, 'gate', day, 'lance', face(LG, JG), 1, 0.8, 0.7, { deg: 28, kicks: [[A(16) + 4, 0.012]] });
+SH('g17', A(17) - 4, 'gate', day, [C(A(17) - 4, GA([0.4, 1.7, 3.0]), GA([0.2, 1.1, -2.2]), 48), C(Bn(17), GA([0.3, 1.65, 2.4]), GA([0.4, 1.1, -2.2]), 46)]);
+TKC('g18a', A(18) - 4, 'gate', day, 'jun', face(JG, LG), -1, 0.72, 0.62, { deg: 30, fx: { sat: 0.85 } });
+SH('t18b', at(18, 0.55), 'talyer', 'night', [C(at(18, 0.55), TY([3.0, 1.55, 2.5]), TY([1.4, 1.1, 0.6]), 44), C(Bn(18) + 12, TY([2.9, 1.5, 2.2]), TY([1.4, 1.05, 0.6]), 40)], { night: true });
+// THE SECRET
+SH('t19', A(19) - 8, 'talyer', 'night', [C(A(19) - 8, TY([-0.9, 1.7, 2.7]), TY([1.4, 1.0, 0.4]), 46), C(Bn(19), TY([-0.4, 1.65, 2.4]), TY([1.5, 1.0, 0.4]), 42)], { night: true });
+SH('t20a', A(20) - 4, 'talyer', 'night', [C(A(20) - 4, TY([2.0, 1.85, 1.75]), TY([0.95, 0.95, 0.6]), 44), C(at(20, 0.62), TY([1.85, 1.75, 1.5]), TY([0.9, 0.95, 0.6]), 38)], { night: true, fx: { warm: 0.15 } });
+SH('t20b', at(20, 0.62), 'talyer', 'night', [C(at(20, 0.62), TY([2.7, 0.95, 1.55]), TY([1.62, 0.62, 0.6]), 42), C(Bn(20), TY([2.5, 0.9, 1.3]), TY([1.62, 0.62, 0.6]), 36)], { night: true, fx: { warm: 0.15 } });
+SH('f21', A(21) - 6, 'street', day, [C(A(21) - 6, ST([6.2, 1.5, 4.2]), ST([3.2, 1.0, 1.2]), 44), C(Bn(21), ST([5.9, 1.45, 3.8]), ST([3.0, 1.0, 1.3]), 40)], { fx: { sat: 0.7, warm: 0.1 } });
+TKC('f22', A(22) - 4, 'street', day, 'bianca', 90, -1, 0.72, 0.64, { deg: 45, fx: { sat: 0.7, warm: 0.1 } });
+TKC('t23a', A(23) - 8, 'talyer', 'night', 'lolo', face(L19, J19), -1, 0.8, 0.7, { deg: 30, night: true, fx: { warm: 0.15 } });
+TKC('t23b', at(23, 0.74), 'talyer', 'night', 'jun', face(J19, L19), 1, 0.74, 0.66, { deg: 30, night: true, fx: { warm: 0.15 } });
+// THE BET
+SH('m24', A(24) - 10, 'bundok', 'storm', [C(A(24) - 10, BK([4.2, 3.4, -1.5]), BK([0, 0.8, -11.5]), 46), C(Bn(24), BK([2.6, 2.6, -4.6]), BK([0, 0.7, -11]), 42)], { rain: 1, rainZ: -7, fx: { sat: 0.75, vig: 0.5 } });
+SH('m25a', A(25) - 8, 'bundok', 'gloom', [C(A(25) - 8, BK([0.6, 2.0, 6.4]), BK([-0.6, 1.2, 14.5]), 48), C(at(25, 0.35), BK([0.2, 1.9, 7.2]), BK([-1.0, 1.2, 14.3]), 46)]);
+TKC('m25', at(25, 0.35), 'bundok', 'gloom', 'kapitana', face(KP, [0, 0, 12.5]), -1, 0.82, 0.7, { deg: 25 });
+TKC('m26', A(26) - 4, 'bundok', 'gloom', 'lance', face(LP, KP), 1, 0.8, 0.7, { deg: 30 });
+TKC('m27', A(27) - 4, 'bundok', 'gloom', 'lance', face(LP, JP), -1, 0.76, 0.66, { deg: 28, kicks: [[A(27) + 6, 0.012]] });
+TKC('m28', A(28) - 6, 'bundok', 'gloom', 'jun', face(JP, LP), 1, 0.82, 0.68, { deg: 30 });
+TKC('m29', A(29) - 4, 'bundok', 'gloom', 'jun', face(JP, LP), -1, 0.74, 0.62, { deg: 25, kicks: [[at(29, 0.5), 0.01]] });
+SH('m30', A(30) - 4, 'bundok', 'gloom', [C(A(30) - 4, BK([0.3, 1.8, 8.6]), BK([0.0, 1.2, 13.4]), 46), C(A(31) - 6, BK([0.3, 1.75, 9.2]), BK([0.0, 1.2, 13.4]), 44)]);
+TKC('m31', A(31) - 6, 'bundok', 'gloom', 'lance', face(LP, JP), 1, 0.78, 0.68, { deg: 30 });
+TKC('m32', A(32) - 4, 'bundok', 'gloom', 'bianca', face(BP, JP), -1, 0.78, 0.66, { deg: 28 });
+TKC('m33', A(33) - 4, 'bundok', 'gloom', 'jun', face(JP, BP), 1, 0.7, 0.6, { deg: 30, fx: { sat: 0.85 } });
+// THE CLIMB
+SH('m34', A(34) - 10, 'bundok', MT, [C(A(34) - 10, BK([4.6, 5.8, 22.0]), BK([0, 2.2, -40]), 48), C(at(34, 0.55), BK([3.6, 4.6, 20.5]), BK([0, 2.4, -50]), 44), C(Bn(34), BK([-3.2, 2.4, 20.6]), BK([-0.6, 1.0, 15.5]), 44)]);
+SH('m35', A(35) - 4, 'bundok', MT, [C(A(35) - 4, BK([-4.6, 1.6, 21.6]), BK([-1.8, 1.0, 17.6]), 44), C(Bn(35), BK([-4.2, 1.55, 21.0]), BK([-1.6, 1.0, 17.2]), 40)]);
+TKS('m36', A(36) - 4, 'bundok', MT, 'lolo', 150, 0.92, 0.8, { fov: 34, fx: { warm: 0.12 } });
+TKC('m37', A(37) - 4, 'bundok', MT, 'kapitana', face(KP2, [0, 0, 16]), -1, 0.85, 0.75, { deg: 25 });
+SH('m38', A(38) - 2, 'bundok', MT, [C(A(38) - 2, BK([-3.6, 0.8, 9.8]), BK([0.2, 0.9, 15.5]), 44), C(Bn(38), BK([-3.7, 0.85, 10.2]), BK([0.6, 0.9, 12.0]), 46)], { kicks: [[A(38) + 8, 0.018]] });
+SH('r39', A(39) - 6, 'bundok', MT, [C(A(39) - 6, BK([-0.2, 2.5, 18.6]), BK([0.0, 1.0, 5.0]), 44), C(Bn(39), BK([-0.3, 2.4, 6.0]), BK([0.2, 1.0, -6.0]), 44)]);
+TKS('n40', A(40) - 6, 'bundok', MT, 'lance', -118, 0.95, 0.85, { fov: 34 });
+SH('r41', A(41) - 8, 'bundok', MT, [C(A(41) - 8, BK([1.9, 0.4, -5.6]), BK([-1.3, 0.7, 2.0]), 44), C(A(42) - 12, BK([1.9, 0.45, -5.8]), BK([-1.3, 0.75, -2.5]), 44)]);
+// THE MUD
+SH('u42', A(42) - 10, 'bundok', MT, [C(A(42) - 10, BK([4.4, 1.0, -8.2]), BK([1.2, 0.8, -12.6]), 46), C(Bn(42), BK([3.9, 1.1, -9.0]), BK([1.2, 0.85, -12.8]), 42)], { kicks: [[A(42), 0.006]] });
+TKS('u43', A(43) - 4, 'bundok', MT, 'lance', -140, 0.85, 0.75, { fov: 34, kicks: [[A(43) + 4, 0.012]] });
+SH('u44', A(44) - 4, 'bundok', MT, [C(A(44) - 4, BK([3.9, 0.95, -11.0]), BK([2.14, 0.8, -11.65]), 52), C(Bn(44), BK([3.6, 0.9, -11.2]), BK([2.14, 0.8, -11.65]), 50)]);
+TKS('u45a', A(45) - 6, 'bundok', MT, 'junR', 160, 0.95, 0.82, { fov: 34 });
+SH('u45b', at(45, 0.45), 'bundok', MT, [C(at(45, 0.45), BK([-3.9, 0.9, -13.8]), BK([-1.3, 0.9, -8.0]), 44), C(Bn(45), BK([-3.7, 0.95, -14.4]), BK([-1.3, 0.9, -9.8]), 42)]);
+SH('u46a', A(46) - 6, 'bundok', MT, [C(A(46) - 6, BK([0.1, 2.0, -21.5]), BK([0.0, 0.9, -12.0]), 46), C(at(46, 0.55), BK([0.0, 1.9, -21.8]), BK([-0.2, 0.9, -14.5]), 44)]);
+TKS('u46b', at(46, 0.55), 'bundok', MT, 'lanceN', -150, 0.9, 0.8, { fov: 34 });
+SH('u47a', A(47) - 6, 'bundok', MT, [C(A(47) - 6, BK([5.6, 1.5, -27.2]), BK([-0.8, 0.8, -28.4]), 46), C(at(47, 0.7), BK([5.2, 1.5, -30.4]), BK([-0.8, 0.8, -31.0]), 44)]);
+SH('u47b', at(47, 0.7), 'bundok', MT, [C(at(47, 0.7), BK([2.6, 1.8, -59.0]), BK([0.0, 1.4, -48.0]), 46), C(Bn(47) + 10, BK([2.4, 1.8, -59.2]), BK([0.0, 1.3, -52.0]), 46)], { fx: { warm: 0.2 } });
+TKC('v48', A(48) - 4, 'bundok', MT, 'kapitana', face(KS, JT), 1, 0.85, 0.74, { deg: 25, fx: { warm: 0.2 } });
+SH('v49a', A(49) - 4, 'bundok', MT, [C(A(49) - 4, BK([3.6, 2.3, -60.6]), BK([0.0, 1.0, -54.0]), 46), C(at(49, 0.55), BK([3.2, 2.1, -59.8]), BK([0.0, 1.0, -54.2]), 42)], { fx: { warm: 0.22 } });
+SH('v49b', at(49, 0.55), 'bundok', MT, [C(at(49, 0.55), BK([-2.4, 1.6, -57.2]), BK([0.0, 1.1, -55.0]), 40), C(Bn(49) + 6, BK([-2.2, 1.55, -57.0]), BK([0.0, 1.1, -55.0]), 36)], { fx: { warm: 0.22 } });
+// BACK DOWN (dusk)
+SH('w50', A(50) - 10, 'bundok', 'dusk', [C(A(50) - 10, BK([5.8, 4.2, -7.6]), BK([1.2, 0.5, -16.0]), 48), C(Bn(50), BK([5.4, 3.8, -8.4]), BK([1.2, 0.5, -16.5]), 46)]);
+SH('w51a', A(51) - 4, 'bundok', 'dusk', [C(A(51) - 4, BK([-1.7, 1.3, -17.4]), BK([1.2, 0.7, -16.0]), 42), C(at(51, 0.45), BK([-1.6, 1.25, -17.0]), BK([1.2, 0.7, -16.0]), 38)]);
+SH('w51b', at(51, 0.45), 'bundok', 'dusk', [C(at(51, 0.45), BK([5.6, 1.7, -15.4]), BK([1.2, 0.8, -16.8]), 46), C(Bn(51) + 6, BK([5.3, 1.6, -16.2]), BK([1.2, 0.8, -17.2]), 44)]);
+TKC('w52', A(52) - 6, 'bundok', 'dusk', 'lanceN', face(LM2, JM2), 1, 0.78, 0.7, { deg: 30 });
+TKC('w53', A(53) - 4, 'bundok', 'dusk', 'junR', face(JM2, LM2), -1, 0.72, 0.64, { deg: 30, fx: { warm: 0.12 } });
+SH('w54a', A(54) - 6, 'bundok', 'dusk', [C(A(54) - 6, BK([5.2, 1.55, -16.4]), BK([2.65, 1.2, -16.1]), 42), C(at(54, 0.3), BK([5.0, 1.5, -16.2]), BK([2.65, 1.2, -16.1]), 38)]);
+SH('w54b', at(54, 0.3), 'bundok', 'dusk', [C(at(54, 0.3), BK([3.75, 1.3, -15.8]), BK([2.68, 1.1, -16.15]), 38), C(at(54, 0.46), BK([3.65, 1.25, -15.9]), BK([2.68, 1.08, -16.15]), 34)]);
+SH('w54c', at(54, 0.46), 'bundok', 'dusk', [C(at(54, 0.46), BK([-1.4, 2.3, -19.6]), BK([2.0, 1.0, -10.5]), 44), C(Bn(54) + 10, BK([-1.2, 2.6, -19.8]), BK([2.0, 0.9, -6.0]), 44)], { fx: { sat: 0.85 } });
+SH('w55a', A(55) - 6, 'bundok', 'dusk', [C(A(55) - 6, BK([-1.8, 1.55, -18.8]), BK([0.5, 1.1, -21.3]), 44), C(at(55, 0.5), BK([-1.7, 1.5, -19.3]), BK([0.5, 1.1, -21.4]), 40)], { fx: { warm: 0.18 } });
+TKS('w55b', at(55, 0.5), 'bundok', 'dusk', 'lolo', -62, 0.85, 0.75, { fov: 34, fx: { warm: 0.2 } });
+TKS('w56', A(56) - 4, 'bundok', 'dusk', 'lolo', -45, 0.75, 0.66, { fov: 32, fx: { warm: 0.25 } });
+// BIANCA (night, the sitio)
+SH('z57', A(57) - 10, 'bundok', 'night', [C(A(57) - 10, BK([3.4, 1.45, -53.6]), BK([1.0, 1.0, -56.4]), 44), C(Bn(57), BK([3.2, 1.4, -54.0]), BK([1.0, 1.0, -56.4]), 40)], { night: true });
+TKC('z58', A(58) - 4, 'bundok', 'night', 'bianca', -90, 1, 0.74, 0.64, { deg: 40, night: true });
+SH('z59', A(59) - 4, 'bundok', 'night', [C(A(59) - 4, BK([2.7, 0.55, -55.1]), BK([1.05, 0.7, -56.4]), 44), C(Bn(59), BK([2.8, 1.2, -54.6]), BK([1.0, 1.05, -56.4]), 42)], { night: true });
+TKS('z60a', A(60) - 4, 'bundok', 'night', 'junR', 55, 0.8, 0.7, { fov: 33, night: true, fx: { warm: 0.12 } });
+TKC('z60b', at(60, 0.7), 'bundok', 'night', 'bianca', -90, 1, 0.7, 0.62, { deg: 35, night: true });
+SH('z61a', A(61) - 10, 'bundok', 'night', [C(A(61) - 10, BK([2.5, 1.5, -51.4]), BK([1.5, 1.3, -56.2]), 44), C(at(61, 0.55), BK([2.5, 1.55, -51.6]), BK([1.0, 1.3, -55.0]), 44)], { night: true });
+TKS('z61b', at(61, 0.55), 'bundok', 'night', 'junR', 0, 1.0, 0.95, { fov: 36, night: true, fx: { warm: 0.15 } });
+SH('z62', A(62) - 6, 'bundok', 'night', [C(A(62) - 6, BK([7.4, 6.4, -27.0]), BK([0.2, 0.5, -20.0]), 46), C(at(62, 0.6), BK([7.0, 7.0, -18.0]), BK([0.2, 0.5, -8.0]), 46), C(TOTAL, BK([5.0, 10.0, 8.0]), BK([0.0, 2.0, -40.0]), 50)], { night: true, fx: { warm: 0.2, vig: 0.5 } });
 
 export const SHOTS = SHOTS_;
 SHOTS.forEach((s, i) => { s.b = i + 1 < SHOTS.length ? SHOTS[i + 1].a - 1 : TOTAL; });
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
 
-export const TRANSITIONS = [[A(4) - 10, 'iris'], [A(6) - 8, 'iris'], [A(8) - 10, 'iris'], [A(17) - 10, 'iris'], [A(19) - 8, 'iris'], [A(23) - 10, 'iris'], [A(29) - 10, 'iris'], [A(34) - 10, 'iris'], [A(51) - 10, 'iris'], [A(59) - 10, 'iris']];
+export const TRANSITIONS = [[A(4) - 10, 'iris'], [A(13) - 10, 'iris'], [A(19) - 8, 'iris'], [A(24) - 10, 'iris'], [A(34) - 10, 'iris'], [A(42) - 10, 'iris'], [A(50) - 10, 'iris'], [A(57) - 10, 'iris']];
 export const lookAt = (f) => ({ flash: 0, fade: 0 });
 
 // ===== overlays (no text in the first or last seconds) =====
-const DA = A(39) - 2, DB = Bn(40) + 10;
 export const OVERLAYS = [
-  { a: at(5, 0.25), b: Bn(5) + 6, k: 'pet' },
-  { a: at(7, 0.04), b: at(7, 0.4), k: 'name', name: 'ATTY. SANTOS', sub: 'libreng abogado', col: '#9ad8f0', y: 1660 },
-  { a: A(17) - 4, b: at(17, 0.5), k: 'chip', text: 'TUWING SABADO, UTOS NG KORTE', col: '#ffd88a', y: 300 },
-  { a: A(23) - 4, b: at(23, 0.45), k: 'chip', text: 'IKATLONG SABADO • 12:00 AM', col: '#ffd88a', y: 300 },
-  { a: A(34) - 4, b: at(34, 0.4), k: 'chip', text: 'ARAW NG HEARING', col: '#ffd88a', y: 300 },
-  { a: at(37, 0.05), b: at(37, 0.6), k: 'name', name: 'HUKOM DELA CRUZ', sub: 'Family Court', col: '#f2c230', y: 1660 },
-  { a: at(38, 0.05), b: at(38, 0.5), k: 'name', name: 'MS. LIM', sub: 'social worker', col: '#9ad8f0', y: 1660 },
-  { a: DA, b: DB, k: 'drawing', wordsAt: (A(40) - DA) / (DB - DA), lines: ['"Ang Papa ko.', 'Hindi niya ako ginawa.', 'Pero inaayos niya ako', 'tuwing nasisira ako."'] },
+  { a: at(4, 0.35), b: at(4, 0.85), k: 'name', name: 'LOLO ISING', sub: 'manghihinang, lolo ni Jun', col: '#f2c230', y: 1660 },
+  { a: at(7, 0.15), b: at(7, 0.55), k: 'name', name: 'BIANCA', sub: 'girlfriend ni Jun', col: '#f2a0c0', y: 1660 },
+  { a: at(14, 0.08), b: at(14, 0.45), k: 'name', name: 'LANCE', sub: 'bagong boyfriend ni Bianca', col: '#9ad8f0', y: 1660 },
+  { a: A(24) - 4, b: at(24, 0.45), k: 'chip', text: 'KINABUKASAN • BAGYO', col: '#ffd88a', y: 300 },
+  { a: at(25, 0.4), b: at(25, 0.9), k: 'name', name: 'KAPITANA LORNA', sub: 'Sitio Kalinaw', col: '#f2c230', y: 1660 },
 ];
+
 // ===== world state =====
-export const worldAt = (f) => { const S = shotAt(f), id = S.id;
-  const nt = S.night || S.light === 'night';
-  const alas = { handUp: false, plugged: true, blanket: false, tarp: false, lechon: false, champ: false, tapeBox: false, tapes: false, player: false, ring: false, payUp: false, rec: false, mday: false, noFront: !!S.noFront };
-  const go = (f0, f1, x0, x1) => lerp(x0, x1, ss(win(f, f0, f1)));
-  const anak = {
-    car: ['a_car1', 'a_ayla2', 'a_rico3'].includes(id) ? [0.6, 5.0, 0] : id === 'c_sat17' ? [0.6, 5.0, 0] : id === 'c_away18' ? [go(at(18, 0.15), Bn(18), 0.6, 14), 5.0, 0]
-      : (S.set === 'talyer' && id.startsWith('e_')) ? [0.6, 5.0, 0] : null,
-    carDoor: id === 'e_visit29' ? [Math.min(ss(win(f, at(29, 0.25) - 10, at(29, 0.25) + 4)), 1 - ss(win(f, at(29, 0.25) + 34, at(29, 0.25) + 48))), 0] : [0, 0],
-    door: id === 'b_door11' ? ss(win(f, A(11) - 6, A(11) + 4)) : ['b_ayla12', 'b_drop13'].includes(id) ? 1 : 0,
-    court: S.set === 'brgy', fday: S.set === 'hall' };
-  return { rain: 0, flood: false, coins: false, bread: false, garland: false, letter: false, cupDoor: false, deskCup: false, cat: null, kits: null, cart: null, cart2: null, spill: false, baonGate: false,
+export const worldAt = (f) => { const S = shotAt(f), id = S.id; const nt = S.night || S.light === 'night'; const V = vehAt(f, S);
+  const kal = { own: V.own, pick: V.pick, ownSpin: V.ownSpin, pickSpin: V.pickSpin, hin: S.set === 'talyer' && !id.startsWith('d'), college: S.set === 'gate' };
+  const climb = ['k', 'm', 'r', 'n', 'u', 'v', 'w', 'z'].includes(id[0]) && S.set === 'bundok';
+  if (id === 't18b') kal.hood = ss(win(f, at(18, 0.62), at(18, 0.62) + 26)); else if (['t19', 't20a', 't20b', 't23a', 't23b'].includes(id)) kal.hood = 1;
+  if (id === 't4' || id === 't19') kal.sparks = [X.talyer + 1.78, 0.6, 0.6];
+  if (climb && !['m24'].includes(id)) { kal.ownCargo = !['w50', 'w51a', 'w51b', 'w52', 'w53', 'w54a', 'w54b', 'w54c', 'w55a', 'w55b', 'w56', 'z57', 'z58', 'z59', 'z60a', 'z60b', 'z61a', 'z61b', 'z62', 'v49a', 'v49b'].includes(id) && !(id === 'm34' && f < at(34, 0.6)); kal.pickCargo = !['w50', 'w51a', 'w51b', 'w52', 'w53', 'w54a', 'w54b', 'w54c', 'w55a', 'w55b', 'w56'].includes(id); }
+  if (id === 'm25a' || id.startsWith('m2') || id.startsWith('m3')) { if (+id.slice(1, 3) < 35 && id !== 'm34') { kal.ownCargo = false; kal.pickCargo = false; } }
+  if (id[0] === 'u' || id[0] === 'v' || id[0] === 'w' || id[0] === 'z') kal.ownMud = id !== 'u42' && id !== 'u43' && id !== 'u44' && id !== 'u45a';
+  kal.pickMud = id === 'u42' ? clamp(lin(f, A(42) + 10, Bn(42)) * 1.2, 0, 1) : ['u43', 'u44', 'u45a', 'u45b', 'u46a', 'u46b'].includes(id) || id[0] === 'w' ? 1 : 0;
+  kal.slide = id === 'm24';
+  kal.lights = nt && S.set === 'bundok'; kal.pickLights = false;
+  if (['k2', 'n40', 'u43', 'u46b'].includes(id)) kal.winDown = [1, 0];
+  if (id.startsWith('g1') && id !== 'g13a' && id !== 'g13b') kal.pDoor = [id === 'g14a' ? ss(win(f, A(14) - 2, A(14) + 12)) : 1, id === 'g14a' ? 0 : id === 'g14b' ? ss(win(f, at(14, 0.5), at(14, 0.5) + 12)) : 1];
+  // mud spray off the pickup's back wheels while it digs in; the winch cable; river splash round the jeep
+  if (['u42', 'u43', 'u44', 'u45a', 'u45b', 'u46a'].includes(id)) kal.spray = [VX + PST[0], 0.3, PST[1] + 1.55, 0, 1];
+  if (id === 'k1b' || id === 'r39') { const z = V.pick[1]; kal.spray = null; }
+  if (id === 'u47a' && V.own) kal.splash = [V.own[0], 0.42, V.own[1], 0.9];
+  if (['w51a', 'w51b', 'w52', 'w53'].includes(id) && V.own && V.pick) { const hj = [V.own[0], 0.6, V.own[1] + 2.0]; const hp = [V.pick[0], 0.5, V.pick[1] - 2.48]; kal.cable = [hj, hp]; }
+  if (id === 'w51b') kal.spray = [V.pick[0], 0.3, V.pick[1] + 1.55, 0, 1];
+  return { rain: id === 'm24' ? 1 : (id === 's10' ? 1 : id === 's9' ? ss(win(f, A(9), Bn(9))) : 0), rainX: S.set === 'bundok' ? X.bundok : X.street, rainZ: S.rainZ ?? 0,
+    flood: false, coins: false, bread: false, garland: false, letter: false, cupDoor: false, deskCup: false, cat: null, kits: null, cart: null, cart2: null, spill: false, baonGate: false,
     trike: null, houseDay: !nt, motor: [900, 0, 0, 0, 0, 0], bench: 1, jeep: null, cake: false, phoneStand: null,
     sopas: false, envs: false, money: false, coinsH: false, tinShelf: false, tinTable: false, fish: true, tarps: false, nbStall: false, medalWall: false, sick: false,
     party: false, banner2: false, noBanner: true, banner3: false, bday: false, kakanin: false, school: false, trikeY: null, motorY: null, chairY: false, clothT: 0,
     night: nt, salaDoor: 0, cases: false, chairSala: false, papers: false, broken: false, chairStudio: false, sacks: false,
     stairOpen: 0, boxIn: false, boxT: null, dining: null, toyBox: false, rec: false, tvOn: false, nbFloor: false, deedCT: false, sigCT: false, carY: null,
-    rcptB: false, boxB: false, rcptT: false, wb: null, alas, anak,
+    rcptB: false, boxB: false, rcptT: false, wb: null, alas: { handUp: false, plugged: true, mday: false, noFront: false }, anak: { car: null, carDoor: [0, 0], door: 0, court: false, fday: false }, kal,
     lampK: S.lampK ?? (nt ? 1.15 : 0.75) }; };
 
 // ===== actors =====
-const SPK = { 2: 'aylaH', 7: 'abogada', 9: 'ricoW', 10: 'nanayC', 12: 'aylaH', 14: 'ricoW', 15: 'aylaH', 16: 'ricoW', 20: 'dexter', 21: 'aylaH', 24: 'dexter', 25: 'ricoW', 27: 'dexter', 28: 'ricoW', 30: 'dexter', 31: 'dexter', 32: 'ricoW', 33: 'dexter',
-  36: 'celineX', 37: 'hukom', 38: 'socialW', 40: 'socialW', 42: 'celineX', 43: 'dexter', 44: 'dexter', 45: 'dexter', 46: 'celineX', 47: 'dexter', 49: 'hukom', 52: 'aylaH', 53: 'ricoC', 55: 'dexter', 56: 'ricoC', 57: 'dexter', 60: 'aylaU', 61: 'aylaU' };
-const talking = (c, f) => { for (const id in SPK) if (SPK[id] === c && f >= A(+id) && f <= Bn(+id)) return true; return false; };
+const SPK = { 2: 'lance', 8: 'bianca', 10: 'bianca', 15: 'bianca', 16: 'lance', 22: 'bianca', 23: 'lolo', 25: 'kapitana', 26: 'lance', 27: 'lance', 29: 'jun', 31: 'lance', 32: 'bianca',
+  36: 'lolo', 37: 'kapitana', 40: 'lance', 43: 'lance', 48: 'kapitana', 52: 'lance', 53: 'jun', 56: 'lolo', 58: 'bianca', 60: 'jun' };
+const BASE = { junR: 'jun', lanceN: 'lance' };
+const talking = (c, f) => { const b = BASE[c] || c; for (const id in SPK) if (SPK[id] === b && f >= A(+id) && f <= Bn(+id)) return true; return false; };
+// a point in a vehicle (local [x, y, z]) -> world
+const vp = (v, l) => { const r = (v[2] || 0) / D, c = Math.cos(r), s = Math.sin(r); return [v[0] + l[0] * c + l[2] * s, (v[3] || 0) + l[1], v[1] - l[0] * s + l[2] * c]; };
+const SEAT = { od: [0.36, 0, -0.1, 0.85], op: [-0.36, 0, -0.1, 0.85], pd: [0.42, 0, 0.3, 0.91], pp: [-0.42, 0, 0.3, 0.91], rl0: [0.6, 0, -0.8, 0.82, -90], rl1: [0.6, 0, -1.3, 0.82, -90], rr0: [-0.6, 0, -0.85, 0.82, 90], rr1: [-0.6, 0, -1.35, 0.82, 90] };
 
 export const actorsAt = (f) => {
-  const S = shotAt(f), id = S.id, set = S.set, L = [];
+  const S = shotAt(f), id = S.id, set = S.set, L = [], V = vehAt(f, S);
   const add = (o) => (L.push(o), o);
   const stand = (c, p, ry, o = {}) => add({ c, x: p[0], y: p[1], z: p[2], ry, seed: o.seed ?? 1, ex: 'neutral', armL: 'relax', armR: 'relax', head: breath(f, o.seed ?? 1), ...o });
   const sit = (c, p, ry, sh, o = {}) => add({ c, x: p[0], y: p[1], z: p[2], ry, mode: 'sit', seatH: sh, seed: o.seed ?? 1, ex: 'neutral', armL: 'counter', armR: 'counter', head: breath(f, o.seed ?? 1), ...o });
   const walk = (c, f0, f1, pts, o = {}) => { const w = path(f, f0, f1, pts, o.stride ?? 1.05); return add({ c, ...w, mode: w.moving ? (o.run ? 'run' : 'walk') : 'stand', ry: w.moving ? w.ry : (o.ry ?? w.ry), seed: o.seed ?? 1, ex: o.ex ?? 'neutral', lean: o.lean, armL: w.moving ? o.armLw : (o.armL ?? 'relax'), armR: w.moving ? o.armRw : (o.armR ?? 'relax'), head: w.moving ? [0, 0, 0] : breath(f, o.seed ?? 1) }); };
   const prop = (p, on, part, side, off, o = {}) => add({ p, on, part, side, off, follow: true, ...o });
-  const EAR = [1.32, 0.58, 2.62]; const ear = (c, key = 'cell', side = 1) => { const o = L.find((a) => a.c === c); if (o) { if (side < 0) o.armL = EAR; else o.armR = EAR; } return prop(key, c, 'hand', side, [0, 0.05, 0.02], { rx: 0.1 }); };
   const look = (o, from, to, lim = 32) => { o.head = headTo(from, o.ry, to, f, o.seed, lim); return o; };
-  const nod = (o, k = 1) => { o.head = [o.head[0], o.head[1] + 7 * k * Math.sin(f * 0.35), o.head[2]]; return o; };
+  const ride = (c, v, seat, o = {}) => { if (!v) return null; const s = SEAT[seat], p = vp(v, s); return add({ c, x: p[0], y: p[1], z: p[2], ry: (v[2] || 0) + (s[4] || 0), mode: 'sit', seatH: s[3], seed: o.seed ?? 1, ex: 'neutral', armL: 'counter', armR: 'counter', head: breath(f, o.seed ?? 1), noClip: true, ...o }); };
+  const drive = (c, v, seat, o = {}) => ride(c, v, seat, { armL: STEER, armR: STEER, lean: 0.06, ...o });
+  // getting out of a vehicle: from the seat (hidden by the body), out through the open door, standing up
+  const carOut = (c, f0, inP, outP, ry, o = {}) => { if (f < f0) return null; const t = ss(win(f, f0, f0 + 22)), u = ss(win(f, f0 + 12, f0 + 30));
+    return add({ c, x: lerp(inP[0], outP[0], t), y: 0, z: lerp(inP[2], outP[2], t), ry, mode: 'kneel', kneel: 0.75 * (1 - u), bow: 0.55 * (1 - u), seed: o.seed ?? 1, ex: o.ex ?? 'neutral', armL: 'relax', armR: f < f0 + 20 ? 'reach' : 'relax', head: [0, -10 * (1 - u), 0], noClip: t < 0.9, ...o }); };
   const done = () => {
     if (S.track) { const tr = S.track(f), sub = L.find((o) => o.c === tr.c);
       if (sub) { const cx = sub.x + tr.off[0], cz = sub.z + tr.off[2], vx = sub.x - cx, vz = sub.z - cz, l2 = vx * vx + vz * vz || 1, gone = new Set();
@@ -188,138 +266,150 @@ export const actorsAt = (f) => {
           if (u > -0.25 && u < 0.88 && Math.hypot(px, pz) < 0.34) { gone.add(o.c); L.splice(i, 1); } }
         for (let i = L.length - 1; i >= 0; i--) if (L[i].p && gone.has(L[i].on)) L.splice(i, 1); } }
     for (const o of L) if (o.c && talking(o.c, f)) o.talk = f;
-    const inside = new Set(L.filter((o) => o.c && o.noClip && !o.hugs).map((o) => o.c)); for (let i = L.length - 1; i >= 0; i--) if (L[i].p && inside.has(L[i].on)) L.splice(i, 1); return L; };
-  const ph = (a, b) => f >= a && f <= b;
+    return L; };
   const is = (...k) => k.includes(id);
-  // a child sitting on an adult's shoulders (legs forward over the shoulders, adult's hands on her shins)
-  const shoulders = (k, ad, o = {}) => { const t = ad.ry / D, bx = -0.2; return add({ c: k, x: ad.x + Math.sin(t) * bx, y: (ad.y || 0) + 0.93, z: ad.z + Math.cos(t) * bx, ry: ad.ry, mode: 'carried', legs: 'shoulder', seed: 6, ex: 'laugh', armL: 'open', armR: 'wave', head: breath(f, 6), hugs: ad.c, noClip: true, ...o }); };
-  // a close hug: both bodies touching, arms round each other
-  const hug = (a, b) => { a.hugs = b.c; b.hugs = a.c; return a; };
-  // a kneeling adult (facing ry) with a child in his arms: chests touching, her head on his shoulder on the camera side (side +1 = his right)
-  const hugPair = (r, a, side, k = 1, d = 0.27, off = 0.2) => { const t = r.ry / D, fx = Math.sin(t), fz = Math.cos(t), rx = -fz * side, rz = fx * side; // his right = (-cos, sin) for side +1
-    a.x = r.x + fx * d + (-fz) * off * side; a.z = r.z + fz * d + fx * off * side; a.y = r.y || 0;
-    a.ry = r.ry + 180; a.mode = 'stand'; r.kneelSide = side; hug(r, a); r.armL = 'wrap'; r.armR = 'wrap'; a.armL = 'wrapLo'; a.armR = 'wrapLo'; a.lean = 0.1; return a; };
-  // getting out of a car: in the seat (hidden by the body), ducking out of the open door, standing up
-  const carOut = (c, f0, inP, outP, ry, o = {}) => { if (f < f0) return { c, x: inP[0], z: inP[2], ry };  // still inside the closed car: not drawn
-    const t = ss(win(f, f0, f0 + 22)), u = ss(win(f, f0 + 12, f0 + 30)); return add({ c, x: lerp(inP[0], outP[0], t), y: 0, z: lerp(inP[2], outP[2], t), ry, mode: 'kneel', kneel: 0.75 * (1 - u), bow: 0.55 * (1 - u), seed: o.seed ?? 1, ex: o.ex ?? 'neutral', armL: 'relax', armR: f < f0 + 20 ? 'reach' : 'relax', head: [0, -10 * (1 - u), 0], noClip: t < 0.9, ...o }); };
+  const B3 = (p) => BK([p[0], 0, p[1]]), G3 = (p) => GA([p[0], 0, p[1]]), T3 = (p) => TY([p[0], 0, p[1]]), S3 = (p) => ST([p[0], 0, p[1]]);
 
-  // ---------------- talyer ----------------
-  if (set === 'talyer') {
-    if (is('a_car1', 'a_ayla2', 'a_rico3')) { const c = stand('celineW', TY(CELH), face(CELH, [0.6, 0, 5.0]), { seed: 4, ex: 'stern', armR: 'hold', armL: 'reach' }); prop('gbag', 'celineW', 'hand', 1, [0, 0, 0.02]);
-      const a = stand('aylaH', TY(AYH), face(AYH, RH0), { seed: 6, ex: 'cry', armL: 'reach', armR: 'reach', lean: 0.1 }); prop('jeep', 'aylaH', 'hand', -1, [0.05, 0.02, 0.06]);
-      const r = stand('ricoW', TY(RH0), face(RH0, AYH), { seed: 3, ex: 'cry', armR: 'reach', armL: 'relax', lean: 0.1 }); const d = stand('dexter', TY(DXH), face(DXH, AYH), { seed: 5, ex: 'sad', armL: 'pocket', armR: 'relax' }); }
-    if (is('b_recap4')) { const r = sit('ricoW', TY(CRATE), 30, 0.42, { seed: 3, ex: 'sad', armL: 'hold', armR: 'hold', lean: 0.18 }); r.head = [0, -22, 0]; prop('dna', 'ricoW', 'hand', 1, [-0.08, 0.04, 0.08], { rx: -1.0 }); }
-    if (is('b_letter5')) { const r = stand('ricoW', TY(WORK), 20, { seed: 3, ex: f > at(5, 0.4) ? 'shock' : 'sad', armL: 'holdHi', armR: 'holdHi' }); r.head = [0, -14, 0]; prop('paper', 'ricoW', 'hand', 1, [-0.08, 0.05, 0.06], { rx: -1.0 }); }
-    // the bench at night: Rico + bottle, Nanay, Ayla at the house door
-    if (is('b_bottle8', 'b_rico9', 'b_nanay10', 'b_door11', 'b_ayla12', 'b_drop13', 'b_rico14', 'b_ayla15', 'b_pinky16')) {
-      const r = sit('ricoW', TY(BENCH), 0, 0.47, { seed: 3, ex: 'sad', armL: 'hold', armR: 'hold', lean: 0.15 }); r.head = [0, -18, 0];
-      const bottle = f < at(13, 0.3); if (bottle) prop('bottle', 'ricoW', 'hand', 1, [0, -0.02, 0.04]);
-      if (!is('b_bottle8')) { const n = stand('nanayC', TY(N2), face(N2, BENCH), { seed: 2, ex: 'sad', armL: 'chest', armR: 'relax' }); look(n, N2, BENCH, 35);
-        if (is('b_nanay10')) { n.ex = 'stern'; n.armR = f % 80 < 45 ? 'point' : 'open'; } if (is('b_rico9')) look(r, BENCH, N2, 30); if (is('b_nanay10')) look(r, BENCH, N2, 30); }
-      if (is('b_rico9')) { r.ex = 'sad'; r.armL = 'open'; }
-      if (is('b_door11', 'b_ayla12', 'b_drop13')) { const a = is('b_door11') ? walk('aylaH', A(11), at(11, 0.75), [TY([3.85, 0, 0.35]), TY(DOORT)], { seed: 6, ex: 'sad', armLw: 'hold', armRw: 'swing', stride: 0.7, ry: -90, armL: 'hold', armR: 'relax' })
-          : is('b_drop13') ? walk('aylaH', at(13, 0.35), A(14) - 6, [TY(DOORT), TY([0.2, 0, 1.3]), TY([-1.0, 0, 1.45]), TY(AY2)], { seed: 6, ex: 'cry', armLw: 'hold', armRw: 'swing', run: true, stride: 0.95, ry: face(AY2, BENCH), armL: 'hold', armR: 'relax' }) : stand('aylaH', TY(DOORT), -90, { seed: 6, ex: 'cry', armL: 'hold', armR: 'relax' });
-        if (is('b_door11') && f < A(11) + 2) a.noClip = true; prop('jeep', 'aylaH', 'hand', -1, [0.05, 0.02, 0.06]);
-        if (!a.mode || a.mode === 'stand') look(a, [a.x - X.talyer, 0, a.z], BENCH, 30); if (!is('b_door11') || f > at(11, 0.5)) { r.ry = 60; look(r, BENCH, DOORT, 40); r.ex = 'shock'; } }
-      if (is('b_drop13')) { r.ex = 'cry'; r.armR = f < at(13, 0.3) ? 'hold' : 'relax'; }
-      if (is('b_rico14', 'b_ayla15', 'b_pinky16')) { const a = stand('aylaH', TY(AY2), face(AY2, BENCH), { seed: 6, ex: 'cry', armL: 'hold', armR: 'relax' }); prop('jeep', 'aylaH', 'hand', -1, [0.05, 0.02, 0.06]);
-        r.ry = face(BENCH, AY2) * 0.6; look(r, BENCH, AY2, 30); r.ex = 'cry'; r.armR = 'reach'; r.armL = 'offer'; look(a, AY2, BENCH, 20);
-        if (is('b_ayla15')) { a.ex = 'sad'; a.armR = 'reach'; } if (is('b_pinky16')) { r.ex = f % 90 < 55 ? 'moved' : 'grin'; a.ex = 'grin'; a.armR = 'reach'; r.armR = 'reach'; } } }
-    if (is('c_sat17', 'c_away18')) { const r = stand('ricoW', TY(RH0), 15, { seed: 3, ex: 'sad', armL: 'relax', armR: is('c_away18') && f > at(18, 0.2) ? 'wave' : 'relax' });
-      if (is('c_sat17')) { const d = stand('dexter', TY(DXH), face(DXH, [0.4, 0, 2.4]), { seed: 5, ex: 'smile', armL: 'pocket', armR: 'wave' });
-        const a = walk('aylaH', A(17) + 10, at(17, 0.85), [TY([1.05, 0, 1.2]), TY([0.85, 0, 2.6])], { seed: 6, ex: 'sad', armLw: 'hold', armRw: 'swing', ry: face([0.85, 0, 2.6], DXH), armL: 'hold' }); prop('jeep', 'aylaH', 'hand', -1, [0.05, 0.02, 0.06]);
-        if (f > at(17, 0.85)) look(a, [0.85, 0, 2.6], RH0, 60); } }
-    if (is('c_wait22')) { const r = sit('ricoW', TY(BENCH), 0, 0.47, { seed: 3, ex: 'sad', armL: 'hold', armR: 'hold', lean: 0.1 }); r.head = [-10, -8, 0]; }
-    if (id.startsWith('e_')) { const arrive = is('e_visit29');
-      const d0 = at(29, 0.25), d1 = d0 + 30;
-      const d = !arrive ? stand('dexter', TY(DF), face(DF, RF), { seed: 5, ex: 'sad', armL: 'relax', armR: 'relax' })
-        : f < d1 ? carOut('dexter', d0, TY(CARF_IN), TY(CARF_OUT), 180, { seed: 5, ex: 'sad' }) : walk('dexter', d1 + 8, Bn(29), [TY(CARF_OUT), TY([0.85, 0, 3.0]), TY(DF)], { seed: 5, ex: 'sad', armLw: 'swing', armRw: 'swing', ry: face(DF, RF) });
-      const r = stand('ricoW', TY(RF), face(RF, DF), { seed: 3, ex: 'neutral', armL: 'relax', armR: 'relax' }); if (arrive) { r.ry = 170; r.armR = 'wipe'; } else look(r, RF, DF, 30);
-      if (is('e_dex30')) { d.armR = 'open'; } if (is('e_dex31')) { d.ex = 'sad'; d.armL = 'chest'; d.armR = 'open'; d.head = [0, -8, 0]; }
-      if (is('e_rico32')) { r.ex = 'stern'; r.armL = 'open'; r.armR = 'open'; } if (is('e_dex33')) { d.ex = 'moved'; d.armL = 'chest'; } }
-    return done();
-  }
-  // ---------------- munisipyo: the free lawyer, then the court lobby ----------------
-  if (set === 'muni') {
-    if (is('b_muni6', 'b_abog7')) { const ab = stand('abogada', MU(ABM), 0, { seed: 8, ex: 'warm', armL: 'counter', armR: f % 80 < 45 ? 'open' : 'counter' }); const r = stand('ricoW', MU(RCM), 180, { seed: 3, ex: 'sad', armL: 'relax', armR: 'relax' }); prop('paper', 'ricoW', 'hand', 1, [0, 0.03, 0.05], { rx: -1.0 }); r.armR = 'hold'; look(ab, ABM, RCM, 20); }
-    if (id.startsWith('g_')) {
-      const ride = is('g_spin54', 'g_dex55', 'g_rico56', 'g_deal57');
-      const n = is('g_run51') ? walk('nanayC', A(51) + 10, Bn(51), [MU([1.4, 0, 2.8]), MU(NL)], { seed: 2, ex: 'moved', armLw: 'swing', armRw: 'swing', ry: face(NL, RL) }) : stand('nanayC', MU(NL), face(NL, RL), { seed: 2, ex: 'moved', armL: 'chest', armR: 'relax' });
-      if (!ride) {
-        // Rico goes down on one knee as she comes running, arms open; she runs straight into him
-        const kn = is('g_run51') ? ss(win(f, at(51, 0.45), at(51, 0.75))) : 1;
-        const r = add({ c: 'ricoC', x: MU(RL)[0], y: 0, z: RL[2], ry: 0, mode: 'kneel', kneel: kn, seed: 3, ex: 'cry', armL: kn < 0.9 ? 'offer' : 'wrap', armR: kn < 0.9 ? 'offer' : 'wrap', lean: 0.1, head: breath(f, 3) });
-        const arrived = !is('g_run51') || f > at(51, 0.88); r.kneelSide = 1;
-        const a = !arrived ? walk('aylaH', A(51) + 6, at(51, 0.88), [MU([0.3, 0, 2.6]), MU([0.0, 0, 1.6]), MU([-0.2, 0, 0.82])], { seed: 6, ex: 'laugh', armLw: 'swing', armRw: 'swing', run: true, stride: 1.2 })
-          : stand('aylaH', MU(AYHUG), 180, { seed: 6, ex: 'cry' });
-        if (arrived) { hugPair(r, a, 1); r.head = [-12, 2, 0]; a.head = [-14, 4, 0]; } else if (f > at(51, 0.7)) hug(a, r);  // running into his open arms
-        if (is('g_ayla52')) a.ex = 'cry'; if (is('g_rico53')) { r.ex = f % 80 < 50 ? 'moved' : 'laugh'; }
+  // ---------------- the mountain ----------------
+  if (set === 'bundok') {
+    const climbJun = 'junR';
+    // the race (hook, 38-41): Jun + Lolo in the jeep, Lance + Bianca in the pickup
+    if (is('k1a', 'k1b', 'k2', 'k3', 'r39', 'n40', 'r41', 'm38')) {
+      const j = drive(climbJun, V.own, 'od', { seed: 3, ex: 'stern' }); ride('lolo', V.own, 'op', { seed: 9, ex: 'neutral', armR: 'hold' }); if (V.own) prop('cane', 'lolo', 'hand', 1, [0, 0.05, 0.02]);
+      if (is('k3')) { j.ex = f > at(3, 0.45) ? 'smile' : 'stern'; }
+      const l = drive('lance', V.pick, 'pd', { seed: 5, ex: 'laugh' }); ride('bianca', V.pick, 'pp', { seed: 4, ex: 'smile', armL: 'hold', armR: 'hold' });
+      if (l && is('k2', 'n40')) { l.head = [62, -4, 0]; l.armL = 'wave'; l.lean = 0.0; }
+      if (l && is('m38')) l.ex = 'grin';
+      if (is('m38')) { const k = stand('kapitana', B3(KP2), face(KP2, [0, 0, 16]), { seed: 8, ex: 'shock', armL: 'open', armR: 'hold' }); prop('umbY', 'kapitana', 'hand', 1, [0, 0, 0.02]); }
+      return done(); }
+    if (is('m24')) return done();
+    // the foot of the mountain: the gathering and the bet (25-33), loading and the start (34-37)
+    if (id.startsWith('m')) {
+      const n = +id.slice(1, 3), load = n >= 34;
+      const k = stand('kapitana', B3(load ? KP2 : KP), face(load ? KP2 : KP, [0, 0, 13]), { seed: 8, ex: 'sad', armL: 'relax', armR: 'hold' }); prop('umbY', 'kapitana', 'hand', 1, [0, 0, 0.02]);
+      for (const [c, p, sd] of [['vilA', VA, 11], ['vilB', VB, 12], ['vilC', VC, 13]]) { const v = stand(c, B3(p), face(p, [0, 0, 13]), { seed: sd, ex: 'sad', armL: c === 'vilB' ? 'chest' : 'relax' }); look(v, p, [0, 0, 13], 30); }
+      if (!load) {
+        const j = stand('jun', B3(JP), face(JP, LP), { seed: 3, ex: 'neutral', armL: 'relax', armR: 'relax' }), l = stand('lance', B3(LP), face(LP, JP), { seed: 5, ex: 'smile', armL: 'pocket', armR: 'relax' });
+        const b = stand('bianca', B3(BP), face(BP, JP) - 20, { seed: 4, ex: 'neutral', armL: 'hold', armR: 'relax' }); const o = stand('lolo', B3(OP), face(OP, LP), { seed: 9, ex: 'sad', armL: 'relax', armR: 'hold' }); prop('cane', 'lolo', 'hand', 1, [0, 0.05, 0.02]);
+        if (is('m25a', 'm25')) { k.ex = 'sad'; k.armL = f % 90 < 50 ? 'open' : 'chest'; [j, l, b, o].forEach((q) => look(q, [q.x - X.bundok, 0, q.z], KP, 45)); }
+        if (is('m26')) { l.ex = 'grin'; l.armR = 'chest'; l.ry = face(LP, KP); }
+        if (is('m27')) { l.ex = 'laugh'; l.armR = 'point'; j.ex = 'stern'; }
+        if (is('m28')) { j.ex = 'stern'; j.armR = 'holdHi'; prop('key', 'jun', 'hand', 1, [0, 0.04, 0.03]); }
+        if (is('m29')) { j.ex = 'stern'; j.armR = 'holdHi'; j.armL = f % 90 < 50 ? 'point' : 'relax'; prop('key', 'jun', 'hand', 1, [0, 0.04, 0.03]); }
+        if (is('m30')) { [k, l, b, o].forEach((q) => { q.ex = 'shock'; }); j.ex = 'stern'; l.armL = 'relax'; }
+        if (is('m31')) { l.ex = 'laugh'; l.armR = 'offer'; }
+        if (is('m32')) { b.ex = 'sad'; b.armL = 'chest'; b.armR = 'open'; b.ry = face(BP, JP); }
+        if (is('m33')) { j.ex = 'sad'; j.head = [-10, -12, 0]; }
       } else {
-        // on his shoulders, slowly turning round in the hallway (the borrowed polo rips at the armpit)
-        const r = stand('ricoC', MU(RL), 0, { seed: 3, ex: 'laugh', armL: 'holdHi', armR: 'holdHi' });
-        if (is('g_spin54')) { r.ry = 25 * Math.sin((f - A(54)) * 0.035); r.mode = 'walk'; r.phase = (f - A(54)) * 0.012; r.armL = 'holdHi'; r.armR = 'holdHi'; }
-        const a = shoulders('aylaH', r, { ex: 'laugh' });
-        if (is('g_dex55', 'g_rico56', 'g_deal57')) { const d = stand('dexter', MU(DXL), face(DXL, RL), { seed: 5, ex: 'smile', armL: 'pocket', armR: 'relax' }); look(d, DXL, RL, 25); r.ry = face(RL, DXL) * 0.5; r.ex = 'smile'; look(r, RL, DXL, 40); a.ry = r.ry; a.ex = 'smile'; a.armR = 'relax'; a.armL = 'relax'; look(a, RL, DXL, 40);
-          if (is('g_dex55')) { d.ex = 'warm'; d.armL = 'chest'; } if (is('g_rico56')) { r.ex = 'grin'; } if (is('g_deal57')) { d.ex = 'laugh'; d.armR = f < Bn(57) + 30 ? 'offer' : 'relax'; r.ex = 'laugh'; a.ex = 'laugh'; a.armR = 'wave'; } }
+        // loading the rice, Lolo already in the passenger seat with his cane, then the countdown
+        const o = ride('lolo', V.own, 'op', { seed: 9, ex: is('m36') ? 'warm' : 'neutral', armR: 'hold' }); prop('cane', 'lolo', 'hand', 1, [0, 0.05, 0.02]);
+        if (is('m36')) { o.head = [-30, 0, 0]; }
+        if (is('m34', 'm35')) { const a = is('m35') ? walk(climbJun, A(35) - 2, at(35, 0.7), [B3([-3.7, 17.4]), B3([-2.2, 19.4]), B3([-1.3, 19.3])], { seed: 3, ex: 'stern', armLw: 'carry', armRw: 'carry', armL: 'carry', armR: 'carry', ry: 180 }) : stand(climbJun, B3([-3.2, 18.6]), 140, { seed: 3, ex: 'stern', armL: 'carry', armR: 'carry' });
+          if (!is('m35') || f < at(35, 0.78)) prop('sack', climbJun, 'head', 1, [0, 0.16, 0], { rz: 0.1 }); }
+        else drive(climbJun, V.own, 'od', { seed: 3, ex: 'stern' });
+        drive('lance', V.pick, 'pd', { seed: 5, ex: 'grin' }); ride('bianca', V.pick, 'pp', { seed: 4, ex: 'neutral', armL: 'hold', armR: 'hold' });
+        if (is('m37')) { k.ex = 'stern'; k.armL = f > at(37, 0.3) ? 'wave' : 'point'; k.x = BK(KP2)[0]; }
+        if (is('m34')) { k.ex = 'neutral'; }
       }
-    }
+      return done(); }
+    // the mud: Lance stuck, Jun climbs past; the river; the sitio
+    if (id[0] === 'u' || id[0] === 'v') {
+      const j = drive(climbJun, V.own, 'od', { seed: 3, ex: 'stern' }); const o = ride('lolo', V.own, 'op', { seed: 9, ex: 'neutral', armR: 'hold' }); if (o) prop('cane', 'lolo', 'hand', 1, [0, 0.05, 0.02]);
+      const lk = is('u46b') ? 'lanceN' : 'lance';
+      const l = drive(lk, V.pick, 'pd', { seed: 5, ex: 'shock' }); const b = ride('bianca', V.pick, 'pp', { seed: 4, ex: 'shock', armL: 'hold', armR: 'hold' });
+      if (l && is('u42', 'u43', 'u44')) { l.armL = f % 24 < 12 ? STEER : 'open'; l.head = [8 * Math.sin(f * 0.4), -4, 0]; }
+      if (l && is('u43')) { l.head = [40, -2, 0]; l.armL = 'open'; }
+      if (is('u46b')) { l.head = [58, 0, 0]; l.ex = 'shock'; if (b) b.head = [45, 0, 0]; }
+      if (j && is('u45a')) { j.ex = 'stern'; j.armR = [0.75, 0.05, 1.1, 0.3]; j.head = [0, -6, 0]; }
+      if (j && is('u47b', 'v48', 'v49a', 'v49b')) { j.ex = 'smile'; if (is('v49a', 'v49b')) { j.armL = 'wave'; j.ex = 'laugh'; o.ex = 'laugh'; } }
+      if (is('v48', 'v49a', 'v49b', 'u47b')) {
+        const k = stand('kapitana', B3(KS), face(KS, JT), { seed: 8, ex: 'laugh', armL: 'wave', armR: 'wave' }); look(k, KS, JT, 30);
+        if (is('u47b')) { k.ex = 'shock'; k.armR = 'relax'; }
+        for (const [c, p, sd, a] of [['vilA', [2.6, -57.4], 11, 'clap'], ['vilB', [-2.8, -57.8], 12, 'clap'], ['vilC', [3.0, -55.0], 13, 'wave']]) { const v = stand(c, B3(p), face(p, JT), { seed: sd, ex: 'laugh', armL: a, armR: a }); look(v, p, JT, 30); }
+        if (is('v49a', 'v49b')) { ride('kidA', V.own, 'rl0', { seed: 21, ex: 'laugh', armL: 'wave', armR: 'hold' }); ride('kidB', V.own, 'rr0', { seed: 22, ex: 'laugh', armL: 'hold', armR: 'wave' });
+          if (f > at(49, 0.35)) ride('kidC', V.own, 'rl1', { seed: 23, ex: 'laugh', armL: 'clap', armR: 'clap' }); else { const kc = walk('kidC', A(49), at(49, 0.35), [B3([2.4, -51.4]), B3([1.1, -52.0])], { seed: 23, ex: 'laugh', armLw: 'swing', armRw: 'swing', run: true, stride: 0.8 }); } }
+        else { stand('kidA', B3([-1.6, -58.4]), 160, { seed: 21, ex: 'laugh', armL: 'wave', armR: 'wave' }); stand('kidB', B3([1.7, -58.6]), 200, { seed: 22, ex: 'laugh', armL: 'clap', armR: 'clap' }); }
+      }
+      return done(); }
+    // dusk: the winch, the key, Lance walks down
+    if (id[0] === 'w') {
+      const o = ride('lolo', V.own, 'op', { seed: 9, ex: 'neutral', armR: 'hold' }); prop('cane', 'lolo', 'hand', 1, [0, 0.05, 0.02]);
+      const b = stand('bianca', B3(BM), face(BM, LM), { seed: 4, ex: 'sad', armL: 'hold', armR: 'hold' });
+      if (is('w50')) { const j = drive('junR', V.own, 'od', { seed: 3, ex: 'neutral' }); const l = stand('lanceN', B3(LM), face(LM, PST) + 40, { seed: 5, ex: 'sad', armL: 'hips', armR: 'face' }); look(b, BM, LM, 30); }
+      if (is('w51a')) { const j = add({ c: 'junR', ...(() => { const p = B3([1.2, -16.25]); return { x: p[0], y: 0, z: p[2] }; })(), ry: 0, mode: 'kneel', kneel: 1, seed: 3, ex: 'stern', armL: 'reach', armR: 'reach', lean: 0.2, head: [0, -16, 0] }); j.kneelSide = 1;
+        const l = stand('lanceN', B3(LM), face(LM, [1.2, 0, -16.2]), { seed: 5, ex: 'sad', armL: 'hips', armR: 'relax' }); look(b, BM, [1.2, 0, -16.2], 30); }
+      if (is('w51b')) { const j = stand('junR', B3([2.45, -19.3]), face([2.45, 0, -19.3], [1.2, 0, -19.4]), { seed: 3, ex: 'stern', armL: 'hold', armR: 'reach' }); look(j, [2.45, 0, -19.3], PST, 50);
+        const l = stand('lanceN', B3(LM), face(LM, [1.2, 0, -15]), { seed: 5, ex: 'shock', armL: 'relax', armR: 'relax' }); }
+      if (is('w52', 'w53', 'w54a', 'w54b', 'w54c', 'w55a', 'w55b', 'w56')) {
+        const lAway = is('w54c', 'w55a', 'w55b', 'w56'); const off = at(54, 0.5);
+        let l = null;
+        if (!lAway) { const lp = is('w54a', 'w54b') ? [2.75, -15.95] : LM2; l = stand('lanceN', B3(lp), face(lp, JM2), { seed: 5, ex: 'sad', armL: 'relax', armR: 'relax' }); l.head = [0, -14, 0]; }
+        else if (is('w54c')) l = walk('lanceN', off, Bn(54) + 10, [B3([2.75, -15.95]), B3([2.85, -14.2]), B3([2.75, -10.5]), B3([2.1, -3.5])], { seed: 5, ex: 'sad', armLw: 'swing', armRw: 'swing', stride: 0.85 });
+        const jp = is('w55a', 'w55b', 'w56') ? [-0.2, -21.25] : JM2;
+        const j = stand('junR', B3(jp), is('w55a', 'w55b', 'w56') ? 90 : face(JM2, LM2), { seed: 3, ex: 'neutral', armL: 'relax', armR: 'relax' });
+        if (is('w52')) { l.ex = 'sad'; l.armL = 'chest'; l.head = [0, -8, 0]; }
+        if (is('w53')) { j.ex = 'smile'; }
+        if (is('w54a', 'w54b')) { l.armR = 'offer'; j.armR = f > at(54, 0.36) ? 'offer' : 'relax'; prop('key', f > at(54, 0.4) ? 'junR' : 'lanceN', 'hand', 1, [0, 0.03, 0.04]); l.ex = 'sad'; j.ex = 'neutral'; }
+        if (is('w54c')) { j.ry = face(JM2, [2.1, 0, -3.5]); look(b, BM, [l.x - X.bundok, 0, l.z], 60); b.ex = 'shock'; b.armR = 'reach'; }
+        if (is('w55a')) { j.armR = f > at(55, 0.25) ? 'offer' : 'relax'; j.ex = 'warm'; if (f > at(55, 0.25)) prop('key2', f > at(55, 0.42) ? 'lolo' : 'junR', 'hand', f > at(55, 0.42) ? -1 : 1, [0, 0.03, 0.04]); if (f > at(55, 0.42)) { o.armL = 'holdHi'; o.ex = 'shock'; } look(o, [0.84, 0, -21.5], jp, 60); }
+        if (is('w55b', 'w56')) { o.armL = 'holdHi'; o.ex = is('w56') ? (f % 80 < 50 ? 'moved' : 'laugh') : 'moved'; prop('key2', 'lolo', 'hand', -1, [0, 0.03, 0.04]); o.head = [-25, 4, 0]; }
+        if (!is('w55a', 'w55b', 'w56')) look(b, BM, is('w54c') ? [l.x - X.bundok, 0, l.z] : LM2, 50); }
+      return done(); }
+    // night at the sitio: Bianca holds the side of the doorless jeep
+    if (id[0] === 'z') {
+      const j = drive('junR', V.own, 'od', { seed: 3, ex: 'neutral' }); const o = ride('lolo', V.own, 'op', { seed: 9, ex: 'neutral', armR: 'hold' }); if (o) prop('cane', 'lolo', 'hand', 1, [0, 0.05, 0.02]);
+      if (is('z57', 'z58', 'z59', 'z60a', 'z60b', 'z61a')) { const b = stand('bianca', B3(BE), -90, { seed: 4, ex: 'cry', armL: 'reach', armR: 'chest' });
+        if (is('z61a')) { b.ry = face(BE, [0.3, 0, -44]); b.armL = 'relax'; b.armR = 'chest'; b.ex = 'cry'; } if (is('z57')) b.ex = 'sad';
+        if (j && !is('z61a')) { j.head = [55, 0, 0]; j.armL = STEER; j.armR = is('z60a') && f % 90 < 50 ? 'open' : STEER; j.ex = is('z60a', 'z60b') ? 'sad' : 'neutral'; }
+        for (const [c, p, sd] of [['vilA', [-3.0, -59.0], 11], ['vilB', [-2.2, -59.9], 12], ['kidA', [3.8, -60.2], 21], ['kidB', [4.5, -59.6], 22]]) { const v = stand(c, B3(p), face(p, BE), { seed: sd, ex: 'neutral' }); look(v, p, BE, 30); } }
+      if (is('z61b', 'z62') && j) { j.ex = is('z61b') ? 'sad' : 'smile'; }
+      return done(); }
     return done();
   }
-  // ---------------- mall ----------------
-  if (set === 'mall') { const d = stand('dexter', MA(DXM), face(DXM, AYM), { seed: 5, ex: 'smile', armL: 'hold', armR: 'open' }); prop('sbag', 'dexter', 'hand', -1, [0, 0, 0]); prop('sbag2', 'dexter', 'hand', 1, [0, 0, 0]);
-    const a = stand('aylaH', MA(AYM), face(AYM, DXM) + 20, { seed: 6, ex: 'sad', armL: 'hold', armR: 'hold' }); prop('cone', 'aylaH', 'hand', 1, [0, 0.02, 0.03]); prop('doll', 'aylaH', 'hand', -1, [0, 0.02, 0.04]);
-    look(d, DXM, AYM, 25); a.head = [0, -12, 0]; if (is('c_dex20')) { d.ex = 'grin'; d.armR = 'offer'; } if (is('c_ayla21')) { a.ex = 'sad'; a.ry = face(AYM, DXM) + 70; a.head = [0, -15, 0]; }
-    return done(); }
-  // ---------------- condo: the fever ----------------
-  if (set === 'condo') { const a = sit('aylaH', CO(AYC), 0, 0.43, { seed: 6, ex: 'cry', armL: 'hold', armR: 'hold', lean: -0.05 }); prop('bimpo', 'aylaH', 'head', 1, [0, 0.12, 0.1], { rx: -0.3 });
-    if (is('d_sing26')) { a.ex = f > at(26, 0.6) ? 'sleep' : 'drowsy'; a.armR = 'offer'; const d = sit('dexter', CO(DXC2), -20, 0.43, { seed: 5, ex: 'warm', armL: 'reach', armR: 'phone' }); ear('dexter', 'cell', 1); look(d, DXC2, AYC, 30); d.talk = f; }
-    else { const d = stand('dexter', CO(DXP), face(DXP, AYC) + 40, { seed: 5, ex: 'shock', armL: 'open', armR: 'phone' }); ear('dexter', 'cell', 1); if (is('d_dex27')) { d.ex = 'sad'; d.armL = 'chest'; } }
-    return done(); }
-  // ---------------- Rico at home, on the phone ----------------
-  if (set === 'lorna') { const r = sit('ricoW', L_(SOFA), 0, 0.46, { seed: 3, ex: is('d_rico28') ? 'warm' : 'neutral', armL: 'hold', armR: 'phone', lean: 0.08 }); ear('ricoW', 'cell', 1); return done(); }
-  // ---------------- Family Court ----------------
-  if (set === 'brgy') {
-    const h = sit('hukom', BR(HUK), 0, 0.48, { seed: 9, ex: 'neutral', armL: 'counter', armR: 'counter' });
-    const standC = f >= A(42) - 4 && f < at(42, 1) + 10 || is('f_cel46'), standD = f >= A(43) - 4 && f < A(48) - 6;
-    const c = is('f_out50') ? walk('celineX', A(50) - 6, Bn(50), [BR(CLS), BR([-1.6, 0, 1.6]), BR([-0.5, 0, 2.5])], { seed: 4, ex: 'sad', armLw: 'swing', armRw: 'hold', armR: 'hold' })
-      : standC ? stand('celineX', BR(CLS), 90, { seed: 4, ex: 'stern', armL: 'point', armR: 'hold' }) : sit('celineX', BR(CL), 90, 0.48, { seed: 4, ex: 'neutral', armL: 'counter', armR: 'counter' });
-    prop('gbag', 'celineX', 'hand', 1, [0, 0, 0.02]);
-    if (!is('f_out50')) sit('lawyer', BR(LW), 90, 0.48, { seed: 7, ex: 'neutral' });
-    const d = standD ? stand('dexter', BR(DXS), 45, { seed: 5, ex: 'sad', armL: 'chest', armR: 'open' }) : sit('dexter', BR(DXS0), 90, 0.48, { seed: 5, ex: 'sad' });
-    const r = sit('ricoC', BR(RC), -90, 0.48, { seed: 3, ex: 'sad', armL: 'counter', armR: 'counter' }); const ab = sit('abogada', BR(ABC), -90, 0.48, { seed: 8, ex: 'neutral' });
-    const n = sit('nanayC', BR(NB), -90, 0.47, { seed: 2, ex: 'sad', armL: 'hold', armR: 'hold' }); look(n, NB, RC, 40);
-    const sw = (f >= A(38) - 4 && f < A(41) - 6) ? stand('socialW', BR(SWP), 60, { seed: 8, ex: 'warm', armL: 'hold', armR: 'hold' }) : null; if (sw) prop('drawing', 'socialW', 'hand', 1, [-0.1, 0.0, 0.08]);
-    look(h, HUK, is('f_sw38', 'f_draw39') ? SWP : standD ? DXS : CL, 30);
-    if (is('f_cel36')) { c.ex = f % 100 < 60 ? 'cry' : 'sad'; c.armL = 'chest'; c.armR = 'open'; }
-    if (is('f_huk37', 'f_huk49')) { h.armR = 'open'; h.ex = is('f_huk49') ? 'stern' : 'neutral'; }
-    if (is('f_cry41')) { r.ex = 'cry'; r.armL = 'face'; r.armR = 'face'; r.head = [0, -14, 0]; }
-    if (is('f_cel42')) { c.ex = 'stern'; }
-    if (standD) { look(d, DXS, HUK, 40); r.ex = 'shock'; look(r, RC, DXS, 40); look(c, standC ? CLS : CL, DXS, 40); if (is('f_dex44', 'f_dex45')) { d.armR = f % 90 < 50 ? 'open' : 'relax'; d.ex = is('f_dex44') && f > at(44, 0.6) ? 'moved' : 'sad'; } if (is('f_dex47')) { d.ex = 'proud'; d.armR = 'relax'; } }
-    if (is('f_cel46')) { c.ex = 'shock'; c.armL = 'open'; c.armR = 'reach'; look(c, CLS, DXS, 40); }
-    if (is('f_quiet48')) { c.ex = 'shock'; }
-    if (is('f_rico49')) { r.ex = f > at(49, 0.85) ? 'moved' : 'shock'; ab.ex = 'grin'; look(ab, ABC, RC, 40); }
-    if (is('f_out50')) { r.ex = 'moved'; }
+  // ---------------- the hinangan (talyer) ----------------
+  if (set === 'talyer') {
+    if (is('t4')) { const l = add({ c: 'lolo', ...(() => { const p = T3(LW); return { x: p[0], y: 0, z: p[2] }; })(), ry: -90, mode: 'kneel', kneel: 1, seed: 9, ex: 'stern', armL: 'reach', armR: 'reach', lean: 0.15, head: [0, -12, 0] }); l.kneelSide = 1;
+      const j = stand('jun', T3(J4), face(J4, LW), { seed: 3, ex: 'smile', armL: 'relax', armR: 'offer' }); prop('cane', 'jun', 'hand', 1, [0, 0.0, 0.05], { rx: 1.4 }); }
+    if (is('d5a', 'd5b', 'd6')) { const j = stand('jun', T3(J5), 0, { seed: 3, ex: 'proud', armL: 'counter', armR: 'counter', lean: 0.08 }); if (is('d6')) { j.armR = 'chest'; j.armL = 'counter'; j.ex = 'proud'; } }
+    if (is('t18b')) { const j = stand('jun', T3([2.35, 0.6]), -90, { seed: 3, ex: 'stern', armL: 'holdHi', armR: 'holdHi' }); }
+    if (is('t19', 't20a', 't20b', 't23a', 't23b')) {
+      const j = stand('jun', T3(J19), -90, { seed: 3, ex: 'smile', armL: 'relax', armR: 'point' }), l = stand('lolo', T3(L19), -90, { seed: 9, ex: 'warm', armL: 'relax', armR: 'hold' }); prop('cane', 'lolo', 'hand', 1, [0, 0.05, 0.02]);
+      if (is('t19')) { l.mode = 'kneel'; l.kneel = 1; l.kneelSide = 1; l.armL = 'reach'; l.armR = 'reach'; l.ex = 'stern'; l.head = [0, -14, 0]; L.splice(L.findIndex((q) => q.p === 'cane'), 1); }
+      if (is('t20b')) { j.armR = 'reach'; }
+      if (is('t23a', 't23b')) { j.ry = face(J19, L19); l.ry = face(L19, J19); look(j, J19, L19, 30); look(l, L19, J19, 30); j.ex = is('t23b') ? 'moved' : 'neutral'; j.armR = 'relax'; l.armL = f % 100 < 60 ? 'chest' : 'open'; } }
     return done();
   }
-  // ---------------- school hall: Father's Day ----------------
-  if (set === 'hall') {
-    const ending = f >= A(62) - 6;
-    const a = stand('aylaU', HL(ending ? AYE : AYP), 0, { seed: 6, ex: is('h_ayla60') && f < at(60, 0.4) ? 'shy' : 'smile', armL: 'hold', armR: 'relax' }); if (!ending) prop('mic', 'aylaU', 'hand', -1, [0, 0.05, 0.03], { rx: -0.3 });
-    if (is('h_ayla61', 'h_rico61')) { a.ex = f % 100 < 60 ? 'moved' : 'smile'; }
-    const climbEnd = at(62, 0.86), up = is('h_up62');
-    const r = up && f < climbEnd ? walk('ricoW', A(62) - 4, climbEnd, CLIMB.map(HL), { seed: 3, ex: 'moved', armLw: 'swing', armRw: 'swing', stride: 0.62 })
-      : ending ? add({ c: 'ricoW', x: HL(RHUG)[0], y: RHUG[1], z: RHUG[2], ry: 90, mode: 'kneel', kneel: up ? ss(win(f, climbEnd, Bn(62) + 8)) : 1, seed: 3, ex: 'moved', armL: 'offer', armR: 'offer', lean: 0.1, head: breath(f, 3) })
-      : sit('ricoW', HL(RSEAT), 180, 0.48, { seed: 3, ex: 'moved', armL: 'clap', armR: 'counter' });
-    if (!ending) look(r, RSEAT, AYP, 30); if (is('h_rico61')) { r.ex = 'cry'; r.armL = 'face'; r.armR = 'face'; }
-    if (ending) { // Ayla turns from the podium and comes to him as he reaches her
-      const t = up ? ss(win(f, at(62, 0.6), Bn(62) + 10)) : 1, tg = { x: HL(RHUG)[0], y: RHUG[1], z: RHUG[2], ry: 90 }, ta = {}; hugPair(tg, ta, 1);
-      a.x = lerp(HL(AYE)[0], ta.x, t); a.z = lerp(AYE[2], ta.z, t); a.ry = lerp(0, -90, ss(win(f, at(62, 0.4), at(62, 0.7)))); if (t > 0.05 && t < 0.95) { a.mode = 'walk'; a.phase = t * 0.5; }
-      const close = !up || f > Bn(62) + 6; r.kneelSide = 1;
-      if (close) { hugPair(r, a, 1); a.ex = 'cry'; r.ex = 'cry'; r.head = [-12, 4, 0]; a.head = [-14, 6, 0]; }
-      else { a.armL = 'reach'; a.armR = 'reach'; a.ex = 'moved'; r.ex = 'moved'; if (t > 0.6) hug(a, r); }
-      if (is('h_end64')) { a.ex = f > A(65) ? 'laugh' : 'moved'; r.ex = f > A(65) ? 'laugh' : 'moved'; } }
-    sit('nanayC', HL(NSEAT), 180, 0.48, { seed: 2, ex: ending ? 'moved' : 'smile', armL: ending ? 'clap' : 'hold', armR: ending ? 'clap' : 'hold' });
-    for (const [k, x, z] of [['momA', 1.5, -2.6], ['dadB', 2.5, -2.6], ['momB', -3.5, -2.6], ['dadA', 1.5, -1.5], ['dexter', 3.5, -1.5]]) sit(k, HL([x, 0, z - 0.03]), 180, 0.48, { seed: x * 3 + 7, ex: 'smile', armL: ending ? 'clap' : 'counter', armR: ending ? 'clap' : 'counter' });
+  // ---------------- the town street ----------------
+  if (set === 'street') {
+    if (is('s7a', 's7b', 's8', 's9', 's10')) { const j = drive('jun', V.own, 'od', { seed: 3, ex: 'smile' }); const b = ride('bianca', V.own, 'op', { seed: 4, ex: 'laugh', armL: 'wave', armR: 'hold' });
+      if (is('s7a', 's7b', 's8')) prop('fish', 'bianca', 'hand', 1, [0, 0.03, 0.03]); if (is('s8')) { b.armL = 'wave'; b.ex = 'laugh'; j.ex = 'laugh'; }
+      if (is('s9')) { b.ex = 'neutral'; j.ex = 'neutral'; b.armL = 'relax'; }
+      if (is('s10')) { b.ex = 'stern'; b.armL = 'holdHi'; b.armR = 'holdHi'; b.lean = 0.1; j.ex = 'sad'; j.head = [-30, 0, 0]; } }
+    if (is('s11', 's12')) { const v = V.own; drive('jun', v, 'od', { seed: 3, ex: 'sad', head: [-40, 0, 0] });
+      const b = walk('bianca', A(11) + 4, Bn(12) + 20, [S3([-6.0, 2.3]), S3([-4.6, 2.6]), S3([3.0, 2.4])], { seed: 4, ex: 'neutral', armLw: 'swing', armRw: 'swing', stride: 0.8 });
+      if (is('s12')) { b.armR = 'face'; b.ex = 'sad'; } }
+    if (is('f21', 'f22')) { const b = ride('bianca', V.own, 'op', { seed: 4, ex: 'neutral', armL: 'phone', armR: 'hold' }); b.head = [0, -18, 0]; prop('cell', 'bianca', 'hand', 1, [0, 0.02, 0.04], { rx: -0.9 });
+      const j = stand('jun', S3(JS), -90, { seed: 3, ex: 'laugh', armL: 'open', armR: f % 70 < 40 ? 'point' : 'open' }); look(j, JS, [2, 0, 1.36], 40); if (is('f22')) { b.ex = 'neutral'; j.ex = 'smile'; } }
+    return done();
+  }
+  // ---------------- the college gate ----------------
+  if (set === 'gate') {
+    const pk = V.pick, j = stand('jun', G3(JG), face(JG, [0.2, 0, -4.5]), { seed: 3, ex: 'neutral', armL: 'relax', armR: 'relax' });
+    const lin14 = A(14), lout = [-1.4, 0, -4.35], lIn = [-0.25, 0, -4.4];
+    const bin14 = at(14, 0.5), bout = [1.8, 0, -4.35], bIn = [0.65, 0, -4.4];
+    const parked = f > at(13, 0.6);
+    // Lance: driving in, getting out (driver side, toward the jeep), walking to Jun
+    let l = null; if (!parked || f < lin14) l = drive('lance', pk, 'pd', { seed: 5, ex: 'smile' }); else if (f < lin14 + 30) l = carOut('lance', lin14, G3([lIn[0], lIn[2]]), G3([lout[0], lout[2]]), -90, { seed: 5, ex: 'smile' });
+    else l = walk('lance', lin14 + 30, at(14, 0.5), [G3([lout[0], lout[2]]), G3(LG)], { seed: 5, ex: 'smile', armLw: 'swing', armRw: 'swing', ry: face(LG, JG), armL: 'pocket' });
+    let b = null; if (!parked || f < bin14) b = ride('bianca', pk, 'pp', { seed: 4, ex: 'neutral', armL: 'hold', armR: 'hold' }); else if (f < bin14 + 30) b = carOut('bianca', bin14, G3([bIn[0], bIn[2]]), G3([bout[0], bout[2]]), 90, { seed: 4, ex: 'neutral' });
+    else b = walk('bianca', bin14 + 30, Bn(14) + 30, [G3([bout[0], bout[2]]), G3([1.85, -1.75]), G3(BG)], { seed: 4, ex: 'neutral', armLw: 'swing', armRw: 'swing', ry: face(BG, JG) - 25, armL: 'hold', stride: 0.8 });
+    const g = stand('guardK', G3(GU), 200, { seed: 14, ex: 'neutral', armL: 'relax', armR: 'relax' }); const sa = stand('stuA', G3(SA), face(SA, JG), { seed: 15, ex: 'neutral' }), sb = stand('stuB', G3(SB), face(SB, JG), { seed: 16, ex: 'neutral', armL: 'hold' });
+    if (parked) { look(j, JG, [-1.0, 0, -3.4], 40); j.ex = 'sad'; }
+    if (is('g15') && b) { b.ex = 'stern'; b.armL = 'hold'; b.armR = 'open'; look(j, JG, BG, 40); }
+    if (is('g16', 'g17') && l) { l.ex = 'laugh'; l.armR = 'point'; look(l, LG, [-3, 0, -4.5], 30); }
+    if (is('g16', 'g17')) { sa.ex = 'laugh'; sb.ex = 'laugh'; sa.armL = 'cross'; sa.armR = 'cross'; sb.armR = 'mouth'; }
+    if (is('g17')) { g.ry = 30; g.ex = 'grin'; g.armR = 'mouth'; j.ex = 'sad'; j.head = [0, -14, 0]; }
+    if (is('g18a')) { j.ex = 'sad'; j.head = [-8, -10, 0]; if (l) l.ex = 'grin'; }
     return done();
   }
   return done();

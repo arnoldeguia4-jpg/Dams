@@ -1,6 +1,6 @@
-// "Hindi Ko Siya Anak" frame renderer: 3D characters (char3d.js) + sets (world.js), then 2D phone/app overlays (ov.js) on canvas #o.
+// "Kalawang" frame renderer: 3D characters (char3d.js) + sets (world.js), then 2D phone/app overlays (ov.js) on canvas #o.
 import { THREE, camera, applyLight, LIGHTS, look, renderAll, setCam, camFromKeys, kick } from './engine.js';
-import { build, mkPhone, mkPaper, mkBag, mkMic, mkBox, mkEnvelope, mkBill, mkKey, mkPlank, mkFolder, mkSuitcase, mkLetter, mkReceipt, mkMoney, mkTatayBox, mkBilao, mkGiftNice, mkHammer, mkFrame, mkHandset, mkBunny, mkShoebox, mkTape, mkToyJeep, mkBottle, mkCone, mkDoll, mkShopBag, mkDrawing, mkCardF, mkGoldBag, mkMilk, mkBimpo, mkDnaEnv, mkBaby, mkWallet } from './world.js';
+import { build, mkPhone, mkPaper, mkBag, mkMic, mkBox, mkEnvelope, mkBill, mkKey, mkPlank, mkFolder, mkSuitcase, mkLetter, mkReceipt, mkMoney, mkTatayBox, mkBilao, mkGiftNice, mkHammer, mkFrame, mkHandset, mkBunny, mkShoebox, mkTape, mkToyJeep, mkBottle, mkCone, mkDoll, mkShopBag, mkDrawing, mkCardF, mkGoldBag, mkMilk, mkBimpo, mkDnaEnv, mkBaby, mkWallet, mkCane, mkFishball, mkUmbrellaY, mkSackP } from './world.js';
 import { drawOverlays } from './ov.js';
 import { makeChar, setPose } from './char3d.js';
 import * as STORY from './story.js';
@@ -20,11 +20,12 @@ LIGHTS.storm = { az: -35, el: 50, sun: '#8a9ac8', si: 0.8, sky: '#55607e', gnd: 
 LIGHTS.home = { az: 25, el: 50, sun: '#ffcf98', si: 0.95, sky: '#c89a78', gnd: '#3a2a22', hi: 0.95, top: '#1a1020', hor: '#3a2430', fog: [30, 200], card: [1.04, 0.96, 0.9], sat: 1.06, gain: 1.0 };
 LIGHTS.day = { az: -35, el: 48, sun: '#fff2dc', si: 2.0, sky: '#cfe4f6', gnd: '#7a6a5a', hi: 1.15, top: '#5aa0e0', hor: '#cfe4f2', fog: [60, 400], card: [1, 1, 1], sat: 1.08, gain: 1.0 };
 LIGHTS.mkt = { az: 15, el: 62, sun: '#fff0d8', si: 1.5, sky: '#eadfcc', gnd: '#8a8478', hi: 1.3, top: '#9ab8d8', hor: '#e8e0d0', fog: [40, 220], card: [1.02, 1, 0.97], sat: 1.06, gain: 1.0 };
+LIGHTS.dusk = { az: -30, el: 12, sun: '#ff9a6a', si: 1.3, sky: '#a87a8a', gnd: '#3a2a34', hi: 0.95, top: '#2a2a5a', hor: '#e0886a', fog: [30, 180], card: [1.04, 0.95, 0.92], sat: 1.04, gain: 1.0 };
 LIGHTS.mktE = { az: -20, el: 30, sun: '#ffc890', si: 1.3, sky: '#c8a8a0', gnd: '#5a4a48', hi: 1.15, top: '#3a3a6a', hor: '#c88a70', fog: [30, 200], card: [1.04, 0.96, 0.9], sat: 1.04, gain: 1.0 };
 LIGHTS.mktN = { az: -25, el: 45, sun: '#c0c8f0', si: 0.9, sky: '#8a90b8', gnd: '#3a3440', hi: 1.15, top: '#10142e', hor: '#2a3060', fog: [25, 120], card: [0.95, 0.93, 1], sat: 1.0, gain: 1.0 };
 const H = build();
 const CH = {}; import { DEFS } from './char3d.js';
-for (const k of ['ricoW', 'ricoY', 'ricoC', 'aylaS', 'aylaH', 'aylaU', 'aylaG', 'celineY', 'celineW', 'celineX', 'dexter', 'nanayC', 'doktora', 'abogada', 'socialW', 'hukom', 'lawyer', 'rider', 'momA', 'momB', 'dadA', 'dadB']) CH[k] = makeChar(k);
+for (const k of ['jun', 'junR', 'lolo', 'bianca', 'lance', 'lanceN', 'kapitana', 'guardK', 'stuA', 'stuB', 'vilA', 'vilB', 'vilC', 'kidA', 'kidB', 'kidC']) CH[k] = makeChar(k);
 import { scene } from './engine.js';
 const mkCupN = (parent) => { const p = new THREE.Group(); parent.add(p); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.04, 0.1, 16), new THREE.MeshToonMaterial({ color: '#f2f2ee' })); c.position.y = 0.05; p.add(c); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.025, 16), new THREE.MeshToonMaterial({ color: '#d83a2a' })); b.position.y = 0.075; p.add(b); return p; };
 const mkCamP = (parent) => { const p = new THREE.Group(); parent.add(p); const b = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.065, 0.03), new THREE.MeshToonMaterial({ color: '#1a1a1e' })); p.add(b); const l = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.02, 14), new THREE.MeshToonMaterial({ color: '#4a5a6a' })); l.rotation.x = Math.PI / 2; l.position.z = 0.02; p.add(l); p.visible = false; return p; };
@@ -38,6 +39,7 @@ const mkSandp = (parent) => { const p = new THREE.Group(); parent.add(p); const 
 const PR = { phone: mkPhone(scene), phone2: mkPhone(scene), box: mkBox(scene), paper: mkPaper(scene), bag: mkBag(scene), bill: mkBill(scene), key: mkKey(scene), plank: mkPlank(scene), folder: mkFolder(scene), case1: mkSuitcase(scene, '#c8287a'), case2: mkSuitcase(scene, '#3a8ad0'), case3: mkSuitcase(scene, '#f2c230'), letter: mkLetter(scene), receipt: mkReceipt(scene), money: mkMoney(scene), tbox: mkTatayBox(scene, false), cam: mkCamP(scene), tray: mkTray(scene), nb: mkNb(scene), brief: mkBrief(scene), env: mkEnvelope(scene), bilao: mkBilao(scene), gift: mkGiftNice(scene), hammer: mkHammer(scene), frame: mkFrame(scene), plans: mkPlans(scene), block: mkBlock(scene), sandp: mkSandp(scene) };
 Object.assign(PR, { handset: mkHandset(scene), handsetB: mkHandset(scene, '#2a2a30'), bunny: mkBunny(scene), shoebox: mkShoebox(scene), tape: mkTape(scene), cell: mkPhone(scene) });
 Object.assign(PR, { jeep: mkToyJeep(scene), bottle: mkBottle(scene), cone: mkCone(scene), doll: mkDoll(scene), sbag: mkShopBag(scene), sbag2: mkShopBag(scene, '#2a8ac8'), drawing: mkDrawing(scene), cardF: mkCardF(scene), gbag: mkGoldBag(scene), milk: mkMilk(scene), bimpo: mkBimpo(scene), dna: mkDnaEnv(scene), baby: mkBaby(scene), wallet: mkWallet(scene), pansit: mkBilao(scene), cell2: mkPhone(scene), mic: mkMic(scene) });
+Object.assign(PR, { cane: mkCane(scene), fish: mkFishball(scene), umbY: mkUmbrellaY(scene), sack: mkSackP(scene), key2: mkKey(scene) });
 for (const k in PR) PR[k].visible = false;
 const PV = new THREE.Vector3();
 const jointOf = (c, part, side = 1) => { const r = CH[c].rig; if (part === 'head') return r.head; if (part === 'neck') return r.neck; if (part === 'spine') return r.spine; if (part === 'foot') return r.legs.find((l) => l.s === side).ft; if (part === 'sh') return r.arms.find((a) => a.s === side).sh; if (part === 'el') return r.arms.find((a) => a.s === side).el; return r.arms.find((a) => a.s === side).hand; };
