@@ -1370,7 +1370,7 @@ export const build = () => {
     H.sparks = group({ parent: root }); for (let i = 0; i < 18; i++) sph(0.012 + (i % 3) * 0.006, unlit(i % 3 ? '#ffe070' : '#fff8e0'), { parent: H.sparks, seg: 5, cast: false }); H.sparkL = new THREE.PointLight('#bfe0ff', 0, 5, 1.2); H.sparks.add(H.sparkL); H.sparks.visible = false; }
   // school: the college sign in front of the old one
   { H.colSign = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 0.44), new THREE.MeshBasicMaterial({ map: sign('SAN ISIDRO COLLEGE', null, 4.6, 0.44, '#1f3f7a', '#f2d24a') })); H.colSign.position.set(X.gate, 3.45, -0.765); root.add(H.colSign); H.texts.push(H.colSign); }
-  H.own = mkOwner(root); H.own.name = 'jeep'; H.pick = mkPickup(root); H.pick.name = 'pickup'; (H.movers ||= []).push(H.own, H.pick);
+  H.own = mkOwner(root); H.own.name = 'jeep'; H.pick = mkPickup(root); H.pick.name = 'pickup'; (H.movers ||= []).push(H.own, H.pick); H.texts.push(...H.pick.userData.stickers);
   H.carW.name = 'kotseW'; (H.movers ||= []).push(H.carW);
   for (const [m, n] of [[H.carY, 'kotse'], [H.trike, 'tricycle'], [H.trikeY, 'tricycle2'], [H.motorY, 'motor']]) if (m) { m.name = n; (H.movers ||= []).push(m); }
 

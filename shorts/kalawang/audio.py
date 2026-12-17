@@ -1,4 +1,4 @@
-# Synthesized stems for "Hindi Ko Siya Anak" Ep2: out/music.wav (score per scene) and out/sfx.wav, timed from work/timing.json.
+# Synthesized stems for "Kalawang": out/music.wav (score per scene) and out/sfx.wav, timed from work/timing.json.
 import json, numpy as np, wave, os
 SR = 48000
 TM = json.load(open('work/timing.json')); LT = {int(k): v for k, v in TM['LT'].items()}
@@ -101,27 +101,30 @@ def musicbox(t0, t1, notes, step=0.42, g=0.1):
     while t < t1 - 0.3: put(music, bell(NOTE(notes[k % len(notes)] + 12), 1.2), t, g); t += step; k += 1
 mbox = [72, 76, 79, 76, 77, 74, 71, 74, 72, 76, 79, 84, 81, 77, 79, 76]
 TT = N / SR
-# Hindi Ko Siya Anak, Ep2: hook (drone + music box) -> the letter (low piano) -> the bench & the bottle (sad) -> pinky promise (music box)
-#   -> weekends & the mall (sad) -> the fever call (music box lull) -> Dexter's truth (tension) -> court (pulse) -> the drawing (piano + box)
-#   -> Celine vs Dexter (rising) -> silence -> verdict (brass swell) -> reunion (warm, light) -> Father's Day speech (piano + box, swell) -> end
+# Kalawang: hook (race pulse + engines) -> the welding shop (warm groove) -> rides with Bianca (light groove) -> rain (sad piano)
+#   -> the pickup & the laughter (tension) -> rebuilding at night (warm piano) -> the storm (dark pads) -> the challenge (pulse, silence at 30)
+#   -> start line (rising drone) -> race on cement (drive groove) -> the mud (comic stop) -> 4x4 low climb (brass swell) -> arrival (win)
+#   -> the winch (calm) -> Lolo's roof (warm) -> Bianca's plea (sad piano) -> drive down (warm finale)
 lull = [72, 76, 79, 76, 74, 72, 71, 74, 72, 69, 67, 69, 72, 74, 72, 76]
-sustain(0.1, A(4) - 0.4, [40, 47, 52, 55], 0.13, 600); musicbox(0.6, A(4) - 0.8, lull, 0.62, 0.022)
-sustain(A(4) - 0.4, A(8) - 0.4, [36, 43, 48], 0.08, 550); pianoline(A(4), A(8) - 0.4, sad, 1.6, 0.13)
-pianoline(A(8) - 0.4, A(14) - 0.3, sad, 1.6, 0.14); sustain(A(8) - 0.4, A(13), [38, 45, 50], 0.07, 500)
-pianoline(A(14) - 0.3, A(17) - 0.4, warm, 1.4, 0.15); musicbox(A(15), A(17) - 0.6, lull, 0.55, 0.022)
-pianoline(A(17) - 0.4, A(23) - 0.4, sad, 1.5, 0.14)
-musicbox(A(23) - 0.3, A(29) - 0.6, lull, 0.62, 0.02); sustain(A(23) - 0.3, A(29) - 0.4, [36, 43, 48, 52], 0.08, 600)
-pianoline(A(26), A(29) - 0.4, warm, 1.6, 0.12)
-sustain(A(29) - 0.3, A(34) - 0.4, [38, 45, 50, 53], 0.11, 650)
-sustain(A(34) - 0.3, A(39) - 0.3, [36, 43, 48], 0.1, 550)
-musicbox(A(39) - 0.2, A(42) - 0.5, lull, 0.62, 0.026); pianoline(A(39) - 0.2, A(42) - 0.4, warm, 1.4, 0.15)
-sustain(A(42) - 0.3, A(48) - 0.2, [40, 47, 52, 55], 0.1, 750); sustain(A(45), A(48) - 0.2, [28, 35, 40], 0.08, 400)
-put(music, brass([NOTE(m) for m in (60, 64, 67)], 4.0), B(49) + 0.1, 0.14); put(music, brass([NOTE(m) for m in (55, 59, 62, 67)], 3.0), B(49) + 3.6, 0.12)
-sustain(A(50) - 0.3, A(51) - 0.3, [38, 45, 50], 0.08, 500)
-groove(A(51) - 0.3, A(58) - 0.5, 96, win, melV, drums=True, gain=0.3, kit='light'); pianoline(A(52), A(58) - 0.5, warm, 1.2, 0.12)
-pianoline(A(58) - 0.5, A(62) - 0.4, warm, 1.4, 0.15); musicbox(A(60), A(62) - 0.6, lull, 0.6, 0.02)
-pianoline(A(62) - 0.4, TT - 0.5, win, 1.3, 0.19); musicbox(A(62), TT - 1.0, lull, 0.55, 0.024)
-sustain(A(62) - 0.4, TT - 0.5, [36, 43, 48, 52], 0.12, 800)
+sustain(0.1, A(4) - 0.4, [38, 45, 50, 53], 0.12, 700); groove(0.4, A(3) - 0.2, 118, plot, None, drums=True, gain=0.22, kit='light')
+sustain(A(3) - 0.2, A(4) - 0.4, [36, 43, 48, 55], 0.1, 600)
+groove(A(4) - 0.3, A(9) - 0.4, 100, warm, melW, drums=True, gain=0.22, kit='light')
+pianoline(A(9) - 0.3, A(13) - 0.4, sad, 1.5, 0.13); sustain(A(9), A(13) - 0.4, [38, 45, 50], 0.07, 500)
+sustain(A(13) - 0.3, A(18) - 0.4, [40, 47, 52, 55], 0.1, 650); sustain(A(15), A(18) - 0.4, [28, 35, 40], 0.07, 400)
+pianoline(A(18) - 0.3, A(24) - 0.4, warm, 1.4, 0.14); musicbox(A(23), A(24) - 0.6, lull, 0.6, 0.02)
+sustain(A(24) - 0.3, A(28) - 0.3, [36, 43, 48, 51], 0.11, 550)
+groove(A(28) - 0.3, B(29) + 0.2, 92, plot, None, drums=True, gain=0.18, kit='light')
+sustain(B(30) + 0.1, A(34) - 0.4, [38, 45, 50, 53], 0.1, 650)
+sustain(A(34) - 0.3, A(38) - 0.1, [33, 40, 45, 52], 0.12, 700); put(music, drone(NOTE(33), A(38) - A(34)), A(34) - 0.2, 0.05)
+groove(A(38) - 0.1, A(42) - 0.3, 124, plot, None, drums=True, gain=0.26)
+sustain(A(42) - 0.3, A(45) - 0.3, [40, 47, 52], 0.08, 500); pianoline(A(43), A(45) - 0.3, plot, 0.6, 0.08)
+groove(A(45) - 0.3, A(48) - 0.3, 108, win, melV, drums=True, gain=0.26); sustain(A(45), A(48) - 0.3, [36, 43, 48], 0.07, 500)
+put(music, brass([NOTE(m) for m in (60, 64, 67)], 4.0), A(48) - 0.2, 0.15); put(music, brass([NOTE(m) for m in (55, 59, 62, 67)], 3.0), AT(49, 0.4), 0.12)
+groove(AT(49, 0.3), A(50) - 0.4, 104, win, melV, drums=True, gain=0.2, kit='light')
+sustain(A(50) - 0.3, A(55) - 0.4, [38, 45, 50, 53], 0.09, 550)
+groove(A(55) - 0.3, A(57) - 0.5, 96, warm, melW, drums=True, gain=0.2, kit='light')
+pianoline(A(57) - 0.4, A(61) - 0.4, sad, 1.5, 0.13); sustain(A(57), A(61) - 0.4, [36, 43, 48], 0.07, 500)
+pianoline(A(61) - 0.4, TT - 0.5, win, 1.3, 0.17); musicbox(A(62), TT - 1.0, lull, 0.55, 0.022); sustain(A(61) - 0.4, TT - 0.5, [36, 43, 48, 52], 0.11, 800)
 def whoosh(d=0.45):
     n = int(d * SR); x = rng.standard_normal(n); t = np.arange(n) / n
     lo = filt(x, lo=400, hi=3500); return lo * np.sin(np.pi * t) ** 2
@@ -251,26 +254,37 @@ def bellring(at, g=0.07):                                                   # an
 def clunk(at, g=0.05): put(sfx, impact() * 0.4, at, g); put(sfx, click(), at + 0.02, g)
 def gavel(at, g=0.07):
     for k in range(2): put(sfx, knock(), at + k * 0.32, g); put(sfx, impact() * 0.2, at + k * 0.32, g * 0.5)
-for i in (4, 6, 8, 17, 19, 23, 29, 34, 51, 58): put(sfx, whoosh(), A(i) - 0.45, 0.04)
-put(sfx, birds(A(4) - 0.2), 0.0, 0.015); put(sfx, motor(A(4), True) * 0.6, 0.2, 0.03); put(sfx, door(True), AT(2, 0.85), 0.035)
-put(sfx, paper(), A(5) + 0.3, 0.05); put(sfx, murmur(A(8) - A(6) + 0.3, 0.2), A(6) - 0.3, 0.025)
-put(sfx, crickets(A(17) - A(8) + 0.4), A(8) - 0.4, 0.03)
-put(sfx, door(True), A(11) - 0.2, 0.035); clunk(AT(13, 0.12), 0.05)
-put(sfx, birds(A(19) - A(17)), A(17) - 0.4, 0.016); put(sfx, motor(4.0), AT(18, 0.15), 0.03)
-put(sfx, murmur(A(23) - A(19) + 0.3, 0.25), A(19) - 0.3, 0.03)                                     # the mall
-put(sfx, crickets(A(29) - A(23) + 0.4), A(23) - 0.4, 0.025); ring(A(24) - 2.4, A(24) - 0.2, 0.04)
-put(sfx, birds(A(34) - A(29)), A(29) - 0.4, 0.015); steps(AT(29, 0.5), B(29), 0.45, 0.03)
-put(sfx, murmur(A(37) - A(34) + 0.3, 0.2), A(34) - 0.3, 0.03); gavel(A(36) - 0.6, 0.05)
-put(sfx, paper(), AT(38, 0.85), 0.05); put(sfx, paper() * 0.6, A(40) - 0.4, 0.04)
-put(sfx, gasp(8) * 0.6, B(44) + 0.1, 0.03); put(sfx, gasp(12) * 0.7, B(45) + 0.05, 0.04)
-put(sfx, murmur(1.6, 0.25), B(47) + 0.1, 0.03)
-gavel(AT(49, 0.88), 0.07); put(sfx, applause(1.6) * 0.3, B(49) + 0.4, 0.02)
-steps(AT(50, 0.2), B(50), 0.5, 0.03); put(sfx, door(True), B(50) - 0.6, 0.03)
-steps(A(51) + 0.2, AT(51, 0.85), 0.22, 0.04); put(sfx, laugh(1.6, 3) * 0.4, AT(54, 0.3), 0.025); put(sfx, laugh(1.2, 4) * 0.35, B(57) + 0.1, 0.025)
-put(sfx, birds(A(59) - A(51)), A(51) - 0.4, 0.016)
-put(sfx, murmur(A(60) - A(59) + 0.2, 0.2), A(59) - 0.3, 0.03); put(sfx, click(), A(60) - 0.3, 0.04)
-put(sfx, applause(4.0) * 0.6, B(61) + 0.2, 0.04); put(sfx, cheer(2.5) * 0.5, B(61) + 0.6, 0.02)
-put(sfx, applause(3.0) * 0.5, AT(62, 0.55), 0.03)
+def diesel(d, rev=0.0):
+    t = t_(d); f = 34 + rev * 20 * np.clip(t / max(d, 0.1) * 2, 0, 1) + 3 * np.sin(2 * np.pi * 0.4 * t)
+    ph = 2 * np.pi * np.cumsum(f) / SR; x = np.sign(np.sin(ph)) * 0.35 + np.sin(2 * ph) * 0.25 + 0.15 * filt(rng.standard_normal(len(t)), lo=60, hi=400)
+    return fade(filt(x, lo=30, hi=700), 0.5, 0.8)
+def spin(d):                                                                 # a wheel spinning in mud: high whine + wet slaps
+    t = t_(d); f = 70 + 25 * np.sin(2 * np.pi * 0.7 * t); ph = 2 * np.pi * np.cumsum(f) / SR
+    x = filt(np.sign(np.sin(ph)), lo=80, hi=1500) * 0.3 + filt(rng.standard_normal(len(t)), lo=200, hi=1800) * (np.sin(2 * np.pi * 6 * t) > 0.4) * 0.35
+    return fade(x, 0.3, 0.6)
+def river(d): return fade(filt(rng.standard_normal(int(d * SR)), lo=300, hi=2600) * 0.3, 0.8, 1.0)
+def whine(d):
+    t = t_(d); f = 380 + 140 * np.clip(t / d, 0, 1); return fade(np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.25 + filt(rng.standard_normal(len(t)), lo=1500, hi=4000) * 0.05, 0.2, 0.4)
+for i in (4, 7, 13, 18, 24, 28, 34, 42, 45, 48, 50, 57, 61): put(sfx, whoosh(), A(i) - 0.45, 0.035)
+put(sfx, diesel(A(4) - 0.6, 0.3), 0.2, 0.035); put(sfx, motor(A(4) - 0.6), 0.2, 0.02); put(sfx, birds(A(4)), 0.0, 0.01)
+put(sfx, hiss(A(7) - A(4)) * 0.5, A(4), 0.012); put(sfx, birds(A(7) - A(4)), A(4), 0.012)               # welding shop
+put(sfx, diesel(A(9) - A(7), 0.2), A(7) - 0.2, 0.025); put(sfx, murmur(A(9) - A(7), 0.15), A(7), 0.015)
+put(sfx, rain(A(13) - A(9) + 0.3), A(9) - 0.1, 0.04); put(sfx, thunder(), AT(9, 0.7), 0.035)
+put(sfx, motor(3.5), A(13) - 0.3, 0.035); put(sfx, door(True), AT(14, 0.1), 0.03); put(sfx, door(True), AT(14, 0.55), 0.03)
+put(sfx, murmur(A(18) - A(13), 0.2), A(13), 0.02); put(sfx, laugh(2.6, 16) * 0.6, A(17) - 0.2, 0.03)
+put(sfx, crickets(A(24) - A(18) + 0.4), A(18) - 0.4, 0.025); clunk(AT(18, 0.62), 0.05); put(sfx, hiss(B(19) - A(19)) * 0.6, A(19), 0.014)
+put(sfx, rain(A(28) - A(24) + 0.3), A(24) - 0.2, 0.035); put(sfx, thunder(), A(24) + 0.2, 0.04); put(sfx, murmur(A(28) - A(25), 0.2), A(25), 0.02)
+put(sfx, rain(A(34) - A(28)) * 0.6, A(28), 0.02); put(sfx, gasp(10) * 0.6, B(29) + 0.1, 0.03); put(sfx, click(), AT(28, 0.7), 0.04)
+put(sfx, birds(A(37) - A(34)), A(34), 0.012); put(sfx, diesel(A(38) - A(34), 0), A(34), 0.02); put(sfx, paper(), AT(35, 0.4), 0.03)
+put(sfx, motor(A(42) - A(38) + 0.5) * 1.2, A(38), 0.04); put(sfx, diesel(A(42) - A(38) + 0.5, 0.5), A(38) + 0.6, 0.03)
+put(sfx, spin(B(44) - A(42)), A(42), 0.04); put(sfx, splash(), AT(42, 0.4), 0.04); put(sfx, splash(), AT(42, 0.7), 0.035)
+put(sfx, diesel(A(48) - A(45), 1.0), A(45), 0.045); put(sfx, spin(B(46) - A(46)) * 0.5, A(46), 0.02)
+put(sfx, river(B(47) - A(47) + 1.0), A(47) - 0.3, 0.035); put(sfx, splash(), A(47) + 0.2, 0.05); put(sfx, splash(), AT(47, 0.5), 0.04)
+put(sfx, cheer(3.0) * 0.7, A(48) - 0.1, 0.035); put(sfx, applause(4.0) * 0.6, A(49), 0.035); put(sfx, laugh(2.0, 8) * 0.4, AT(49, 0.6), 0.02)
+put(sfx, birds(A(57) - A(50)), A(50), 0.01); put(sfx, whine(B(51) - AT(51, 0.4)), AT(51, 0.4), 0.025); put(sfx, diesel(B(51) - A(51), 0.6), A(51), 0.02)
+put(sfx, click(), AT(54, 0.35), 0.04); steps(AT(54, 0.55), B(54), 0.5, 0.025); put(sfx, laugh(1.4, 4) * 0.4, AT(56, 0.6), 0.02)
+put(sfx, crickets(A(61) - A(57) + 0.4), A(57) - 0.4, 0.025); put(sfx, diesel(A(57) - A(57) + 3.0, 0), A(57) - 0.3, 0.015)
+put(sfx, diesel(TT - A(61) - 0.5, 0.3), A(61), 0.03); put(sfx, crickets(TT - A(61)), A(61), 0.02)
 os.makedirs('out', exist_ok=True)
 for name, x in (('music', music), ('sfx', sfx)):
     x = x / max(1e-9, np.abs(x).max()) * 0.9
