@@ -199,7 +199,8 @@ export const actorsAt = (f) => {
     a.x = r.x + fx * d + (-fz) * off * side; a.z = r.z + fz * d + fx * off * side; a.y = r.y || 0;
     a.ry = r.ry + 180; a.mode = 'stand'; r.kneelSide = side; hug(r, a); r.armL = 'wrap'; r.armR = 'wrap'; a.armL = 'wrapLo'; a.armR = 'wrapLo'; a.lean = 0.1; return a; };
   // getting out of a car: in the seat (hidden by the body), ducking out of the open door, standing up
-  const carOut = (c, f0, inP, outP, ry, o = {}) => { const t = ss(win(f, f0, f0 + 22)), u = ss(win(f, f0 + 12, f0 + 30)); return add({ c, x: lerp(inP[0], outP[0], t), y: 0, z: lerp(inP[2], outP[2], t), ry, mode: 'kneel', kneel: 0.75 * (1 - u), bow: 0.55 * (1 - u), seed: o.seed ?? 1, ex: o.ex ?? 'neutral', armL: 'relax', armR: f < f0 + 20 ? 'reach' : 'relax', head: [0, -10 * (1 - u), 0], noClip: t < 0.9, ...o }); };
+  const carOut = (c, f0, inP, outP, ry, o = {}) => { if (f < f0) return { c, x: inP[0], z: inP[2], ry };  // still inside the closed car: not drawn
+    const t = ss(win(f, f0, f0 + 22)), u = ss(win(f, f0 + 12, f0 + 30)); return add({ c, x: lerp(inP[0], outP[0], t), y: 0, z: lerp(inP[2], outP[2], t), ry, mode: 'kneel', kneel: 0.75 * (1 - u), bow: 0.55 * (1 - u), seed: o.seed ?? 1, ex: o.ex ?? 'neutral', armL: 'relax', armR: f < f0 + 20 ? 'reach' : 'relax', head: [0, -10 * (1 - u), 0], noClip: t < 0.9, ...o }); };
 
   // ---------------- talyer ----------------
   if (set === 'talyer') {
@@ -231,7 +232,7 @@ export const actorsAt = (f) => {
     if (id.startsWith('g_')) {
       const arrive = id === 'g_car48', c0 = at(48, 0.42) + 12, x0 = at(48, 0.42) + 4;
       const cw = arrive ? (f < c0 + 30 ? carOut('celineW', c0, TY(CEC_IN), TY(CEC_OUT), 180, { seed: 4 }) : walk('celineW', c0 + 32, Bn(48) + 4, [TY(CEC_OUT), TY(CF)], { seed: 4, ex: 'neutral', armLw: 'swing', armRw: 'relax', ry: face(CF, RF), armL: 'relax', armR: 'hold' })) : stand('celineW', TY(CF), face(CF, RF), { seed: 4, ex: 'stern', armR: 'hold' });
-      if (id !== 'g_end62' || f < at(61, 1) + 20) prop('gbag', 'celineW', 'hand', 1, [0, 0, 0.02]);
+      if ((id !== 'g_end62' || f < at(61, 1) + 20) && !(arrive && f < c0)) prop('gbag', 'celineW', 'hand', 1, [0, 0, 0.02]);
       const dx = arrive ? (f < x0 ? null : f < x0 + 30 ? carOut('dexter', x0, TY(DXC_IN), TY(DXC_OUT), 180, { seed: 5 }) : walk('dexter', x0 + 32, Bn(48), [TY(DXC_OUT), TY(DF)], { seed: 5, armLw: 'swing', armRw: 'swing', ry: face(DF, RF) })) : stand('dexter', TY(DF), face(DF, RF), { seed: 5, ex: 'neutral', armL: 'pocket', armR: 'relax' });
       const r = stand('ricoW', TY(RF), face(RF, CF) + 10, { seed: 3, ex: 'neutral', armL: 'relax', armR: 'relax' });
       if (arrive) { r.ry = 160; r.ex = 'shock'; } look(r, RF, id === 'g_dex49' || id === 'g_dex53' ? DF : CF, 35);

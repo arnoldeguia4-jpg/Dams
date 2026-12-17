@@ -44,7 +44,7 @@ const CLS = [-1.3, 0, -0.55], DXS = [-1.3, 0, 0.95];
 const AYP = [-0.9, 1.02, -5.5], AYE = [-0.9, 1.02, -5.18], RSEAT = [-1.5, 0, -2.63], NSEAT = [-2.5, 0, -2.63], RSTAGE = [-0.9, 0, -4.55];
 // stage climb: front steps at x -2.05 (4 steps, 0.255 m each); the hug on stage: Rico kneels facing +x, Ayla turns to him
 const RHUG = [-1.42, 1.02, -5.47], AHUG = [-1.1, 1.02, -5.33];
-const CLIMB = [[-1.5, 0, -2.95], [-1.65, 0, -3.15], [-2.05, 0, -3.45], [-2.05, 0, -3.6], [-2.05, 0.255, -3.8], [-2.05, 0.255, -3.92], [-2.05, 0.51, -4.12], [-2.05, 0.51, -4.24], [-2.05, 0.765, -4.44], [-2.05, 0.765, -4.56], [-2.05, 1.02, -4.76], [-2.0, 1.02, -5.3], RHUG];
+const CLIMB = [[-1.5, 0, -3.05], [-1.65, 0, -3.22], [-2.05, 0, -3.45], [-2.05, 0, -3.6], [-2.05, 0.255, -3.8], [-2.05, 0.255, -3.92], [-2.05, 0.51, -4.12], [-2.05, 0.51, -4.24], [-2.05, 0.765, -4.44], [-2.05, 0.765, -4.56], [-2.05, 1.02, -4.76], [-2.0, 1.02, -5.3], RHUG];
 // the reunion hug in the court lobby: Rico kneels at RL facing +z, Ayla in his arms (a little to his right)
 const AYHUG = [-0.12, 0, 0.84];
 // Dexter's car (talyer): front door centre on the street side
@@ -85,7 +85,7 @@ SH('d_sing26', A(26) - 6, 'condo', 'home', [C(A(26) - 6, CO([-0.6, 1.2, 0.9]), C
 TKC('d_dex27', A(27) - 4, 'condo', 'home', 'dexter', face(DXP, AYC) + 40, -1, 0.7, 0.62, { deg: 20, ...night });
 TKS('d_rico28', A(28) - 4, 'lorna', 'home', 'ricoW', 15, 0.7, 0.62, { ...night, fov: 32, fx: { warm: 0.15 } });
 // DEXTER'S CONFESSION
-SH('e_visit29', A(29) - 10, 'talyer', 'day', [C(A(29) - 10, TY([1.4, 1.55, -0.8]), TY([0.3, 1.1, 2.8]), 46), C(Bn(29), TY([1.1, 1.5, -0.2]), TY([0.4, 1.2, 2.3]), 40)]);
+SH('e_visit29', A(29) - 10, 'talyer', 'day', [C(A(29) - 10, TY([1.75, 1.55, -0.8]), TY([0.85, 1.1, 2.8]), 46), C(Bn(29), TY([1.45, 1.5, -0.2]), TY([0.75, 1.2, 2.3]), 40)]);
 TKC('e_dex30', A(30) - 4, 'talyer', 'day', 'dexter', face(DF, RF), -1, 0.8, 0.7, { deg: 28 });
 TKC('e_dex31', A(31) - 4, 'talyer', 'day', 'dexter', face(DF, RF), 1, 0.74, 0.64, { deg: 20 });
 TKC('e_rico32', A(32) - 4, 'talyer', 'day', 'ricoW', face(RF, DF), -1, 0.7, 0.62, { deg: 25, kicks: [[A(32) + 6, 0.015]] });
@@ -200,7 +200,8 @@ export const actorsAt = (f) => {
     a.x = r.x + fx * d + (-fz) * off * side; a.z = r.z + fz * d + fx * off * side; a.y = r.y || 0;
     a.ry = r.ry + 180; a.mode = 'stand'; r.kneelSide = side; hug(r, a); r.armL = 'wrap'; r.armR = 'wrap'; a.armL = 'wrapLo'; a.armR = 'wrapLo'; a.lean = 0.1; return a; };
   // getting out of a car: in the seat (hidden by the body), ducking out of the open door, standing up
-  const carOut = (c, f0, inP, outP, ry, o = {}) => { const t = ss(win(f, f0, f0 + 22)), u = ss(win(f, f0 + 12, f0 + 30)); return add({ c, x: lerp(inP[0], outP[0], t), y: 0, z: lerp(inP[2], outP[2], t), ry, mode: 'kneel', kneel: 0.75 * (1 - u), bow: 0.55 * (1 - u), seed: o.seed ?? 1, ex: o.ex ?? 'neutral', armL: 'relax', armR: f < f0 + 20 ? 'reach' : 'relax', head: [0, -10 * (1 - u), 0], noClip: t < 0.9, ...o }); };
+  const carOut = (c, f0, inP, outP, ry, o = {}) => { if (f < f0) return { c, x: inP[0], z: inP[2], ry };  // still inside the closed car: not drawn
+    const t = ss(win(f, f0, f0 + 22)), u = ss(win(f, f0 + 12, f0 + 30)); return add({ c, x: lerp(inP[0], outP[0], t), y: 0, z: lerp(inP[2], outP[2], t), ry, mode: 'kneel', kneel: 0.75 * (1 - u), bow: 0.55 * (1 - u), seed: o.seed ?? 1, ex: o.ex ?? 'neutral', armL: 'relax', armR: f < f0 + 20 ? 'reach' : 'relax', head: [0, -10 * (1 - u), 0], noClip: t < 0.9, ...o }); };
 
   // ---------------- talyer ----------------
   if (set === 'talyer') {
@@ -251,7 +252,7 @@ export const actorsAt = (f) => {
         const arrived = !is('g_run51') || f > at(51, 0.88); r.kneelSide = 1;
         const a = !arrived ? walk('aylaH', A(51) + 6, at(51, 0.88), [MU([0.3, 0, 2.6]), MU([0.0, 0, 1.6]), MU([-0.2, 0, 0.82])], { seed: 6, ex: 'laugh', armLw: 'swing', armRw: 'swing', run: true, stride: 1.2 })
           : stand('aylaH', MU(AYHUG), 180, { seed: 6, ex: 'cry' });
-        if (arrived) { hugPair(r, a, 1); r.head = [-12, 2, 0]; a.head = [-14, 4, 0]; }
+        if (arrived) { hugPair(r, a, 1); r.head = [-12, 2, 0]; a.head = [-14, 4, 0]; } else if (f > at(51, 0.7)) hug(a, r);  // running into his open arms
         if (is('g_ayla52')) a.ex = 'cry'; if (is('g_rico53')) { r.ex = f % 80 < 50 ? 'moved' : 'laugh'; }
       } else {
         // on his shoulders, slowly turning round in the hallway (the borrowed polo rips at the armpit)
@@ -315,7 +316,7 @@ export const actorsAt = (f) => {
       a.x = lerp(HL(AYE)[0], ta.x, t); a.z = lerp(AYE[2], ta.z, t); a.ry = lerp(0, -90, ss(win(f, at(62, 0.4), at(62, 0.7)))); if (t > 0.05 && t < 0.95) { a.mode = 'walk'; a.phase = t * 0.5; }
       const close = !up || f > Bn(62) + 6; r.kneelSide = 1;
       if (close) { hugPair(r, a, 1); a.ex = 'cry'; r.ex = 'cry'; r.head = [-12, 4, 0]; a.head = [-14, 6, 0]; }
-      else { a.armL = 'reach'; a.armR = 'reach'; a.ex = 'moved'; r.ex = 'moved'; }
+      else { a.armL = 'reach'; a.armR = 'reach'; a.ex = 'moved'; r.ex = 'moved'; if (t > 0.6) hug(a, r); }
       if (is('h_end64')) { a.ex = f > A(65) ? 'laugh' : 'moved'; r.ex = f > A(65) ? 'laugh' : 'moved'; } }
     sit('nanayC', HL(NSEAT), 180, 0.48, { seed: 2, ex: ending ? 'moved' : 'smile', armL: ending ? 'clap' : 'hold', armR: ending ? 'clap' : 'hold' });
     for (const [k, x, z] of [['momA', 1.5, -2.6], ['dadB', 2.5, -2.6], ['momB', -3.5, -2.6], ['dadA', 1.5, -1.5], ['dexter', 3.5, -1.5]]) sit(k, HL([x, 0, z - 0.03]), 180, 0.48, { seed: x * 3 + 7, ex: 'smile', armL: ending ? 'clap' : 'counter', armR: ending ? 'clap' : 'counter' });

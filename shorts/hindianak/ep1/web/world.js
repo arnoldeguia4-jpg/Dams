@@ -1220,13 +1220,13 @@ export const build = () => {
     // the house door (right wall, toward the front): frame + door leaf (opens inward to the house); warm light behind it
     { const dr = group({ parent: G, x: 3.42, z: 0.35 }); H.talyerDoorHole = { visible: true };
       for (const z of [-0.49, 0.49]) tbox(0.06, 2.08, 0.06, toon('#5a3a1e'), { parent: dr, x: -0.03, y: 1.04, z }); tbox(0.06, 0.07, 1.04, toon('#5a3a1e'), { parent: dr, x: -0.03, y: 2.08 });
-      H.talyerDoor = group({ parent: dr, x: -0.058, z: -0.46 }); tbox(0.05, 2.04, 0.92, toon('#7a4a2a'), { parent: H.talyerDoor, y: 1.02, z: 0.46 }); sph(0.03, toon('#e8c84a'), { parent: H.talyerDoor, x: -0.05, y: 1.0, z: 0.82 }); }
+      H.talyerDoor = group({ parent: dr, x: -0.058, z: -0.46 }); tbox(0.05, 2.04, 0.92, toon('#7a4a2a'), { parent: H.talyerDoor, y: 1.02, z: 0.46 });H.talyerDoor.children[0].userData.dyn = true; sph(0.03, toon('#e8c84a'), { parent: H.talyerDoor, x: -0.05, y: 1.0, z: 0.82 }); }
     // the street outside: asphalt, curb, the opposite houses (so reverse shots never see the void), a lamp post
     const as = T.asphalt(); as.repeat.set(6, 1.4); plane(24, 7, toon('#ffffff', as), { parent: G, rx: -Math.PI / 2, y: 0.002, z: 6.0 });
     tbox(24, 0.12, 0.3, toon('#b8b4aa'), { parent: G, y: 0.06, z: 2.65 });
     for (const [x, c] of [[-6.5, '#e8c8a0'], [-2.2, '#c8d8b0'], [2.2, '#e8b8a8'], [6.5, '#b8c8e0']]) { const hb = group({ parent: G, x, z: 10.2 }); tbox(4.0, 3.4, 1.0, toon('#ffffff', T.wall(c)), { parent: hb, y: 1.7 }); tbox(4.3, 0.3, 1.3, toon('#7a4a3a'), { parent: hb, y: 3.5 });
       for (const wx of [-1.0, 1.0]) { const wn = plane(0.8, 0.7, unlit('#ffe6a8'), { parent: hb, x: wx, y: 1.8, z: -0.51, ry: Math.PI }); H.talyerWins = (H.talyerWins || []).concat(wn); } }
-    for (const s of [-1, 1]) { tbox(0.15, 3.0, 2.0, toon('#ffffff', T.wall('#d8d0c0')), { parent: G, x: s * 3.5, y: 1.5, z: 3.6 }); }
+    for (const s of [-1, 1]) { tbox(0.15, 3.0, 1.2, toon('#ffffff', T.wall('#d8d0c0')), { parent: G, x: s * 3.5, y: 1.5, z: 3.2 }); }
     { const lp = group({ parent: G, x: 4.6, z: 3.1 }); cyl(0.05, 0.06, 3.6, toon('#2a2a30'), { parent: lp, y: 1.8 }); tbox(0.5, 0.06, 0.12, toon('#2a2a30'), { parent: lp, x: -0.25, y: 3.6 }); H.talyerLamp = bulb(G, 4.1, 3.5, 3.1, H, 3.0, '#ffd9a0', 10); }
     for (const x of [-1.6, 1.4]) bulb(G, x, 2.85, -0.5, H, 2.2, '#fff0d0', 8);
     // the white car (Dexter's), placed by the story
