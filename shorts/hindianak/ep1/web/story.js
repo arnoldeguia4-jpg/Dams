@@ -32,6 +32,8 @@ const L_ = at3(X.lorna), K_ = at3(X.kwarto), TY = at3(X.talyer), HO = at3(X.hosp
 // ----- places (local to each set) -----
 // talyer: crate (left), Nanay beside it, the motorcycle (right), the house door (right wall), the front, the street
 const CRATE = [-2.15, 0, -0.32], NAN_T = [-1.35, 0, 0.12], WORK = [1.08, 0, -0.95], BUYER = [1.75, 0, 0.0], DOORT = [2.8, 0, 0.35];
+// the car (parked at x 0.2, z 4.75): front + rear doors on the street side
+const DXC_IN = [0.55, 0, 4.2], DXC_OUT = [0.55, 0, 3.45], CEC_IN = [-0.45, 0, 4.2], CEC_OUT = [-0.45, 0, 3.45], INDOOR = [4.0, 0, 0.35];
 const RF = [0.05, 0, 0.8], CF = [-0.5, 0, 1.95], DF = [0.6, 0, 2.15], AYF = [0.62, 0, 0.45], CELN = [-0.55, 0, 3.2], RICN = [-0.35, 0, 2.15];
 // house (lorna set): armchair by the phone, sofa, dining chairs, kitchen
 const NCH = [-1.45, 0, -1.98], BY_CH = [-0.72, 0, -1.48], SOFA = [1.55, 0, -2.12], SOFA2 = [2.2, 0, -2.12], DB = [1.7, 0, 0.22], BEHIND = [1.7, 0, -0.38], KIT = [-2.35, 0, 0.75], KIT_R = [-1.45, 0, 0.95];
@@ -119,7 +121,7 @@ TKC('g_cel56', A(56) - 4, 'talyer', 'day', 'celineW', face(CF, RF), 1, 0.7, 0.6,
 SH('g_alone57', A(57) - 6, 'talyer', 'day', [C(A(57) - 6, TY([0.15, 1.4, 1.85]), TY([0.05, 1.45, 0.8]), 40), C(Bn(57), TY([0.12, 1.45, 1.6]), TY([0.05, 1.5, 0.8]), 34)], { fx: { sat: 0.8, vig: 0.5 } });
 SH('g_door58', A(58) - 6, 'talyer', 'day', [C(A(58) - 6, TY([-0.6, 1.45, 2.3]), TY([2.4, 0.9, 0.3]), 44), C(Bn(58), TY([0.4, 1.2, 1.9]), TY([2.6, 0.85, 0.35]), 38)]);
 TKS('g_ayla59', A(59) - 4, 'talyer', 'day', 'aylaH', face(AYF, RF) + 20, 0.6, 0.52, { fov: 32 });
-SH('g_hug60', A(60) - 6, 'talyer', 'day', [C(A(60) - 6, TY([-1.0, 1.5, -1.45]), TY([0.33, 1.1, 0.62]), 44), C(Bn(60), TY([-0.85, 1.45, -1.2]), TY([0.33, 1.1, 0.62]), 40)], { fx: { warm: 0.1, vig: 0.5 } });
+SH('g_hug60', A(60) - 6, 'talyer', 'day', [C(A(60) - 6, TY([1.45, 1.4, 1.05]), TY([0.12, 1.15, 0.72]), 44), C(A(60) + 24, TY([1.3, 1.3, 0.98]), TY([0.1, 1.1, 0.76]), 38), C(Bn(60), TY([1.2, 1.25, 0.92]), TY([0.09, 1.1, 0.77]), 34)], { fx: { warm: 0.1, vig: 0.5 } });
 TKC('g_cel61', A(61) - 4, 'talyer', 'day', 'celineW', face(CF, RF), 1, 0.8, 0.72, { deg: 25 });
 SH('g_end62', at(61, 0.85), 'talyer', 'day', [C(at(61, 0.85), TY([0.4, 1.2, 1.9]), TY([0.3, 0.95, 0.5]), 40), C(A(62) + 60, TY([0.5, 1.5, 3.2]), TY([0.3, 1.0, 0.5]), 44), C(TOTAL, TY([0.6, 3.2, 7.8]), TY([0.3, 1.3, 0.3]), 46)], { fx: { warm: 0.12, vig: 0.55 } });
 
@@ -152,9 +154,10 @@ export const worldAt = (f) => { const S = shotAt(f), id = S.id;
   const alas = { handUp: false, plugged: true, blanket: false, tarp: false, lechon: false, champ: false, tapeBox: false, tapes: false, player: false, ring: false, payUp: false, rec: false, mday: false, noFront: !!S.noFront };
   const carIn = (f0, f1) => { const t = ss(win(f, f0, f1)); return [lerp(-11, 0.2, t), 4.75, 0]; };
   const anak = {
-    car: id === 'g_car48' ? carIn(A(48) - 10, at(48, 0.7)) : (S.set === 'talyer' && f >= A(49) - 6 && f < at(61, 0.85)) ? [0.2, 4.75, 0]
+    car: id === 'g_car48' ? carIn(A(48) - 10, at(48, 0.42)) : (S.set === 'talyer' && f >= A(49) - 6 && f < at(61, 0.85)) ? [0.2, 4.75, 0]
       : id === 'g_end62' ? (f < A(62) + 20 ? [0.2, 4.75, 0] : [lerp(0.2, 12, ss(win(f, A(62) + 20, A(62) + 150))), 4.75, 0]) : null,
-    door: id === 'f_nanay41' ? 1 - ss(win(f, at(41, 0.5), Bn(41))) * 0.0 : ['g_door58', 'g_ayla59'].includes(id) ? ss(win(f, A(58) - 6, at(58, 0.3))) : ['f_floor40'].includes(id) && f > at(40, 0.85) ? ss(win(f, at(40, 0.85), Bn(40))) : 0,
+    door: id === 'f_nanay41' ? 1 : ['g_door58', 'g_ayla59'].includes(id) ? ss(win(f, A(58) - 6, at(58, 0.3))) : ['f_floor40'].includes(id) && f > at(40, 0.85) ? ss(win(f, at(40, 0.85), Bn(40))) : 0,
+    carDoor: id === 'g_car48' ? [Math.min(ss(win(f, at(48, 0.42), at(48, 0.42) + 10)), 1 - ss(win(f, at(48, 0.42) + 38, at(48, 0.42) + 52))), Math.min(ss(win(f, at(48, 0.42) + 8, at(48, 0.42) + 18)), 1 - ss(win(f, at(48, 0.42) + 48, at(48, 0.42) + 62)))] : [0, 0],
     court: false, fday: false };
   return { rain: 0, flood: false, coins: false, bread: false, garland: false, letter: false, cupDoor: false, deskCup: false, cat: null, kits: null, cart: null, cart2: null, spill: false, baonGate: false,
     trike: null, houseDay: !nt, motor: [900, 0, 0, 0, 0, 0], bench: 1, jeep: null, cake: false, phoneStand: null,
@@ -186,8 +189,17 @@ export const actorsAt = (f) => {
         for (let i = L.length - 1; i >= 0; i--) { const o = L[i]; if (!o.c || o === sub) continue; const u = ((o.x - cx) * vx + (o.z - cz) * vz) / l2, px = cx + u * vx - o.x, pz = cz + u * vz - o.z;
           if (u > -0.25 && u < 0.88 && Math.hypot(px, pz) < 0.34) { gone.add(o.c); L.splice(i, 1); } }
         for (let i = L.length - 1; i >= 0; i--) if (L[i].p && gone.has(L[i].on)) L.splice(i, 1); } }
-    for (const o of L) if (o.c && talking(o.c, f)) o.talk = f; return L; };
+    for (const o of L) if (o.c && talking(o.c, f)) o.talk = f;
+    const inside = new Set(L.filter((o) => o.c && o.noClip && !o.hugs).map((o) => o.c)); for (let i = L.length - 1; i >= 0; i--) if (L[i].p && inside.has(L[i].on)) L.splice(i, 1); return L; };
   const ph = (a, b) => f >= a && f <= b;
+  // a close hug: both bodies touching, arms round each other
+  const hug = (a, b) => { a.hugs = b.c; b.hugs = a.c; return a; };
+  // a kneeling adult (facing ry) with a child in his arms: chests touching, her head beside his (side +1 = his right)
+  const hugPair = (r, a, side, d = 0.27, off = 0.2) => { const t = r.ry / D, fx = Math.sin(t), fz = Math.cos(t);
+    a.x = r.x + fx * d + (-fz) * off * side; a.z = r.z + fz * d + fx * off * side; a.y = r.y || 0;
+    a.ry = r.ry + 180; a.mode = 'stand'; r.kneelSide = side; hug(r, a); r.armL = 'wrap'; r.armR = 'wrap'; a.armL = 'wrapLo'; a.armR = 'wrapLo'; a.lean = 0.1; return a; };
+  // getting out of a car: in the seat (hidden by the body), ducking out of the open door, standing up
+  const carOut = (c, f0, inP, outP, ry, o = {}) => { const t = ss(win(f, f0, f0 + 22)), u = ss(win(f, f0 + 12, f0 + 30)); return add({ c, x: lerp(inP[0], outP[0], t), y: 0, z: lerp(inP[2], outP[2], t), ry, mode: 'kneel', kneel: 0.75 * (1 - u), bow: 0.55 * (1 - u), seed: o.seed ?? 1, ex: o.ex ?? 'neutral', armL: 'relax', armR: f < f0 + 20 ? 'reach' : 'relax', head: [0, -10 * (1 - u), 0], noClip: t < 0.9, ...o }); };
 
   // ---------------- talyer ----------------
   if (set === 'talyer') {
@@ -197,9 +209,9 @@ export const actorsAt = (f) => {
       if (['a_paper3', 'f_open39'].includes(id)) { prop('dna', 'ricoW', 'hand', 1, [-0.08, 0.04, 0.08], { rx: -1.0 }); r.ex = id === 'f_open39' && f > A(39) ? 'shock' : 'sad'; }
       if (id === 'f_floor40') { r.ex = 'cry'; r.armL = 'face'; r.armR = 'face'; r.lean = 0.3; r.head = [0, -25, 0]; }
       if (id.startsWith('f_') && id !== 'f_open39' && id !== 'f_floor40') { const t41 = id === 'f_nanay41';
-        const n = t41 ? walk('nanayC', A(41) - 6, at(41, 0.7), [TY([2.85, 0, 0.35]), TY([0.6, 0, 0.6]), TY(NAN_T)], { seed: 2, ex: 'sad', armLw: 'swing', armRw: 'swing', ry: face(NAN_T, CRATE), armL: 'chest', armR: 'relax' })
+        const n = t41 ? walk('nanayC', A(41) - 6, at(41, 0.7), [TY(INDOOR), TY([2.4, 0, 0.42]), TY([0.6, 0, 0.6]), TY(NAN_T)], { seed: 2, ex: 'sad', armLw: 'swing', armRw: 'swing', ry: face(NAN_T, CRATE), armL: 'chest', armR: 'relax' })
           : stand('nanayC', TY(NAN_T), face(NAN_T, CRATE), { seed: 2, ex: 'sad', armL: 'chest', armR: 'relax' });
-        look(n, NAN_T, CRATE, 40); look(r, CRATE, NAN_T, 35); r.head[1] -= 8;
+        if (n.x - X.talyer > 3.3) n.noClip = true; if (!t41 || f > at(41, 0.7)) look(n, NAN_T, CRATE, 40); look(r, CRATE, NAN_T, 35); r.head[1] -= 8;
         if (id === 'f_rico42') { r.ex = 'cry'; r.armR = 'open'; r.armL = 'hold'; prop('dna', 'ricoW', 'hand', 1, [0, 0.04, 0.06], { rx: -0.6 }); }
         if (id === 'f_nanay43') { n.ex = 'stern'; n.armR = 'point'; }
         if (id === 'f_rico44') { r.ex = 'cry'; r.armL = 'face'; r.armR = 'face'; r.head = [0, -10, 0]; }
@@ -217,9 +229,10 @@ export const actorsAt = (f) => {
       look(r, RS, BS, 30); prop(f < at(10, 0.18) ? 'bill' : 'key', f < at(10, 0.18) ? 'rider' : 'rider', 'hand', 1, [0, 0.03, 0.06], { rx: -1.2 }); }
     // the return: Celine + Dexter at the front, Rico facing them, Ayla at the house door
     if (id.startsWith('g_')) {
-      const arrive = id === 'g_car48', cw = arrive ? walk('celineW', at(48, 0.72), Bn(48) + 6, [TY([-0.9, 0, 3.6]), TY(CF)], { seed: 4, ex: 'neutral', armLw: 'swing', armRw: 'relax', ry: face(CF, RF), armL: 'relax', armR: 'hold' }) : stand('celineW', TY(CF), face(CF, RF), { seed: 4, ex: 'stern', armR: 'hold' });
+      const arrive = id === 'g_car48', c0 = at(48, 0.42) + 12, x0 = at(48, 0.42) + 4;
+      const cw = arrive ? (f < c0 + 30 ? carOut('celineW', c0, TY(CEC_IN), TY(CEC_OUT), 180, { seed: 4 }) : walk('celineW', c0 + 32, Bn(48) + 4, [TY(CEC_OUT), TY(CF)], { seed: 4, ex: 'neutral', armLw: 'swing', armRw: 'relax', ry: face(CF, RF), armL: 'relax', armR: 'hold' })) : stand('celineW', TY(CF), face(CF, RF), { seed: 4, ex: 'stern', armR: 'hold' });
       if (id !== 'g_end62' || f < at(61, 1) + 20) prop('gbag', 'celineW', 'hand', 1, [0, 0, 0.02]);
-      const dx = arrive ? (f > at(48, 0.8) ? walk('dexter', at(48, 0.8), Bn(48) + 10, [TY([0.6, 0, 3.6]), TY(DF)], { seed: 5, armLw: 'swing', armRw: 'swing', ry: face(DF, RF) }) : null) : stand('dexter', TY(DF), face(DF, RF), { seed: 5, ex: 'neutral', armL: 'pocket', armR: 'relax' });
+      const dx = arrive ? (f < x0 ? null : f < x0 + 30 ? carOut('dexter', x0, TY(DXC_IN), TY(DXC_OUT), 180, { seed: 5 }) : walk('dexter', x0 + 32, Bn(48), [TY(DXC_OUT), TY(DF)], { seed: 5, armLw: 'swing', armRw: 'swing', ry: face(DF, RF) })) : stand('dexter', TY(DF), face(DF, RF), { seed: 5, ex: 'neutral', armL: 'pocket', armR: 'relax' });
       const r = stand('ricoW', TY(RF), face(RF, CF) + 10, { seed: 3, ex: 'neutral', armL: 'relax', armR: 'relax' });
       if (arrive) { r.ry = 160; r.ex = 'shock'; } look(r, RF, id === 'g_dex49' || id === 'g_dex53' ? DF : CF, 35);
       if (id === 'g_dex49') { dx.armR = 'relax'; dx.ex = 'neutral'; dx.armL = 'pocket'; }
@@ -233,11 +246,14 @@ export const actorsAt = (f) => {
       if (id === 'g_alone57') { r.ex = 'sad'; r.head = [0, -16, 0]; }
       // Ayla at the house door (door opens behind Rico), then she comes to him
       if (['g_door58', 'g_ayla59', 'g_hug60', 'g_cel61', 'g_end62'].includes(id)) {
-        const ay = id === 'g_door58' ? walk('aylaH', at(58, 0.45), Bn(58) + 4, [TY(DOORT), TY(AYF)], { seed: 6, ex: 'shock', armLw: 'hold', armRw: 'swing', ry: face(AYF, RF), armL: 'hold', armR: 'relax' })
+        const ay = id === 'g_door58' ? walk('aylaH', at(58, 0.3), Bn(58) + 4, [TY(INDOOR), TY(DOORT), TY(AYF)], { seed: 6, ex: 'shock', armLw: 'hold', armRw: 'swing', ry: face(AYF, RF), armL: 'hold', armR: 'relax' })
           : stand('aylaH', TY(AYF), face(AYF, RF), { seed: 6, ex: 'sad', armL: 'hold', armR: 'relax' });
-        prop('jeep', 'aylaH', 'hand', -1, [0.05, 0.02, 0.06]); if (id === 'g_door58') { r.ry = 180 + 60; look(r, RF, [ay.x - X.talyer, 0, ay.z], 50); }
+        if (ay.x - X.talyer > 3.3) ay.noClip = true; prop('jeep', 'aylaH', 'hand', -1, [0.05, 0.02, 0.06]); if (id === 'g_door58') { r.ry = 180 + 60; look(r, RF, [ay.x - X.talyer, 0, ay.z], 50); }
         if (id === 'g_ayla59') { ay.ex = 'cry'; look(ay, AYF, RF, 30); look(r, RF, AYF, 40); r.ry = face(RF, AYF); }
-        if (['g_hug60', 'g_cel61', 'g_end62'].includes(id)) { r.ry = face(RF, AYF); r.bow = 0.3; r.armL = 'relax'; r.armR = 'offer'; r.ex = 'cry'; ay.ex = 'cry'; ay.armR = 'hug'; ay.ry = face(AYF, RF); look(ay, AYF, RF, 40); r.head = [0, -30, 0]; } }
+        if (['g_hug60', 'g_cel61', 'g_end62'].includes(id)) { r.ry = face(RF, AYF); r.mode = 'kneel'; r.kneel = id === 'g_hug60' ? ss(win(f, A(60) - 6, A(60) + 14)) : 1; r.lean = 0.1; r.ex = 'cry'; ay.ex = 'cry';
+          const tg = { x: r.x, z: r.z, ry: r.ry }, ta = {}; hugPair(tg, ta, -1); const t = id === 'g_hug60' ? ss(win(f, A(60) + 2, A(60) + 22)) : 1;
+          ay.x = lerp(TY(AYF)[0], ta.x, t); ay.z = lerp(AYF[2], ta.z, t); ay.ry = face(AYF, RF); if (t > 0.02 && t < 0.98) { ay.mode = 'walk'; ay.phase = t * 0.4; }
+          if (t >= 0.98) { hugPair(r, ay, -1); r.head = [12, 2, 0]; ay.head = [12, 4, 0]; } else { r.kneelSide = -1; r.armL = 'offer'; r.armR = 'offer'; ay.armL = 'reach'; ay.armR = 'reach'; } } }
       if (id === 'g_cel61') { cw.ex = 'stern'; cw.armL = 'point'; }
       if (id === 'g_end62') { const t0 = at(61, 1) + 20; const L2 = L.filter((o) => o.c !== 'celineW' && o.c !== 'dexter' && !(o.p === 'gbag')); if (f > t0) { L.length = 0; L.push(...L2); } } }
     return done();
@@ -255,7 +271,8 @@ export const actorsAt = (f) => {
       const r = stand('ricoW', L_(RDOOR), face(RDOOR, DOORH), { seed: 3, ex: 'shock', armL: 'open', armR: 'relax' }); const a = stand('aylaS', L_(AYDOOR), face(AYDOOR, DOORH), { seed: 6, ex: 'sad', armL: 'hold', armR: 'reach' }); look(c, DOORH, RDOOR, 20); }
     if (['c_phone20', 'c_ayla21', 'c_rico22', 'c_hug23'].includes(id)) { const a = sit('aylaS', L_(NCH), 25, 0.47, { seed: 6, ex: 'sad', armL: 'hold', armR: 'hold' }); a.head = [-30, 4, 0];
       if (id !== 'c_phone20' || f > at(20, 0.55)) { const r = stand('ricoW', L_(BY_CH), face(BY_CH, NCH), { seed: 3, ex: 'warm', armL: 'relax', armR: 'relax', bow: 0.15 }); look(r, BY_CH, NCH, 30); look(a, NCH, BY_CH, 40);
-        if (id === 'c_rico22') { r.armR = 'reach'; r.bow = 0.25; } if (id === 'c_hug23') { r.armL = 'hug'; r.armR = 'hug'; r.bow = 0.4; r.ex = 'moved'; a.armL = 'reach'; a.armR = 'reach'; a.ex = 'cry'; } } }
+        if (id === 'c_rico22') { r.armR = 'reach'; r.bow = 0.25; } if (id === 'c_hug23') { const t = 25 / D, k = ss(win(f, A(23) - 6, A(23) + 12)); r.x = L_(NCH)[0] + Math.sin(t) * lerp(0.87, 0.5, k) - Math.cos(t) * 0.1 * k; r.z = NCH[2] + Math.cos(t) * lerp(0.87, 0.5, k) + Math.sin(t) * 0.1 * k; r.ry = 205;
+          r.mode = 'kneel'; r.kneel = k; r.kneelSide = 1; r.lean = 0.28 * k; r.armL = k > 0.8 ? 'wrap' : 'offer'; r.armR = k > 0.8 ? 'wrap' : 'offer'; r.ex = 'moved'; r.head = [8, 6, 0]; a.armL = 'wrapLo'; a.armR = 'wrapLo'; a.ex = 'cry'; a.head = [-10, 6, 0]; a.lean = 0.15; hug(r, a); } } }
     if (id === 'd_card25' || id === 'd_read26') { const r = sit('ricoW', L_(SOFA), 0, 0.46, { seed: 3, ex: 'warm', armL: 'hold', armR: 'hold' }); const a = stand('aylaH', L_(AYCARD), 180 + 8, { seed: 6, ex: 'grin', armL: 'holdHi', armR: 'holdHi' });
       prop('cardF', 'aylaH', 'hand', 1, [-0.06, 0.08, 0.04], { rx: 0.2 }); look(r, SOFA, AYCARD, 30); if (id === 'd_card25' && f > at(25, 0.5)) { r.ex = 'moved'; } if (id === 'd_read26') { a.ex = 'proud'; } }
     if (id === 'f_awake37') { const r = sit('ricoW', L_(SOFA), 0, 0.46, { seed: 3, ex: 'sad', armL: 'hold', armR: 'face', lean: 0.12 }); r.head = [0, -10, 0]; }

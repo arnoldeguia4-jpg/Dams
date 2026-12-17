@@ -7,9 +7,9 @@ await new Promise((res) => srv.listen(0, res));
 const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); const pg = await b.newPage({ viewport: { width: 540, height: 960 } });
 pg.on('pageerror', (e) => console.log('ERR', e.message));
 await pg.goto(`http://localhost:${srv.address().port}/index.html`); await pg.waitForFunction(() => window.ready === true, null, { timeout: 120000 });
-const res = await pg.evaluate(async (step) => { const S = await import('./story.js'); const R = {};
-  for (const s of S.SHOTS) { const m = new Map(); for (let f = s.a; f <= s.b; f += step) for (const x of window.clipReport(f)) m.set(x, (m.get(x) || 0) + 1);
+const res = await pg.evaluate(async ([step, only]) => { const S = await import('./story.js'); const R = {};
+  for (const s of S.SHOTS) { if (only && !new RegExp(only).test(s.id)) continue; const m = new Map(); for (let f = s.a; f <= s.b; f += step) for (const x of window.clipReport(f)) m.set(x, (m.get(x) || 0) + 1);
     if (m.size) R[s.id + ` (${s.a}-${s.b})`] = [...m].map(([k, v]) => `${k} x${v}`); }
-  return R; }, step);
+  return R; }, [step, process.argv[3] || ""]);
 let n = 0; for (const [k, v] of Object.entries(res)) { console.log(k); for (const x of v) console.log('   ', x); n += v.length; }
 console.log(n ? `${n} problems` : 'clean: nothing goes through anything'); await b.close(); srv.close();

@@ -42,6 +42,13 @@ const HUK = [0, 0, -2.17], CL = [-0.78, 0, -0.55], LW = [-0.78, 0, 0.2], DXS0 = 
 const CLS = [-1.3, 0, -0.55], DXS = [-1.3, 0, 0.95];
 // Father's Day: Ayla beside the podium, Rico in the front row
 const AYP = [-0.9, 1.02, -5.5], AYE = [-0.9, 1.02, -5.18], RSEAT = [-1.5, 0, -2.63], NSEAT = [-2.5, 0, -2.63], RSTAGE = [-0.9, 0, -4.55];
+// stage climb: front steps at x -2.05 (4 steps, 0.255 m each); the hug on stage: Rico kneels facing +x, Ayla turns to him
+const RHUG = [-1.42, 1.02, -5.47], AHUG = [-1.1, 1.02, -5.33];
+const CLIMB = [[-1.5, 0, -2.95], [-1.65, 0, -3.15], [-2.05, 0, -3.45], [-2.05, 0, -3.6], [-2.05, 0.255, -3.8], [-2.05, 0.255, -3.92], [-2.05, 0.51, -4.12], [-2.05, 0.51, -4.24], [-2.05, 0.765, -4.44], [-2.05, 0.765, -4.56], [-2.05, 1.02, -4.76], [-2.0, 1.02, -5.3], RHUG];
+// the reunion hug in the court lobby: Rico kneels at RL facing +z, Ayla in his arms (a little to his right)
+const AYHUG = [-0.12, 0, 0.84];
+// Dexter's car (talyer): front door centre on the street side
+const CARF_IN = [0.95, 0, 4.55], CARF_OUT = [0.95, 0, 3.72];
 const night = { night: true, lampK: 1.15 };
 
 // ===== shots =====
@@ -104,11 +111,11 @@ SH('f_rico49', at(49, 0.6), 'brgy', 'day', [C(at(49, 0.6), BR([-0.3, 1.35, -0.9]
 SH('f_out50', A(50) - 6, 'brgy', 'day', [C(A(50) - 6, BR([1.0, 1.6, 2.6]), BR([-0.9, 1.1, 0.6]), 46), C(Bn(50), BR([1.0, 1.55, 2.7]), BR([-0.5, 1.1, 2.0]), 46)], { fx: { sat: 0.75, vig: 0.5 } });
 // THE HALLWAY
 SH('g_run51', A(51) - 10, 'muni', 'day', [C(A(51) - 10, MU([0.9, 1.45, 4.2]), MU([0.0, 1.05, 1.0]), 46), C(Bn(51), MU([0.8, 1.4, 3.9]), MU([0.0, 1.05, 0.9]), 42)], { fx: { warm: 0.15 } });
-TKS('g_ayla52', A(52) - 4, 'muni', 'day', 'aylaH', face(AYL, RL) + 25, 0.65, 0.56, { fov: 32, fx: { warm: 0.2 } });
-TKC('g_rico53', A(53) - 4, 'muni', 'day', 'ricoC', face(RL, AYL), -1, 0.66, 0.56, { deg: 30, fx: { warm: 0.2 } });
-SH('g_spin54', A(54) - 6, 'muni', 'day', [C(A(54) - 6, MU([-0.3, 1.9, 3.0]), MU([0.03, 1.0, 0.85]), 44), C(Bn(54), MU([-0.25, 1.85, 2.8]), MU([0.03, 1.05, 0.85]), 40)], { fx: { warm: 0.22 } });
+SH('g_ayla52', A(52) - 4, 'muni', 'day', [C(A(52) - 4, MU([-1.05, 1.35, -0.2]), MU([-0.2, 1.05, 0.82]), 40), C(Bn(52), MU([-0.98, 1.33, -0.1]), MU([-0.2, 1.06, 0.82]), 36)], { fx: { warm: 0.2 } });
+SH('g_rico53', A(53) - 4, 'muni', 'day', [C(A(53) - 4, MU([0.5, 1.32, 1.75]), MU([0.0, 1.15, 0.6]), 38), C(Bn(53), MU([0.45, 1.3, 1.62]), MU([0.0, 1.16, 0.6]), 34)], { fx: { warm: 0.2 } });
+SH('g_spin54', A(54) - 6, 'muni', 'day', [C(A(54) - 6, MU([0.4, 1.5, 3.4]), MU([0.0, 1.45, 0.4]), 46), C(Bn(54), MU([0.3, 1.55, 3.0]), MU([0.0, 1.5, 0.4]), 42)], { fx: { warm: 0.22 } });
 TKC('g_dex55', A(55) - 4, 'muni', 'day', 'dexter', face(DXL, RL), 1, 0.78, 0.68, { deg: 25 });
-TKC('g_rico56', A(56) - 4, 'muni', 'day', 'ricoC', face(RL, DXL), -1, 0.72, 0.62, { deg: 30, fx: { warm: 0.12 } });
+TKC('g_rico56', A(56) - 4, 'muni', 'day', 'ricoC', face(RL, DXL) * 0.5, -1, 0.72, 0.62, { deg: 30, fx: { warm: 0.12 } });
 SH('g_deal57', A(57) - 6, 'muni', 'day', [C(A(57) - 6, MU([0.0, 1.5, 2.6]), MU([-0.45, 1.2, 0.85]), 40), C(Bn(58), MU([0.1, 1.6, 3.4]), MU([-0.3, 1.15, 0.85]), 46)], { fx: { warm: 0.2 } });
 // FATHER'S DAY
 SH('h_hall59', A(59) - 10, 'hall', 'hall', [C(A(59) - 10, HL([0.0, 2.4, 1.2]), HL([0.0, 2.2, -8.0]), 46), C(Bn(59), HL([0.0, 1.9, -1.0]), HL([-0.6, 1.8, -5.5]), 40)]);
@@ -116,8 +123,8 @@ TKS('h_ayla60', A(60) - 4, 'hall', 'hall', 'aylaU', 10, 0.85, 0.72, { fov: 34 })
 TKS('h_rico60', at(60, 0.72), 'hall', 'hall', 'ricoW', 190, 0.8, 0.7, { fov: 34 });
 TKS('h_ayla61', A(61) - 4, 'hall', 'hall', 'aylaU', -8, 0.72, 0.6, { fov: 32, fx: { warm: 0.15 } });
 TKS('h_rico61', at(61, 0.78), 'hall', 'hall', 'ricoW', 175, 0.7, 0.6, { fov: 32, fx: { warm: 0.18 } });
-SH('h_up62', A(62) - 6, 'hall', 'hall', [C(A(62) - 6, HL([2.0, 1.6, -2.4]), HL([-0.9, 1.4, -4.9]), 44), C(Bn(62), HL([1.4, 1.65, -3.2]), HL([-0.9, 1.5, -4.9]), 40)], { fx: { warm: 0.2 } });
-SH('h_hug63', A(63) - 6, 'hall', 'hall', [C(A(63) - 6, HL([0.4, 1.7, -3.2]), HL([-0.9, 1.65, -4.85]), 40), C(Bn(63), HL([0.1, 1.7, -3.6]), HL([-0.9, 1.7, -4.85]), 34)], { fx: { warm: 0.25 } });
+SH('h_up62', A(62) - 6, 'hall', 'hall', [C(A(62) - 6, HL([1.2, 1.7, -1.6]), HL([-1.7, 1.2, -3.6]), 46), C(at(62, 0.55), HL([0.8, 2.0, -2.4]), HL([-1.9, 1.9, -4.6]), 44), C(Bn(62), HL([0.2, 2.2, -3.4]), HL([-1.3, 2.0, -5.3]), 40)], { fx: { warm: 0.2 } });
+SH('h_hug63', A(63) - 6, 'hall', 'hall', [C(A(63) - 6, HL([-2.45, 2.4, -4.3]), HL([-1.2, 2.05, -5.25]), 42), C(Bn(63), HL([-2.35, 2.38, -4.45]), HL([-1.2, 2.07, -5.25]), 38)], { fx: { warm: 0.25 } });
 SH('h_end64', A(64) - 8, 'hall', 'hall', [C(A(64) - 8, HL([2.2, 2.0, -1.6]), HL([-0.9, 1.6, -5.0]), 46), C(A(65), HL([0.0, 2.4, 0.5]), HL([-0.5, 2.0, -6.0]), 48), C(TOTAL, HL([0.0, 4.0, 4.0]), HL([0.0, 2.6, -7.0]), 50)], { fx: { warm: 0.28, vig: 0.5 } });
 
 export const SHOTS = SHOTS_;
@@ -147,7 +154,8 @@ export const worldAt = (f) => { const S = shotAt(f), id = S.id;
   const anak = {
     car: ['a_car1', 'a_ayla2', 'a_rico3'].includes(id) ? [0.6, 5.0, 0] : id === 'c_sat17' ? [0.6, 5.0, 0] : id === 'c_away18' ? [go(at(18, 0.15), Bn(18), 0.6, 14), 5.0, 0]
       : (S.set === 'talyer' && id.startsWith('e_')) ? [0.6, 5.0, 0] : null,
-    door: id === 'b_door11' ? ss(win(f, A(11) - 6, at(11, 0.4))) : ['b_ayla12'].includes(id) ? 1 : 0,
+    carDoor: id === 'e_visit29' ? [Math.min(ss(win(f, at(29, 0.25) - 10, at(29, 0.25) + 4)), 1 - ss(win(f, at(29, 0.25) + 34, at(29, 0.25) + 48))), 0] : [0, 0],
+    door: id === 'b_door11' ? ss(win(f, A(11) - 6, A(11) + 4)) : ['b_ayla12', 'b_drop13'].includes(id) ? 1 : 0,
     court: S.set === 'brgy', fday: S.set === 'hall' };
   return { rain: 0, flood: false, coins: false, bread: false, garland: false, letter: false, cupDoor: false, deskCup: false, cat: null, kits: null, cart: null, cart2: null, spill: false, baonGate: false,
     trike: null, houseDay: !nt, motor: [900, 0, 0, 0, 0, 0], bench: 1, jeep: null, cake: false, phoneStand: null,
@@ -179,9 +187,20 @@ export const actorsAt = (f) => {
         for (let i = L.length - 1; i >= 0; i--) { const o = L[i]; if (!o.c || o === sub) continue; const u = ((o.x - cx) * vx + (o.z - cz) * vz) / l2, px = cx + u * vx - o.x, pz = cz + u * vz - o.z;
           if (u > -0.25 && u < 0.88 && Math.hypot(px, pz) < 0.34) { gone.add(o.c); L.splice(i, 1); } }
         for (let i = L.length - 1; i >= 0; i--) if (L[i].p && gone.has(L[i].on)) L.splice(i, 1); } }
-    for (const o of L) if (o.c && talking(o.c, f)) o.talk = f; return L; };
+    for (const o of L) if (o.c && talking(o.c, f)) o.talk = f;
+    const inside = new Set(L.filter((o) => o.c && o.noClip && !o.hugs).map((o) => o.c)); for (let i = L.length - 1; i >= 0; i--) if (L[i].p && inside.has(L[i].on)) L.splice(i, 1); return L; };
   const ph = (a, b) => f >= a && f <= b;
   const is = (...k) => k.includes(id);
+  // a child sitting on an adult's shoulders (legs forward over the shoulders, adult's hands on her shins)
+  const shoulders = (k, ad, o = {}) => { const t = ad.ry / D, bx = -0.2; return add({ c: k, x: ad.x + Math.sin(t) * bx, y: (ad.y || 0) + 0.93, z: ad.z + Math.cos(t) * bx, ry: ad.ry, mode: 'carried', legs: 'shoulder', seed: 6, ex: 'laugh', armL: 'open', armR: 'wave', head: breath(f, 6), hugs: ad.c, noClip: true, ...o }); };
+  // a close hug: both bodies touching, arms round each other
+  const hug = (a, b) => { a.hugs = b.c; b.hugs = a.c; return a; };
+  // a kneeling adult (facing ry) with a child in his arms: chests touching, her head on his shoulder on the camera side (side +1 = his right)
+  const hugPair = (r, a, side, k = 1, d = 0.27, off = 0.2) => { const t = r.ry / D, fx = Math.sin(t), fz = Math.cos(t), rx = -fz * side, rz = fx * side; // his right = (-cos, sin) for side +1
+    a.x = r.x + fx * d + (-fz) * off * side; a.z = r.z + fz * d + fx * off * side; a.y = r.y || 0;
+    a.ry = r.ry + 180; a.mode = 'stand'; r.kneelSide = side; hug(r, a); r.armL = 'wrap'; r.armR = 'wrap'; a.armL = 'wrapLo'; a.armR = 'wrapLo'; a.lean = 0.1; return a; };
+  // getting out of a car: in the seat (hidden by the body), ducking out of the open door, standing up
+  const carOut = (c, f0, inP, outP, ry, o = {}) => { const t = ss(win(f, f0, f0 + 22)), u = ss(win(f, f0 + 12, f0 + 30)); return add({ c, x: lerp(inP[0], outP[0], t), y: 0, z: lerp(inP[2], outP[2], t), ry, mode: 'kneel', kneel: 0.75 * (1 - u), bow: 0.55 * (1 - u), seed: o.seed ?? 1, ex: o.ex ?? 'neutral', armL: 'relax', armR: f < f0 + 20 ? 'reach' : 'relax', head: [0, -10 * (1 - u), 0], noClip: t < 0.9, ...o }); };
 
   // ---------------- talyer ----------------
   if (set === 'talyer') {
@@ -197,8 +216,10 @@ export const actorsAt = (f) => {
       if (!is('b_bottle8')) { const n = stand('nanayC', TY(N2), face(N2, BENCH), { seed: 2, ex: 'sad', armL: 'chest', armR: 'relax' }); look(n, N2, BENCH, 35);
         if (is('b_nanay10')) { n.ex = 'stern'; n.armR = f % 80 < 45 ? 'point' : 'open'; } if (is('b_rico9')) look(r, BENCH, N2, 30); if (is('b_nanay10')) look(r, BENCH, N2, 30); }
       if (is('b_rico9')) { r.ex = 'sad'; r.armL = 'open'; }
-      if (is('b_door11', 'b_ayla12', 'b_drop13')) { const a = is('b_door11') ? stand('aylaH', TY(DOORT), -90, { seed: 6, ex: 'sad', armL: 'hold', armR: 'relax' }) : stand('aylaH', TY(DOORT), -90, { seed: 6, ex: 'cry', armL: 'hold', armR: 'relax' }); prop('jeep', 'aylaH', 'hand', -1, [0.05, 0.02, 0.06]);
-        look(a, DOORT, BENCH, 30); if (!is('b_door11') || f > at(11, 0.5)) { r.ry = 60; look(r, BENCH, DOORT, 40); r.ex = 'shock'; } }
+      if (is('b_door11', 'b_ayla12', 'b_drop13')) { const a = is('b_door11') ? walk('aylaH', A(11), at(11, 0.75), [TY([3.85, 0, 0.35]), TY(DOORT)], { seed: 6, ex: 'sad', armLw: 'hold', armRw: 'swing', stride: 0.7, ry: -90, armL: 'hold', armR: 'relax' })
+          : is('b_drop13') ? walk('aylaH', at(13, 0.35), A(14) - 6, [TY(DOORT), TY([0.2, 0, 1.3]), TY([-1.0, 0, 1.45]), TY(AY2)], { seed: 6, ex: 'cry', armLw: 'hold', armRw: 'swing', run: true, stride: 0.95, ry: face(AY2, BENCH), armL: 'hold', armR: 'relax' }) : stand('aylaH', TY(DOORT), -90, { seed: 6, ex: 'cry', armL: 'hold', armR: 'relax' });
+        if (is('b_door11') && f < A(11) + 2) a.noClip = true; prop('jeep', 'aylaH', 'hand', -1, [0.05, 0.02, 0.06]);
+        if (!a.mode || a.mode === 'stand') look(a, [a.x - X.talyer, 0, a.z], BENCH, 30); if (!is('b_door11') || f > at(11, 0.5)) { r.ry = 60; look(r, BENCH, DOORT, 40); r.ex = 'shock'; } }
       if (is('b_drop13')) { r.ex = 'cry'; r.armR = f < at(13, 0.3) ? 'hold' : 'relax'; }
       if (is('b_rico14', 'b_ayla15', 'b_pinky16')) { const a = stand('aylaH', TY(AY2), face(AY2, BENCH), { seed: 6, ex: 'cry', armL: 'hold', armR: 'relax' }); prop('jeep', 'aylaH', 'hand', -1, [0.05, 0.02, 0.06]);
         r.ry = face(BENCH, AY2) * 0.6; look(r, BENCH, AY2, 30); r.ex = 'cry'; r.armR = 'reach'; r.armL = 'offer'; look(a, AY2, BENCH, 20);
@@ -209,7 +230,9 @@ export const actorsAt = (f) => {
         if (f > at(17, 0.85)) look(a, [0.85, 0, 2.6], RH0, 60); } }
     if (is('c_wait22')) { const r = sit('ricoW', TY(BENCH), 0, 0.47, { seed: 3, ex: 'sad', armL: 'hold', armR: 'hold', lean: 0.1 }); r.head = [-10, -8, 0]; }
     if (id.startsWith('e_')) { const arrive = is('e_visit29');
-      const d = arrive ? walk('dexter', at(29, 0.5), Bn(29), [TY([0.9, 0, 3.6]), TY(DF)], { seed: 5, ex: 'sad', armLw: 'swing', armRw: 'swing', ry: face(DF, RF) }) : stand('dexter', TY(DF), face(DF, RF), { seed: 5, ex: 'sad', armL: 'relax', armR: 'relax' });
+      const d0 = at(29, 0.25), d1 = d0 + 30;
+      const d = !arrive ? stand('dexter', TY(DF), face(DF, RF), { seed: 5, ex: 'sad', armL: 'relax', armR: 'relax' })
+        : f < d1 ? carOut('dexter', d0, TY(CARF_IN), TY(CARF_OUT), 180, { seed: 5, ex: 'sad' }) : walk('dexter', d1 + 8, Bn(29), [TY(CARF_OUT), TY([0.85, 0, 3.0]), TY(DF)], { seed: 5, ex: 'sad', armLw: 'swing', armRw: 'swing', ry: face(DF, RF) });
       const r = stand('ricoW', TY(RF), face(RF, DF), { seed: 3, ex: 'neutral', armL: 'relax', armR: 'relax' }); if (arrive) { r.ry = 170; r.armR = 'wipe'; } else look(r, RF, DF, 30);
       if (is('e_dex30')) { d.armR = 'open'; } if (is('e_dex31')) { d.ex = 'sad'; d.armL = 'chest'; d.armR = 'open'; d.head = [0, -8, 0]; }
       if (is('e_rico32')) { r.ex = 'stern'; r.armL = 'open'; r.armR = 'open'; } if (is('e_dex33')) { d.ex = 'moved'; d.armL = 'chest'; } }
@@ -219,14 +242,26 @@ export const actorsAt = (f) => {
   if (set === 'muni') {
     if (is('b_muni6', 'b_abog7')) { const ab = stand('abogada', MU(ABM), 0, { seed: 8, ex: 'warm', armL: 'counter', armR: f % 80 < 45 ? 'open' : 'counter' }); const r = stand('ricoW', MU(RCM), 180, { seed: 3, ex: 'sad', armL: 'relax', armR: 'relax' }); prop('paper', 'ricoW', 'hand', 1, [0, 0.03, 0.05], { rx: -1.0 }); r.armR = 'hold'; look(ab, ABM, RCM, 20); }
     if (id.startsWith('g_')) {
-      const a = is('g_run51') ? walk('aylaH', A(51) + 6, at(51, 0.85), [MU([0.3, 0, 2.6]), MU(AYL)], { seed: 6, ex: 'laugh', armLw: 'swing', armRw: 'swing', run: true, stride: 1.2, ry: face(AYL, RL), armL: 'reach', armR: 'reach' }) : stand('aylaH', MU(AYL), face(AYL, RL), { seed: 6, ex: 'cry', armL: 'reach', armR: 'reach' });
+      const ride = is('g_spin54', 'g_dex55', 'g_rico56', 'g_deal57');
       const n = is('g_run51') ? walk('nanayC', A(51) + 10, Bn(51), [MU([1.4, 0, 2.8]), MU(NL)], { seed: 2, ex: 'moved', armLw: 'swing', armRw: 'swing', ry: face(NL, RL) }) : stand('nanayC', MU(NL), face(NL, RL), { seed: 2, ex: 'moved', armL: 'chest', armR: 'relax' });
-      const r = stand('ricoC', MU(RL), face(RL, AYL), { seed: 3, ex: 'cry', armL: 'offer', armR: 'offer', bow: 0.25 }); look(r, RL, AYL, 30); look(a, AYL, RL, 30);
-      if (is('g_ayla52')) a.ex = 'cry'; if (is('g_rico53')) { r.ex = f % 80 < 50 ? 'moved' : 'laugh'; }
-      if (is('g_spin54')) { const t = (f - A(54) + 6) * 0.03, cx = 0.03, cz = 0.85, R0 = 0.3; r.x = X.muni + cx + R0 * Math.sin(t); r.z = cz + R0 * Math.cos(t); a.x = X.muni + cx - R0 * Math.sin(t); a.z = cz - R0 * Math.cos(t);
-        r.ry = face([r.x, 0, r.z], [a.x, 0, a.z]); a.ry = r.ry + 180; r.ex = 'laugh'; a.ex = 'laugh'; r.armL = 'offer'; r.armR = 'offer'; a.armL = 'reach'; a.armR = 'reach'; r.head = [0, -20, 0]; a.head = [0, 15, 0]; r.bow = 0.2; }
-      if (is('g_dex55', 'g_rico56', 'g_deal57')) { const d = stand('dexter', MU(DXL), face(DXL, RL), { seed: 5, ex: 'smile', armL: 'pocket', armR: 'relax' }); look(d, DXL, RL, 25); r.bow = 0; r.armL = 'relax'; r.armR = 'relax'; r.ex = 'smile'; look(r, RL, DXL, 40); a.ex = 'smile'; look(a, AYL, DXL, 40);
-        if (is('g_dex55')) { d.ex = 'warm'; d.armL = 'chest'; } if (is('g_rico56')) { r.ex = 'grin'; r.armR = 'point'; } if (is('g_deal57')) { d.ex = 'laugh'; d.armR = f < Bn(57) + 30 ? 'offer' : 'relax'; r.armR = f < Bn(57) + 30 ? 'offer' : 'relax'; r.ex = 'laugh'; } } }
+      if (!ride) {
+        // Rico goes down on one knee as she comes running, arms open; she runs straight into him
+        const kn = is('g_run51') ? ss(win(f, at(51, 0.45), at(51, 0.75))) : 1;
+        const r = add({ c: 'ricoC', x: MU(RL)[0], y: 0, z: RL[2], ry: 0, mode: 'kneel', kneel: kn, seed: 3, ex: 'cry', armL: kn < 0.9 ? 'offer' : 'wrap', armR: kn < 0.9 ? 'offer' : 'wrap', lean: 0.1, head: breath(f, 3) });
+        const arrived = !is('g_run51') || f > at(51, 0.88); r.kneelSide = 1;
+        const a = !arrived ? walk('aylaH', A(51) + 6, at(51, 0.88), [MU([0.3, 0, 2.6]), MU([0.0, 0, 1.6]), MU([-0.2, 0, 0.82])], { seed: 6, ex: 'laugh', armLw: 'swing', armRw: 'swing', run: true, stride: 1.2 })
+          : stand('aylaH', MU(AYHUG), 180, { seed: 6, ex: 'cry' });
+        if (arrived) { hugPair(r, a, 1); r.head = [-12, 2, 0]; a.head = [-14, 4, 0]; }
+        if (is('g_ayla52')) a.ex = 'cry'; if (is('g_rico53')) { r.ex = f % 80 < 50 ? 'moved' : 'laugh'; }
+      } else {
+        // on his shoulders, slowly turning round in the hallway (the borrowed polo rips at the armpit)
+        const r = stand('ricoC', MU(RL), 0, { seed: 3, ex: 'laugh', armL: 'holdHi', armR: 'holdHi' });
+        if (is('g_spin54')) { r.ry = 25 * Math.sin((f - A(54)) * 0.035); r.mode = 'walk'; r.phase = (f - A(54)) * 0.012; r.armL = 'holdHi'; r.armR = 'holdHi'; }
+        const a = shoulders('aylaH', r, { ex: 'laugh' });
+        if (is('g_dex55', 'g_rico56', 'g_deal57')) { const d = stand('dexter', MU(DXL), face(DXL, RL), { seed: 5, ex: 'smile', armL: 'pocket', armR: 'relax' }); look(d, DXL, RL, 25); r.ry = face(RL, DXL) * 0.5; r.ex = 'smile'; look(r, RL, DXL, 40); a.ry = r.ry; a.ex = 'smile'; a.armR = 'relax'; a.armL = 'relax'; look(a, RL, DXL, 40);
+          if (is('g_dex55')) { d.ex = 'warm'; d.armL = 'chest'; } if (is('g_rico56')) { r.ex = 'grin'; } if (is('g_deal57')) { d.ex = 'laugh'; d.armR = f < Bn(57) + 30 ? 'offer' : 'relax'; r.ex = 'laugh'; a.ex = 'laugh'; a.armR = 'wave'; } }
+      }
+    }
     return done();
   }
   // ---------------- mall ----------------
@@ -270,10 +305,18 @@ export const actorsAt = (f) => {
     const ending = f >= A(62) - 6;
     const a = stand('aylaU', HL(ending ? AYE : AYP), 0, { seed: 6, ex: is('h_ayla60') && f < at(60, 0.4) ? 'shy' : 'smile', armL: 'hold', armR: 'relax' }); if (!ending) prop('mic', 'aylaU', 'hand', -1, [0, 0.05, 0.03], { rx: -0.3 });
     if (is('h_ayla61', 'h_rico61')) { a.ex = f % 100 < 60 ? 'moved' : 'smile'; }
-    const r = is('h_up62') ? walk('ricoW', A(62) - 6, at(62, 0.8), [HL([-1.5, 0, -2.4]), HL([-0.9, 0, -3.6]), HL(RSTAGE)], { seed: 3, ex: 'moved', armLw: 'swing', armRw: 'swing', ry: 180 })
-      : ending ? stand('ricoW', HL(RSTAGE), 180, { seed: 3, ex: 'moved', armL: 'reach', armR: 'reach' }) : sit('ricoW', HL(RSEAT), 180, 0.48, { seed: 3, ex: 'moved', armL: 'clap', armR: 'counter' });
+    const climbEnd = at(62, 0.86), up = is('h_up62');
+    const r = up && f < climbEnd ? walk('ricoW', A(62) - 4, climbEnd, CLIMB.map(HL), { seed: 3, ex: 'moved', armLw: 'swing', armRw: 'swing', stride: 0.62 })
+      : ending ? add({ c: 'ricoW', x: HL(RHUG)[0], y: RHUG[1], z: RHUG[2], ry: 90, mode: 'kneel', kneel: up ? ss(win(f, climbEnd, Bn(62) + 8)) : 1, seed: 3, ex: 'moved', armL: 'offer', armR: 'offer', lean: 0.1, head: breath(f, 3) })
+      : sit('ricoW', HL(RSEAT), 180, 0.48, { seed: 3, ex: 'moved', armL: 'clap', armR: 'counter' });
     if (!ending) look(r, RSEAT, AYP, 30); if (is('h_rico61')) { r.ex = 'cry'; r.armL = 'face'; r.armR = 'face'; }
-    if (ending && !is('h_up62') || (is('h_up62') && f > at(62, 0.8))) { a.armL = 'hug'; a.armR = 'hug'; a.bow = 0.35; a.ex = 'moved'; r.armL = 'reach'; r.armR = 'reach'; r.ex = 'moved'; r.head = [0, 18, 0]; if (is('h_end64')) { a.ex = 'laugh'; r.ex = 'laugh'; } }
+    if (ending) { // Ayla turns from the podium and comes to him as he reaches her
+      const t = up ? ss(win(f, at(62, 0.6), Bn(62) + 10)) : 1, tg = { x: HL(RHUG)[0], y: RHUG[1], z: RHUG[2], ry: 90 }, ta = {}; hugPair(tg, ta, 1);
+      a.x = lerp(HL(AYE)[0], ta.x, t); a.z = lerp(AYE[2], ta.z, t); a.ry = lerp(0, -90, ss(win(f, at(62, 0.4), at(62, 0.7)))); if (t > 0.05 && t < 0.95) { a.mode = 'walk'; a.phase = t * 0.5; }
+      const close = !up || f > Bn(62) + 6; r.kneelSide = 1;
+      if (close) { hugPair(r, a, 1); a.ex = 'cry'; r.ex = 'cry'; r.head = [-12, 4, 0]; a.head = [-14, 6, 0]; }
+      else { a.armL = 'reach'; a.armR = 'reach'; a.ex = 'moved'; r.ex = 'moved'; }
+      if (is('h_end64')) { a.ex = f > A(65) ? 'laugh' : 'moved'; r.ex = f > A(65) ? 'laugh' : 'moved'; } }
     sit('nanayC', HL(NSEAT), 180, 0.48, { seed: 2, ex: ending ? 'moved' : 'smile', armL: ending ? 'clap' : 'hold', armR: ending ? 'clap' : 'hold' });
     for (const [k, x, z] of [['momA', 1.5, -2.6], ['dadB', 2.5, -2.6], ['momB', -3.5, -2.6], ['dadA', 1.5, -1.5], ['dexter', 3.5, -1.5]]) sit(k, HL([x, 0, z - 0.03]), 180, 0.48, { seed: x * 3 + 7, ex: 'smile', armL: ending ? 'clap' : 'counter', armR: ending ? 'clap' : 'counter' });
     return done();

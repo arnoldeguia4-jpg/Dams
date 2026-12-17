@@ -485,6 +485,7 @@ export const build = () => {
     tbox(16, 7, 0.3, toon('#ffffff', T.wall('#e8dcc8')), { parent: G, y: 3.5, z: 9.5, tm: 3 });
     tbox(10, 1.0, 3.2, toon('#ffffff', T.wood()), { parent: G, y: 0.5, z: -6.6, tm: 1.5 }); tbox(10.1, 0.1, 3.3, toon('#6a2a2a'), { parent: G, y: 1.02, z: -6.6 });
     for (let k = 0; k < 4; k++) tbox(2.0, (k + 1) * 0.25, 0.36, toon('#7a5030'), { parent: G, x: 4.0, y: (k + 1) * 0.125, z: -3.9 - k * 0.35 });
+    for (let k = 0; k < 4; k++) { const top = (k + 1) * 0.255; tbox(1.1, top, 0.32, toon('#7a5030'), { parent: G, x: -2.05, y: top / 2, z: -5.0 + (3 - k + 0.5) * 0.32 }); tbox(1.12, 0.025, 0.33, toon('#6a2a2a'), { parent: G, x: -2.05, y: top + 0.012, z: -5.0 + (3 - k + 0.5) * 0.32 }); }
     const pod = group({ parent: G, x: 0, z: -5.6 }); H.podium = pod; tbox(0.8, 1.15, 0.5, toon('#5a3a1e'), { parent: pod, y: 1.0 + 0.575 }); cyl(0.008, 0.008, 0.35, toon('#2a2a2a'), { parent: pod, y: 2.3, z: 0.15, rx: 0.4 }); sph(0.035, toon('#2a2a2a'), { parent: pod, y: 2.46, z: 0.23 });
     for (const x of [-4.4, -3.4, 3.4]) { const fp = group({ parent: G, x, z: -5.4 }); cyl(0.2, 0.16, 0.4, toon('#c8b088'), { parent: fp, y: 1.2 }); for (let k = 0; k < 7; k++) sph(0.12, toon(k % 2 ? '#f2f2f2' : '#3f8a3a'), { parent: fp, x: 0.15 * Math.cos(k), y: 1.5 + 0.1 * (k % 3), z: 0.15 * Math.sin(k) }); }
     const ban = new THREE.Mesh(new THREE.PlaneGeometry(7.0, 1.3), new THREE.MeshBasicMaterial({ map: sign('MALIGAYANG PAGTATAPOS!', null, 7.0, 1.3, '#f4e8c8', '#8a2a3a'), fog: false }));
@@ -1136,7 +1137,7 @@ export const build = () => {
       tbox(0.42, 0.08, 0.6, toon('#2a2a30'), { parent: kc, y: 0.96, z: -0.4 }); { const pt = mkPot(kc, 0.14, '#b8bec4', '#5a2a1a', true); pt.position.set(0, 1.0, -0.4); } for (let k = 0; k < 3; k++) cyl(0.035, 0.03, 0.12, toon(['#c8302a', '#f2c230', '#3a8a5a'][k]), { parent: kc, x: -0.1, y: 0.98, z: 0.3 + k * 0.12 });
       tbox(0.3, 0.6, 1.6, toon('#c8b088'), { parent: kc, x: -0.12, y: 1.95 }); }
     // door to the next room (right wall), front wall with the open front door
-    { const dr = group({ parent: R, x: 3.42, z: -0.7 }); tbox(0.05, 2.05, 0.92, toon('#7a4a2a'), { parent: dr, y: 1.03 }); tbox(0.06, 2.12, 1.04, toon('#5a3a1e'), { parent: dr, x: -0.005, y: 1.06 }); sph(0.03, toon('#e8c84a'), { parent: dr, x: -0.05, y: 1.0, z: 0.35 }); }
+    { const dr = group({ parent: R, x: 3.42, z: -0.7 }); tbox(0.05, 2.05, 0.92, toon('#7a4a2a'), { parent: dr, y: 1.03 }); sph(0.03, toon('#e8c84a'), { parent: dr, x: -0.05, y: 1.0, z: 0.35 }); }
     { const fw = toon('#ffffff', T.wall('#ecd6ac')); H.lornaFront = group({ parent: R }); const FG = H.lornaFront; tbox(3.0, 2.8, 0.15, fw, { parent: FG, x: -2.0, y: 1.4, z: 2.8, tm: 2 }); tbox(2.6, 2.8, 0.15, fw, { parent: FG, x: 2.2, y: 1.4, z: 2.8, tm: 2 }); tbox(1.4, 0.7, 0.15, fw, { parent: FG, x: 0.2, y: 2.45, z: 2.8 });
       plane(1.4, 2.1, unlit('#141a30'), { parent: FG, x: 0.2, y: 1.05, z: 2.9, ry: Math.PI }); }
     for (const [x, z] of [[-1.4, -1.2], [1.6, 0.4]]) bulb(R, x, 2.7, z, H, 1.5, '#ffd49a', 7); }
@@ -1190,7 +1191,11 @@ export const build = () => {
     const fl = ctex(256, 256, (g, w, h) => { g.fillStyle = '#8e8a82'; g.fillRect(0, 0, w, h); noise(g, w, h, 3000, ['#7e7a72', '#9e9a92', '#6a665e']); g.fillStyle = 'rgba(20,20,20,0.35)'; for (let i = 0; i < 7; i++) { g.beginPath(); g.ellipse(Math.random() * w, Math.random() * h, 10 + Math.random() * 22, 6 + Math.random() * 10, Math.random() * 3, 0, 7); g.fill(); } }, true); fl.repeat.set(4, 3);
     plane(7, 5, toon('#ffffff', fl), { parent: G, rx: -Math.PI / 2, y: 0.003 });
     const tin = T.tin('#7a8a94'); tin.repeat.set(3, 1); tbox(7, 3.0, 0.12, toon('#ffffff', tin), { parent: G, y: 1.5, z: -2.5, tm: 2 });
-    for (const s of [-1, 1]) { const tw = T.wall(s < 0 ? '#c8b89a' : '#d8c8a8'); tbox(0.15, 3.0, 5, toon('#ffffff', tw), { parent: G, x: s * 3.5, y: 1.5, tm: 2 }); }
+    { const tw = T.wall('#c8b89a'); tbox(0.15, 3.0, 5, toon('#ffffff', tw), { parent: G, x: -3.5, y: 1.5, tm: 2 }); }
+    // right wall with a real doorway (z -0.11..0.81, 2.04 high) into a short warm hallway of the house
+    { const tw = () => toon('#ffffff', T.wall('#d8c8a8')); tbox(0.15, 3.0, 2.39, tw(), { parent: G, x: 3.5, y: 1.5, z: -1.305, tm: 2 }); tbox(0.15, 3.0, 1.69, tw(), { parent: G, x: 3.5, y: 1.5, z: 1.655, tm: 2 }); tbox(0.15, 0.96, 0.92, tw(), { parent: G, x: 3.5, y: 2.52, z: 0.35, tm: 2 });
+      const hw = group({ parent: G, x: 3.5, z: 0.35 }); const wm = toon('#e8c090'); for (const z of [-0.5, 0.5]) tbox(1.3, 2.4, 0.06, wm, { parent: hw, x: 0.7, y: 1.2, z }); tbox(1.3, 0.06, 1.06, toon('#d8b080'), { parent: hw, x: 0.7, y: 2.3 });
+      plane(1.3, 1.0, toon('#a87a50'), { parent: hw, x: 0.7, y: 0.004, rx: -Math.PI / 2 }); H.talyerHall = plane(1.0, 2.3, unlit('#ffc070'), { parent: hw, x: 1.34, y: 1.15, ry: -Math.PI / 2 }); bulb(hw, 0.8, 2.15, 0, H, 1.6, '#ffd8a0', 5); }
     tbox(7.4, 0.12, 5.6, toon('#6a7a84'), { parent: G, y: 3.05, z: 0.2, cast: false });
     // fascia over the open front + the roll-up gate (rolled up), outside sign
     tbox(7.2, 0.5, 0.14, toon('#c8302a'), { parent: G, y: 2.8, z: 2.5 }); cyl(0.12, 0.12, 6.8, toon('#7d8a92'), { parent: G, y: 2.5, z: 2.42, rz: Math.PI / 2 });
@@ -1213,8 +1218,9 @@ export const build = () => {
     { const cr = group({ parent: G, x: -2.15, z: -0.35 }); H.crate = cr; const m = toon('#c8a050'); tbox(0.5, 0.4, 0.4, m, { parent: cr, y: 0.2 }); for (const y of [0.1, 0.3]) tbox(0.52, 0.04, 0.42, toon('#a88038'), { parent: cr, y }); }
     { const bn = group({ parent: G, x: -1.6, z: 1.75 }); H.talyerBench = bn; tbox(1.4, 0.06, 0.4, toon('#ffffff', T.wood()), { parent: bn, y: 0.44 }); for (const sx of [-0.6, 0.6]) tbox(0.06, 0.44, 0.36, toon('#3a3a3a'), { parent: bn, x: sx, y: 0.22 }); }
     // the house door (right wall, toward the front): frame + door leaf (opens inward to the house); warm light behind it
-    { const dr = group({ parent: G, x: 3.42, z: 0.35 }); tbox(0.06, 2.12, 1.04, toon('#5a3a1e'), { parent: dr, x: -0.005, y: 1.06 }); H.talyerDoorHole = plane(0.92, 2.04, unlit('#f6d8a0'), { parent: dr, x: -0.04, y: 1.02, ry: -Math.PI / 2 });
-      H.talyerDoor = group({ parent: dr, x: -0.05, z: -0.46 }); tbox(0.05, 2.04, 0.92, toon('#7a4a2a'), { parent: H.talyerDoor, y: 1.02, z: 0.46 }); sph(0.03, toon('#e8c84a'), { parent: H.talyerDoor, x: -0.05, y: 1.0, z: 0.82 }); }
+    { const dr = group({ parent: G, x: 3.42, z: 0.35 }); H.talyerDoorHole = { visible: true };
+      for (const z of [-0.49, 0.49]) tbox(0.06, 2.08, 0.06, toon('#5a3a1e'), { parent: dr, x: -0.03, y: 1.04, z }); tbox(0.06, 0.07, 1.04, toon('#5a3a1e'), { parent: dr, x: -0.03, y: 2.08 });
+      H.talyerDoor = group({ parent: dr, x: -0.058, z: -0.46 }); tbox(0.05, 2.04, 0.92, toon('#7a4a2a'), { parent: H.talyerDoor, y: 1.02, z: 0.46 }); sph(0.03, toon('#e8c84a'), { parent: H.talyerDoor, x: -0.05, y: 1.0, z: 0.82 }); }
     // the street outside: asphalt, curb, the opposite houses (so reverse shots never see the void), a lamp post
     const as = T.asphalt(); as.repeat.set(6, 1.4); plane(24, 7, toon('#ffffff', as), { parent: G, rx: -Math.PI / 2, y: 0.002, z: 6.0 });
     tbox(24, 0.12, 0.3, toon('#b8b4aa'), { parent: G, y: 0.06, z: 2.65 });
@@ -1224,7 +1230,10 @@ export const build = () => {
     { const lp = group({ parent: G, x: 4.6, z: 3.1 }); cyl(0.05, 0.06, 3.6, toon('#2a2a30'), { parent: lp, y: 1.8 }); tbox(0.5, 0.06, 0.12, toon('#2a2a30'), { parent: lp, x: -0.25, y: 3.6 }); H.talyerLamp = bulb(G, 4.1, 3.5, 3.1, H, 3.0, '#ffd9a0', 10); }
     for (const x of [-1.6, 1.4]) bulb(G, x, 2.85, -0.5, H, 2.2, '#fff0d0', 8);
     // the white car (Dexter's), placed by the story
-    H.carW = mkCar(G, '#f2f2f0'); H.carW.visible = false; }
+    H.carW = mkCar(G, '#f2f2f0'); H.carW.visible = false;
+    H.carDoors = [0.85, -0.15].map((hx) => { const bm = toon('#f2f2f0'), gl = toon('#3a4a5a'); const hole = new THREE.Mesh(new THREE.BoxGeometry(0.96, 1.05, 0.01), unlit('#1c1e24')); hole.position.set(hx - 0.5, 0.86, -0.878); H.carW.add(hole); hole.visible = false;
+      const d = group({ parent: H.carW, x: hx, z: -0.884 }); tbox(1.0, 0.6, 0.035, bm, { parent: d, x: -0.5, y: 0.59 }); tbox(0.94, 0.4, 0.02, gl, { parent: d, x: -0.5, y: 1.1, z: 0.04 }); tbox(1.0, 0.04, 0.04, bm, { parent: d, x: -0.5, y: 1.32, z: 0.04 }); tbox(0.04, 0.44, 0.04, bm, { parent: d, x: -0.98, y: 1.1, z: 0.04 });
+      tbox(0.12, 0.025, 0.03, toon('#c8ccd0'), { parent: d, x: -0.85, y: 0.8, z: -0.03 }); return { d, hole }; }); }
   // Family Court look for the barangay hall: new back sign and the judge's name plate (toggled by w.court)
   { const R = H.brgyR;
     H.courtSign = plane(3.2, 0.66, new THREE.MeshBasicMaterial({ map: sign('FAMILY COURT', 'REGIONAL TRIAL COURT • SANGAY 12', 3.2, 0.66, '#3a2418', '#f2d890') }), { parent: R, y: 2.62, z: -2.645 }); H.texts.push(H.courtSign);
@@ -1276,7 +1285,8 @@ export const build = () => {
       const rg = ln.ring ? Math.sin((w.f || 0) * 2.2) * 0.02 * ((Math.floor((w.f || 0) / 20) % 2) ? 1 : 0) : 0; H.landline.rotation.z = rg; H.handsetT.position.y = 0.11 + Math.abs(rg) * 0.8;
       H.payHand.visible = !ln.payUp; H.recL.visible = !!ln.rec && Math.floor((w.f || 0) / 15) % 2 === 0; H.mdayBan.userData.gate = !!ln.mday; H.lornaWin.visible = !!w.night; H.lornaFront.visible = !ln.noFront; H.lornaWinD.visible = !w.night; H.gradBan.userData.gate = !ln.mday; }
     if (H.talyerG) { const ta = w.anak || {}; H.carW.visible = !!ta.car; if (ta.car) { H.carW.position.set(ta.car[0], 0, ta.car[1]); H.carW.rotation.y = (ta.car[2] || 0) * Math.PI / 180; }
-      H.talyerDoor.rotation.y = -(ta.door || 0) * 1.4; H.talyerWins.forEach((m) => (m.visible = !!w.night));
+      H.carDoors.forEach((c, i) => { const o = (ta.carDoor || [0, 0])[i] || 0; c.d.rotation.y = -1.1 * o; c.hole.visible = o > 0.02; });
+      H.talyerDoor.rotation.y = (ta.door || 0) * 1.4; H.talyerDoor.children[0].userData.dyn = true; H.talyerWins.forEach((m) => (m.visible = !!w.night));
       const ct = !!ta.court; H.courtSign.userData.gate = ct; H.hukPlate.userData.gate = ct; H.brgySign.userData.gate = !ct; H.kapPlate.userData.gate = !ct; H.gavel.visible = ct; H.courtPapers.visible = ct;
       H.fdayBan.userData.gate = !!ta.fday; if (ta.fday) { H.mdayBan.userData.gate = false; H.gradBan.userData.gate = false; } }
     if (H.carY) { const c = w.carY; H.carY.visible = !!c; if (c) { H.carY.position.set(c[0], 0, c[1]); H.carY.rotation.y = (c[2] || 0) * Math.PI / 180; } }

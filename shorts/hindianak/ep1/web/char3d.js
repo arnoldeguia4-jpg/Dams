@@ -841,12 +841,14 @@ const ARMP = {
   reach: [1.25, 0.1, 0.2], offer: [0.95, 0.12, 0.6], hold: [0.55, 0.12, 1.3], holdHi: [0.9, 0.05, 1.6],
   wave: [0.2, 2.6, 0.6], point: [1.45, 0.25, 0.05], chest: [0.45, 0.08, 2.1, 1.15], mouth: [0.6, 0.1, 2.4], open: [0.6, 0.55, 0.7],
   clap: [0.95, -0.05, 1.2, 1.0], hug: [1.1, 0.25, 1.0, 0.9], phone: [0.35, 0.3, 2.55, 0.2], count: [0.7, 0.05, 1.5, 0.4], face: [0.75, 0.1, 2.5, 0.7], shake: [0.6, 0.5, 0.9], wipe: [0.5, -0.05, 2.5], pocket: [-0.15, 0.06, 0.6], carry: [0.2, 0.5, 2.6], counter: [0.85, 0.1, 0.9],
+  // close hugs + carrying a child: arms wrap round the other body; cradle = forearms across under the child; neck = arms round a taller person's neck
+  wrap: [1.2, 0.15, 1.3, 1.25], wrapLo: [0.85, -0.28, 1.65, 0.5], cradle: [0.75, 0.06, 1.75, 0.95], neck: [1.95, -0.25, 1.35, 0.4],
 };
 const lerpP = (a, b, t) => a.map((v, i) => lerp(v, b[i], t));
 const armPose = (p) => (Array.isArray(p) ? p : ARMP[p] || ARMP.relax);
 
 /**
- * p: { x,y,z, ry, mode:'stand'|'walk'|'run'|'sit', phase (walk cycle 0..1 per stride), armL, armR, armMix (0..1 to blend from relax),
+ * p: { x,y,z, ry, mode:'stand'|'walk'|'run'|'sit'|'kneel'|'carried' (kneel: p.kneel 0..1), phase (walk cycle 0..1 per stride), armL, armR, armMix (0..1 to blend from relax),
  *      head:[yaw,pitch,roll] deg, ex, talk (frame or false), f (frame), seed, lean, bounce, gaze:[x,y] -1..1, blink override }
  */
 export const setPose = (C, p) => {
@@ -866,6 +868,18 @@ export const setPose = (C, p) => {
     r.spine.rotation.x = (run ? 0.28 : 0.08) + (p.lean ?? 0); r.spine.rotation.y = Math.sin(ph) * 0.1; r.hips.rotation.y = -Math.sin(ph) * 0.12;
     const sw = (s) => [-Math.sin(ph + (s > 0 ? Math.PI : 0)) * (run ? 0.9 : 0.5), 0.12, run ? 1.4 : 0.35];
     if (!p.armL || p.armL === 'swing') aL = sw(-1); if (!p.armR || p.armR === 'swing') aR = sw(1);
+  } else if (mode === 'kneel') {
+    // one knee on the floor (right), left foot planted forward; k blends from standing (0) to the full kneel (1)
+    const k = clamp(p.kneel ?? 1), lw = r.legLen;
+    r.hips.position.y = lerp(r.hipY, 0.5 * lw + 0.035 * S, k);
+    const ks = p.kneelSide ?? 1; for (const L of r.legs) { if (L.s * ks < 0) { L.hp.rotation.set(-1.45 * k, 0, -0.04); L.kn.rotation.set(1.42 * k, 0, 0); L.ft.rotation.set(0.03 * k, 0, 0); }
+      else { L.hp.rotation.set(0.12 * k, 0, 0.05); L.kn.rotation.set(1.62 * k, 0, 0); L.ft.rotation.set(-0.55 * k, 0, 0); } }
+    r.spine.rotation.x = (p.lean ?? 0.06) + 0.012 * Math.sin(f * 0.05 + seed);
+  } else if (mode === 'carried') {
+    // a child held on an adult's forearms: legs apart round the adult's waist, knees bent
+    r.hips.position.y = r.hipY;
+    const sh = p.legs === 'shoulder'; for (const L of r.legs) { L.hp.rotation.set(sh ? -1.35 : -1.05, 0, L.s * (sh ? 0.72 : 0.62)); L.kn.rotation.set(sh ? 1.5 : 1.25, 0, 0); L.ft.rotation.set(0.2, 0, 0); }
+    r.spine.rotation.x = (p.lean ?? 0) + 0.01 * Math.sin(f * 0.05 + seed);
   } else if (mode === 'sit') {
     const sh = p.seatH ?? 0.46;
     r.hips.position.y = sh + 0.05 * S;
