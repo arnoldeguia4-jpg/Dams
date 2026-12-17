@@ -1,0 +1,312 @@
+[
+{
+"id": 1,
+"spk": "NAR",
+"text": "Nauuna na ang pickup nila. Isang liko, dalawang liko… naririnig ko pa ang tawa nila sa unahan."
+},
+{
+"id": 2,
+"spk": "LANCE",
+"text": "Hoy, Kalawang! Baka gusto mo nang bumaba't tumulak!"
+},
+{
+"id": 3,
+"spk": "NAR",
+"text": "Hindi nila alam… ang bundok na 'to, hindi para sa makintab. Para sa matibay."
+},
+{
+"id": 4,
+"spk": "NAR",
+"text": "Ako si Jun. Estudyante sa umaga, taga-abot ng bakal ni Lolo Ising sa hinangan pagsapit ng gabi."
+},
+{
+"id": 5,
+"spk": "NAR",
+"text": "Ang sasakyan ko? Lumang owner-type jeep ni Lolo. Mas matanda pa sa tatay ko. Walang pinto, walang bubong kapag umuulan… at may kalawang kahit saan ka tumingin."
+},
+{
+"id": 6,
+"spk": "NAR",
+"text": "Kaya \"Kalawang\" ang tawag nila sa kanya. Pero sa akin, siya ang pinakamagandang sasakyan sa buong bayan."
+},
+{
+"id": 7,
+"spk": "NAR",
+"text": "Si Bianca ang girlfriend ko noon. Fishball sa plaza, sakay sa Kalawang, at ang buhok niya na nililipad ng hangin."
+},
+{
+"id": 8,
+"spk": "BIANCA",
+"text": "Jun, parang nasa rides tayo! Bilisan mo pa!"
+},
+{
+"id": 9,
+"spk": "NAR",
+"text": "Dati, tawa pa siya nang tawa. Hanggang umulan isang hapon."
+},
+{
+"id": 10,
+"spk": "BIANCA",
+"text": "Jun, basang-basa na ako! Wala man lang bang bubong 'tong jeep mo?!"
+},
+{
+"id": 11,
+"spk": "NAR",
+"text": "Mula noon, nagpapababa na siya sa kanto, malayo pa sa gate ng school. Sabi niya, gusto lang daw niyang maglakad."
+},
+{
+"id": 12,
+"spk": "NAR",
+"text": "Pero nakita kong tinatakpan niya ang mukha niya."
+},
+{
+"id": 13,
+"spk": "NAR",
+"text": "Tapos, isang umaga, may pumaradang itim na pickup sa tabi ko. Makintab. Malaki. May nakasulat pang \"4X4\" sa gilid."
+},
+{
+"id": 14,
+"spk": "NAR",
+"text": "Bumaba si Lance. At sa kabilang pinto… bumaba si Bianca."
+},
+{
+"id": 15,
+"spk": "BIANCA",
+"text": "Sorry, Jun. Ayoko na ng basang buhok at alikabok. Pagod na akong mahiya."
+},
+{
+"id": 16,
+"spk": "LANCE",
+"text": "Pre! Jeep ba 'yan o kulungan ng manok? Kalawang na lang ang nagdudugtong diyan, eh!"
+},
+{
+"id": 17,
+"spk": "NAR",
+"text": "Nagtawanan ang buong parking. Pati 'yung guard, napatalikod para itago ang ngiti niya."
+},
+{
+"id": 18,
+"spk": "NAR",
+"text": "Hindi ako sumagot. Umuwi ako… at binuksan ko ang hood."
+},
+{
+"id": 19,
+"spk": "NAR",
+"text": "Dalawang taon naming binuo ni Lolo ang jeep na 'yan. Gabi-gabi, hinang dito, turnilyo doon."
+},
+{
+"id": 20,
+"spk": "NAR",
+"text": "Wala na ang lumang makina. Diesel na galing sa lumang trak ng militar ang nakalagay doon. Four-by-four na totoo. At sa harap, winch na si Lolo mismo ang humubog."
+},
+{
+"id": 21,
+"spk": "NAR",
+"text": "Ilang beses ko 'yang ikinuwento kay Bianca. Ang sagot niya lagi…"
+},
+{
+"id": 22,
+"spk": "BIANCA",
+"text": "Ah… okay."
+},
+{
+"id": 23,
+"spk": "LOLO",
+"text": "Apo, ang bakal, hindi kailangang kumikinang. Ang kailangan lang, hindi bumibitaw."
+},
+{
+"id": 24,
+"spk": "NAR",
+"text": "Kinabukasan, dumaan ang bagyo. Naputol ang daan paakyat sa Sitio Kalinaw. Wala nang makaakyat na trak ng relief."
+},
+{
+"id": 25,
+"spk": "KAPITANA",
+"text": "Sino'ng may sasakyang kayang umakyat? Tatlong araw nang walang bigas ang mga tao sa itaas!"
+},
+{
+"id": 26,
+"spk": "LANCE",
+"text": "Ako na, Kapitana. Four-by-four 'to. Hindi gaya ng iba diyan."
+},
+{
+"id": 27,
+"spk": "LANCE",
+"text": "Ikaw, Kalawang? Baka sa unang ahon pa lang, maiwan na sa 'yo ang gulong mo!"
+},
+{
+"id": 28,
+"spk": "NAR",
+"text": "Doon na ako napuno. Pero hindi ako sumigaw. Inilabas ko lang ang susi."
+},
+{
+"id": 29,
+"spk": "JUN",
+"text": "Unahan tayo paakyat. Pareho tayong may kargang bigas. Ang matalo… ibibigay ang susi, at maglalakad pababa."
+},
+{
+"id": 30,
+"spk": "NAR",
+"text": "Biglang tumahimik ang lahat."
+},
+{
+"id": 31,
+"spk": "LANCE",
+"text": "Deal! Bagong sasakyan pa 'yan para sa manukan ko!"
+},
+{
+"id": 32,
+"spk": "BIANCA",
+"text": "Jun, 'wag mo nang ipahiya ang sarili mo. Wala ka na ngang girlfriend, mawawalan ka pa ng jeep."
+},
+{
+"id": 33,
+"spk": "NAR",
+"text": "'Yon ang pinakamasakit. Kasi sa boses niya… sigurado na siya."
+},
+{
+"id": 34,
+"spk": "NAR",
+"text": "Bago dumilim, sa paanan ng bundok. Sementado pa ang unang bahagi. Pero sa itaas… putik, bato, at isang ilog na umapaw."
+},
+{
+"id": 35,
+"spk": "NAR",
+"text": "Isinakay namin ang tig-sampung sako ng bigas. Kumapit si Lolo sa tungkod niya."
+},
+{
+"id": 36,
+"spk": "LOLO",
+"text": "Dahan-dahan, apo. Hindi bilis ang panalo sa bundok. Kapit."
+},
+{
+"id": 37,
+"spk": "KAPITANA",
+"text": "Handa na? Isa… dalawa…"
+},
+{
+"id": 38,
+"spk": "NAR",
+"text": "Wala pang tatlo, humarurot na si Lance."
+},
+{
+"id": 39,
+"spk": "NAR",
+"text": "Sa semento, iniwan niya ako. Isang liko, dalawang liko. Naririnig ko ang tawa nila sa unahan."
+},
+{
+"id": 40,
+"spk": "LANCE",
+"text": "Hoy, Kalawang! Baka gusto mo nang bumaba't tumulak!"
+},
+{
+"id": 41,
+"spk": "NAR",
+"text": "Pero natapos ang semento."
+},
+{
+"id": 42,
+"spk": "NAR",
+"text": "Sa unang putikan, umikot nang umikot ang gulong ng pickup. Tumilamsik ang putik sa makintab niyang pintura."
+},
+{
+"id": 43,
+"spk": "LANCE",
+"text": "Ano ba?! Four-by-four 'to! Bakit ayaw umakyat?!"
+},
+{
+"id": 44,
+"spk": "NAR",
+"text": "Kasi sticker lang pala ang \"4X4\" niya. Two-wheel drive ang ilalim. Pang-porma."
+},
+{
+"id": 45,
+"spk": "NAR",
+"text": "Inilipat ko ang kambiyo sa four-wheel low. Umungol ang diesel. At dahan-dahan… umakyat ang Kalawang."
+},
+{
+"id": 46,
+"spk": "NAR",
+"text": "Dumaan kami sa tabi ng pickup. Nakita ko ang mukha ni Lance. Hindi na siya tumatawa."
+},
+{
+"id": 47,
+"spk": "NAR",
+"text": "Tinawid namin ang ilog, hanggang tuhod ang tubig. Hindi kami bumitaw. Hanggang sa tuktok."
+},
+{
+"id": 48,
+"spk": "KAPITANA",
+"text": "Dumating na sila! May bigas na tayo!"
+},
+{
+"id": 49,
+"spk": "NAR",
+"text": "Nagpalakpakan ang buong sitio. 'Yung mga bata, sumampa sa jeep na walang pinto, nagtatawanan."
+},
+{
+"id": 50,
+"spk": "NAR",
+"text": "Pero hindi pa tapos. Nasa ibaba pa si Lance, lubog sa putik ang pickup niya."
+},
+{
+"id": 51,
+"spk": "NAR",
+"text": "Bumaba ako, ikinabit ko ang winch ni Lolo, at hinila ko palabas ang pickup na tinawanan ang jeep ko."
+},
+{
+"id": 52,
+"spk": "LANCE",
+"text": "Pre… a-ano bang makina 'yan?"
+},
+{
+"id": 53,
+"spk": "JUN",
+"text": "Kalawang lang, pre."
+},
+{
+"id": 54,
+"spk": "NAR",
+"text": "Iniabot niya ang susi. Nanginginig ang kamay. Tapos naglakad siya pababa ng bundok, sa putik, sa dilim. Hindi man lang niya nilingon si Bianca."
+},
+{
+"id": 55,
+"spk": "NAR",
+"text": "Ang pickup? Ibinigay ko kay Lolo. Dalawang taon siyang nagpuyat para sa akin. Panahon na para siya naman ang hindi nababasa ng ulan."
+},
+{
+"id": 56,
+"spk": "LOLO",
+"text": "Ay, apo… may bubong na ang Lolo mo!"
+},
+{
+"id": 57,
+"spk": "NAR",
+"text": "Paalis na ako nang may humawak sa gilid ng jeep."
+},
+{
+"id": 58,
+"spk": "BIANCA",
+"text": "Jun, sandali… nagkamali ako. Balikan mo na ako, please."
+},
+{
+"id": 59,
+"spk": "NAR",
+"text": "Walang pinto ang jeep ko. Isang hakbang lang, makakasakay na siya ulit."
+},
+{
+"id": 60,
+"spk": "JUN",
+"text": "Walang pinto ang jeep ko, Bianca. Pero hindi ibig sabihin noon, bukas pa rin ito para sa 'yo. Ikaw ang pumiling bumaba."
+},
+{
+"id": 61,
+"spk": "NAR",
+"text": "Umandar ako pababa ng bundok. Sa rearview, maliit na lang siya sa ilaw ng mga bahay."
+},
+{
+"id": 62,
+"spk": "NAR",
+"text": "Kalawang daw. Pero ang kalawang… tanda lang na matagal nang lumalaban ang bakal. At hindi pa rin ito bumibitaw."
+}
+]
