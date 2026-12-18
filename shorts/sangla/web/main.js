@@ -1,6 +1,6 @@
-// "Kalawang" frame renderer: 3D characters (char3d.js) + sets (world.js), then 2D phone/app overlays (ov.js) on canvas #o.
+// "Sinangla Ko ang Singsing" frame renderer: 3D characters (char3d.js) + sets (world.js), then 2D phone/app overlays (ov.js) on canvas #o.
 import { THREE, camera, applyLight, LIGHTS, look, renderAll, setCam, camFromKeys, kick } from './engine.js';
-import { build, mkPhone, mkPaper, mkBag, mkMic, mkBox, mkEnvelope, mkBill, mkKey, mkPlank, mkFolder, mkSuitcase, mkLetter, mkReceipt, mkMoney, mkTatayBox, mkBilao, mkGiftNice, mkHammer, mkFrame, mkHandset, mkBunny, mkShoebox, mkTape, mkToyJeep, mkBottle, mkCone, mkDoll, mkShopBag, mkDrawing, mkCardF, mkGoldBag, mkMilk, mkBimpo, mkDnaEnv, mkBaby, mkWallet, mkCane, mkFishball, mkUmbrellaY, mkSackP } from './world.js';
+import { build, mkPhone, mkPaper, mkBag, mkMic, mkBox, mkEnvelope, mkBill, mkKey, mkPlank, mkFolder, mkSuitcase, mkLetter, mkReceipt, mkMoney, mkTatayBox, mkBilao, mkGiftNice, mkHammer, mkFrame, mkHandset, mkBunny, mkShoebox, mkTape, mkToyJeep, mkBottle, mkCone, mkDoll, mkShopBag, mkDrawing, mkCardF, mkGoldBag, mkMilk, mkBimpo, mkDnaEnv, mkBaby, mkWallet, mkCane, mkFishball, mkUmbrellaY, mkSackP, mkRingS, mkRingBox, mkTicket, mkSupotS, mkCanS, mkCash, mkGBox } from './world.js';
 import { drawOverlays } from './ov.js';
 import { makeChar, setPose } from './char3d.js';
 import * as STORY from './story.js';
@@ -23,9 +23,12 @@ LIGHTS.mkt = { az: 15, el: 62, sun: '#fff0d8', si: 1.5, sky: '#eadfcc', gnd: '#8
 LIGHTS.dusk = { az: -30, el: 12, sun: '#ff9a6a', si: 1.3, sky: '#a87a8a', gnd: '#3a2a34', hi: 0.95, top: '#2a2a5a', hor: '#e0886a', fog: [30, 180], card: [1.04, 0.95, 0.92], sat: 1.04, gain: 1.0 };
 LIGHTS.mktE = { az: -20, el: 30, sun: '#ffc890', si: 1.3, sky: '#c8a8a0', gnd: '#5a4a48', hi: 1.15, top: '#3a3a6a', hor: '#c88a70', fog: [30, 200], card: [1.04, 0.96, 0.9], sat: 1.04, gain: 1.0 };
 LIGHTS.mktN = { az: -25, el: 45, sun: '#c0c8f0', si: 0.9, sky: '#8a90b8', gnd: '#3a3440', hi: 1.15, top: '#10142e', hor: '#2a3060', fog: [25, 120], card: [0.95, 0.93, 1], sat: 1.0, gain: 1.0 };
+LIGHTS.mall = { az: 20, el: 60, sun: '#fff6e8', si: 1.4, sky: '#f2ece0', gnd: '#a09888', hi: 1.35, top: '#d8d0c0', hor: '#f0e8dc', fog: [40, 220], card: [1, 1, 1], sat: 1.08, gain: 1.0 };
+LIGHTS.flash = { az: -50, el: 25, sun: '#ffc890', si: 1.5, sky: '#f0d0a8', gnd: '#7a5a48', hi: 1.15, top: '#c8a080', hor: '#f0c898', fog: [30, 200], card: [1.06, 0.96, 0.86], sat: 0.85, gain: 1.0 };
+LIGHTS.party = { az: 10, el: 55, sun: '#ffd8a8', si: 0.9, sky: '#8a7090', gnd: '#3a2a2a', hi: 1.0, top: '#0e1028', hor: '#2a2448', fog: [30, 160], card: [1.04, 0.97, 0.92], sat: 1.08, gain: 1.0 };
 const H = build();
 const CH = {}; import { DEFS } from './char3d.js';
-for (const k of ['jun', 'junR', 'lolo', 'bianca', 'lance', 'lanceN', 'kapitana', 'guardK', 'stuA', 'stuB', 'vilA', 'vilB', 'vilC', 'kidA', 'kidB', 'kidC']) CH[k] = makeChar(k);
+for (const k of ['carla', 'carlaV', 'carlaP', 'carlaW', 'carlaY', 'pao', 'paoB', 'paoS', 'mercy', 'trixie', 'trixieP', 'rosing', 'nenita', 'nenitaP', 'shp1', 'shp2', 'shp3', 'gst1', 'gst2', 'gst3', 'gst4', 'tanod', 'cusA', 'cusB', 'kidQ']) CH[k] = makeChar(k);
 import { scene } from './engine.js';
 const mkCupN = (parent) => { const p = new THREE.Group(); parent.add(p); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.04, 0.1, 16), new THREE.MeshToonMaterial({ color: '#f2f2ee' })); c.position.y = 0.05; p.add(c); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.025, 16), new THREE.MeshToonMaterial({ color: '#d83a2a' })); b.position.y = 0.075; p.add(b); return p; };
 const mkCamP = (parent) => { const p = new THREE.Group(); parent.add(p); const b = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.065, 0.03), new THREE.MeshToonMaterial({ color: '#1a1a1e' })); p.add(b); const l = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.02, 14), new THREE.MeshToonMaterial({ color: '#4a5a6a' })); l.rotation.x = Math.PI / 2; l.position.z = 0.02; p.add(l); p.visible = false; return p; };
@@ -40,6 +43,8 @@ const PR = { phone: mkPhone(scene), phone2: mkPhone(scene), box: mkBox(scene), p
 Object.assign(PR, { handset: mkHandset(scene), handsetB: mkHandset(scene, '#2a2a30'), bunny: mkBunny(scene), shoebox: mkShoebox(scene), tape: mkTape(scene), cell: mkPhone(scene) });
 Object.assign(PR, { jeep: mkToyJeep(scene), bottle: mkBottle(scene), cone: mkCone(scene), doll: mkDoll(scene), sbag: mkShopBag(scene), sbag2: mkShopBag(scene, '#2a8ac8'), drawing: mkDrawing(scene), cardF: mkCardF(scene), gbag: mkGoldBag(scene), milk: mkMilk(scene), bimpo: mkBimpo(scene), dna: mkDnaEnv(scene), baby: mkBaby(scene), wallet: mkWallet(scene), pansit: mkBilao(scene), cell2: mkPhone(scene), mic: mkMic(scene) });
 Object.assign(PR, { cane: mkCane(scene), fish: mkFishball(scene), umbY: mkUmbrellaY(scene), sack: mkSackP(scene), key2: mkKey(scene) });
+const mkBroomP = (parent) => { const p = new THREE.Group(); parent.add(p); const h = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 1.25, 8), T3('#c8a060')); h.position.y = -0.45; p.add(h); const b = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.38, 10), T3('#d8c080')); b.position.y = -1.15; p.add(b); return p; };
+Object.assign(PR, { ring: mkRingS(scene), ringB: mkRingBox(scene), tk: mkTicket(scene), supot: mkSupotS(scene), can: mkCanS(scene), cash: mkCash(scene), gbox: mkGBox(scene), broomP: mkBroomP(scene), ringT: mkRingS(scene) });
 for (const k in PR) PR[k].visible = false;
 const PV = new THREE.Vector3();
 const jointOf = (c, part, side = 1) => { const r = CH[c].rig; if (part === 'head') return r.head; if (part === 'neck') return r.neck; if (part === 'spine') return r.spine; if (part === 'foot') return r.legs.find((l) => l.s === side).ft; if (part === 'sh') return r.arms.find((a) => a.s === side).sh; if (part === 'el') return r.arms.find((a) => a.s === side).el; return r.arms.find((a) => a.s === side).hand; };
@@ -66,7 +71,9 @@ window.renderFrame = (f) => {
   const st0 = camFromKeys(S.cam, f), st = { ...st0, fov: st0.fov * T.fov, roll: (st0.roll || 0) + (T.roll || 0) };
   let sh = T.shake ? [T.shake * Math.sin(f * 3.1), T.shake * Math.cos(f * 2.3)] : [0, 0];
   for (const [at, amp] of S.kicks || []) { const k = kick(f, at, amp); sh = [sh[0] + k * 0.6, sh[1] + k]; }
-  for (const k in CH) CH[k].root.visible = false; for (const k in PR) PR[k].visible = false;
+  for (const k in CH) CH[k].root.visible = false; const mkBroomP = (parent) => { const p = new THREE.Group(); parent.add(p); const h = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 1.25, 8), T3('#c8a060')); h.position.y = -0.45; p.add(h); const b = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.38, 10), T3('#d8c080')); b.position.y = -1.15; p.add(b); return p; };
+Object.assign(PR, { ring: mkRingS(scene), ringB: mkRingBox(scene), tk: mkTicket(scene), supot: mkSupotS(scene), can: mkCanS(scene), cash: mkCash(scene), gbox: mkGBox(scene), broomP: mkBroomP(scene), ringT: mkRingS(scene) });
+for (const k in PR) PR[k].visible = false;
   const acts = actorsAt(f, H, CH);
   for (const a of acts) if (a.c && CH[a.c]) setPose(CH[a.c], { f, ...a });
   for (const a of acts) if (a.p && PR[a.p]) { const o = PR[a.p]; o.visible = true; o.rotation.set(a.rx || 0, (a.ry || 0) * Math.PI / 180, a.rz || 0); o.scale.setScalar(a.s || 1);

@@ -1,7 +1,7 @@
-// "Kalawang": shots, cameras, actors, vehicles and overlays keyed to timing.js (30 fps).
-// Sets: the mountain road (bundok: foot z +24 -> paved -> mud -> river -> Sitio Kalinaw at z -55), Lolo Ising's hinangan (talyer set),
-// the town street (drives with Bianca), the college gate (Lance arrives). Vehicles face +z locally; on the mountain they climb toward -z (ry 180).
-// Riders sit in the vehicles' seats (noClip: the body hides the legs). Close-up cameras sit on the face side of whoever talks.
+// "Sinangla Ko ang Singsing": shots, cameras, actors and overlays keyed to timing.js (30 fps). Carla's point of view.
+// Sets (world.js): mall (proposal), kanto (street: barangay hall, Sanglaan ni Aling Mercy, the small store, palengke + Carla's stall),
+// pawnI (inside the sanglaan), garden (Aling Nenita's house), kwarto2 (Carla's room at night), party (Mercy's yard), flash (Nanay Rosing's room).
+// Close-up cameras sit on the face side of whoever talks; nothing stands between the camera and the speaker.
 import { ss, win, clamp, lerp } from './engine.js';
 import { LT, TOTAL as TT } from './timing.js';
 import { X } from './world.js';
@@ -17,11 +17,11 @@ const breath = (f, s) => [5 * Math.sin(f * 0.023 + s), 3 * Math.sin(f * 0.017 + 
 const headTo = (pos, ry, to, f, s, lim = 32) => { const b = breath(f, s); return [clamp(wrap(face(pos, to) - ry), -lim, lim) + b[0], b[1], b[2]]; };
 const C = (f, pos, look, fov = 38) => ({ f, pos, look, fov });
 const SHOTS_ = [];
-const SH = (id, a, set, light, cam, o = {}) => SHOTS_.push({ id, a, set, light, cam, ...o });
-const TKS = (id, a, set, light, c, yaw, d0, d1, o = {}) => { const sh = { id, a, set, light, cam: [C(a, [0, 1, 0], [0, 1, 0], o.fov || 32)], ...o };
-  sh.track = (f) => { const t = ss(win(f, sh.a, sh.b)), d = lerp(d0, d1, t) * (o.k ?? 1.85), r = yaw / D; return { c, part: o.part || 'head', side: o.side, lo: [0, o.dy ?? -0.04, 0], off: [Math.sin(r) * d, o.up ?? 0.04, Math.cos(r) * d], fov: o.fov || 32 }; };
+const SH = (id, a, set, light, cam, o = {}) => SHOTS_.push({ id, a, set, light, cam, at: [X[set], 0, 0], span: 12, ...o });
+const TKS = (id, a, set, light, c, yaw, d0, d1, o = {}) => { const sh = { id, a, set, light, cam: [C(a, [0, 1, 0], [0, 1, 0], o.fov || 32)], at: [X[set], 0, 0], span: 12, ...o };
+  sh.track = (f) => { const t = ss(win(f, sh.a, sh.b)), d = lerp(d0, d1, t) * (o.k ?? 2.35), r = yaw / D; return { c, part: o.part || 'head', side: o.side, lo: [0, o.dy ?? -0.12, 0], off: [Math.sin(r) * d, o.up ?? 0.04, Math.cos(r) * d], fov: o.fov || 32 }; };
   SHOTS_.push(sh); };
-const TKC = (id, a, set, light, c, ry, side, d0, d1, o = {}) => TKS(id, a, set, light, c, ry + side * (o.deg ?? 30), d0, d1, { dy: -0.05, fov: 33, ...o });
+const TKC = (id, a, set, light, c, ry, side, d0, d1, o = {}) => TKS(id, a, set, light, c, ry + side * (o.deg ?? 30), d0, d1, { dy: -0.12, fov: 33, ...o });
 const path = (f, fa, fb, pts, strideM = 1.1, lin = false) => {
   const segs = []; let L = 0; for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][2] - pts[i - 1][2]); segs.push(d); L += d; }
   const t0 = win(f, fa, fb), t = lin ? t0 : ss(t0), s = t * L; let acc = 0, i = 0; while (i < segs.length - 1 && acc + segs[i] < s) { acc += segs[i]; i++; }
@@ -29,388 +29,375 @@ const path = (f, fa, fb, pts, strideM = 1.1, lin = false) => {
   return { x: lerp(a[0], b[0], u), y: lerp(a[1], b[1], u), z: lerp(a[2], b[2], u), ry: face(a, b), phase: s / strideM, s, moving: f > fa && f < fb };
 };
 const at3 = (x0) => (p) => [x0 + p[0], p[1], p[2]];
-const BK = at3(X.bundok), TY = at3(X.talyer), ST = at3(X.street), GA = at3(X.gate);
-const STEER = [1.0, 0.14, 0.75, 0.15], UMB = [0.45, 0.5, 1.75, 0.2];
+const MA = at3(X.mall), KT = at3(X.kanto), PI = at3(X.pawnI), GD = at3(X.garden), KW = at3(X.kwarto2), PY = at3(X.party), FL = at3(X.flash);
 
 // ===== places (local to each set) =====
-// mountain: start line, people at the foot, the stuck pickup, the winch spot, the sitio
-const JS0 = [-1.3, 16.5], PS0 = [1.35, 16.5];
-const KP = [-3.0, 14.4], LP = [1.6, 12.9], BP = [2.55, 13.5], JP = [-0.9, 12.7], OP = [-1.95, 13.4], VA = [-3.7, 16.2], VB = [-4.0, 12.6], VC = [3.7, 15.0], KP2 = [3.3, 13.2];
-const PST = [1.2, -13.0], JW = [1.2, -21.4], LM = [2.65, -12.2], BM = [4.3, -12.4], JM2 = [3.3, -16.9], LM2 = [3.4, -15.5];
-const JT = [0, -54.0], KS = [-2.4, -55.6], JE = [0.3, -56.5], BE = [1.55, -56.25];
-// hinangan (talyer): the jeep inside, nose to +x; Lolo and Jun at the front
-const OWN_T = [X.talyer - 0.3, 0.6, 90], LW = [2.3, 0.62], J4 = [1.75, -0.75], J19 = [2.4, 1.2], L19 = [2.4, -0.05];
-// talyer street (day): the jeep parked; Jun behind it
-const OWN_D = [X.talyer + 0.6, 5.2, 90], J5 = [0.35, 3.72];
-// college gate
-const OWN_G = [X.gate - 3.0, -4.5, 180], PK_G = [0.2, -4.5], JG = [-2.45, -1.8], LG = [-1.25, -1.9], BG = [-0.15, -1.6], SA = [2.2, -1.75], SB = [2.85, -2.55], GU = [2.6, 0.25];
-// street flashback: the jeep parked, Jun at the hood
-const OWN_S = [X.street + 2.0, 1.0, 90], JS = [4.55, 1.3];
-
-// ===== vehicles =====
-const lin = (f, a, b) => clamp((f - a) / (b - a), 0, 1);
-// drive from p0 to p1 (set-local [x, z]) between fa and fb; ease: 0 linear, 1 ease-in (start), 2 ease-out (stop), 3 both
-const drv = (f, fa, fb, x0, p0, p1, ry, ease = 0) => { let t = lin(f, fa, fb); if (ease === 1) t = t * t; else if (ease === 2) t = 1 - (1 - t) * (1 - t); else if (ease === 3) t = ss(t);
-  const L = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]); return { v: [x0 + lerp(p0[0], p1[0], t), lerp(p0[1], p1[1], t), ry], s: L * t }; };
-const VX = X.bundok;
-const vehAt = (f, S) => { const id = S.id, o = { own: null, pick: null, ownSpin: 0, pickSpin: 0 }; const own = (d) => { o.own = d.v; o.ownSpin = d.s / 0.4; }, pick = (d) => { o.pick = d.v; o.pickSpin = d.s / 0.38; };
-  const still = (p, ry, x0 = VX) => ({ v: [x0 + p[0], p[1], ry], s: 0 });
-  switch (id) {
-    // hook: the climb, pickup ahead
-    case 'k1a': own(drv(f, 0, A(2) - 9, VX, [-1.3, 16], [-1.3, 4], 180)); pick(drv(f, 0, A(2) - 9, VX, [1.2, 6], [1.2, -5.5], 180)); break;
-    case 'k1b': own(drv(f, S.a, S.b, VX, [-1.0, 14], [-1.1, 3], 180)); pick(drv(f, S.a, S.b, VX, [1.0, 6], [0.9, -5.0], 180)); break;
-    case 'k2': case 'n40': pick(drv(f, S.a, S.b, VX, [1.2, 8], [1.2, -2], 180)); own(drv(f, S.a, S.b, VX, [-1.3, 18], [-1.3, 9], 180)); break;
-    case 'k3': own(drv(f, S.a, S.b, VX, [-1.3, 12], [-1.3, 0], 180)); break;
-    // the jeep at home and on the town street
-    case 't4': case 't18b': case 't19': case 't20a': case 't20b': case 't23a': case 't23b': o.own = OWN_T; break;
-    case 'd5a': case 'd5b': case 'd6': o.own = OWN_D; break;
-    case 's7a': case 's7b': case 's8': own(drv(f, A(7) - 8, Bn(8) + 10, X.street, [-20, 1.0], [12, 1.0], 90)); break;
-    case 's9': own(drv(f, S.a, S.b, X.street, [-9, 1.0], [5, 1.0], 90)); break;
-    case 's10': own(drv(f, S.a, S.b, X.street, [-2, 1.0], [7, 1.0], 90)); break;
-    case 's11': case 's12': o.own = [X.street - 6, 1.0, 90]; break;
-    case 'f21': case 'f22': o.own = OWN_S; break;
-    // college: the pickup drives in and parks beside the jeep
-    case 'g13a': case 'g13b': case 'g14a': case 'g14b': case 'g15': case 'g16': case 'g17': case 'g18a': o.own = OWN_G; pick(drv(f, A(13) - 6, at(13, 0.6), X.gate, [0.2, 9], PK_G, 180, 2)); break;
-    // the foot of the mountain
-    case 'm25a': case 'm25': case 'm26': case 'm27': case 'm28': case 'm29': case 'm30': case 'm31': case 'm32': case 'm33': case 'm34': case 'm35': case 'm36': case 'm37':
-      own(still(JS0, 180)); pick(still(PS0, 180)); break;
-    case 'm38': own(still(JS0, 180)); pick(drv(f, A(38) + 6, S.b + 30, VX, PS0, [1.35, 8], 180, 1)); break;
-    case 'r39': own(drv(f, S.a, S.b, VX, [-1.2, 14], [-1.2, 1], 180)); pick(drv(f, S.a, S.b, VX, [1.2, 6], [1.0, -5.5], 180)); break;
-    case 'r41': own(drv(f, S.a, at(41, 1) + 30, VX, [-1.3, 5], [-1.3, -5.5], 180, 2)); break;
-    // the mud
-    case 'u42': case 'u43': case 'u44': { const j = 0.03 * Math.sin(f * 1.7); o.pick = [VX + PST[0] + j * 0.5, PST[1], 180, 0, 0, j * 0.6]; o.pickSpin = f * 0.9; break; }
-    case 'u45a': own(still([-1.3, -6.5], 180)); o.pick = [VX + PST[0], PST[1], 180]; o.pickSpin = f * 0.9; break;
-    case 'u45b': own(drv(f, S.a + 10, S.b, VX, [-1.3, -6.5], [-1.3, -10.5], 180)); o.pick = [VX + PST[0], PST[1], 180]; o.pickSpin = f * 0.9; break;
-    case 'u46a': case 'u46b': own(drv(f, A(46) - 6, Bn(46) + 20, VX, [-1.3, -10.5], [-1.2, -18.5], 180)); o.pick = [VX + PST[0], PST[1], 180]; o.pickSpin = f * 0.5; break;
-    case 'u47a': own(drv(f, S.a, S.b, VX, [-0.8, -26.2], [-0.8, -32.5], 180)); break;
-    case 'u47b': own(drv(f, S.a, S.b + 20, VX, [0, -45], [0, -54], 180, 2)); break;
-    case 'v48': case 'v49a': case 'v49b': own(still(JT, 180)); break;
-    // back down to the stuck pickup (dusk)
-    case 'w50': own(drv(f, S.a, S.b - 20, VX, [1.2, -27], JW, 0, 2)); o.pick = [VX + PST[0], PST[1], 180]; break;
-    case 'w51a': own(still(JW, 0)); o.pick = [VX + PST[0], PST[1], 180]; break;
-    case 'w51b': own(still(JW, 0)); pick(drv(f, S.a + 8, S.b - 6, VX, PST, [1.2, -15.6], 180, 3)); o.pickSpin = -o.pickSpin; break;
-    case 'w52': case 'w53': case 'w54a': case 'w54b': case 'w54c': case 'w55a': case 'w55b': case 'w56': own(still(JW, 0)); o.pick = [VX + 1.2, -15.6, 180]; break;
-    // the sitio at night: Bianca at the doorless side, then the jeep leaves
-    case 'z57': case 'z58': case 'z59': case 'z60a': case 'z60b': own(still(JE, 0)); break;
-    case 'z61a': own(drv(f, S.a + 6, S.b + 40, VX, JE, [0.3, -42], 0, 1)); break;
-    case 'z61b': own(drv(f, S.a, S.b, VX, [0.3, -47], [0.3, -36], 0)); break;
-    case 'z62': own(drv(f, S.a, TOTAL, VX, [0.2, -24], [0.2, 2], 0, 2)); break;
-  }
-  return o; };
+// mall: Trixie under the flower arch, Paolo kneeling in front of her, three shoppers, Carla watching from the back
+const TX = [-0.5, -1.15], PK = [0.45, -1.5], PK2 = [0.35, -1.45], S1 = [-2.3, -0.3], S2 = [2.0, -0.2], S3 = [2.7, 0.75], CA = [2.9, 2.9], CA2 = [5.0, 5.4];
+const RY_T = face(TX, PK), RY_P = face(PK, TX), RY_CA = face(CA, TX), RY_PC = face(PK2, CA) - 15;
+// kanto: Carla behind her stall, the customer, Paolo at the stall; outside the sanglaan (cash + hug); barangay; the store
+const CS = [7.3, -1.9], C1 = [6.45, -0.75], P8 = [8.6, -0.5], DOOR = [-2.1, -2.25], CQ = [-2.0, -0.9], PQ = [-1.62, -0.9];
+const PN = [-9.8, -1.0];                                   // Paolo on the phone at night (barangay end of the street)
+const M56 = [-0.9, -1.9], C56 = [0.4, -0.9], T57 = [1.3, -0.35], SHUT = [1.3, -3.0];
+const SC = [1.3, -2.45], Q1 = [1.1, -1.25], Q2 = [1.85, -0.5], Q3 = [2.55, 0.15], Q4 = [3.25, 0.75];
+// sanglaan interior: Mercy behind the counter window (x -0.9), Carla in front of it
+const MW = [-1.0, -1.0], CW = [-0.9, 0.35];
+// garden: Nenita waters the pot at (-1.6, 0.2); Carla comes in through the gate (2.2, 3.4)
+const NW = [-2.3, -0.5], NPOT = [-1.6, 0.2], CG = [0.6, 1.0], GATE = [2.2, 3.4], GOUT = [2.2, 4.6];
+// Carla's room: sitting on the bed edge (bed front edge z -0.6, top 0.45)
+const CB = [-0.3, -0.72];
+// party: Paolo with the mic, Trixie beside him, Mercy, Carla, Nenita comes in
+const PP = [-0.6, -2.2], TP = [0.25, -2.3], MP = [1.6, -1.0], MS = [-1.75, -1.75], CP = [-1.9, -0.3], NP = [0.9, -1.1], PK49 = [-1.75, -1.0];
+const RY_PP = 15, RY_TP = face(TP, PP), RY_MP = face(MP, PP), RY_NP = face(NP, PP), RY_K49 = face(PK49, CP), RY_CP = face(CP, PK49);
+// flashback: Nanay sits on the bed edge facing +x; young Carla on the chair facing her
+const NR = [-0.33, -0.6], CY = [0.55, -0.5];
 
 // ===== shots =====
-const day = 'day', MT = 'mktE';
-// HOOK (no text): the climb, the pickup ahead
-TKS('k1a', 0, 'bundok', MT, 'junR', 180, 1.0, 0.9, { fov: 34, fx: { sat: 0.95 } });
-SH('k1b', 105, 'bundok', MT, [C(105, BK([-0.3, 2.5, 19.8]), BK([-0.2, 1.0, 6])), C(A(2) - 9, BK([-0.4, 2.4, 8.6]), BK([-0.1, 1.0, -5]))]);
-TKS('k2', A(2) - 8, 'bundok', MT, 'lance', -128, 1.05, 0.95, { fov: 34, up: -0.06, kicks: [[A(2) + 4, 0.012]] });
-TKC('k3', A(3) - 8, 'bundok', MT, 'junR', 180, 1, 0.95, 0.72, { deg: 22 });
-// THE JEEP
-SH('t4', A(4) - 10, 'talyer', 'night', [C(A(4) - 10, TY([2.75, 1.4, 3.9]), TY([2.4, 0.85, 0.0]), 46), C(Bn(4), TY([2.7, 1.35, 3.5]), TY([2.4, 0.8, 0.0]), 42)], { night: true });
-SH('d5a', A(5) - 6, 'talyer', day, [C(A(5) - 6, TY([4.2, 1.4, 8.6]), TY([0.6, 0.8, 5.0]), 44), C(at(5, 0.52), TY([-1.6, 1.7, 8.8]), TY([0.6, 0.8, 5.0]), 44)]);
-SH('d5b', at(5, 0.52), 'talyer', day, [C(at(5, 0.52), TY([1.6, 1.3, 10.2]), TY([0.3, 0.8, 5.2]), 44), C(Bn(5), TY([1.2, 1.25, 9.6]), TY([0.3, 0.8, 5.2]), 42)], { fx: { warm: 0.15 } });
-TKC('d6', A(6) - 4, 'talyer', day, 'jun', 0, 1, 0.85, 0.72, { deg: 25 });
-TKS('s7a', A(7) - 8, 'street', day, 'bianca', 58, 1.55, 1.3, { fov: 36, k: 1.85, dy: -0.15 });
-TKC('s7b', at(7, 0.62), 'street', day, 'bianca', 90, -1, 0.72, 0.64, { deg: 58, fx: { warm: 0.12 } });
-TKC('s8', A(8) - 4, 'street', day, 'bianca', 90, -1, 0.7, 0.62, { deg: 35, fx: { warm: 0.15 } });
-SH('s9', A(9) - 6, 'street', 'gloom', [C(A(9) - 6, ST([3.5, 1.5, 7.0]), ST([-2.5, 1.0, 1.0]), 46), C(Bn(9), ST([4.0, 1.4, 6.6]), ST([2.0, 1.0, 1.0]), 42)], { fx: { sat: 0.8 } });
-TKC('s10', A(10) - 4, 'street', 'gloom', 'bianca', 90, -1, 0.74, 0.64, { deg: 40, fx: { sat: 0.8 } });
-SH('s11', A(11) - 6, 'street', day, [C(A(11) - 6, ST([-1.0, 1.5, 7.0]), ST([-5.5, 1.0, 1.6]), 46), C(Bn(11), ST([0.6, 1.5, 6.4]), ST([-2.4, 1.1, 1.6]), 42)], { fx: { sat: 0.9 } });
-TKS('s12', A(12) - 4, 'street', day, 'bianca', 62, 0.85, 0.75, { fov: 34, fx: { sat: 0.88 } });
-// LANCE
-SH('g13a', A(13) - 10, 'gate', day, [C(A(13) - 10, GA([5.6, 2.3, -6.8]), GA([-0.4, 0.9, -0.5]), 50), C(at(13, 0.6), GA([5.0, 2.0, -6.2]), GA([-0.8, 0.9, -3.4]), 46)]);
-SH('g13b', at(13, 0.6), 'gate', day, [C(at(13, 0.6), GA([3.0, 0.95, -3.5]), GA([1.14, 0.84, -3.88]), 52), C(Bn(13), GA([2.85, 0.92, -3.65]), GA([1.14, 0.84, -3.88]), 50)]);
-SH('g14a', A(14) - 4, 'gate', day, [C(A(14) - 4, GA([-1.75, 1.55, -0.9]), GA([-1.0, 1.1, -4.2]), 44), C(at(14, 0.5), GA([-1.7, 1.5, -1.1]), GA([-1.1, 1.15, -3.5]), 42)]);
-SH('g14b', at(14, 0.5), 'gate', day, [C(at(14, 0.5), GA([3.7, 1.55, -4.9]), GA([1.3, 1.15, -4.2]), 46), C(Bn(14) + 10, GA([3.6, 1.5, -4.4]), GA([1.2, 1.15, -3.2]), 44)]);
-TKC('g15', A(15) - 4, 'gate', day, 'bianca', face(BG, JG), -1, 0.78, 0.66, { deg: 25 });
-TKC('g16', A(16) - 4, 'gate', day, 'lance', face(LG, JG), -1, 0.8, 0.7, { deg: 35, kicks: [[A(16) + 4, 0.012]] });
-SH('g17', A(17) - 4, 'gate', day, [C(A(17) - 4, GA([0.4, 1.9, 3.6]), GA([0.5, 1.1, -2.4]), 66), C(Bn(17), GA([0.4, 1.85, 3.2]), GA([0.5, 1.1, -2.4]), 64)]);
-TKC('g18a', A(18) - 4, 'gate', day, 'jun', face(JG, LG), -1, 0.72, 0.62, { deg: 30, fx: { sat: 0.85 } });
-SH('t18b', at(18, 0.55), 'talyer', 'night', [C(at(18, 0.55), TY([1.6, 1.7, 2.9]), TY([2.2, 1.1, 0.6]), 46), C(Bn(18) + 12, TY([1.65, 1.65, 2.7]), TY([2.2, 1.1, 0.6]), 42)], { night: true });
-// THE SECRET
-SH('t19', A(19) - 8, 'talyer', 'night', [C(A(19) - 8, TY([-0.9, 1.7, 2.7]), TY([1.4, 1.0, 0.4]), 46), C(Bn(19), TY([-0.4, 1.65, 2.4]), TY([1.5, 1.0, 0.4]), 42)], { night: true });
-SH('t20a', A(20) - 4, 'talyer', 'night', [C(A(20) - 4, TY([2.0, 1.85, 1.75]), TY([0.95, 0.95, 0.6]), 44), C(at(20, 0.62), TY([1.85, 1.75, 1.5]), TY([0.9, 0.95, 0.6]), 38)], { night: true, fx: { warm: 0.15 } });
-SH('t20b', at(20, 0.62), 'talyer', 'night', [C(at(20, 0.62), TY([2.75, 1.15, 0.6]), TY([1.62, 0.62, 0.6]), 44), C(Bn(20), TY([2.55, 1.05, 0.6]), TY([1.62, 0.62, 0.6]), 38)], { night: true, fx: { warm: 0.15 } });
-SH('f21', A(21) - 6, 'street', day, [C(A(21) - 6, ST([7.4, 1.5, 3.6]), ST([3.3, 1.1, 1.3]), 46), C(Bn(21), ST([7.1, 1.45, 3.4]), ST([3.3, 1.1, 1.3]), 42)], { fx: { sat: 0.7, warm: 0.1 } });
-TKC('f22', A(22) - 4, 'street', day, 'bianca', 90, -1, 0.72, 0.64, { deg: 45, fx: { sat: 0.7, warm: 0.1 } });
-TKC('t23a', A(23) - 8, 'talyer', 'night', 'lolo', face(L19, J19), -1, 0.8, 0.7, { deg: 30, night: true, fx: { warm: 0.15 } });
-TKC('t23b', at(23, 0.74), 'talyer', 'night', 'jun', face(J19, L19), 1, 0.74, 0.66, { deg: 30, night: true, fx: { warm: 0.15 } });
-// THE BET
-SH('m24', A(24) - 10, 'bundok', 'storm', [C(A(24) - 10, BK([4.2, 3.4, -1.5]), BK([0, 0.8, -11.5]), 46), C(Bn(24), BK([2.6, 2.6, -4.6]), BK([0, 0.7, -11]), 42)], { rain: 1, rainZ: -7, fx: { sat: 0.75, vig: 0.5 } });
-SH('m25a', A(25) - 8, 'bundok', 'gloom', [C(A(25) - 8, BK([0.6, 2.0, 6.4]), BK([-0.6, 1.2, 14.5]), 48), C(at(25, 0.35), BK([0.2, 1.9, 7.2]), BK([-1.0, 1.2, 14.3]), 46)]);
-TKC('m25', at(25, 0.35), 'bundok', 'gloom', 'kapitana', face(KP, [0, 0, 12.5]), -1, 0.82, 0.7, { deg: 25 });
-TKC('m26', A(26) - 4, 'bundok', 'gloom', 'lance', face(LP, KP), 1, 0.8, 0.7, { deg: 30 });
-TKC('m27', A(27) - 4, 'bundok', 'gloom', 'lance', face(LP, JP), -1, 0.76, 0.66, { deg: 28, kicks: [[A(27) + 6, 0.012]] });
-TKC('m28', A(28) - 6, 'bundok', 'gloom', 'jun', face(JP, LP), 1, 0.82, 0.68, { deg: 30 });
-TKC('m29', A(29) - 4, 'bundok', 'gloom', 'jun', face(JP, LP), -1, 0.74, 0.62, { deg: 25, kicks: [[at(29, 0.5), 0.01]] });
-SH('m30', A(30) - 4, 'bundok', 'gloom', [C(A(30) - 4, BK([0.4, 3.0, 4.6]), BK([0.0, 1.0, 13.4]), 50), C(A(31) - 6, BK([0.4, 2.8, 5.4]), BK([0.0, 1.0, 13.4]), 48)]);
-TKC('m31', A(31) - 6, 'bundok', 'gloom', 'lance', face(LP, JP), 1, 0.78, 0.68, { deg: 30 });
-TKC('m32', A(32) - 4, 'bundok', 'gloom', 'bianca', face(BP, JP), -1, 0.78, 0.66, { deg: 28 });
-TKC('m33', A(33) - 4, 'bundok', 'gloom', 'jun', face(JP, BP), 1, 0.7, 0.6, { deg: 30, fx: { sat: 0.85 } });
-// THE CLIMB
-SH('m34', A(34) - 10, 'bundok', MT, [C(A(34) - 10, BK([4.6, 5.8, 22.0]), BK([0, 2.2, -40]), 48), C(at(34, 0.55), BK([3.6, 4.6, 20.5]), BK([0, 2.4, -50]), 44), C(Bn(34), BK([-3.2, 2.4, 20.6]), BK([-0.6, 1.0, 15.5]), 44)]);
-SH('m35', A(35) - 4, 'bundok', MT, [C(A(35) - 4, BK([-4.4, 1.5, 22.6]), BK([-2.0, 1.0, 18.4]), 46), C(Bn(35), BK([-4.1, 1.5, 22.2]), BK([-1.8, 1.0, 18.2]), 42)]);
-TKS('m36', A(36) - 4, 'bundok', MT, 'lolo', 150, 0.92, 0.8, { fov: 34, fx: { warm: 0.12 } });
-TKC('m37', A(37) - 4, 'bundok', MT, 'kapitana', face(KP2, [0, 0, 16]), -1, 0.85, 0.75, { deg: 25 });
-SH('m38', A(38) - 2, 'bundok', MT, [C(A(38) - 2, BK([-3.6, 0.8, 9.8]), BK([0.2, 0.9, 15.5]), 44), C(Bn(38), BK([-3.7, 0.85, 10.2]), BK([0.6, 0.9, 12.0]), 46)], { kicks: [[A(38) + 8, 0.018]] });
-SH('r39', A(39) - 6, 'bundok', MT, [C(A(39) - 6, BK([-0.2, 2.5, 18.6]), BK([0.0, 1.0, 5.0]), 44), C(Bn(39), BK([-0.3, 2.4, 6.0]), BK([0.2, 1.0, -6.0]), 44)]);
-TKS('n40', A(40) - 6, 'bundok', MT, 'lance', -128, 1.05, 0.95, { fov: 34, up: -0.06 });
-SH('r41', A(41) - 8, 'bundok', MT, [C(A(41) - 8, BK([3.4, 0.6, -7.0]), BK([-1.3, 0.8, 2.0]), 52), C(A(42) - 12, BK([3.4, 0.65, -7.2]), BK([-1.3, 0.85, -2.5]), 52)]);
-// THE MUD
-SH('u42', A(42) - 10, 'bundok', MT, [C(A(42) - 10, BK([4.4, 1.0, -8.2]), BK([1.2, 0.8, -12.6]), 46), C(Bn(42), BK([3.9, 1.1, -9.0]), BK([1.2, 0.85, -12.8]), 42)], { kicks: [[A(42), 0.006]] });
-TKS('u43', A(43) - 4, 'bundok', MT, 'lance', -128, 1.0, 0.85, { fov: 34, kicks: [[A(43) + 4, 0.012]] });
-SH('u44', A(44) - 4, 'bundok', MT, [C(A(44) - 4, BK([3.95, 1.0, -12.0]), BK([2.14, 0.84, -12.38]), 52), C(Bn(44), BK([3.7, 0.95, -12.15]), BK([2.14, 0.84, -12.38]), 50)]);
-TKS('u45a', A(45) - 6, 'bundok', MT, 'junR', 160, 0.95, 0.82, { fov: 34 });
-SH('u45b', at(45, 0.45), 'bundok', MT, [C(at(45, 0.45), BK([-3.9, 0.9, -13.8]), BK([-1.3, 0.9, -8.0]), 44), C(Bn(45), BK([-3.7, 0.95, -14.4]), BK([-1.3, 0.9, -9.8]), 42)]);
-SH('u46a', A(46) - 6, 'bundok', MT, [C(A(46) - 6, BK([0.1, 2.0, -21.5]), BK([0.0, 0.9, -12.0]), 46), C(at(46, 0.55), BK([0.0, 1.9, -21.8]), BK([-0.2, 0.9, -14.5]), 44)]);
-TKS('u46b', at(46, 0.55), 'bundok', MT, 'lanceN', -168, 1.0, 0.9, { fov: 34 });
-SH('u47a', A(47) - 6, 'bundok', MT, [C(A(47) - 6, BK([5.6, 1.5, -27.2]), BK([-0.8, 0.8, -28.4]), 46), C(at(47, 0.7), BK([5.2, 1.5, -30.4]), BK([-0.8, 0.8, -31.0]), 44)]);
-SH('u47b', at(47, 0.7), 'bundok', MT, [C(at(47, 0.7), BK([2.6, 1.8, -59.0]), BK([0.0, 1.4, -48.0]), 46), C(Bn(47) + 10, BK([2.4, 1.8, -59.2]), BK([0.0, 1.3, -52.0]), 46)], { fx: { warm: 0.2 } });
-TKC('v48', A(48) - 4, 'bundok', MT, 'kapitana', face(KS, JT), 1, 0.85, 0.74, { deg: 25, fx: { warm: 0.2 } });
-SH('v49a', A(49) - 4, 'bundok', MT, [C(A(49) - 4, BK([-0.8, 2.3, -61.4]), BK([0.0, 1.0, -54.0]), 46), C(at(49, 0.55), BK([-0.7, 2.1, -60.4]), BK([0.0, 1.0, -54.2]), 42)], { fx: { warm: 0.22 } });
-SH('v49b', at(49, 0.55), 'bundok', MT, [C(at(49, 0.55), BK([-2.6, 1.8, -51.4]), BK([0.0, 1.1, -54.9]), 42), C(Bn(49) + 6, BK([-2.4, 1.75, -51.8]), BK([0.0, 1.1, -54.9]), 38)], { fx: { warm: 0.22 } });
-// BACK DOWN (dusk)
-SH('w50', A(50) - 10, 'bundok', 'dusk', [C(A(50) - 10, BK([5.8, 4.2, -7.6]), BK([1.2, 0.5, -16.0]), 48), C(Bn(50), BK([5.4, 3.8, -8.4]), BK([1.2, 0.5, -16.5]), 46)]);
-SH('w51a', A(51) - 4, 'bundok', 'dusk', [C(A(51) - 4, BK([-1.7, 1.3, -17.4]), BK([1.2, 0.7, -16.0]), 42), C(at(51, 0.45), BK([-1.6, 1.25, -17.0]), BK([1.2, 0.7, -16.0]), 38)]);
-SH('w51b', at(51, 0.45), 'bundok', 'dusk', [C(at(51, 0.45), BK([5.9, 1.8, -14.0]), BK([1.7, 0.9, -18.0]), 50), C(Bn(51) + 6, BK([5.7, 1.75, -14.4]), BK([1.7, 0.9, -18.2]), 48)]);
-TKC('w52', A(52) - 6, 'bundok', 'dusk', 'lanceN', face(LM2, JM2), 1, 0.78, 0.7, { deg: 30 });
-TKC('w53', A(53) - 4, 'bundok', 'dusk', 'junR', face(JM2, LM2), -1, 0.72, 0.64, { deg: 30, fx: { warm: 0.12 } });
-SH('w54a', A(54) - 6, 'bundok', 'dusk', [C(A(54) - 6, BK([7.5, 1.6, -16.4]), BK([3.35, 1.2, -16.4]), 44), C(at(54, 0.3), BK([7.1, 1.55, -16.4]), BK([3.35, 1.2, -16.4]), 42)]);
-SH('w54b', at(54, 0.3), 'bundok', 'dusk', [C(at(54, 0.3), BK([5.4, 1.35, -16.3]), BK([3.35, 1.1, -16.45]), 38), C(at(54, 0.46), BK([5.2, 1.3, -16.35]), BK([3.35, 1.08, -16.45]), 36)]);
-SH('w54c', at(54, 0.46), 'bundok', 'dusk', [C(at(54, 0.46), BK([-1.4, 2.3, -19.6]), BK([2.0, 1.0, -10.5]), 44), C(Bn(54) + 10, BK([-1.2, 2.6, -19.8]), BK([2.0, 0.9, -6.0]), 44)], { fx: { sat: 0.85 } });
-SH('w55a', A(55) - 6, 'bundok', 'dusk', [C(A(55) - 6, BK([-1.8, 1.55, -18.8]), BK([0.5, 1.1, -21.3]), 44), C(at(55, 0.5), BK([-1.7, 1.5, -19.3]), BK([0.5, 1.1, -21.4]), 40)], { fx: { warm: 0.18 } });
-TKS('w55b', at(55, 0.5), 'bundok', 'dusk', 'lolo', -62, 0.85, 0.75, { fov: 34, fx: { warm: 0.2 } });
-TKS('w56', A(56) - 4, 'bundok', 'dusk', 'lolo', -45, 0.75, 0.66, { fov: 32, fx: { warm: 0.25 } });
-// BIANCA (night, the sitio)
-SH('z57', A(57) - 10, 'bundok', 'night', [C(A(57) - 10, BK([0.3, 2.0, -52.4]), BK([1.1, 1.1, -56.4]), 46), C(Bn(57), BK([0.35, 1.95, -52.8]), BK([1.1, 1.1, -56.4]), 44)], { night: true });
-TKC('z58', A(58) - 4, 'bundok', 'night', 'bianca', -90, 1, 0.74, 0.64, { deg: 40, night: true });
-SH('z59', A(59) - 4, 'bundok', 'night', [C(A(59) - 4, BK([0.4, 1.6, -52.6]), BK([1.1, 0.75, -56.4]), 46), C(Bn(59), BK([0.35, 1.95, -52.8]), BK([1.1, 1.05, -56.4]), 44)], { night: true });
-TKS('z60a', A(60) - 4, 'bundok', 'night', 'junR', 20, 0.8, 0.7, { fov: 33, night: true, fx: { warm: 0.12 } });
-TKC('z60b', at(60, 0.7), 'bundok', 'night', 'bianca', -90, 1, 0.7, 0.62, { deg: 35, night: true });
-SH('z61a', A(61) - 10, 'bundok', 'night', [C(A(61) - 10, BK([2.7, 1.6, -59.6]), BK([0.9, 1.1, -51.0]), 46), C(at(61, 0.55), BK([2.7, 1.65, -59.8]), BK([0.6, 1.1, -47.0]), 46)], { night: true });
-TKS('z61b', at(61, 0.55), 'bundok', 'night', 'junR', 0, 1.0, 0.95, { fov: 36, night: true, fx: { warm: 0.15 } });
-SH('z62', A(62) - 6, 'bundok', 'night', [C(A(62) - 6, BK([7.4, 6.4, -27.0]), BK([0.2, 0.5, -20.0]), 46), C(at(62, 0.6), BK([7.0, 7.0, -18.0]), BK([0.2, 0.5, -8.0]), 46), C(TOTAL, BK([5.0, 10.0, 8.0]), BK([0.0, 2.0, -40.0]), 50)], { night: true, fx: { warm: 0.2, vig: 0.5 } });
+const DAY = 'day', NT = 'night';
+// HOOK (no text): the mall proposal seen by Carla
+TKS('h1', 0, 'mall', 'mall', 'carlaV', RY_CA + 22, 0.72, 0.62, { fov: 32, dy: -0.2 });
+SH('h2a', A(2) - 6, 'mall', 'mall', [C(A(2) - 6, MA([0.7, 1.5, 3.0]), MA([0.0, 1.0, -1.35]), 44), C(at(2, 0.55), MA([0.5, 1.35, 1.5]), MA([0.0, 0.95, -1.35]), 40)]);
+TKS('h2b', at(2, 0.55), 'mall', 'mall', 'trixie', RY_T - 40, 0.8, 0.7, { fov: 32, dy: -0.22 });
+TKC('h3', A(3) - 8, 'mall', 'mall', 'pao', RY_P, 1, 0.85, 0.75, { deg: 40, dy: -0.25, kicks: [[A(3) + 10, 0.01]] });
+// THE RING OF NANAY: Carla's kakanin stall in front of the palengke
+SH('s4a', A(4) - 10, 'kanto', DAY, [C(A(4) - 10, KT([8.0, 2.3, 6.0]), KT([7.9, 1.9, -2.5]), 48), C(at(4, 0.55), KT([7.8, 1.7, 3.6]), KT([7.4, 1.25, -1.4]), 42)]);
+TKC('s4b', at(4, 0.55), 'kanto', DAY, 'carla', 0, -1, 0.78, 0.68, { deg: 28 });
+TKS('s5', A(5) - 6, 'kanto', DAY, 'carla', 18, 0.76, 0.66, { fov: 32, dy: -0.2 });
+SH('f6a', A(6) - 10, 'flash', 'flash', [C(A(6) - 10, FL([0.2, 1.3, 1.6]), FL([0.05, 1.05, -0.55]), 52), C(at(6, 0.4), FL([0.15, 1.28, 1.45]), FL([0.05, 1.05, -0.55]), 50)], { fx: { sat: 0.65, warm: 0.35, vig: 0.55 } });
+TKC('f6b', at(6, 0.4), 'flash', 'flash', 'rosing', 90, 1, 0.74, 0.64, { deg: 32, fx: { sat: 0.65, warm: 0.35, vig: 0.55 } });
+TKC('s7', A(7) - 6, 'kanto', DAY, 'carla', 0, 1, 0.72, 0.6, { deg: 25 });
+SH('s8', A(8) - 6, 'kanto', DAY, [C(A(8) - 6, KT([6.6, 1.5, 2.8]), KT([8.2, 1.05, -1.0]), 42), C(Bn(8), KT([6.9, 1.45, 2.2]), KT([8.0, 1.05, -1.1]), 40)], { fx: { warm: 0.2 } });
+TKC('s9', A(9) - 4, 'kanto', DAY, 'pao', face(P8, CS), 1, 0.8, 0.7, { deg: 30, fx: { warm: 0.2 } });
+SH('s10', A(10) - 6, 'kanto', DAY, [C(A(10) - 6, KT([7.7, 1.45, 2.2]), KT([7.95, 1.1, -1.1]), 42), C(Bn(10), KT([7.8, 1.4, 1.6]), KT([7.95, 1.1, -1.1]), 40)]);
+// THE CALL (night)
+SH('r11', A(11) - 10, 'kwarto2', 'home', [C(A(11) - 10, KW([1.1, 1.4, 1.35]), KW([-0.3, 0.8, -0.7]), 44), C(Bn(11), KW([0.8, 1.3, 0.9]), KW([-0.3, 0.85, -0.7]), 40)], { night: true });
+TKC('n12a', A(12) - 4, 'kanto', NT, 'pao', 20, -1, 0.8, 0.7, { deg: 28, night: true });
+TKC('r12b', at(12, 0.55), 'kwarto2', 'home', 'carlaV', 0, 1, 0.76, 0.66, { deg: 25, night: true });
+TKS('r13', A(13) - 4, 'kwarto2', 'home', 'carlaV', -32, 0.85, 0.75, { fov: 32, dy: -0.22, night: true });
+// THE PAWNSHOP
+SH('k14a', A(14) - 10, 'kanto', DAY, [C(A(14) - 10, KT([-2.9, 2.4, 6.1]), KT([-2.9, 1.9, -2.6]), 58), C(at(14, 0.45), KT([-2.8, 2.3, 5.8]), KT([-2.9, 1.85, -2.6]), 58)]);
+SH('p14b', at(14, 0.45), 'pawnI', 'mkt', [C(at(14, 0.45), PI([1.1, 1.5, 1.8]), PI([-0.9, 1.15, -0.4]), 42), C(Bn(14), PI([0.9, 1.45, 1.4]), PI([-0.9, 1.15, -0.4]), 40)]);
+SH('p15', A(15) - 4, 'pawnI', 'mkt', [C(A(15) - 4, PI([0.35, 1.45, 0.95]), PI([-1.0, 1.36, -1.0]), 32), C(Bn(15), PI([0.25, 1.45, 0.8]), PI([-1.0, 1.36, -1.0]), 30)]);
+TKS('p16', A(16) - 4, 'pawnI', 'mkt', 'mercy', 25, 0.64, 0.56, { fov: 32 });
+SH('p17', A(17) - 4, 'pawnI', 'mkt', [C(A(17) - 4, PI([-0.3, 1.5, -1.55]), PI([-0.9, 1.36, 0.35]), 34), C(Bn(17), PI([-0.35, 1.5, -1.45]), PI([-0.9, 1.36, 0.35]), 32)]);
+SH('k18', A(18) - 6, 'kanto', DAY, [C(A(18) - 6, KT([-1.75, 1.5, 2.2]), KT([-1.8, 1.1, -0.9]), 42), C(Bn(18), KT([-1.8, 1.45, 1.6]), KT([-1.8, 1.15, -0.9]), 38)]);
+TKS('k19', A(19) - 4, 'kanto', DAY, 'pao', face(PQ, CQ) + 65, 0.7, 0.62, { fov: 32 });
+// THE MOTHER WHO ISN'T SICK
+TKC('s20', A(20) - 10, 'kanto', DAY, 'carla', 0, 1, 0.76, 0.66, { deg: 25, fx: { sat: 0.85 } });
+SH('g21', A(21) - 6, 'garden', DAY, [C(A(21) - 6, GD([0.4, 1.5, -0.4]), GD([2.2, 1.1, 3.6]), 44), C(Bn(21), GD([0.0, 1.5, -0.6]), GD([1.0, 1.1, 1.6]), 42)]);
+SH('g22', A(22) - 4, 'garden', DAY, [C(A(22) - 4, GD([0.3, 1.45, 1.7]), GD([-2.1, 0.95, -0.4]), 40), C(Bn(22), GD([-0.2, 1.4, 1.2]), GD([-2.1, 0.95, -0.4]), 36)]);
+TKC('g23', A(23) - 4, 'garden', DAY, 'nenita', face(NW, CG), -1, 0.8, 0.7, { deg: 25 });
+TKS('g24', A(24) - 4, 'garden', DAY, 'carlaV', face(CG, NW), 1.25, 1.05, { fov: 36, dy: -0.35, kicks: [[at(24, 0.25), 0.012]] });
+SH('r25', A(25) - 10, 'kwarto2', 'home', [C(A(25) - 10, KW([1.0, 1.35, 1.2]), KW([-0.3, 0.85, -0.7]), 42), C(Bn(25), KW([0.6, 1.3, 0.7]), KW([-0.3, 0.9, -0.7]), 38)], { night: true });
+TKS('r26', A(26) - 6, 'kwarto2', 'home', 'carlaV', -15, 0.66, 0.56, { fov: 32, night: true, fx: { sat: 0.8 } });
+// THE PROPOSAL
+SH('m27', A(27) - 10, 'mall', 'mall', [C(A(27) - 10, MA([2.0, 1.5, 1.0]), MA([4.4, 1.1, 4.4]), 42), C(Bn(27), MA([1.8, 1.5, 0.9]), MA([3.2, 1.2, 3.2]), 40)]);
+SH('m28', A(28) - 6, 'mall', 'mall', [C(A(28) - 6, MA([0.9, 1.4, 2.2]), MA([0.0, 0.9, -1.35]), 42), C(Bn(28), MA([0.6, 1.3, 1.4]), MA([0.0, 0.9, -1.35]), 38)]);
+TKC('m29', A(29) - 4, 'mall', 'mall', 'trixie', RY_T, 1, 0.8, 0.72, { deg: 30 });
+SH('m30a', A(30) - 4, 'mall', 'mall', [C(A(30) - 4, MA([-1.3, 1.7, 3.9]), MA([0.0, 1.1, -1.3]), 46), C(at(30, 0.5), MA([-1.1, 1.65, 3.2]), MA([0.0, 1.1, -1.3]), 44)]);
+TKS('m30b', at(30, 0.5), 'mall', 'mall', 'carlaV', RY_CA + 25, 0.82, 0.7, { fov: 34, dy: -0.18 });
+TKS('m31', A(31) - 4, 'mall', 'mall', 'pao', RY_PC + 10, 0.82, 0.7, { fov: 32, kicks: [[at(31, 0.5), 0.01]] });
+TKS('m32', A(32) - 4, 'mall', 'mall', 'trixie', 55, 0.8, 0.72, { fov: 33 });
+TKC('m33', A(33) - 4, 'mall', 'mall', 'pao', face(PK2, TX), 1, 0.8, 0.72, { deg: 38 });
+SH('m34', A(34) - 6, 'mall', 'mall', [C(A(34) - 6, MA([5.6, 1.5, 6.1]), MA([3.0, 1.3, 2.9]), 40), C(Bn(34), MA([6.3, 1.5, 6.5]), MA([4.9, 1.3, 5.2]), 40)]);
+// THE DAUGHTER OF ALING MERCY
+SH('k35', A(35) - 10, 'kanto', DAY, [C(A(35) - 10, KT([-2.9, 2.4, 6.1]), KT([-2.9, 1.9, -2.6]), 58), C(at(35, 0.45), KT([-2.8, 2.3, 5.8]), KT([-2.9, 1.85, -2.6]), 58)]);
+SH('p35b', at(35, 0.45), 'pawnI', 'mkt', [C(at(35, 0.45), PI([0.6, 1.45, 1.7]), PI([-0.95, 1.15, -0.6]), 42), C(Bn(35), PI([0.3, 1.4, 1.2]), PI([-0.95, 1.2, -0.6]), 40)]);
+SH('p36', A(36) - 4, 'pawnI', 'mkt', [C(A(36) - 4, PI([-0.2, 1.25, 1.05]), PI([-1.0, 1.25, -1.0]), 36), C(Bn(36), PI([-0.25, 1.25, 0.85]), PI([-1.0, 1.25, -1.0]), 34)]);
+SH('p37', A(37) - 4, 'pawnI', 'mkt', [C(A(37) - 4, PI([-0.3, 1.5, -1.5]), PI([-0.9, 1.38, 0.35]), 32), C(Bn(37), PI([-0.35, 1.5, -1.4]), PI([-0.9, 1.38, 0.35]), 30)], { kicks: [[A(37) + 4, 0.012]] });
+SH('p38', A(38) - 4, 'pawnI', 'mkt', [C(A(38) - 4, PI([0.6, 1.5, 0.5]), PI([-0.9, 1.05, -0.25]), 40), C(Bn(38), PI([0.4, 1.45, 0.3]), PI([-0.9, 1.05, -0.25]), 38)]);
+TKS('p39', A(39) - 4, 'pawnI', 'mkt', 'mercy', 25, 0.64, 0.55, { fov: 32 });
+// THE ENGAGEMENT PARTY (night)
+SH('y40a', A(40) - 10, 'party', 'party', [C(A(40) - 10, PY([0.0, 3.0, 6.6]), PY([-1.0, 1.9, -3.0]), 50), C(at(40, 0.55), PY([-0.3, 2.6, 6.0]), PY([-1.0, 1.9, -3.0]), 50)], { night: true });
+SH('y40b', at(40, 0.55), 'party', 'party', [C(at(40, 0.55), PY([0.5, 1.5, 0.5]), PY([-0.4, 1.35, -2.2]), 40), C(Bn(40), PY([0.3, 1.5, 0.0]), PY([-0.45, 1.35, -2.2]), 38)], { night: true });
+TKC('y41', A(41) - 4, 'party', 'party', 'paoB', RY_PP, 1, 0.8, 0.7, { deg: 25, night: true });
+TKC('y42', A(42) - 4, 'party', 'party', 'mercy', RY_MP, 1, 0.8, 0.7, { deg: 35, night: true });
+SH('y43', A(43) - 6, 'party', 'party', [C(A(43) - 6, PY([-3.3, 1.5, 0.2]), PY([-0.8, 1.2, -1.8]), 46), C(Bn(43), PY([-3.2, 1.5, -0.2]), PY([-1.6, 1.3, -2.0]), 42)], { night: true });
+SH('y44a', A(44) - 4, 'party', 'party', [C(A(44) - 4, PY([-3.2, 1.55, -1.1]), PY([-2.3, 1.45, -2.5]), 38), C(at(44, 0.28), PY([-3.0, 1.55, -1.4]), PY([-2.3, 1.45, -2.5]), 34)], { night: true });
+TKC('y44b', at(44, 0.28), 'party', 'party', 'paoB', RY_PP, 1, 0.74, 0.64, { deg: 25, night: true, kicks: [[at(44, 0.3), 0.01]] });
+TKC('y44c', at(44, 0.55), 'party', 'party', 'trixieP', RY_TP, 1, 0.78, 0.7, { deg: 30, night: true });
+SH('y44d', at(44, 0.78), 'party', 'party', [C(at(44, 0.78), PY([0.3, 1.75, -0.9]), PY([0.2, 0.85, 2.5]), 52), C(Bn(44), PY([0.3, 1.7, -0.6]), PY([0.2, 0.85, 2.5]), 50)], { night: true });
+TKC('y45', A(45) - 6, 'party', 'party', 'nenitaP', RY_NP, 1, 0.8, 0.7, { deg: 30, night: true });
+SH('y46', A(46) - 4, 'party', 'party', [C(A(46) - 4, PY([2.8, 1.6, 4.8]), PY([-0.2, 1.0, -0.9]), 46), C(Bn(46), PY([2.3, 1.5, 3.8]), PY([-0.2, 1.0, -0.9]), 42)], { night: true });
+TKC('y47', A(47) - 4, 'party', 'party', 'trixieP', RY_TP, 1, 0.8, 0.7, { deg: 32, night: true });
+SH('y48', A(48) - 4, 'party', 'party', [C(A(48) - 4, PY([-0.1, 1.45, 0.9]), PY([-0.2, 1.15, -2.25]), 42), C(Bn(48), PY([-0.15, 1.4, 0.6]), PY([-0.25, 1.1, -2.0]), 40)], { night: true, kicks: [[at(48, 0.6), 0.014]] });
+SH('y49a', A(49) - 8, 'party', 'party', [C(A(49) - 8, PY([0.3, 1.4, 1.0]), PY([-1.6, 0.9, -0.9]), 44), C(at(49, 0.4), PY([0.1, 1.3, 0.7]), PY([-1.65, 0.8, -0.95]), 42)], { night: true });
+TKS('y49b', at(49, 0.4), 'party', 'party', 'paoB', RY_K49 + 35, 0.76, 0.66, { fov: 32, night: true, up: 0.12 });
+TKS('y50', A(50) - 4, 'party', 'party', 'carlaP', RY_CP - 45, 0.74, 0.66, { fov: 32, night: true });
+TKS('y51a', A(51) - 4, 'party', 'party', 'carlaP', RY_CP - 45, 0.7, 0.62, { fov: 32, night: true });
+SH('y51b', at(51, 0.55), 'party', 'party', [C(at(51, 0.55), PY([1.9, 1.6, 2.1]), PY([-1.2, 1.0, -0.6]), 44), C(Bn(51), PY([1.6, 1.55, 1.7]), PY([-1.2, 1.0, -0.6]), 42)], { night: true });
+SH('b52', A(52) - 10, 'kanto', DAY, [C(A(52) - 10, KT([-6.0, 1.8, 4.6]), KT([-7.5, 1.35, -2.2]), 44), C(Bn(52), KT([-6.4, 1.7, 3.6]), KT([-7.6, 1.35, -2.2]), 44)]);
+// THE RANSOM
+SH('p53', A(53) - 10, 'pawnI', 'mkt', [C(A(53) - 10, PI([0.9, 1.5, 1.9]), PI([-0.9, 1.05, -0.3]), 42), C(Bn(53), PI([0.5, 1.45, 1.3]), PI([-0.9, 1.05, -0.3]), 38)]);
+TKS('p54', A(54) - 4, 'pawnI', 'mkt', 'mercy', 25, 0.66, 0.56, { fov: 32 });
+SH('p55', A(55) - 4, 'pawnI', 'mkt', [C(A(55) - 4, PI([-0.3, 1.45, -1.5]), PI([-0.9, 1.3, 0.35]), 34), C(Bn(55), PI([-0.35, 1.45, -1.4]), PI([-0.9, 1.32, 0.35]), 31)], { fx: { warm: 0.25 } });
+SH('k56', A(56) - 10, 'kanto', DAY, [C(A(56) - 10, KT([-2.4, 1.5, 3.0]), KT([-0.25, 1.2, -1.4]), 46), C(at(56, 0.5), KT([-2.2, 1.45, 2.6]), KT([-0.25, 1.2, -1.4]), 44)]);
+TKC('k56b', at(56, 0.5), 'kanto', DAY, 'mercy', face(M56, C56), 1, 0.8, 0.7, { deg: 30 });
+TKC('k57', A(57) - 6, 'kanto', DAY, 'trixie', face(T57, C56), 1, 0.8, 0.72, { deg: 30 });
+// THE NEW BEGINNING
+SH('z58a', A(58) - 10, 'kanto', DAY, [C(A(58) - 10, KT([1.6, 2.1, 5.6]), KT([1.4, 1.6, -2.6]), 44), C(at(58, 0.55), KT([1.6, 1.8, 3.8]), KT([1.4, 1.4, -2.4]), 42)], { fx: { warm: 0.18 } });
+TKC('z58b', at(58, 0.55), 'kanto', DAY, 'carlaW', 0, 1, 0.78, 0.68, { deg: 28, fx: { warm: 0.18 } });
+SH('k59a', A(59) - 6, 'kanto', DAY, [C(A(59) - 6, KT([-5.6, 1.45, 2.4]), KT([-3.2, 1.0, 0.8]), 42), C(at(59, 0.55), KT([-5.3, 1.4, 2.0]), KT([-3.3, 1.0, 0.8]), 40)], { fx: { sat: 0.85 } });
+TKC('k59b', at(59, 0.55), 'kanto', DAY, 'paoS', face([-3.6, 0.9], SC), 1, 0.8, 0.72, { deg: 25, fx: { sat: 0.85 } });
+TKS('f60', A(60) - 10, 'flash', 'flash', 'rosing', 110, 0.8, 0.66, { fov: 33, fx: { sat: 0.6, warm: 0.4, vig: 0.6, bloom: 0.5 } });
+TKS('z61', A(61) - 6, 'kanto', DAY, 'carlaW', 18, 0.8, 0.7, { fov: 32, dy: -0.22, fx: { warm: 0.2 } });
+SH('z62', A(62) - 6, 'kanto', DAY, [C(A(62) - 6, KT([1.5, 1.6, 2.0]), KT([1.3, 1.45, -2.4]), 40), C(at(62, 0.5), KT([1.5, 2.4, 4.6]), KT([1.3, 1.6, -2.5]), 44), C(TOTAL, KT([1.4, 4.6, 8.4]), KT([1.3, 1.8, -2.6]), 48)], { fx: { warm: 0.22, vig: 0.45 } });
 
 export const SHOTS = SHOTS_;
 SHOTS.forEach((s, i) => { s.b = i + 1 < SHOTS.length ? SHOTS[i + 1].a - 1 : TOTAL; });
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
 
-export const TRANSITIONS = [[A(4) - 10, 'iris'], [A(13) - 10, 'iris'], [A(19) - 8, 'iris'], [A(24) - 10, 'iris'], [A(34) - 10, 'iris'], [A(42) - 10, 'iris'], [A(50) - 10, 'iris'], [A(57) - 10, 'iris']];
+export const TRANSITIONS = [[A(4) - 10, 'iris'], [A(6) - 10, 'zoom'], [A(7) - 6, 'zoom'], [A(11) - 10, 'whip'], [A(14) - 10, 'iris'], [A(20) - 10, 'whip'], [A(21) - 6, 'zoom'], [A(25) - 10, 'whip'],
+  [A(27) - 10, 'iris'], [A(35) - 10, 'whip'], [A(40) - 10, 'iris'], [A(52) - 10, 'whip'], [A(53) - 10, 'zoom'], [A(56) - 10, 'whip'], [A(58) - 10, 'iris'], [A(60) - 10, 'zoom'], [A(61) - 6, 'zoom']];
 export const lookAt = (f) => ({ flash: 0, fade: 0 });
 
-// ===== overlays (no text in the first or last seconds) =====
+// ===== overlays (no text in the first or last seconds; cards never over a face) =====
 export const OVERLAYS = [
-  { a: at(4, 0.35), b: at(4, 0.85), k: 'name', name: 'LOLO ISING', sub: 'manghihinang, lolo ni Jun', col: '#f2c230', y: 1660 },
-  { a: at(7, 0.15), b: at(7, 0.55), k: 'name', name: 'BIANCA', sub: 'girlfriend ni Jun', col: '#f2a0c0', y: 1660 },
-  { a: at(14, 0.08), b: at(14, 0.45), k: 'name', name: 'LANCE', sub: 'bagong boyfriend ni Bianca', col: '#9ad8f0', y: 1660 },
-  { a: A(24) - 4, b: at(24, 0.45), k: 'chip', text: 'KINABUKASAN • BAGYO', col: '#ffd88a', y: 300 },
-  { a: at(25, 0.4), b: at(25, 0.9), k: 'name', name: 'KAPITANA LORNA', sub: 'Sitio Kalinaw', col: '#f2c230', y: 1660 },
+  { a: at(4, 0.3), b: at(4, 0.85), k: 'name', name: 'CARLA', sub: 'nagtitinda ng kakanin', col: '#b89ad8', y: 1660 },
+  { a: at(8, 0.55), b: Bn(8) + 6, k: 'name', name: 'PAOLO', sub: 'boyfriend ni Carla, 3 taon na', col: '#3ac8c8', y: 1660 },
+  { a: A(11) + 4, b: at(12, 0.25), k: 'call', name: 'Paolo ❤', pick: 0.55, y: 260 },
+  { a: at(15, 0.05), b: at(15, 0.5), k: 'name', name: 'ALING MERCY', sub: 'may-ari ng sanglaan', col: '#2a9a6a', y: 1660 },
+  { a: A(20) - 4, b: Bn(20), k: 'seen', y: 330 },
+  { a: at(23, 0.05), b: at(23, 0.5), k: 'name', name: 'ALING NENITA', sub: 'nanay ni Paolo', col: '#f2d24a', y: 1660 },
+  { a: at(25, 0.28), b: Bn(25) + 8, k: 'fbS' },
+  { a: at(29, 0.1), b: at(29, 0.6), k: 'name', name: 'TRIXIE', sub: 'ang bagong fiancée', col: '#f28ab4', y: 1660 },
+  { a: at(36, 0.12), b: at(36, 0.72), k: 'engP', y: 470 },
+  { a: at(38, 0.3), b: Bn(38) + 8, k: 'twoR' },
+  { a: A(58) - 4, b: at(58, 0.4), k: 'chip', text: 'MAKALIPAS ANG 3 BUWAN', col: '#ffd88a', y: 300 },
 ];
 
 // ===== world state =====
-export const worldAt = (f) => { const S = shotAt(f), id = S.id; const nt = S.night || S.light === 'night'; const V = vehAt(f, S);
-  const kal = { own: V.own, pick: V.pick, ownSpin: V.ownSpin, pickSpin: V.pickSpin, hin: S.set === 'talyer', college: S.set === 'gate' };
-  const climb = ['k', 'm', 'r', 'n', 'u', 'v', 'w', 'z'].includes(id[0]) && S.set === 'bundok';
-  if (id === 't18b') kal.hood = ss(win(f, at(18, 0.62), at(18, 0.62) + 26)); else if (['t19', 't20a', 't20b', 't23a', 't23b'].includes(id)) kal.hood = 1;
-  if (id === 't4' || id === 't19') kal.sparks = [X.talyer + 1.78, 0.6, 0.6];
-  if (climb && !['m24'].includes(id)) { kal.ownCargo = !['w50', 'w51a', 'w51b', 'w52', 'w53', 'w54a', 'w54b', 'w54c', 'w55a', 'w55b', 'w56', 'z57', 'z58', 'z59', 'z60a', 'z60b', 'z61a', 'z61b', 'z62', 'v49a', 'v49b'].includes(id) && !(id === 'm34' && f < at(34, 0.6)); kal.pickCargo = !['w50', 'w51a', 'w51b', 'w52', 'w53', 'w54a', 'w54b', 'w54c', 'w55a', 'w55b', 'w56'].includes(id); }
-  if (id === 'm25a' || id.startsWith('m2') || id.startsWith('m3')) { if (+id.slice(1, 3) < 35 && id !== 'm34') { kal.ownCargo = false; kal.pickCargo = false; } }
-  if (id[0] === 'u' || id[0] === 'v' || id[0] === 'w' || id[0] === 'z') kal.ownMud = id !== 'u42' && id !== 'u43' && id !== 'u44' && id !== 'u45a';
-  kal.pickMud = id === 'u42' ? clamp(lin(f, A(42) + 10, Bn(42)) * 1.2, 0, 1) : ['u43', 'u44', 'u45a', 'u45b', 'u46a', 'u46b'].includes(id) || id[0] === 'w' ? 1 : 0;
-  kal.slide = id === 'm24';
-  kal.lights = nt && S.set === 'bundok'; kal.pickLights = false;
-  if (['k2', 'n40', 'u43', 'u46b'].includes(id)) kal.winDown = [1, 0];
-  if (id.startsWith('g1') && id !== 'g13a' && id !== 'g13b') kal.pDoor = [id === 'g14a' ? ss(win(f, A(14) - 2, A(14) + 12)) : 1, id === 'g14a' ? 0 : id === 'g14b' ? ss(win(f, at(14, 0.5), at(14, 0.5) + 12)) : 1];
-  // mud spray off the pickup's back wheels while it digs in; the winch cable; river splash round the jeep
-  if (['u42', 'u43', 'u44', 'u45a', 'u45b', 'u46a'].includes(id)) kal.spray = [VX + PST[0], 0.3, PST[1] + 1.55, 0, 1];
-  if (id === 'k1b' || id === 'r39') { const z = V.pick[1]; kal.spray = null; }
-  if (id === 'u47a' && V.own) kal.splash = [V.own[0], 0.42, V.own[1], 0.9];
-  if (['w51a', 'w51b', 'w52', 'w53'].includes(id) && V.own && V.pick) { const hj = [V.own[0], 0.6, V.own[1] + 2.0]; const hp = [V.pick[0], 0.5, V.pick[1] - 2.48]; kal.cable = [hj, hp]; }
-  if (id === 'w51b') kal.spray = [V.pick[0], 0.3, V.pick[1] + 1.55, 0, 1];
-  return { rain: id === 'm24' ? 1 : (id === 's10' ? 1 : id === 's9' ? ss(win(f, A(9), Bn(9))) : 0), rainX: S.set === 'bundok' ? X.bundok : X.street, rainZ: S.rainZ ?? 0,
+export const worldAt = (f) => { const S = shotAt(f), id = S.id, set = S.set; const nt = !!S.night || S.light === NT;
+  const sg = { stall: !['b52', 'k56', 'k56b', 'k57', 'z58a', 'z58b', 'k59a', 'k59b', 'z61', 'z62'].includes(id), store: ['z58a', 'z58b', 'k59a', 'k59b', 'z61', 'z62'].includes(id),
+    leaves: id === 'k59a' || id === 'k59b', mall: set === 'mall', spk: id === 'y44a' || id === 'y44b' || id === 'y43' && f > at(43, 0.7) };
+  if (set === 'pawnI') { sg.pbox = ['p53'].includes(id) || (id === 'p54' && f < at(54, 0.3)); sg.tk1 = id === 'p38' && f > at(38, 0.2) || id === 'p39'; }
+  if (id === 'g24' && f > at(24, 0.25) + 10) sg.spill = [X.garden + CG[0] + 0.15 * Math.sin(face(CG, NW) / D), CG[1] + 0.35 * Math.cos(face(CG, NW) / D)];
+    if (set === 'party') { sg.ringFloor = (id === 'y48' && f > at(48, 0.78)) || ['y49a', 'y49b', 'y50', 'y51a', 'y51b'].includes(id); sg.fork = (id === 'y46' && f > at(46, 0.45)) || ['y47', 'y48', 'y49a', 'y49b', 'y50', 'y51a', 'y51b'].includes(id); }
+  return { rain: 0, rainX: X.street, rainZ: 0,
     flood: false, coins: false, bread: false, garland: false, letter: false, cupDoor: false, deskCup: false, cat: null, kits: null, cart: null, cart2: null, spill: false, baonGate: false,
     trike: null, houseDay: !nt, motor: [900, 0, 0, 0, 0, 0], bench: 1, jeep: null, cake: false, phoneStand: null,
     sopas: false, envs: false, money: false, coinsH: false, tinShelf: false, tinTable: false, fish: true, tarps: false, nbStall: false, medalWall: false, sick: false,
     party: false, banner2: false, noBanner: true, banner3: false, bday: false, kakanin: false, school: false, trikeY: null, motorY: null, chairY: false, clothT: 0,
     night: nt, salaDoor: 0, cases: false, chairSala: false, papers: false, broken: false, chairStudio: false, sacks: false,
     stairOpen: 0, boxIn: false, boxT: null, dining: null, toyBox: false, rec: false, tvOn: false, nbFloor: false, deedCT: false, sigCT: false, carY: null,
-    rcptB: false, boxB: false, rcptT: false, wb: null, alas: { handUp: false, plugged: true, mday: false, noFront: false }, anak: { car: null, carDoor: [0, 0], door: 0, court: false, fday: false }, kal,
+    rcptB: false, boxB: false, rcptT: false, wb: null, alas: { handUp: false, plugged: true, mday: false, noFront: false }, anak: { car: null, carDoor: [0, 0], door: 0, court: false, fday: false }, kal: {}, sg,
     lampK: S.lampK ?? (nt ? 1.15 : 0.75) }; };
 
 // ===== actors =====
-const SPK = { 2: 'lance', 8: 'bianca', 10: 'bianca', 15: 'bianca', 16: 'lance', 22: 'bianca', 23: 'lolo', 25: 'kapitana', 26: 'lance', 27: 'lance', 29: 'jun', 31: 'lance', 32: 'bianca',
-  36: 'lolo', 37: 'kapitana', 40: 'lance', 43: 'lance', 48: 'kapitana', 52: 'lance', 53: 'jun', 56: 'lolo', 58: 'bianca', 60: 'jun' };
-const BASE = { junR: 'jun', lanceN: 'lance' };
+// lip-sync: dialogue lines only (narration has no mouth; 44 plays from the speaker, so Paolo's mouth stays shut)
+const SPK = { 3: 'pao', 6: 'rosing', 9: 'pao', 12: 'pao', 15: 'mercy', 16: 'mercy', 17: 'carla', 19: 'pao', 23: 'nenita', 28: 'pao', 29: 'trixie', 32: 'trixie', 33: 'pao',
+  36: 'mercy', 37: 'carla', 39: 'mercy', 41: 'pao', 42: 'mercy', 45: 'nenita', 47: 'trixie', 49: 'pao', 50: 'carla', 51: 'carla', 54: 'mercy', 56: 'mercy', 57: 'trixie', 60: 'rosing' };
+const BASE = { carlaV: 'carla', carlaP: 'carla', carlaW: 'carla', carlaY: 'carla', paoB: 'pao', paoS: 'pao', trixieP: 'trixie', nenitaP: 'nenita' };
 const talking = (c, f) => { const b = BASE[c] || c; for (const id in SPK) if (SPK[id] === b && f >= A(+id) && f <= Bn(+id)) return true; return false; };
-// a point in a vehicle (local [x, y, z]) -> world
-const vp = (v, l) => { const r = (v[2] || 0) / D, c = Math.cos(r), s = Math.sin(r); return [v[0] + l[0] * c + l[2] * s, (v[3] || 0) + l[1], v[1] - l[0] * s + l[2] * c]; };
-const SEAT = { od: [0.36, 0, -0.1, 0.85], op: [-0.36, 0, -0.1, 0.85], pd: [0.42, 0, 0.3, 0.84], pp: [-0.42, 0, 0.3, 0.84], rl0: [0.6, 0, -0.8, 0.82, -90], rl1: [0.6, 0, -1.3, 0.82, -90], rr0: [-0.6, 0, -0.85, 0.82, 90], rr1: [-0.6, 0, -1.35, 0.82, 90] };
+const RING = [0, 0.01, 0.035], TICK = [0, 0.05, 0.03];
 
 export const actorsAt = (f) => {
-  const S = shotAt(f), id = S.id, set = S.set, L = [], V = vehAt(f, S);
+  const S = shotAt(f), id = S.id, set = S.set, L = [];
   const add = (o) => (L.push(o), o);
   const stand = (c, p, ry, o = {}) => add({ c, x: p[0], y: p[1], z: p[2], ry, seed: o.seed ?? 1, ex: 'neutral', armL: 'relax', armR: 'relax', head: breath(f, o.seed ?? 1), ...o });
   const sit = (c, p, ry, sh, o = {}) => add({ c, x: p[0], y: p[1], z: p[2], ry, mode: 'sit', seatH: sh, seed: o.seed ?? 1, ex: 'neutral', armL: 'counter', armR: 'counter', head: breath(f, o.seed ?? 1), ...o });
-  const walk = (c, f0, f1, pts, o = {}) => { const w = path(f, f0, f1, pts, o.stride ?? 1.05); return add({ c, ...w, mode: w.moving ? (o.run ? 'run' : 'walk') : 'stand', ry: w.moving ? w.ry : (o.ry ?? w.ry), seed: o.seed ?? 1, ex: o.ex ?? 'neutral', lean: o.lean, armL: w.moving ? o.armLw : (o.armL ?? 'relax'), armR: w.moving ? o.armRw : (o.armR ?? 'relax'), head: w.moving ? [0, 0, 0] : breath(f, o.seed ?? 1) }); };
+  const walk = (c, f0, f1, pts, o = {}) => { const w = path(f, f0, f1, pts, o.stride ?? 1.05); return add({ c, ...w, mode: w.moving ? (o.run ? 'run' : 'walk') : 'stand', ry: w.moving ? w.ry : (o.ry ?? w.ry), seed: o.seed ?? 1, ex: o.ex ?? 'neutral', lean: o.lean, armL: w.moving ? o.armLw : (o.armL ?? 'relax'), armR: w.moving ? o.armRw : (o.armR ?? 'relax'), head: w.moving ? [0, 0, 0] : breath(f, o.seed ?? 1), keep: o.keep }); };
   const prop = (p, on, part, side, off, o = {}) => add({ p, on, part, side, off, follow: true, ...o });
+  const free = (p, pos, o = {}) => add({ p, at: pos, ...o });
   const look = (o, from, to, lim = 32) => { o.head = headTo(from, o.ry, to, f, o.seed, lim); return o; };
-  const ride = (c, v, seat, o = {}) => { if (!v) return null; const s = SEAT[seat], p = vp(v, s); return add({ c, x: p[0], y: p[1], z: p[2], ry: (v[2] || 0) + (s[4] || 0), mode: 'sit', seatH: s[3], seed: o.seed ?? 1, ex: 'neutral', armL: 'counter', armR: 'counter', head: breath(f, o.seed ?? 1), noClip: true, ...o }); };
-  const drive = (c, v, seat, o = {}) => ride(c, v, seat, { armL: STEER, armR: STEER, lean: 0.06, ...o });
-  // getting out of a vehicle: from the seat (hidden by the body), out through the open door, standing up
-  const carOut = (c, f0, inP, outP, ry, o = {}) => { if (f < f0) return null; const t = ss(win(f, f0, f0 + 22)), u = ss(win(f, f0 + 12, f0 + 30));
-    return add({ c, x: lerp(inP[0], outP[0], t), y: 0, z: lerp(inP[2], outP[2], t), ry, mode: 'kneel', kneel: 0.75 * (1 - u), bow: 0.55 * (1 - u), seed: o.seed ?? 1, ex: o.ex ?? 'neutral', armL: 'relax', armR: f < f0 + 20 ? 'reach' : 'relax', head: [0, -10 * (1 - u), 0], noClip: t < 0.9, ...o }); };
   const done = () => {
     if (S.track) { const tr = S.track(f), sub = L.find((o) => o.c === tr.c);
       if (sub) { const cx = sub.x + tr.off[0], cz = sub.z + tr.off[2], vx = sub.x - cx, vz = sub.z - cz, l2 = vx * vx + vz * vz || 1, gone = new Set();
-        for (let i = L.length - 1; i >= 0; i--) { const o = L[i]; if (!o.c || o === sub) continue; const u = ((o.x - cx) * vx + (o.z - cz) * vz) / l2, px = cx + u * vx - o.x, pz = cz + u * vz - o.z;
+        for (let i = L.length - 1; i >= 0; i--) { const o = L[i]; if (!o.c || o === sub || o.keep) continue; const u = ((o.x - cx) * vx + (o.z - cz) * vz) / l2, px = cx + u * vx - o.x, pz = cz + u * vz - o.z;
           if (u > -0.25 && u < 0.88 && Math.hypot(px, pz) < 0.34) { gone.add(o.c); L.splice(i, 1); } }
         for (let i = L.length - 1; i >= 0; i--) if (L[i].p && gone.has(L[i].on)) L.splice(i, 1); } }
     for (const o of L) if (o.c && talking(o.c, f)) o.talk = f;
     return L; };
   const is = (...k) => k.includes(id);
-  const B3 = (p) => BK([p[0], 0, p[1]]), G3 = (p) => GA([p[0], 0, p[1]]), T3 = (p) => TY([p[0], 0, p[1]]), S3 = (p) => ST([p[0], 0, p[1]]);
+  const M3 = (p) => MA([p[0], 0, p[1]]), K3 = (p) => KT([p[0], 0, p[1]]), I3 = (p) => PI([p[0], 0, p[1]]), G3 = (p) => GD([p[0], 0, p[1]]), W3 = (p) => KW([p[0], 0, p[1]]), Y3 = (p) => PY([p[0], 0, p[1]]), F3 = (p) => FL([p[0], 0, p[1]]);
+  const clapA = (o, s) => { const k = Math.sin(f * 0.7 + s) > 0; o.armL = k ? 'clap' : [0.95, -0.12, 1.3, 1.1]; o.armR = o.armL; return o; };
 
-  // ---------------- the mountain ----------------
-  if (set === 'bundok') {
-    const climbJun = 'junR';
-    // the race (hook, 38-41): Jun + Lolo in the jeep, Lance + Bianca in the pickup
-    if (is('k1a', 'k1b', 'k2', 'k3', 'r39', 'n40', 'r41', 'm38')) {
-      const j = drive(climbJun, V.own, 'od', { seed: 3, ex: 'stern' }); ride('lolo', V.own, 'op', { seed: 9, ex: 'neutral', armR: 'hold' }); if (V.own) prop('cane', 'lolo', 'hand', 1, [0, 0.05, 0.02]);
-      if (is('k3')) { j.ex = f > at(3, 0.45) ? 'smile' : 'stern'; }
-      const l = drive('lance', V.pick, 'pd', { seed: 5, ex: 'laugh' }); ride('bianca', V.pick, 'pp', { seed: 4, ex: 'smile', armL: 'hold', armR: 'hold' });
-      if (l && is('k2', 'n40')) { l.head = [62, -4, 0]; l.armL = 'wave'; l.lean = 0.0; }
-      if (l && is('m38')) l.ex = 'grin';
-      if (is('m38')) { const k = stand('kapitana', B3(KP2), face(KP2, [0, 0, 16]), { seed: 8, ex: 'shock', armL: 'open', armR: UMB }); prop('umbY', 'kapitana', 'hand', 1, [0, 0, 0.02]); }
+  // ---------------- MALL ----------------
+  if (set === 'mall') {
+    const late = ['m29', 'm30a', 'm30b', 'm31', 'm32', 'm33', 'm34'].includes(id) || is('h2b'), up = is('m29') ? ss(win(f, at(29, 0.45), at(29, 0.45) + 16)) : late ? 1 : 0;
+    // Trixie under the arch; the ring on her finger after "yes"
+    const t = stand('trixie', M3(TX), RY_T, { seed: 4, ex: 'smile', armL: 'mouth', armR: 'relax' });
+    if (is('h2b')) { t.ex = 'laugh'; t.armL = 'holdHi'; t.head = [-14, -8, 0]; }
+    if (is('h3', 'h2a', 'm28')) { t.ex = 'shock'; t.armL = 'mouth'; t.armR = 'mouth'; }
+    if (is('m29')) { t.ex = 'laugh'; t.armL = f < at(29, 0.5) ? 'mouth' : 'holdHi'; t.armR = f < at(29, 0.5) ? 'mouth' : 'relax'; t.bounce = 0.04 * Math.abs(Math.sin(f * 0.35)); }
+    if (is('m30a')) { t.ex = 'laugh'; t.armL = 'holdHi'; t.armR = 'relax'; }
+    if (is('m31', 'm32', 'm33')) { t.ex = 'smile'; t.armL = 'hold'; look(t, TX, PK2, 40); }
+    if (is('m32')) { t.ex = 'neutral'; t.ry = 75; look(t, TX, CA, 45); t.armR = 'open'; }
+    if (is('m34')) { t.ex = 'laugh'; t.armL = 'holdHi'; }
+    if (late && !(is('m29') && f < at(29, 0.5))) prop('ringT', 'trixie', 'hand', -1, RING, { s: 1.6 });
+    // Paolo: kneeling with the open red box, then up beside her
+    const kn = 1 - up, pp = [lerp(PK[0], PK2[0], up), 0, lerp(PK[1], PK2[1], up)];
+    const p = stand('pao', M3(pp), RY_P, { seed: 5, ex: 'smile', mode: 'kneel', kneel: kn, armR: kn > 0.5 ? 'offer' : 'relax', armL: 'relax' });
+    if (kn > 0.5) prop('ringB', 'pao', 'hand', 1, [0, 0.02, 0.05], { s: 1.5 });
+    if (is('h3')) { p.ex = 'grin'; p.head = [0, 8, 0]; }
+    if (is('m31')) { p.ex = 'shock'; p.ry = RY_PC; look(p, PK2, CA, 40); }
+    if (is('m32')) { p.ex = 'shock'; p.ry = RY_PC; look(p, PK2, CA, 40); }
+    if (is('m33')) { p.ex = 'grin'; p.armR = 'mouth'; look(p, PK2, TX, 30); }
+    if (is('m34')) { p.ex = 'sad'; look(p, PK2, CA2, 50); }
+    // shoppers in a loose half-ring, clapping after "yes"
+    const clap = late || is('h2a');
+    for (const [c, q, sd] of [['shp1', S1, 11], ['shp2', S2, 12], ['shp3', S3, 13]]) { const o = stand(c, M3(q), face(q, [0, -1.3]), { seed: sd, ex: clap ? 'laugh' : 'smile', armL: 'relax', armR: 'relax' }); if (clap) clapA(o, sd); else if (c === 'shp2') { o.armR = 'phone'; } }
+    // Carla watching from the back; walks in (27), turns away and leaves (34)
+    if (is('m27')) walk('carlaV', A(27) - 10, Bn(27) - 6, [M3(CA2), M3(CA)], { seed: 2, ex: 'sad', armLw: 'swing', armRw: 'swing', ry: RY_CA, armL: 'hold', stride: 0.95 });
+    else if (is('m34')) { const c = walk('carlaV', at(34, 0.15), Bn(34) + 30, [M3(CA), M3(CA2), M3([5.6, 6.0])], { seed: 2, ex: 'cry', armLw: 'chest', armRw: 'swing', stride: 0.8 }); c.ex = 'cry'; if (f < at(34, 0.15)) { c.ry = RY_CA; c.ex = 'sad'; } }
+    else if (!is('h2a', 'm28', 'm29', 'h2b')) { const c = stand('carlaV', M3(CA), RY_CA, { seed: 2, ex: 'sad', armL: 'holdHi', armR: 'relax' }); prop('tk', 'carlaV', 'hand', -1, TICK, { s: 0.85 });
+      if (is('h1')) { c.ex = 'cry'; c.head = [0, -6, 0]; }
+      if (is('m30b')) { c.ex = 'cry'; }
+      if (is('m31')) c.ex = 'stern'; }
+    return done(); }
+
+  // ---------------- KANTO (street) ----------------
+  if (set === 'kanto') {
+    // the stall mornings (4-10, 20): Carla behind the table
+    if (['s4a', 's4b', 's5', 's7', 's8', 's9', 's10', 's20'].includes(id)) {
+      const c = stand('carla', K3(CS), 0, { seed: 2, ex: 'smile', armL: 'relax', armR: 'counter' });
+      if (is('s4a', 's4b')) { const cu = stand('cusA', K3(C1), face(C1, CS), { seed: 11, ex: 'smile', armR: f % 120 < 60 ? 'offer' : 'relax' }); look(cu, C1, CS, 30);
+        c.armR = f % 120 < 60 ? 'offer' : 'counter'; look(c, CS, C1, 30); if (f % 120 < 60) prop('cash', 'cusA', 'hand', 1, [0, 0.02, 0.04], { s: 0.6 }); }
+      if (is('s5')) { c.ex = 'warm'; c.armL = 'holdHi'; c.head = [-6, -10, 0]; prop('ring', 'carla', 'hand', -1, RING, { s: 1.4 }); }
+      if (is('s7')) { c.ex = 'sad'; c.armL = 'chest'; c.armR = 'chest'; c.head = [0, -8, 0]; }
+      if (is('s8', 's9', 's10')) { const p = walk('pao', A(8) - 6, at(8, 0.55), [K3([10.8, 0.9]), K3([9.6, 0.3]), K3(P8)], { seed: 5, ex: 'smile', armLw: 'swing', armRw: 'swing', ry: face(P8, CS), stride: 1.0 });
+        look(c, CS, P8, 40); c.ex = 'smile'; c.armR = 'relax';
+        if (is('s9')) { p.ex = 'smile'; p.armR = 'open'; p.armL = 'chest'; }
+        if (is('s10')) { p.ex = 'grin'; p.armR = f > at(10, 0.35) ? 'hold' : 'reach'; c.armR = f < at(10, 0.4) ? 'offer' : 'relax'; prop('cash', f < at(10, 0.35) ? 'carla' : 'pao', 'hand', 1, [0, 0.02, 0.04], { s: 0.6 });
+          if (f > at(10, 0.6)) { p.armL = 'hold'; prop('phone', 'pao', 'hand', -1, [0, 0.04, 0.03]); p.head = [0, -16, 0]; } } }
+      if (is('s20')) { c.ex = 'sad'; c.armR = 'hold'; c.head = [0, -16, 0]; prop('phone', 'carla', 'hand', 1, [0, 0.04, 0.03]); }
       return done(); }
-    if (is('m24')) return done();
-    // the foot of the mountain: the gathering and the bet (25-33), loading and the start (34-37)
-    if (id.startsWith('m')) {
-      const n = +id.slice(1, 3), load = n >= 34;
-      const k = stand('kapitana', B3(load ? KP2 : KP), face(load ? KP2 : KP, [0, 0, 13]), { seed: 8, ex: 'sad', armL: 'relax', armR: UMB }); prop('umbY', 'kapitana', 'hand', 1, [0, 0, 0.02]);
-      for (const [c, p, sd] of [['vilA', VA, 11], ['vilB', VB, 12], ['vilC', VC, 13]]) { const v = stand(c, B3(p), face(p, [0, 0, 13]), { seed: sd, ex: 'sad', armL: c === 'vilB' ? 'chest' : 'relax' }); look(v, p, [0, 0, 13], 30); }
-      if (!load) {
-        const j = stand('jun', B3(JP), face(JP, LP), { seed: 3, ex: 'neutral', armL: 'relax', armR: 'relax' }), l = stand('lance', B3(LP), face(LP, JP), { seed: 5, ex: 'smile', armL: 'pocket', armR: 'relax' });
-        const b = stand('bianca', B3(BP), face(BP, JP) - 20, { seed: 4, ex: 'neutral', armL: 'hold', armR: 'relax' }); const o = stand('lolo', B3(OP), face(OP, LP), { seed: 9, ex: 'sad', armL: 'relax', armR: 'hold' }); prop('cane', 'lolo', 'hand', 1, [0, 0.05, 0.02]);
-        if (is('m25a', 'm25')) { k.ex = 'sad'; k.armL = f % 90 < 50 ? 'open' : 'chest'; [j, l, b, o].forEach((q) => look(q, [q.x - X.bundok, 0, q.z], KP, 45)); }
-        if (is('m26')) { l.ex = 'grin'; l.armR = 'chest'; l.ry = face(LP, KP); }
-        if (is('m27')) { l.ex = 'laugh'; l.armR = 'point'; j.ex = 'stern'; }
-        if (is('m28')) { j.ex = 'stern'; j.armR = 'holdHi'; prop('key', 'jun', 'hand', 1, [0, 0.04, 0.03]); }
-        if (is('m29')) { j.ex = 'stern'; j.armR = 'holdHi'; j.armL = f % 90 < 50 ? 'point' : 'relax'; prop('key', 'jun', 'hand', 1, [0, 0.04, 0.03]); }
-        if (is('m30')) { [k, l, b, o].forEach((q) => { q.ex = 'shock'; }); j.ex = 'stern'; l.armL = 'relax'; }
-        if (is('m31')) { l.ex = 'laugh'; l.armR = 'offer'; }
-        if (is('m32')) { b.ex = 'sad'; b.armL = 'chest'; b.armR = 'open'; b.ry = face(BP, JP); }
-        if (is('m33')) { j.ex = 'sad'; j.head = [-10, -12, 0]; }
-      } else {
-        // loading the rice, Lolo already in the passenger seat with his cane, then the countdown
-        const o = ride('lolo', V.own, 'op', { seed: 9, ex: is('m36') ? 'warm' : 'neutral', armR: 'hold' }); prop('cane', 'lolo', 'hand', 1, [0, 0.05, 0.02]);
-        if (is('m36')) { o.head = [-30, 0, 0]; }
-        if (is('m34', 'm35')) { const a = is('m35') ? walk(climbJun, A(35) - 2, at(35, 0.7), [B3([-3.7, 17.4]), B3([-2.2, 19.4]), B3([-1.3, 19.3])], { seed: 3, ex: 'stern', armLw: 'carry', armRw: 'carry', armL: 'carry', armR: 'carry', ry: 180 }) : stand(climbJun, B3([-3.2, 18.6]), 140, { seed: 3, ex: 'stern', armL: 'carry', armR: 'carry' });
-          if (!is('m35') || f < at(35, 0.78)) prop('sack', climbJun, 'head', 1, [0, 0.16, 0], { rz: 0.1 }); }
-        else drive(climbJun, V.own, 'od', { seed: 3, ex: 'stern' });
-        drive('lance', V.pick, 'pd', { seed: 5, ex: 'grin' }); ride('bianca', V.pick, 'pp', { seed: 4, ex: 'neutral', armL: 'hold', armR: 'hold' });
-        if (is('m37')) { k.ex = 'stern'; k.armL = f > at(37, 0.3) ? 'wave' : 'point'; k.x = BK(KP2)[0]; }
-        if (is('m34')) { k.ex = 'neutral'; }
-      }
+    // night: Paolo "crying" on the phone
+    if (is('n12a')) { const p = stand('pao', K3(PN), 20, { seed: 5, ex: 'cry', armR: 'phone' }); prop('phone', 'pao', 'hand', 1, [0, 0.04, 0.03]); p.head = [0, -8, 4 * Math.sin(f * 0.2)]; return done(); }
+    // to the sanglaan door (14, 35)
+    if (is('k14a', 'k35')) { const ln = is('k14a') ? 14 : 35; walk('carlaV', A(ln) - 10, at(ln, 0.45) + 6, [K3([-0.3, 2.2]), K3([-1.3, -0.6]), K3(DOOR)], { seed: 2, ex: ln === 14 ? 'sad' : 'stern', armLw: 'swing', armRw: 'swing', armL: 'chest', stride: 0.95 });
+      stand('cusB', K3([6.6, -0.4]), 180, { seed: 12, ex: 'neutral', armL: 'hold' }); return done(); }
+    // the money and the hug (18-19)
+    if (is('k18', 'k19')) { const hug = is('k19') || f > at(18, 0.5), hk = is('k19') ? 1 : ss(win(f, at(18, 0.5), at(18, 0.5) + 14));
+      const cq = [lerp(-2.25, CQ[0], hk), CQ[1]], pq = [lerp(-1.35, PQ[0], hk), PQ[1]];
+      const c = stand('carlaV', K3(cq), face(cq, pq), { seed: 2, ex: 'smile', armR: hug ? 'wrap' : 'offer', armL: hug ? 'wrap' : 'relax', hugs: 'pao', keep: true });
+      const p = stand('pao', K3(pq), face(pq, cq), { seed: 5, ex: 'cry', armR: hug ? 'wrap' : 'reach', armL: hug ? 'wrap' : 'relax', hugs: 'carlaV' });
+      if (!hug) prop('cash', f < at(18, 0.3) ? 'carlaV' : 'pao', 'hand', 1, [0, 0.02, 0.04], { s: 0.7 });
+      if (is('k19')) { p.ex = 'grin'; p.head = [10, -4, 0]; c.ex = 'moved'; }
       return done(); }
-    // the mud: Lance stuck, Jun climbs past; the river; the sitio
-    if (id[0] === 'u' || id[0] === 'v') {
-      const j = drive(climbJun, V.own, 'od', { seed: 3, ex: 'stern' }); const o = ride('lolo', V.own, 'op', { seed: 9, ex: 'neutral', armR: 'hold' }); if (o) prop('cane', 'lolo', 'hand', 1, [0, 0.05, 0.02]);
-      const lk = is('u46b') ? 'lanceN' : 'lance';
-      const l = drive(lk, V.pick, 'pd', { seed: 5, ex: 'shock' }); const b = ride('bianca', V.pick, 'pp', { seed: 4, ex: 'shock', armL: 'hold', armR: 'hold' });
-      if (l && is('u42', 'u43', 'u44')) { l.armL = f % 24 < 12 ? STEER : 'open'; l.head = [8 * Math.sin(f * 0.4), -4, 0]; }
-      if (l && is('u43')) { l.head = [40, -2, 0]; l.armL = 'open'; }
-      if (is('u46b')) { l.head = [58, 0, 0]; l.ex = 'shock'; if (b) b.head = [45, 0, 0]; }
-      if (j && is('u45a')) { j.ex = 'stern'; j.armR = [0.75, 0.05, 1.1, 0.3]; j.head = [0, -6, 0]; }
-      if (j && is('u47b', 'v48', 'v49a', 'v49b')) { j.ex = 'smile'; if (is('v49a', 'v49b')) { j.armL = 'wave'; j.ex = 'laugh'; o.ex = 'laugh'; } }
-      if (is('v48', 'v49a', 'v49b', 'u47b')) {
-        const k = stand('kapitana', B3(KS), face(KS, JT), { seed: 8, ex: 'laugh', armL: 'wave', armR: 'wave' }); look(k, KS, JT, 30);
-        if (is('u47b')) { k.ex = 'shock'; k.armR = 'relax'; }
-        for (const [c, p, sd, a] of [['vilA', [2.6, -57.4], 11, 'clap'], ['vilB', [-2.8, -57.8], 12, 'clap'], ['vilC', [3.0, -55.0], 13, 'wave']]) { const v = stand(c, B3(p), face(p, JT), { seed: sd, ex: 'laugh', armL: a, armR: a }); look(v, p, JT, 30); }
-        if (is('v49a', 'v49b')) { ride('kidA', V.own, 'rl0', { seed: 21, ex: 'laugh', armL: 'wave', armR: 'hold' }); ride('kidB', V.own, 'rr0', { seed: 22, ex: 'laugh', armL: 'hold', armR: 'wave' });
-          if (f > at(49, 0.35)) ride('kidC', V.own, 'rl1', { seed: 23, ex: 'laugh', armL: 'clap', armR: 'clap' }); else { const kc = walk('kidC', A(49), at(49, 0.35), [B3([2.4, -51.4]), B3([1.1, -52.0])], { seed: 23, ex: 'laugh', armLw: 'swing', armRw: 'swing', run: true, stride: 0.8 }); } }
-        else { stand('kidA', B3([-1.6, -58.4]), 160, { seed: 21, ex: 'laugh', armL: 'wave', armR: 'wave' }); stand('kidB', B3([1.7, -58.6]), 200, { seed: 22, ex: 'laugh', armL: 'clap', armR: 'clap' }); }
-      }
+    // barangay (52): the tanod walks Paolo in; Mercy with the complaint
+    if (is('b52')) { const p = walk('pao', A(52) - 10, at(52, 0.75), [K3([-4.4, 0.6]), K3([-6.2, -0.8]), K3([-7.1, -2.3])], { seed: 5, ex: 'sad', armLw: 'down', armRw: 'down', stride: 0.8 }); p.ex = 'sad'; p.head = [0, -12, 0];
+      walk('tanod', A(52) - 10, at(52, 0.75), [K3([-3.6, 0.9]), K3([-5.6, -0.3]), K3([-6.5, -2.0])], { seed: 14, ex: 'stern', armLw: 'swing', armRw: 'swing', stride: 0.8 });
+      const m = stand('mercy', K3([-8.8, -1.6]), 60, { seed: 7, ex: 'stern', armR: 'hold' }); prop('paper', 'mercy', 'hand', 1, [0, 0.02, 0.04]); look(m, [-8.8, -1.6], [-6.5, -1.5], 40); return done(); }
+    // outside the sanglaan (56-57): Mercy points at the empty store
+    if (is('k56', 'k56b', 'k57')) { const m = stand('mercy', K3(M56), face(M56, C56), { seed: 7, ex: 'smile', armR: 'open' }); const c = stand('carlaV', K3(C56), face(C56, M56), { seed: 2, ex: 'shock', armL: 'chest' });
+      if (is('k56') && f > at(56, 0.25)) { m.ry = face(M56, SHUT) - 30; m.armR = 'point'; look(m, M56, C56, 60); look(c, C56, SHUT, 50); c.ex = 'smile'; }
+      if (is('k56b')) { m.ex = 'laugh'; c.ex = 'moved'; }
+      if (is('k57')) { c.ry = face(C56, T57); c.ex = 'moved'; m.ex = 'smile'; look(m, M56, T57, 40); const t = walk('trixie', A(57) - 6, at(57, 0.3), [K3([3.8, 0.6]), K3(T57)], { seed: 4, ex: 'shy', armLw: 'swing', armRw: 'swing', ry: face(T57, C56), armL: 'chest', armR: 'chest', stride: 0.85 }); t.ex = 'shy'; }
       return done(); }
-    // dusk: the winch, the key, Lance walks down
-    if (id[0] === 'w') {
-      const o = ride('lolo', V.own, 'op', { seed: 9, ex: 'neutral', armR: 'hold' }); prop('cane', 'lolo', 'hand', 1, [0, 0.05, 0.02]);
-      const b = stand('bianca', B3(BM), face(BM, LM), { seed: 4, ex: 'sad', armL: 'hold', armR: 'hold' });
-      if (is('w50')) { const j = drive('junR', V.own, 'od', { seed: 3, ex: 'neutral' }); const l = stand('lanceN', B3(LM), face(LM, PST) + 40, { seed: 5, ex: 'sad', armL: 'hips', armR: 'face' }); look(b, BM, LM, 30); }
-      if (is('w51a')) { const j = add({ c: 'junR', ...(() => { const p = B3([1.2, -16.25]); return { x: p[0], y: 0, z: p[2] }; })(), ry: 0, mode: 'kneel', kneel: 1, seed: 3, ex: 'stern', armL: 'reach', armR: 'reach', lean: 0.2, head: [0, -16, 0] }); j.kneelSide = 1;
-        const l = stand('lanceN', B3(LM), face(LM, [1.2, 0, -16.2]), { seed: 5, ex: 'sad', armL: 'hips', armR: 'relax' }); look(b, BM, [1.2, 0, -16.2], 30); }
-      if (is('w51b')) { const j = stand('junR', B3([2.45, -19.3]), face([2.45, 0, -19.3], [1.2, 0, -19.4]), { seed: 3, ex: 'stern', armL: 'hold', armR: 'reach' }); look(j, [2.45, 0, -19.3], PST, 50);
-        const l = stand('lanceN', B3(LM), face(LM, [1.2, 0, -15]), { seed: 5, ex: 'shock', armL: 'relax', armR: 'relax' }); }
-      if (is('w52', 'w53', 'w54a', 'w54b', 'w54c', 'w55a', 'w55b', 'w56')) {
-        const lAway = is('w54c', 'w55a', 'w55b', 'w56'); const off = at(54, 0.5);
-        let l = null;
-        if (!lAway) { const lp = is('w54a', 'w54b') ? [3.4, -15.95] : LM2; l = stand('lanceN', B3(lp), face(lp, JM2), { seed: 5, ex: 'sad', armL: 'relax', armR: 'relax' }); l.head = [0, -14, 0]; }
-        else if (is('w54c')) l = walk('lanceN', off, Bn(54) + 10, [B3([3.4, -15.95]), B3([3.4, -14.0]), B3([3.2, -10.5]), B3([2.1, -3.5])], { seed: 5, ex: 'sad', armLw: 'swing', armRw: 'swing', stride: 0.85 });
-        const jp = is('w55a', 'w55b', 'w56') ? [-0.2, -21.25] : JM2;
-        const j = stand('junR', B3(jp), is('w55a', 'w55b', 'w56') ? 90 : face(JM2, LM2), { seed: 3, ex: 'neutral', armL: 'relax', armR: 'relax' });
-        if (is('w52')) { l.ex = 'sad'; l.armL = 'chest'; l.head = [0, -8, 0]; }
-        if (is('w53')) { j.ex = 'smile'; }
-        if (is('w54a', 'w54b')) { l.armR = 'offer'; j.armR = f > at(54, 0.36) ? 'offer' : 'relax'; prop('key', f > at(54, 0.4) ? 'junR' : 'lanceN', 'hand', 1, [0, 0.03, 0.04]); l.ex = 'sad'; j.ex = 'neutral'; }
-        if (is('w54c')) { j.ry = face(JM2, [2.1, 0, -3.5]); look(b, BM, [l.x - X.bundok, 0, l.z], 60); b.ex = 'shock'; b.armR = 'reach'; }
-        if (is('w55a')) { j.armR = f > at(55, 0.25) ? 'offer' : 'relax'; j.ex = 'warm'; if (f > at(55, 0.25)) prop('key2', f > at(55, 0.42) ? 'lolo' : 'junR', 'hand', f > at(55, 0.42) ? -1 : 1, [0, 0.03, 0.04]); if (f > at(55, 0.42)) { o.armL = 'holdHi'; o.ex = 'shock'; } look(o, [0.84, 0, -21.5], jp, 60); }
-        if (is('w55b', 'w56')) { o.armL = 'holdHi'; o.ex = is('w56') ? (f % 80 < 50 ? 'moved' : 'laugh') : 'moved'; prop('key2', 'lolo', 'hand', -1, [0, 0.03, 0.04]); o.head = [-25, 4, 0]; }
-        if (!is('w55a', 'w55b', 'w56')) look(b, BM, is('w54c') ? [l.x - X.bundok, 0, l.z] : LM2, 50); }
+    // the store (58-62): Carla behind the counter, the queue; Paolo sweeping the road (59)
+    if (is('z58a', 'z58b', 'z61', 'z62', 'k59a', 'k59b')) {
+      if (!is('k59b')) { const c = stand('carlaW', K3(SC), 0, { seed: 2, ex: 'laugh', armR: 'offer', armL: 'counter' }); look(c, SC, Q1, 30);
+        if (is('z61')) { c.ex = 'warm'; c.armL = 'holdHi'; c.armR = 'relax'; c.head = [-6, -8, 0]; prop('ring', 'carlaW', 'hand', -1, RING, { s: 1.4 }); }
+        if (is('z62') && f > at(62, 0.45)) { c.armR = 'wave'; c.ex = 'laugh'; } }
+      const q = [['trixie', Q1, 4, 'shy'], ['cusA', Q2, 11, 'smile'], ['kidQ', Q3, 15, 'laugh'], ['cusB', Q4, 12, 'smile']];
+      for (const [k, p, sd, ex] of q) { const o = stand(k, K3(p), face(p, SC), { seed: sd, ex, armL: k === 'trixie' ? 'reach' : 'relax' }); if (k === 'kidQ') o.bounce = 0.03 * Math.abs(Math.sin(f * 0.25)); }
+      if (is('k59a', 'k59b')) { const px = lerp(-2.6, -3.6, ss(win(f, A(59) - 6, Bn(59)))); const p = stand('paoS', K3([px, 0.9]), 270, { seed: 5, ex: 'sad', armR: 'hold', armL: 'hold', lean: 0.12 }); prop('broomP', 'paoS', 'hand', 1, [0, 0, 0.06]);
+        if (is('k59b') || f > at(59, 0.4)) { look(p, [px, 0.9], SC, 60); p.lean = 0.02; }
+        const t = stand('tanod', K3([-4.6, 0.0]), face([-4.6, 0.0], [px, 0.9]), { seed: 14, ex: 'stern', armL: 'cross', armR: 'cross' }); }
       return done(); }
-    // night at the sitio: Bianca holds the side of the doorless jeep
-    if (id[0] === 'z') {
-      const j = drive('junR', V.own, 'od', { seed: 3, ex: 'neutral' }); const o = ride('lolo', V.own, 'op', { seed: 9, ex: 'neutral', armR: 'hold' }); if (o) prop('cane', 'lolo', 'hand', 1, [0, 0.05, 0.02]);
-      if (is('z57', 'z58', 'z59', 'z60a', 'z60b', 'z61a')) { const b = stand('bianca', B3(BE), -90, { seed: 4, ex: 'cry', armL: 'reach', armR: 'chest' });
-        if (is('z61a')) { b.ry = face(BE, [0.3, 0, -44]); b.armL = 'relax'; b.armR = 'chest'; b.ex = 'cry'; } if (is('z57')) b.ex = 'sad';
-        if (j && !is('z61a')) { j.head = [55, 0, 0]; j.armL = STEER; j.armR = is('z60a') && f % 90 < 50 ? 'open' : STEER; j.ex = is('z60a', 'z60b') ? 'sad' : 'neutral'; }
-        for (const [c, p, sd] of [['vilA', [-3.0, -59.0], 11], ['vilB', [-2.2, -59.9], 12], ['kidA', [3.8, -60.2], 21], ['kidB', [4.5, -59.6], 22]]) { const v = stand(c, B3(p), face(p, BE), { seed: sd, ex: 'neutral' }); look(v, p, BE, 30); } }
-      if (is('z61b', 'z62') && j) { j.ex = is('z61b') ? 'sad' : 'smile'; }
-      return done(); }
-    return done();
-  }
-  // ---------------- the hinangan (talyer) ----------------
-  if (set === 'talyer') {
-    if (is('t4')) { const l = add({ c: 'lolo', ...(() => { const p = T3(LW); return { x: p[0], y: 0, z: p[2] }; })(), ry: -15, mode: 'kneel', kneel: 1, seed: 9, ex: 'warm', armL: 'relax', armR: 'reach', lean: 0.1, head: [0, -4, 0] }); l.kneelSide = 1;
-      const j = stand('jun', T3([2.85, -0.45]), face([2.85, -0.45], LW), { seed: 3, ex: 'smile', armL: 'relax', armR: 'offer' }); prop('cane', 'jun', 'hand', 1, [0, 0.0, 0.05], { rx: 1.4 }); }
-    if (is('d5a', 'd5b', 'd6')) { const j = stand('jun', T3(J5), 0, { seed: 3, ex: 'proud', armL: 'counter', armR: 'counter', lean: 0.08 }); if (is('d6')) { j.armR = 'chest'; j.armL = 'counter'; j.ex = 'proud'; } }
-    if (is('t18b')) { const j = stand('jun', T3([2.35, 0.6]), -90, { seed: 3, ex: 'stern', armL: 'holdHi', armR: 'holdHi' }); }
-    if (is('t19', 't20a', 't20b', 't23a', 't23b')) {
-      const j = stand('jun', T3(J19), -90, { seed: 3, ex: 'smile', armL: 'relax', armR: 'point' }), l = stand('lolo', T3(L19), -90, { seed: 9, ex: 'warm', armL: 'relax', armR: 'hold' }); prop('cane', 'lolo', 'hand', 1, [0, 0.05, 0.02]);
-      if (is('t19')) { l.mode = 'kneel'; l.kneel = 1; l.kneelSide = 1; l.armL = 'reach'; l.armR = 'reach'; l.ex = 'stern'; l.head = [0, -14, 0]; L.splice(L.findIndex((q) => q.p === 'cane'), 1); }
-      if (is('t20b')) { j.armR = 'reach'; }
-      if (is('t23a', 't23b')) { j.ry = face(J19, L19); l.ry = face(L19, J19); look(j, J19, L19, 30); look(l, L19, J19, 30); j.ex = is('t23b') ? 'moved' : 'neutral'; j.armR = 'relax'; l.armL = f % 100 < 60 ? 'chest' : 'open'; } }
-    return done();
-  }
-  // ---------------- the town street ----------------
-  if (set === 'street') {
-    if (is('s7a', 's7b', 's8', 's9', 's10')) { const j = drive('jun', V.own, 'od', { seed: 3, ex: 'smile' }); const b = ride('bianca', V.own, 'op', { seed: 4, ex: 'laugh', armL: 'wave', armR: 'hold' });
-      if (is('s7a', 's7b', 's8')) prop('fish', 'bianca', 'hand', 1, [0, 0.03, 0.03]); if (is('s8')) { b.armL = 'wave'; b.ex = 'laugh'; j.ex = 'laugh'; }
-      if (is('s9')) { b.ex = 'neutral'; j.ex = 'neutral'; b.armL = 'relax'; }
-      if (is('s10')) { b.ex = 'stern'; b.armL = 'holdHi'; b.armR = 'holdHi'; b.lean = 0.1; j.ex = 'sad'; j.head = [-30, 0, 0]; } }
-    if (is('s11', 's12')) { const v = V.own; drive('jun', v, 'od', { seed: 3, ex: 'sad', head: [-40, 0, 0] });
-      const b = walk('bianca', A(11) + 4, Bn(12) + 20, [S3([-6.0, 2.3]), S3([-4.6, 2.6]), S3([3.0, 2.4])], { seed: 4, ex: 'neutral', armLw: 'swing', armRw: 'swing', stride: 0.8 });
-      if (is('s12')) { b.armR = 'face'; b.ex = 'sad'; } }
-    if (is('f21', 'f22')) { const b = ride('bianca', V.own, 'op', { seed: 4, ex: 'neutral', armL: 'phone', armR: 'hold' }); b.head = [0, -18, 0]; prop('cell', 'bianca', 'hand', 1, [0, 0.02, 0.04], { rx: -0.9 });
-      const j = stand('jun', S3(JS), -90, { seed: 3, ex: 'laugh', armL: 'open', armR: f % 70 < 40 ? 'point' : 'open' }); look(j, JS, [2, 0, 1.36], 40); if (is('f22')) { b.ex = 'neutral'; j.ex = 'smile'; } }
-    return done();
-  }
-  // ---------------- the college gate ----------------
-  if (set === 'gate') {
-    const pk = V.pick, j = stand('jun', G3(JG), face(JG, [0.2, 0, -4.5]), { seed: 3, ex: 'neutral', armL: 'relax', armR: 'relax' });
-    const lin14 = A(14), lout = [-1.4, 0, -4.35], lIn = [-0.25, 0, -4.4];
-    const bin14 = at(14, 0.5), bout = [1.8, 0, -4.35], bIn = [0.65, 0, -4.4];
-    const parked = f > at(13, 0.6);
-    // Lance: driving in, getting out (driver side, toward the jeep), walking to Jun
-    let l = null; if (!parked || f < lin14) l = drive('lance', pk, 'pd', { seed: 5, ex: 'smile' }); else if (f < lin14 + 30) l = carOut('lance', lin14, G3([lIn[0], lIn[2]]), G3([lout[0], lout[2]]), -90, { seed: 5, ex: 'smile' });
-    else l = walk('lance', lin14 + 30, at(14, 0.5), [G3([lout[0], lout[2]]), G3(LG)], { seed: 5, ex: 'smile', armLw: 'swing', armRw: 'swing', ry: face(LG, JG), armL: 'pocket' });
-    let b = null; if (!parked || f < bin14) b = ride('bianca', pk, 'pp', { seed: 4, ex: 'neutral', armL: 'hold', armR: 'hold' }); else if (f < bin14 + 30) b = carOut('bianca', bin14, G3([bIn[0], bIn[2]]), G3([bout[0], bout[2]]), 90, { seed: 4, ex: 'neutral' });
-    else b = walk('bianca', bin14 + 30, Bn(14) + 30, [G3([bout[0], bout[2]]), G3([1.85, -1.75]), G3(BG)], { seed: 4, ex: 'neutral', armLw: 'swing', armRw: 'swing', ry: face(BG, JG) - 25, armL: 'hold', stride: 0.8 });
-    const g = stand('guardK', G3(GU), 200, { seed: 14, ex: 'neutral', armL: 'relax', armR: 'relax' }); const sa = stand('stuA', G3(SA), face(SA, JG), { seed: 15, ex: 'neutral' }), sb = stand('stuB', G3(SB), face(SB, JG), { seed: 16, ex: 'neutral', armL: 'hold' });
-    if (parked) { look(j, JG, [-1.0, 0, -3.4], 40); j.ex = 'sad'; }
-    if (is('g15') && b) { b.ex = 'stern'; b.armL = 'hold'; b.armR = 'open'; look(j, JG, BG, 40); }
-    if (is('g16', 'g17') && l) { l.ex = 'laugh'; l.armR = 'point'; look(l, LG, [-3, 0, -4.5], 30); }
-    if (is('g16', 'g17')) { sa.ex = 'laugh'; sb.ex = 'laugh'; sa.armL = 'cross'; sa.armR = 'cross'; sb.armR = 'mouth'; }
-    if (is('g17')) { g.ry = 30; g.ex = 'grin'; g.armR = 'mouth'; j.ex = 'sad'; j.head = [0, -14, 0]; }
-    if (is('g18a')) { j.ex = 'sad'; j.head = [-8, -10, 0]; if (l) l.ex = 'grin'; }
-    return done();
-  }
+    return done(); }
+
+  // ---------------- SANGLAAN (inside) ----------------
+  if (set === 'pawnI') {
+    const m = stand('mercy', I3(MW), 0, { seed: 7, ex: 'neutral', armL: 'counter', armR: 'counter' });
+    let c = null;
+    if (is('p14b', 'p35b', 'p53')) { const ln = is('p14b') ? 14 : is('p35b') ? 35 : 53; c = walk('carlaV', is('p53') ? A(53) - 10 : at(ln, 0.45), is('p53') ? at(53, 0.7) : at(ln, 0.45) + 40, [I3([1.2, 1.9]), I3([0.0, 1.0]), I3(CW)], { seed: 2, ex: ln === 35 ? 'stern' : 'sad', armLw: 'swing', armRw: 'swing', ry: 180, stride: 0.9 }); }
+    else c = stand('carlaV', I3(CW), 180, { seed: 2, ex: 'sad', armL: 'relax', armR: 'relax' });
+    look(c, CW, MW, 30); look(m, MW, CW, 30);
+    if (is('p14b') && f > at(14, 0.75)) { c.armL = 'holdHi'; c.armR = 'holdHi'; c.ex = 'cry'; prop('ring', 'carlaV', 'hand', 1, RING, { s: 1.4 }); }
+    if (is('p15')) { m.armR = 'holdHi'; m.ex = 'neutral'; prop('ring', 'mercy', 'hand', 1, RING, { s: 1.4 }); m.head = [-4, -6, 0]; if (f > at(15, 0.5)) { m.armL = 'count'; m.head = [0, 0, 0]; } }
+    if (is('p16')) { m.ex = 'sad'; m.armR = 'holdHi'; prop('ring', 'mercy', 'hand', 1, RING, { s: 1.4 }); }
+    if (is('p17')) { c.ex = 'cry'; c.armL = 'chest'; c.armR = 'chest'; }
+    if (is('p35b')) { m.armR = 'hold'; m.ex = 'smile'; m.head = [0, -16, 0]; prop('phone', 'mercy', 'hand', 1, [0, 0.04, 0.03]); }
+    if (is('p36')) { m.ex = 'laugh'; m.armR = f < at(36, 0.1) ? 'hold' : 'offer'; prop('phone', 'mercy', 'hand', 1, [0, 0.04, 0.03]); if (f > at(36, 0.7)) { m.ex = 'smile'; m.armR = 'hold'; } }
+    if (is('p37')) { c.ex = 'shock'; c.armL = 'mouth'; }
+    if (is('p38')) { c.ex = 'stern'; c.armR = f < at(38, 0.2) ? 'reach' : 'counter'; if (f < at(38, 0.2)) prop('tk', 'carlaV', 'hand', 1, TICK, { s: 1.3 }); m.ex = 'shock'; m.head = [0, -12, 0]; }
+    if (is('p39')) { m.ex = 'stern'; m.armL = 'cross'; m.armR = 'cross'; }
+    if (is('p53')) { m.ex = 'warm'; }
+    if (is('p54')) { m.ex = 'moved'; m.armR = f < at(54, 0.3) ? 'counter' : 'offer'; if (f >= at(54, 0.3)) prop('ring', 'mercy', 'hand', 1, RING, { s: 1.4 }); }
+    if (is('p55')) { c.ex = f < at(55, 0.4) ? 'cry' : 'moved'; c.armL = 'holdHi'; c.armR = 'holdHi'; prop('ring', 'carlaV', 'hand', -1, RING, { s: 1.4 }); m.ex = 'moved'; }
+    return done(); }
+
+  // ---------------- NENITA'S GARDEN ----------------
+  if (set === 'garden') {
+    const n = stand('nenita', G3(NW), face(NW, NPOT), { seed: 8, ex: 'smile', armR: 'reach', armL: 'relax' }); if (!is('g23', 'g24')) prop('can', 'nenita', 'hand', 1, [0, 0, 0.04]);
+    if (is('g21')) { n.head = [0, -10, 0]; }
+    if (is('g22')) { n.head = [0, -12, 0]; n.ex = 'laugh'; n.bounce = 0.015 * Math.sin(f * 0.2); }
+    if (is('g23', 'g24')) { n.ry = face(NW, CG); n.armR = is('g23') ? 'open' : 'relax'; n.armL = is('g23') && f > at(23, 0.5) ? 'chest' : 'relax'; n.ex = is('g23') ? (f < at(23, 0.3) ? 'laugh' : 'smile') : 'shock'; }
+    let c;
+    if (is('g21')) c = walk('carlaV', A(21) - 6, at(21, 0.85), [G3(GOUT), G3(GATE), G3([1.6, 2.2]), G3(CG)], { seed: 2, ex: 'smile', armLw: 'swing', armRw: 'hold', armR: 'hold', ry: face(CG, NW), stride: 0.9 });
+    else c = stand('carlaV', G3(CG), face(CG, NW), { seed: 2, ex: 'smile', armR: 'hold', armL: 'relax' });
+    if (is('g22')) { c.ex = 'shock'; }
+    if (is('g23')) { c.ex = 'shock'; }
+    if (is('g24')) { c.ex = 'shock'; c.armR = f < at(24, 0.25) ? 'hold' : 'relax'; c.armL = f > at(24, 0.3) ? 'mouth' : 'relax'; }
+    const drop = is('g24') ? ss(win(f, at(24, 0.25), at(24, 0.25) + 9)) : 0;
+    if (!is('g24') || f < at(24, 0.25)) prop('supot', 'carlaV', 'hand', 1, [0, 0, 0.03]);
+    else if (f < at(24, 0.25) + 12) { const r = face(CG, NW) / D; free('supot', [X.garden + CG[0] + 0.25 * Math.sin(r), lerp(0.78, 0.22, drop * drop), CG[1] + 0.25 * Math.cos(r)], { rz: drop * 1.2 }); }
+    return done(); }
+
+  // ---------------- CARLA'S ROOM (night) ----------------
+  if (set === 'kwarto2') {
+    const c = sit('carlaV', W3(CB), 0, 0.45, { seed: 2, ex: 'neutral', armL: 'relax', armR: 'relax' });
+    if (is('r11')) { const up = f > at(11, 0.55); c.armR = up ? 'phone' : 'reach'; c.ex = up ? 'smile' : 'neutral'; prop('phone', 'carlaV', 'hand', 1, [0, 0.04, 0.03]); if (!up) look(c, CB, [0.3, -0.2], 30); }
+    if (is('r12b')) { c.armR = 'phone'; c.ex = 'shock'; c.armL = 'mouth'; prop('phone', 'carlaV', 'hand', 1, [0, 0.04, 0.03]); }
+    if (is('r13')) { c.ex = 'stern'; c.armL = 'holdHi'; c.head = [-6, -8, 0]; prop('ring', 'carlaV', 'hand', -1, RING, { s: 1.4 }); }
+    if (is('r25')) { c.armR = 'hold'; c.ex = 'sad'; c.head = [0, -16, 0]; prop('phone', 'carlaV', 'hand', 1, [0, 0.04, 0.03]); }
+    if (is('r26')) { c.ex = 'cry'; c.armL = 'chest'; c.armR = 'hold'; prop('phone', 'carlaV', 'hand', 1, [0, 0.04, 0.03]); c.head = [0, -6, 0]; }
+    return done(); }
+
+  // ---------------- FLASHBACK: Nanay Rosing ----------------
+  if (set === 'flash') {
+    const n = sit('rosing', F3(NR), 90, 0.47, { seed: 9, ex: 'warm', armR: 'offer', armL: 'relax' });
+    if (is('f6a', 'f6b')) { const c = sit('carlaY', F3(CY), -90, 0.47, { seed: 2, ex: 'cry', armL: 'reach', armR: 'relax' }); prop('ring', 'rosing', 'hand', 1, RING, { s: 1.4 }); if (is('f6b') && f > at(6, 0.75)) { n.armL = 'chest'; } }
+    if (is('f60')) { n.ex = 'warm'; n.armR = 'chest'; n.armL = 'chest'; }
+    return done(); }
+
+  // ---------------- MERCY'S YARD PARTY ----------------
+  if (set === 'party') {
+    const seats = [[1, 'gst1', 21, 'laugh'], [4, 'gst2', 22, 'smile'], [6, 'gst3', 23, 'smile'], [8, 'gst4', 24, 'laugh']];
+    const shocked = ['y44a', 'y44b', 'y44c', 'y44d', 'y45', 'y46', 'y47', 'y48', 'y49a', 'y49b', 'y50', 'y51a', 'y51b'].includes(id);
+    for (const [i, c, sd, ex] of seats) { const sp = PSEATS[i]; const o = sit(c, Y3([sp[0], sp[1]]), sp[2], 0.45, { seed: sd, ex: shocked ? 'shock' : ex, armL: 'counter', armR: 'counter' });
+      look(o, [sp[0], sp[1]], is('y45') ? NP : PP, 50); if (shocked && (sd % 2)) { o.armL = 'mouth'; } if (is('y40a', 'y40b', 'y41') && sd % 2 === 0) clapA(o, sd); }
+    // Paolo with the mic; Trixie beside him
+    const kneelP = is('y49a', 'y49b', 'y50', 'y51a', 'y51b');
+    let p;
+    if (!kneelP) { p = stand('paoB', Y3(PP), RY_PP, { seed: 5, ex: 'smile', armR: 'hold', armL: 'open' }); prop('mic', 'paoB', 'hand', 1, [0, 0.03, 0.04]); }
+    else { const w = walk('paoB', A(49) - 8, A(49) + 12, [Y3(PP), Y3([-1.4, -1.6]), Y3(PK49)], { seed: 5, ex: 'cry', armLw: 'swing', armRw: 'swing', ry: RY_K49, stride: 0.9 });
+      p = w; if (f > A(49) + 12) { p.mode = 'kneel'; p.kneel = is('y49a') ? ss(win(f, A(49) + 12, A(49) + 26)) : 1; p.armL = 'reach'; p.armR = 'chest'; p.ex = 'cry'; p.head = [0, 14, 0]; } }
+    if (is('y41')) { p.ex = 'laugh'; p.armL = 'chest'; }
+    if (is('y42', 'y43')) { p.ex = 'neutral'; look(p, PP, MP, 45); }
+    if (is('y44b', 'y44d', 'y45', 'y46')) { p.ex = 'shock'; p.armR = 'relax'; p.armL = 'relax'; }
+    if (is('y44c', 'y47')) { p.ex = 'shock'; look(p, PP, TP, 40); }
+    if (is('y48')) { p.ex = 'shock'; p.armL = 'chest'; p.armR = 'relax'; }
+    if (is('y44b', 'y44c', 'y44d', 'y45', 'y46', 'y47', 'y48')) { const i = L.findIndex((o) => o.p === 'mic'); if (i >= 0 && !is('y44b')) L.splice(i, 1); }
+    const t = stand('trixieP', Y3(TP), RY_TP + 25, { seed: 4, ex: 'laugh', armL: 'hold', armR: 'relax' });
+    if (is('y40a', 'y40b', 'y41', 'y42', 'y43') || is('y44a', 'y44b') ) prop('ringT', 'trixieP', 'hand', -1, RING, { s: 1.6 });
+    if (is('y41')) { t.ex = 'moved'; t.armL = 'chest'; }
+    if (is('y44b', 'y44c', 'y45', 'y46')) { t.ry = RY_TP; t.ex = 'shock'; t.armL = 'chest'; }
+    if (is('y47')) { t.ry = RY_TP; t.ex = 'stern'; t.armR = 'open'; t.armL = 'hold'; prop('ringT', 'trixieP', 'hand', -1, RING, { s: 1.6 }); }
+    if (is('y48')) { t.ry = RY_TP; t.ex = 'stern'; const k = win(f, at(48, 0.42), at(48, 0.6));
+      t.armR = f < at(48, 0.3) ? 'holdHi' : f < at(48, 0.45) ? 'hold' : 'point'; t.armL = 'holdHi';
+      if (f < at(48, 0.42)) prop('ringT', 'trixieP', 'hand', -1, RING, { s: 1.6 });
+      else if (f < at(48, 0.78)) { const a = Y3([TP[0] - 0.12, TP[1] + 0.1]), b = Y3([PP[0] + 0.05, PP[1] + 0.12]), u = clamp(k), fall = win(f, at(48, 0.6), at(48, 0.78));
+        free('ringT', [lerp(a[0], b[0], u), u < 1 ? 1.35 + 0.15 * Math.sin(Math.PI * u) : lerp(1.3, 0.02, fall * fall), lerp(a[2], b[2], u)], { s: 1.6, rx: f * 0.6 }); } }
+    if (kneelP) { t.ry = RY_TP; t.ex = 'stern'; t.armL = 'cross'; t.armR = 'cross'; look(t, TP, PK49, 50); }
+    // Mercy: stands, then plays Carla's phone into the speaker
+    let m;
+    if (is('y43')) { m = walk('mercy', A(43) - 6, at(43, 0.6), [Y3(MP), Y3([0.2, -1.3]), Y3(MS)], { seed: 7, ex: 'stern', armLw: 'swing', armRw: 'hold', ry: face(MS, [-2.4, -2.6]), armR: 'holdHi', stride: 0.95 }); prop('phone2', 'mercy', 'hand', 1, [0, 0.04, 0.03]); }
+    else if (['y44a', 'y44b', 'y44c', 'y44d', 'y45', 'y46', 'y47', 'y48', 'y49a', 'y49b', 'y50', 'y51a', 'y51b'].includes(id)) { m = stand('mercy', Y3(MS), face(MS, PP), { seed: 7, ex: 'stern', armR: is('y44a', 'y44b', 'y44c', 'y44d') ? 'holdHi' : 'hold', armL: 'relax' }); prop('phone2', 'mercy', 'hand', 1, [0, 0.04, 0.03]); if (kneelP) look(m, MS, PK49, 50); }
+    else { m = stand('mercy', Y3(MP), RY_MP, { seed: 7, ex: 'smile', armL: 'relax', armR: 'relax' }); if (is('y42')) { m.ex = 'stern'; m.armR = 'hold'; prop('phone2', 'mercy', 'hand', 1, [0, 0.04, 0.03]); } if (is('y40a', 'y40b', 'y41')) clapA(m, 7); }
+    // Carla (navy dress) near the front
+    const c = stand('carlaP', Y3(CP), face(CP, PP), { seed: 2, ex: 'stern', armL: 'relax', armR: 'relax' });
+    if (is('y44c', 'y44d', 'y45', 'y46', 'y47', 'y48')) look(c, CP, PP, 30);
+    if (kneelP) { c.ry = RY_CP; c.ex = is('y50', 'y51a') ? 'stern' : 'sad'; c.armL = 'cross'; c.armR = 'cross'; if (is('y51a') && f > at(51, 0.5)) { c.armR = 'point'; c.armL = 'relax'; c.ry = RY_CP + 70; look(c, CP, [3, 4], 60); } }
+    // Nenita walks in (45) and stays
+    if (is('y45')) { const n = walk('nenitaP', A(45) - 6, at(45, 0.3), [Y3([3.4, 0.6]), Y3([2.0, -0.4]), Y3(NP)], { seed: 8, ex: 'stern', armLw: 'swing', armRw: 'swing', ry: RY_NP, armR: 'point', stride: 1.0 }); n.ex = 'stern'; }
+    else if (['y46', 'y47', 'y48', 'y49a', 'y49b', 'y50', 'y51a', 'y51b'].includes(id)) { const n = stand('nenitaP', Y3(NP), RY_NP, { seed: 8, ex: 'sad', armL: 'chest', armR: 'relax' }); if (kneelP) look(n, NP, PK49, 50); }
+    // the tanods come for Paolo (51)
+    if (is('y51b')) { walk('tanod', at(51, 0.55), Bn(51) + 10, [Y3([4.6, 4.6]), Y3([1.8, 1.0]), Y3([0.0, 0.2])], { seed: 14, ex: 'stern', armLw: 'swing', armRw: 'swing', ry: face([0, 0.2], PK49), stride: 1.0 }); }
+    return done(); }
   return done();
 };
+// party seats are fixed by world.js (three round tables, three chairs each); mirrored here for the actors
+const PSEATS = (() => { const out = []; for (const [tx, tz] of [[-3.4, 1.4], [0.6, 2.2], [3.9, 1.3]]) for (const a of [Math.PI - 0.62, Math.PI, Math.PI + 0.62]) out.push([tx + 0.88 * Math.sin(a), tz - 0.88 * Math.cos(a), -a * 180 / Math.PI]); return out; })();

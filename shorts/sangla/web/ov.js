@@ -468,3 +468,36 @@ Object.assign(KIND, { dna: dnaK, drawing: drawK, card: cardK, pet: petK });
 export const drawOverlays = (g, f, items) => { const src = g.canvas.ownerDocument.getElementById('c');
   for (const o of items) { if (f < o.a || f > o.b) continue; const t = (f - o.a) / Math.max(1, o.b - o.a), tl = (f - o.a) / 30; const out = o.fadeOut ? ss((o.b - f) / 8) : 1;
     g.save(); g.globalAlpha = out; KIND[o.k](g, o, t, tl, src); g.restore(); } };
+// ===== "Sinangla Ko ang Singsing" inserts =====
+// Paolo's Facebook post (full-screen insert): profile row, the caption, a photo of the mall atrium with a heart, the check-in line
+const fbSK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#0c0e16'); const k = 0.96 + 0.04 * ss(t * 3);
+  g.translate(W / 2, Hh / 2); g.scale(k, k); g.translate(-W / 2, -Hh / 2);
+  g.fillStyle = '#ffffff'; rr(g, 70, 300, W - 140, 1300, 30); g.fill(); g.fillStyle = '#1877f2'; rr(g, 70, 300, W - 140, 110, 30); g.fill(); g.fillRect(70, 360, W - 140, 50); txt(g, 'facebook', 200, 358, 56, '#ffffff', 300, { ow: 0, align: 'left' });
+  avatar(g, 170, 500, 58, 'paolo'); plain(g, 'Paolo Reyes', 250, 478, 44, '#1a1c24', 640, 'left'); plain(g, '📍 SM San Roque  •  2h', 250, 530, 32, '#65676b', 640, 'left', '');
+  const cap = 'Bukas, ang pinakamahalagang tanong ng buhay ko. 💍'; const L = wrap(g, cap, 44, W - 260, ''); L.forEach((ln, i) => plain(g, ln, 120, 630 + i * 58, 44, '#1a1c24', W - 240, 'left', ''));
+  g.save(); rr(g, 110, 780, W - 220, 600, 16); g.clip(); const gr = g.createLinearGradient(0, 780, 0, 1380); gr.addColorStop(0, '#f2e8d8'); gr.addColorStop(1, '#d8c8b0'); g.fillStyle = gr; g.fillRect(110, 780, W - 220, 600);
+  g.fillStyle = '#c8b8a0'; g.fillRect(110, 1200, W - 220, 180); for (let k = 0; k < 4; k++) { g.fillStyle = ['#2a6fb0', '#c0283a', '#e8b830', '#4f8a6a'][k]; g.fillRect(140 + k * 210, 880, 180, 40); g.fillStyle = '#cfe8f0'; g.fillRect(150 + k * 210, 930, 160, 200); }
+  g.strokeStyle = '#e8406a'; g.lineWidth = 26; g.beginPath(); g.arc(W / 2, 1160, 190, Math.PI, 0); g.stroke(); heart(g, W / 2, 1060, 90, '#ff3a5c'); g.restore();
+  const n = Math.floor(12 + 240 * ss(t * 1.5)); heart(g, 150, 1450, 26, '#ff3a5c'); plain(g, n + ' reactions', 190, 1450, 34, '#65676b', 400, 'left', ''); plain(g, '38 comments', W - 120, 1450, 34, '#65676b', 400, 'right', '');
+  g.restore(); };
+// the two receipts side by side: Carla's pawn ticket and Mercy's IOU from Paolo (same date, same reason)
+const twoRK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#120e14');
+  const card = (x, y, rot, bg, head, rows, k) => { if (k <= 0) return; g.save(); g.globalAlpha *= k; g.translate(x, y); g.rotate(rot); g.scale(0.9 + 0.1 * backE(k), 0.9 + 0.1 * backE(k)); g.fillStyle = bg; rr(g, -230, -380, 460, 760, 18); g.fill();
+    g.fillStyle = 'rgba(0,0,0,0.12)'; g.fillRect(-230, -380, 460, 110); txt(g, head, 0, -326, 50, '#ffffff', 420, { ow: 0.12, oc: '#5a2a3a' });
+    rows.forEach(([a, b, c], i) => { plain(g, a, -200, -220 + i * 120, 30, '#5a4a52', 400, 'left', ''); plain(g, b, -200, -176 + i * 120, 40, c || '#1a1418', 410, 'left', 'bold'); }); g.restore(); };
+  card(290, 900, -0.05, '#f6b8cc', 'SANGLA', [['Pangalan', 'Carla Santos'], ['Petsa', 'Hunyo 3'], ['Halaga', '₱38,000', '#a8202a'], ['Dahilan', 'Pang-opera ni Mama', '#a8202a']], ss(t * 4));
+  card(790, 930, 0.05, '#fbf2c8', 'UTANG', [['Pangalan', 'Paolo Reyes'], ['Petsa', 'Hunyo 3'], ['Halaga', '₱40,000', '#a8202a'], ['Dahilan', 'Pang-opera ni Mama', '#a8202a']], ss((t - 0.2) * 4));
+  const k = ss((t - 0.5) * 4); if (k > 0) { g.save(); g.globalAlpha *= k; txt(g, 'PAREHONG LALAKI', W / 2, 1480, 92, '#ff4a6a', 960); g.restore(); }
+  g.restore(); };
+// Mercy's phone: Trixie's engagement photo (small card in the top band, never over a face)
+const engPK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#12101a'); const k = 1.75 * (0.94 + 0.06 * backE(ss(t * 4))); g.translate(W / 2, Hh / 2 - 40); g.scale(k, k);
+  g.fillStyle = '#1a1c22'; rr(g, -230, -330, 460, 660, 46); g.fill(); g.fillStyle = '#fbf2f4'; rr(g, -205, -290, 410, 590, 20); g.fill();
+  g.save(); rr(g, -205, -290, 410, 440, 20); g.clip(); const gr = g.createLinearGradient(0, -290, 0, 150); gr.addColorStop(0, '#ffc8d8'); gr.addColorStop(1, '#f2a0b8'); g.fillStyle = gr; g.fillRect(-205, -290, 410, 440);
+  avatar(g, -80, -60, 90, 'trixie'); avatar(g, 80, -60, 90, 'paolo'); heart(g, 0, -210, 40, '#ff3a5c'); g.restore();
+  plain(g, 'ENGAGED NA! 💍', 0, 200, 40, '#c8184a', 380, 'center'); plain(g, 'Trixie & Paolo', 0, 252, 32, '#5a4a52', 380, 'center', ''); g.restore(); };
+// chat: Carla's message, "Seen" under it, no reply
+const seenK = (g, o, t, tl) => { const k = backE(ss(t * 5)) * ss((1 - t) * 8); g.save(); g.translate(W / 2, o.y ?? 330); g.scale(k, k);
+  g.fillStyle = 'rgba(250,250,252,0.97)'; rr(g, -440, -150, 880, 300, 40); g.fill(); avatar(g, -360, -70, 40, 'paolo'); plain(g, 'Paolo ❤', -300, -82, 36, '#1a1c24', 400, 'left');
+  g.fillStyle = '#0084ff'; rr(g, -120, -20, 520, 86, 40); g.fill(); plain(g, 'Babe, kumusta si Mama? 🙏', 140, 24, 32, '#ffffff', 480, 'center', '');
+  plain(g, t > 0.3 ? 'Seen 2 days ago' : 'Delivered', 390, 104, 28, '#8a8d93', 400, 'right', ''); g.restore(); };
+Object.assign(KIND, { fbS: fbSK, twoR: twoRK, engP: engPK, seen: seenK });
