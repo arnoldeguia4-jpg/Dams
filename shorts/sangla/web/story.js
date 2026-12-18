@@ -33,7 +33,7 @@ const MA = at3(X.mall), KT = at3(X.kanto), PI = at3(X.pawnI), GD = at3(X.garden)
 
 // ===== places (local to each set) =====
 // mall: Trixie under the flower arch, Paolo kneeling in front of her, three shoppers, Carla watching from the back
-const TX = [-0.5, -1.15], PK = [0.45, -1.5], PK2 = [0.35, -1.45], S1 = [-1.7, -0.2], S2 = [1.4, -0.35], S3 = [2.0, 0.5], CA = [2.9, 2.9], CA2 = [5.0, 5.4];
+const TX = [-0.5, -1.15], PK = [0.45, -1.5], PK2 = [0.35, -1.45], S1 = [-1.7, -0.2], S2 = [1.4, -0.35], S3 = [2.4, 0.6], CA = [2.9, 2.9], CA2 = [5.0, 5.4];
 const RY_T = face(TX, PK), RY_P = face(PK, TX), RY_CA = face(CA, TX), RY_PC = face(PK2, CA) - 15;
 // kanto: Carla behind her stall, the customer, Paolo at the stall; outside the sanglaan (cash + hug); barangay; the store
 const CS = [7.3, -1.9], C1 = [6.45, -0.75], P8 = [8.7, -1.1], DOOR = [-2.1, -2.25], CQ = [-2.0, -0.9], PQ = [-1.62, -0.9];
@@ -98,7 +98,7 @@ TKS('r26', A(26) - 6, 'kwarto2', 'home', 'carlaV', -15, 0.66, 0.56, { fov: 32, n
 SH('m27', A(27) - 10, 'mall', 'mall', [C(A(27) - 10, MA([1.0, 1.5, 5.0]), MA([4.0, 1.1, 1.5]), 44), C(Bn(27), MA([1.3, 1.5, 4.7]), MA([3.2, 1.15, 2.0]), 42)]);
 SH('m28', A(28) - 6, 'mall', 'mall', [C(A(28) - 6, MA([-0.9, 1.35, 1.6]), MA([0.0, 0.95, -1.35]), 44), C(Bn(28), MA([-0.75, 1.3, 1.1]), MA([0.0, 0.95, -1.35]), 42)]);
 TKC('m29', A(29) - 4, 'mall', 'mall', 'trixie', RY_T, -1, 0.8, 0.72, { deg: 30 });
-SH('m30a', A(30) - 4, 'mall', 'mall', [C(A(30) - 4, MA([-0.6, 1.8, 4.6]), MA([-0.1, 1.1, -1.3]), 52), C(at(30, 0.5), MA([-0.5, 1.75, 4.1]), MA([-0.1, 1.1, -1.3]), 50)]);
+SH('m30a', A(30) - 4, 'mall', 'mall', [C(A(30) - 4, MA([-0.3, 1.9, 5.8]), MA([-0.15, 1.1, -1.3]), 54), C(at(30, 0.5), MA([-0.25, 1.85, 5.3]), MA([-0.15, 1.1, -1.3]), 54)]);
 TKS('m30b', at(30, 0.5), 'mall', 'mall', 'carlaV', RY_CA + 25, 1.2, 1.05, { fov: 36, dy: -0.36 });
 TKS('m31', A(31) - 4, 'mall', 'mall', 'pao', RY_PC + 30, 0.82, 0.7, { fov: 32, kicks: [[at(31, 0.5), 0.01]] });
 TKS('m32', A(32) - 4, 'mall', 'mall', 'trixie', 55, 0.8, 0.72, { fov: 33 });
