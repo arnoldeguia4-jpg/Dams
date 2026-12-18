@@ -1,0 +1,312 @@
+[
+ {
+  "id": 1,
+  "spk": "CARLA",
+  "text": "Sinangla ko ang singsing ng nanay ko para sa kanya."
+ },
+ {
+  "id": 2,
+  "spk": "CARLA",
+  "text": "Makalipas ang isang buwan… nakita ko ang pera ko. Kumikinang. Nasa daliri ng ibang babae."
+ },
+ {
+  "id": 3,
+  "spk": "PAOLO",
+  "text": "Trixie… will you marry me?"
+ },
+ {
+  "id": 4,
+  "spk": "CARLA",
+  "text": "Ako si Carla. Nagtitinda ako ng kakanin tuwing umaga sa tapat ng palengke. Puto, kutsinta, sapin-sapin."
+ },
+ {
+  "id": 5,
+  "spk": "CARLA",
+  "text": "Isa lang ang mamahaling bagay na meron ako. Ang singsing ni Nanay. Ginto, may maliit na perlas."
+ },
+ {
+  "id": 6,
+  "spk": "NANAY",
+  "text": "Anak, itago mo 'to. Para sa araw na kailangan mo talaga. Hindi para sa luho… para sa pag-ibig."
+ },
+ {
+  "id": 7,
+  "spk": "CARLA",
+  "text": "Iyon ang huling bilin ni Nanay bago siya pumanaw. Kaya hindi ko 'yon hinubad. Kahit kailan."
+ },
+ {
+  "id": 8,
+  "spk": "CARLA",
+  "text": "Tatlong taon na kami ni Paolo noon. Malambing. Laging may \"babe,\" laging may pangako."
+ },
+ {
+  "id": 9,
+  "spk": "PAOLO",
+  "text": "Babe, konting tiis na lang. Pag naka-ipon ako, ikaw na ang ihaharap ko sa altar."
+ },
+ {
+  "id": 10,
+  "spk": "CARLA",
+  "text": "At naniwala ako. Kahit ako ang laging nagbabayad ng load niya, ng pamasahe niya, ng utang niya."
+ },
+ {
+  "id": 11,
+  "spk": "CARLA",
+  "text": "Isang gabi, tumawag siya. Umiiyak."
+ },
+ {
+  "id": 12,
+  "spk": "PAOLO",
+  "text": "Babe… si Mama. Ooperahan na raw bukas. Kulang kami ng apatnapung libo. Hindi ko na alam ang gagawin ko…"
+ },
+ {
+  "id": 13,
+  "spk": "CARLA",
+  "text": "Wala akong ipon. Naubos na sa kanya. Pero may singsing ako."
+ },
+ {
+  "id": 14,
+  "spk": "CARLA",
+  "text": "Kinabukasan, pumasok ako sa Sanglaan ni Aling Mercy. Nanginginig ang kamay ko habang hinuhubad ko ang singsing."
+ },
+ {
+  "id": 15,
+  "spk": "MERCY",
+  "text": "Tatlumpu't walong libo, iha. Apat na buwan lang ang palugit. Pag hindi natubos… mailalako na 'to."
+ },
+ {
+  "id": 16,
+  "spk": "MERCY",
+  "text": "Sigurado ka? Pamana 'to, kita ko sa mga mata mo."
+ },
+ {
+  "id": 17,
+  "spk": "CARLA",
+  "text": "Sigurado po ako. Para po 'to sa buhay ng isang nanay."
+ },
+ {
+  "id": 18,
+  "spk": "CARLA",
+  "text": "Iniabot ko kay Paolo ang buong pera. Niyakap niya ako nang mahigpit."
+ },
+ {
+  "id": 19,
+  "spk": "PAOLO",
+  "text": "Ikaw lang talaga, babe. Hinding-hindi kita makakalimutan."
+ },
+ {
+  "id": 20,
+  "spk": "CARLA",
+  "text": "Pero pagkatapos noon, bihira na siyang mag-reply. Busy daw sa ospital."
+ },
+ {
+  "id": 21,
+  "spk": "CARLA",
+  "text": "Kaya isang Linggo, nagdala ako ng prutas at kakanin sa bahay nila. Para sa nanay niyang inoperahan."
+ },
+ {
+  "id": 22,
+  "spk": "CARLA",
+  "text": "Nadatnan ko si Aling Nenita… nagdidilig ng halaman. Nakangiti. Malakas."
+ },
+ {
+  "id": 23,
+  "spk": "NANAY",
+  "text": "Ay, Carla! Operasyon? Wala naman akong sakit, iha. Sino'ng nagsabi?"
+ },
+ {
+  "id": 24,
+  "spk": "CARLA",
+  "text": "Nalaglag ang supot ng kakanin sa kamay ko."
+ },
+ {
+  "id": 25,
+  "spk": "CARLA",
+  "text": "Pag-uwi ko, may post sa Facebook. Si Paolo, naka-tag sa mall. \"Bukas, ang pinakamahalagang tanong ng buhay ko.\""
+ },
+ {
+  "id": 26,
+  "spk": "CARLA",
+  "text": "Hindi ako ang tinatanong niya."
+ },
+ {
+  "id": 27,
+  "spk": "CARLA",
+  "text": "Pumunta pa rin ako. Gusto kong makita ng sarili kong mata."
+ },
+ {
+  "id": 28,
+  "spk": "PAOLO",
+  "text": "Trixie… will you marry me?"
+ },
+ {
+  "id": 29,
+  "spk": "TRIXIE",
+  "text": "Yes! Yes, babe! Ang ganda ng singsing!"
+ },
+ {
+  "id": 30,
+  "spk": "CARLA",
+  "text": "Pulang kahon. Malaking bato. At sa likod ng palakpakan, hawak ko ang pink na resibo ng sanglaan."
+ },
+ {
+  "id": 31,
+  "spk": "CARLA",
+  "text": "Nagkatinginan kami ni Paolo. Namutla siya."
+ },
+ {
+  "id": 32,
+  "spk": "TRIXIE",
+  "text": "Babe, sino 'yon? Bakit nakatitig sa 'yo?"
+ },
+ {
+  "id": 33,
+  "spk": "PAOLO",
+  "text": "Ah… wala, pinsan ko lang. Medyo… may problema sa utak."
+ },
+ {
+  "id": 34,
+  "spk": "CARLA",
+  "text": "Hindi ako umiyak doon. Tumalikod lang ako. Dahan-dahan. Ayokong makita niya kung gaano niya ako nadurog."
+ },
+ {
+  "id": 35,
+  "spk": "CARLA",
+  "text": "Kinabukasan, bumalik ako sa sanglaan. Hihingi sana ako ng palugit. Pero si Aling Mercy, nakatitig sa cellphone niya."
+ },
+ {
+  "id": 36,
+  "spk": "MERCY",
+  "text": "Tingnan mo, iha. Engaged na ang anak kong si Trixie! Mabait daw ang lalaki. Inutangan pa nga ako noong isang buwan… pang-opera raw ng nanay niya."
+ },
+ {
+  "id": 37,
+  "spk": "CARLA",
+  "text": "Pang-opera… ng nanay niya?"
+ },
+ {
+  "id": 38,
+  "spk": "CARLA",
+  "text": "Inilapag ko sa mesa ang resibo ko. Parehong araw. Parehong dahilan. Parehong lalaki."
+ },
+ {
+  "id": 39,
+  "spk": "MERCY",
+  "text": "Dalawang babae… isang kasinungalingan. Iha, may engagement party sila sa Sabado. Pumunta ka."
+ },
+ {
+  "id": 40,
+  "spk": "CARLA",
+  "text": "Sabado. Puno ng ilaw ang bakuran nina Aling Mercy. Nakatayo si Paolo sa harap, naka-blazer, hawak ang mikropono."
+ },
+ {
+  "id": 41,
+  "spk": "PAOLO",
+  "text": "Lahat ng pinaghirapan ko… para lang sa 'yo, Trixie. Pinag-ipunan ko ang singsing na 'yan nang buong puso."
+ },
+ {
+  "id": 42,
+  "spk": "MERCY",
+  "text": "Pinag-ipunan? Bago tayo kumain, may ipaparinig lang ako."
+ },
+ {
+  "id": 43,
+  "spk": "CARLA",
+  "text": "Pinindot ni Aling Mercy ang cellphone ko. Umalingawngaw sa speaker ang boses ni Paolo."
+ },
+ {
+  "id": 44,
+  "spk": "PAOLO",
+  "text": "Babe… si Mama. Ooperahan na raw bukas. Kulang kami ng apatnapung libo. Hindi ko na alam ang gagawin ko…"
+ },
+ {
+  "id": 45,
+  "spk": "NANAY",
+  "text": "Anak, wala akong sakit! Ilang beses mo na akong pinatay sa kwento mo?!"
+ },
+ {
+  "id": 46,
+  "spk": "CARLA",
+  "text": "Tumahimik ang buong bakuran. Ang tunog na lang ng kubyertos na nahulog."
+ },
+ {
+  "id": 47,
+  "spk": "TRIXIE",
+  "text": "Ginamit mo ang singsing ng patay na nanay niya… para bilhan ako ng singsing?! Kinuha mo pa ang pera ng mama ko!"
+ },
+ {
+  "id": 48,
+  "spk": "CARLA",
+  "text": "Hinubad ni Trixie ang singsing at ibinato sa dibdib ni Paolo."
+ },
+ {
+  "id": 49,
+  "spk": "PAOLO",
+  "text": "Carla… babe, mali ako. Ikaw talaga ang mahal ko. Patawarin mo na ako, please…"
+ },
+ {
+  "id": 50,
+  "spk": "CARLA",
+  "text": "Lumuhod ka rin sa kanya noong isang araw, Paolo. Sanay ka na palang lumuhod."
+ },
+ {
+  "id": 51,
+  "spk": "CARLA",
+  "text": "Pero hindi na ako ang sasalo sa 'yo. Doon ka na lumuhod sa barangay. Hinihintay ka na nila."
+ },
+ {
+  "id": 52,
+  "spk": "CARLA",
+  "text": "Kinabukasan, nagsampa ng reklamo si Aling Mercy. Isinauli ng tindahan ang singsing ni Paolo, at napunta ang pera sa mga niloko niya."
+ },
+ {
+  "id": 53,
+  "spk": "CARLA",
+  "text": "Pagbalik ko sa sanglaan, may maliit na kahon na sa mesa."
+ },
+ {
+  "id": 54,
+  "spk": "MERCY",
+  "text": "Ang singsing ng nanay mo, iha. Wala nang interes. Hindi 'yan dapat naging presyo ng kasinungalingan ng iba."
+ },
+ {
+  "id": 55,
+  "spk": "CARLA",
+  "text": "Isinuot ko ulit. Sakto pa rin. Parang hawak ulit ni Nanay ang kamay ko."
+ },
+ {
+  "id": 56,
+  "spk": "MERCY",
+  "text": "At iha, 'yung kakanin mo sa party… ubos. Bakante 'yung pwesto sa harap ng sanglaan ko. Sa 'yo na, libre ang unang taon."
+ },
+ {
+  "id": 57,
+  "spk": "TRIXIE",
+  "text": "Ate Carla… sorry. Ako ang unang suki mo, ha?"
+ },
+ {
+  "id": 58,
+  "spk": "CARLA",
+  "text": "Makalipas ang tatlong buwan, may maliit na tindahan na ako. \"Kakanin ni Carla.\" May pila tuwing umaga."
+ },
+ {
+  "id": 59,
+  "spk": "CARLA",
+  "text": "Si Paolo? Huling balita ko, naglilinis siya ng kalsada sa barangay. Serbisyo raw, habang binabayaran ang utang."
+ },
+ {
+  "id": 60,
+  "spk": "NANAY",
+  "text": "Para sa araw na kailangan mo talaga. Hindi para sa luho… para sa pag-ibig."
+ },
+ {
+  "id": 61,
+  "spk": "CARLA",
+  "text": "Tama si Nanay. Ginamit ko nga ang singsing para sa pag-ibig. Mali lang ang taong pinili ko."
+ },
+ {
+  "id": 62,
+  "spk": "CARLA",
+  "text": "Sinangla ko ang singsing para sa kanya. Pero ang natubos ko… ang sarili ko."
+ }
+]
