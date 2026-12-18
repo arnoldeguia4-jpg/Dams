@@ -38,7 +38,7 @@ const RY_T = face(TX, PK), RY_P = face(PK, TX), RY_CA = face(CA, TX), RY_PC = fa
 // kanto: Carla behind her stall, the customer, Paolo at the stall; outside the sanglaan (cash + hug); barangay; the store
 const CS = [7.3, -1.9], C1 = [6.45, -0.75], P8 = [8.6, -0.5], DOOR = [-2.1, -2.25], CQ = [-2.0, -0.9], PQ = [-1.62, -0.9];
 const PN = [-9.8, -1.0];                                   // Paolo on the phone at night (barangay end of the street)
-const M56 = [-0.9, -1.9], C56 = [0.4, -0.9], T57 = [1.3, -0.35], SHUT = [1.3, -3.0];
+const M56 = [-0.55, -1.55], C56 = [0.4, -0.9], T57 = [1.3, -0.35], SHUT = [1.3, -3.0];
 const SC = [1.3, -2.45], Q1 = [1.1, -1.25], Q2 = [1.85, -0.5], Q3 = [2.55, 0.15], Q4 = [3.25, 0.75];
 // sanglaan interior: Mercy behind the counter window (x -0.9), Carla in front of it
 const MW = [-1.0, -1.0], CW = [-0.9, 0.35];
@@ -392,7 +392,7 @@ export const actorsAt = (f) => {
     if (is('y44c', 'y44d', 'y45', 'y46', 'y47', 'y48')) look(c, CP, PP, 30);
     if (kneelP) { c.ry = RY_CP; c.ex = is('y50', 'y51a') ? 'stern' : 'sad'; c.armL = 'cross'; c.armR = 'cross'; if (is('y51a') && f > at(51, 0.5)) { c.armR = 'point'; c.armL = 'relax'; c.ry = RY_CP + 70; look(c, CP, [3, 4], 60); } }
     // Nenita walks in (45) and stays
-    if (is('y45')) { const n = walk('nenitaP', A(45) - 6, at(45, 0.3), [Y3([3.4, 0.6]), Y3([2.0, -0.4]), Y3(NP)], { seed: 8, ex: 'stern', armLw: 'swing', armRw: 'swing', ry: RY_NP, armR: 'point', stride: 1.0 }); n.ex = 'stern'; }
+    if (is('y45')) { const n = walk('nenitaP', A(45) - 6, at(45, 0.3), [Y3([2.8, 0.2]), Y3([2.0, -0.4]), Y3(NP)], { seed: 8, ex: 'stern', armLw: 'swing', armRw: 'swing', ry: RY_NP, armR: 'point', stride: 1.0 }); n.ex = 'stern'; }
     else if (['y46', 'y47', 'y48', 'y49a', 'y49b', 'y50', 'y51a', 'y51b'].includes(id)) { const n = stand('nenitaP', Y3(NP), RY_NP, { seed: 8, ex: 'sad', armL: 'chest', armR: 'relax' }); if (kneelP) look(n, NP, PK49, 50); }
     // the tanods come for Paolo (51)
     if (is('y51b')) { walk('tanod', at(51, 0.55), Bn(51) + 10, [Y3([4.6, 4.6]), Y3([1.8, 1.0]), Y3([0.0, 0.2])], { seed: 14, ex: 'stern', armLw: 'swing', armRw: 'swing', ry: face([0, 0.2], PK49), stride: 1.0 }); }
