@@ -33,10 +33,10 @@ const MA = at3(X.mall), KT = at3(X.kanto), PI = at3(X.pawnI), GD = at3(X.garden)
 
 // ===== places (local to each set) =====
 // mall: Trixie under the flower arch, Paolo kneeling in front of her, three shoppers, Carla watching from the back
-const TX = [-0.5, -1.15], PK = [0.45, -1.5], PK2 = [0.35, -1.45], S1 = [-2.3, -0.3], S2 = [2.0, -0.2], S3 = [2.7, 0.75], CA = [2.9, 2.9], CA2 = [5.0, 5.4];
+const TX = [-0.5, -1.15], PK = [0.45, -1.5], PK2 = [0.35, -1.45], S1 = [-1.7, -0.2], S2 = [1.4, -0.35], S3 = [2.0, 0.5], CA = [2.9, 2.9], CA2 = [5.0, 5.4];
 const RY_T = face(TX, PK), RY_P = face(PK, TX), RY_CA = face(CA, TX), RY_PC = face(PK2, CA) - 15;
 // kanto: Carla behind her stall, the customer, Paolo at the stall; outside the sanglaan (cash + hug); barangay; the store
-const CS = [7.3, -1.9], C1 = [6.45, -0.75], P8 = [8.6, -0.5], DOOR = [-2.1, -2.25], CQ = [-2.0, -0.9], PQ = [-1.62, -0.9];
+const CS = [7.3, -1.9], C1 = [6.45, -0.75], P8 = [8.7, -1.1], DOOR = [-2.1, -2.25], CQ = [-2.0, -0.9], PQ = [-1.62, -0.9];
 const PN = [-9.8, -1.0];                                   // Paolo on the phone at night (barangay end of the street)
 const M56 = [-0.55, -1.55], C56 = [0.4, -0.9], T57 = [1.3, -0.35], SHUT = [1.3, -3.0];
 const SC = [1.3, -2.45], Q1 = [1.1, -1.25], Q2 = [1.85, -0.5], Q3 = [2.55, 0.15], Q4 = [3.25, 0.75];
@@ -56,34 +56,38 @@ const NR = [-0.33, -0.6], CY = [0.55, -0.5];
 const DAY = 'day', NT = 'night';
 // HOOK (no text): the mall proposal seen by Carla
 TKS('h1', 0, 'mall', 'mall', 'carlaV', RY_CA + 22, 0.72, 0.62, { fov: 32, dy: -0.2 });
-SH('h2a', A(2) - 6, 'mall', 'mall', [C(A(2) - 6, MA([0.7, 1.5, 3.0]), MA([0.0, 1.0, -1.35]), 44), C(at(2, 0.55), MA([0.5, 1.35, 1.5]), MA([0.0, 0.95, -1.35]), 40)]);
+SH('h2a', A(2) - 6, 'mall', 'mall', [C(A(2) - 6, MA([-0.9, 1.35, 1.6]), MA([0.0, 0.95, -1.35]), 44), C(at(2, 0.55), MA([-0.75, 1.3, 1.1]), MA([0.0, 0.95, -1.35]), 42)]);
 TKS('h2b', at(2, 0.55), 'mall', 'mall', 'trixie', RY_T - 40, 0.8, 0.7, { fov: 32, dy: -0.22 });
 TKC('h3', A(3) - 8, 'mall', 'mall', 'pao', RY_P, 1, 0.85, 0.75, { deg: 40, dy: -0.25, kicks: [[A(3) + 10, 0.01]] });
 // THE RING OF NANAY: Carla's kakanin stall in front of the palengke
 SH('s4a', A(4) - 10, 'kanto', DAY, [C(A(4) - 10, KT([8.0, 2.3, 6.0]), KT([7.9, 1.9, -2.5]), 48), C(at(4, 0.55), KT([7.8, 1.7, 3.6]), KT([7.4, 1.25, -1.4]), 42)]);
 TKC('s4b', at(4, 0.55), 'kanto', DAY, 'carla', 0, -1, 0.78, 0.68, { deg: 28 });
 TKS('s5', A(5) - 6, 'kanto', DAY, 'carla', 18, 0.76, 0.66, { fov: 32, dy: -0.2 });
+TKS('s5b', at(5, 0.5), 'kanto', DAY, 'carla', 10, 0.44, 0.38, { part: 'hand', side: -1, fov: 32, dy: 0.1, up: 0.06 });
 SH('f6a', A(6) - 10, 'flash', 'flash', [C(A(6) - 10, FL([0.2, 1.3, 1.6]), FL([0.05, 1.05, -0.55]), 52), C(at(6, 0.4), FL([0.15, 1.28, 1.45]), FL([0.05, 1.05, -0.55]), 50)], { fx: { sat: 0.65, warm: 0.35, vig: 0.55 } });
 TKC('f6b', at(6, 0.4), 'flash', 'flash', 'rosing', 90, 1, 0.74, 0.64, { deg: 32, fx: { sat: 0.65, warm: 0.35, vig: 0.55 } });
 TKC('s7', A(7) - 6, 'kanto', DAY, 'carla', 0, 1, 0.72, 0.6, { deg: 25 });
-SH('s8', A(8) - 6, 'kanto', DAY, [C(A(8) - 6, KT([6.6, 1.5, 2.8]), KT([8.2, 1.05, -1.0]), 42), C(Bn(8), KT([6.9, 1.45, 2.2]), KT([8.0, 1.05, -1.1]), 40)], { fx: { warm: 0.2 } });
+SH('s7b', at(7, 0.55), 'kanto', DAY, [C(at(7, 0.55), KT([7.25, 1.45, -0.35]), KT([7.15, 1.2, -1.9]), 46), C(Bn(7), KT([7.22, 1.42, -0.55]), KT([7.15, 1.2, -1.9]), 42)]);
+SH('s8', A(8) - 6, 'kanto', DAY, [C(A(8) - 6, KT([8.3, 1.6, 2.6]), KT([8.0, 1.1, -1.3]), 48), C(Bn(8), KT([8.2, 1.55, 2.0]), KT([8.0, 1.1, -1.3]), 46)], { fx: { warm: 0.2 } });
 TKC('s9', A(9) - 4, 'kanto', DAY, 'pao', face(P8, CS), 1, 0.8, 0.7, { deg: 30, fx: { warm: 0.2 } });
-SH('s10', A(10) - 6, 'kanto', DAY, [C(A(10) - 6, KT([7.7, 1.45, 2.2]), KT([7.95, 1.1, -1.1]), 42), C(Bn(10), KT([7.8, 1.4, 1.6]), KT([7.95, 1.1, -1.1]), 40)]);
+SH('s10', A(10) - 6, 'kanto', DAY, [C(A(10) - 6, KT([8.0, 1.45, 1.75]), KT([8.0, 1.15, -1.4]), 54), C(Bn(10), KT([8.0, 1.42, 1.45]), KT([8.0, 1.15, -1.4]), 54)]);
 // THE CALL (night)
-SH('r11', A(11) - 10, 'kwarto2', 'home', [C(A(11) - 10, KW([1.1, 1.4, 1.35]), KW([-0.3, 0.8, -0.7]), 44), C(Bn(11), KW([0.8, 1.3, 0.9]), KW([-0.3, 0.85, -0.7]), 40)], { night: true });
-TKC('n12a', A(12) - 4, 'kanto', NT, 'pao', 20, -1, 0.8, 0.7, { deg: 28, night: true });
+SH('r11', A(11) - 10, 'kwarto2', 'home', [C(A(11) - 10, KW([1.1, 1.4, 1.35]), KW([-0.3, 1.0, -0.7]), 44), C(Bn(11), KW([0.8, 1.3, 0.9]), KW([-0.3, 1.05, -0.7]), 40)], { night: true });
+TKC('n12a', A(12) - 4, 'kanto', NT, 'pao', 20, -1, 0.8, 0.7, { deg: 28, night: true, dy: 0.02 });
 TKC('r12b', at(12, 0.55), 'kwarto2', 'home', 'carlaV', 0, 1, 0.76, 0.66, { deg: 25, night: true });
 TKS('r13', A(13) - 4, 'kwarto2', 'home', 'carlaV', -32, 0.85, 0.75, { fov: 32, dy: -0.22, night: true });
 // THE PAWNSHOP
 SH('k14a', A(14) - 10, 'kanto', DAY, [C(A(14) - 10, KT([-2.9, 2.4, 6.1]), KT([-2.9, 1.9, -2.6]), 58), C(at(14, 0.45), KT([-2.8, 2.3, 5.8]), KT([-2.9, 1.85, -2.6]), 58)]);
 SH('p14b', at(14, 0.45), 'pawnI', 'mkt', [C(at(14, 0.45), PI([1.1, 1.5, 1.8]), PI([-0.9, 1.15, -0.4]), 42), C(Bn(14), PI([0.9, 1.45, 1.4]), PI([-0.9, 1.15, -0.4]), 40)]);
+TKS('p14c', at(14, 0.72), 'pawnI', 'mkt', 'carlaV', 190, 0.44, 0.38, { part: 'hand', side: 1, fov: 34, dy: 0.12 });
 SH('p15', A(15) - 4, 'pawnI', 'mkt', [C(A(15) - 4, PI([0.35, 1.45, 0.95]), PI([-1.0, 1.36, -1.0]), 32), C(Bn(15), PI([0.25, 1.45, 0.8]), PI([-1.0, 1.36, -1.0]), 30)]);
 TKS('p16', A(16) - 4, 'pawnI', 'mkt', 'mercy', 25, 0.64, 0.56, { fov: 32 });
 SH('p17', A(17) - 4, 'pawnI', 'mkt', [C(A(17) - 4, PI([-0.3, 1.5, -1.55]), PI([-0.9, 1.36, 0.35]), 34), C(Bn(17), PI([-0.35, 1.5, -1.45]), PI([-0.9, 1.36, 0.35]), 32)]);
-SH('k18', A(18) - 6, 'kanto', DAY, [C(A(18) - 6, KT([-1.75, 1.5, 2.2]), KT([-1.8, 1.1, -0.9]), 42), C(Bn(18), KT([-1.8, 1.45, 1.6]), KT([-1.8, 1.15, -0.9]), 38)]);
+SH('k18', A(18) - 6, 'kanto', DAY, [C(A(18) - 6, KT([-1.75, 1.5, 2.2]), KT([-1.8, 1.1, -0.9]), 42), C(at(18, 0.5), KT([-1.8, 1.45, 1.6]), KT([-1.8, 1.15, -0.9]), 38)]);
+SH('k18b', at(18, 0.5), 'kanto', DAY, [C(at(18, 0.5), KT([-2.9, 1.5, 0.6]), KT([-1.7, 1.35, -0.9]), 38), C(Bn(18), KT([-2.75, 1.5, 0.4]), KT([-1.7, 1.35, -0.9]), 34)]);
 TKS('k19', A(19) - 4, 'kanto', DAY, 'pao', face(PQ, CQ) + 65, 0.7, 0.62, { fov: 32 });
 // THE MOTHER WHO ISN'T SICK
-TKC('s20', A(20) - 10, 'kanto', DAY, 'carla', 0, 1, 0.76, 0.66, { deg: 25, fx: { sat: 0.85 } });
+TKC('s20', A(20) - 10, 'kanto', DAY, 'carla', 0, 1, 0.76, 0.66, { deg: 25, dy: 0.04, fx: { sat: 0.85 } });
 SH('g21', A(21) - 6, 'garden', DAY, [C(A(21) - 6, GD([0.4, 1.5, -0.4]), GD([2.2, 1.1, 3.6]), 44), C(Bn(21), GD([0.0, 1.5, -0.6]), GD([1.0, 1.1, 1.6]), 42)]);
 SH('g22', A(22) - 4, 'garden', DAY, [C(A(22) - 4, GD([0.3, 1.45, 1.7]), GD([-2.1, 0.95, -0.4]), 40), C(Bn(22), GD([-0.2, 1.4, 1.2]), GD([-2.1, 0.95, -0.4]), 36)]);
 TKC('g23', A(23) - 4, 'garden', DAY, 'nenita', face(NW, CG), -1, 0.8, 0.7, { deg: 25 });
@@ -91,12 +95,12 @@ TKS('g24', A(24) - 4, 'garden', DAY, 'carlaV', face(CG, NW), 1.25, 1.05, { fov: 
 SH('r25', A(25) - 10, 'kwarto2', 'home', [C(A(25) - 10, KW([1.0, 1.35, 1.2]), KW([-0.3, 0.85, -0.7]), 42), C(Bn(25), KW([0.6, 1.3, 0.7]), KW([-0.3, 0.9, -0.7]), 38)], { night: true });
 TKS('r26', A(26) - 6, 'kwarto2', 'home', 'carlaV', -15, 0.66, 0.56, { fov: 32, night: true, fx: { sat: 0.8 } });
 // THE PROPOSAL
-SH('m27', A(27) - 10, 'mall', 'mall', [C(A(27) - 10, MA([2.0, 1.5, 1.0]), MA([4.4, 1.1, 4.4]), 42), C(Bn(27), MA([1.8, 1.5, 0.9]), MA([3.2, 1.2, 3.2]), 40)]);
-SH('m28', A(28) - 6, 'mall', 'mall', [C(A(28) - 6, MA([0.9, 1.4, 2.2]), MA([0.0, 0.9, -1.35]), 42), C(Bn(28), MA([0.6, 1.3, 1.4]), MA([0.0, 0.9, -1.35]), 38)]);
-TKC('m29', A(29) - 4, 'mall', 'mall', 'trixie', RY_T, 1, 0.8, 0.72, { deg: 30 });
-SH('m30a', A(30) - 4, 'mall', 'mall', [C(A(30) - 4, MA([-1.3, 1.7, 3.9]), MA([0.0, 1.1, -1.3]), 46), C(at(30, 0.5), MA([-1.1, 1.65, 3.2]), MA([0.0, 1.1, -1.3]), 44)]);
-TKS('m30b', at(30, 0.5), 'mall', 'mall', 'carlaV', RY_CA + 25, 0.82, 0.7, { fov: 34, dy: -0.18 });
-TKS('m31', A(31) - 4, 'mall', 'mall', 'pao', RY_PC + 10, 0.82, 0.7, { fov: 32, kicks: [[at(31, 0.5), 0.01]] });
+SH('m27', A(27) - 10, 'mall', 'mall', [C(A(27) - 10, MA([1.0, 1.5, 5.0]), MA([4.0, 1.1, 1.5]), 44), C(Bn(27), MA([1.3, 1.5, 4.7]), MA([3.2, 1.15, 2.0]), 42)]);
+SH('m28', A(28) - 6, 'mall', 'mall', [C(A(28) - 6, MA([-0.9, 1.35, 1.6]), MA([0.0, 0.95, -1.35]), 44), C(Bn(28), MA([-0.75, 1.3, 1.1]), MA([0.0, 0.95, -1.35]), 42)]);
+TKC('m29', A(29) - 4, 'mall', 'mall', 'trixie', RY_T, -1, 0.8, 0.72, { deg: 30 });
+SH('m30a', A(30) - 4, 'mall', 'mall', [C(A(30) - 4, MA([-0.6, 1.8, 4.6]), MA([-0.1, 1.1, -1.3]), 52), C(at(30, 0.5), MA([-0.5, 1.75, 4.1]), MA([-0.1, 1.1, -1.3]), 50)]);
+TKS('m30b', at(30, 0.5), 'mall', 'mall', 'carlaV', RY_CA + 25, 1.2, 1.05, { fov: 36, dy: -0.36 });
+TKS('m31', A(31) - 4, 'mall', 'mall', 'pao', RY_PC + 30, 0.82, 0.7, { fov: 32, kicks: [[at(31, 0.5), 0.01]] });
 TKS('m32', A(32) - 4, 'mall', 'mall', 'trixie', 55, 0.8, 0.72, { fov: 33 });
 TKC('m33', A(33) - 4, 'mall', 'mall', 'pao', face(PK2, TX), 1, 0.8, 0.72, { deg: 38 });
 SH('m34', A(34) - 6, 'mall', 'mall', [C(A(34) - 6, MA([5.6, 1.5, 6.1]), MA([3.0, 1.3, 2.9]), 40), C(Bn(34), MA([6.3, 1.5, 6.5]), MA([4.9, 1.3, 5.2]), 40)]);
@@ -108,27 +112,27 @@ SH('p37', A(37) - 4, 'pawnI', 'mkt', [C(A(37) - 4, PI([-0.3, 1.5, -1.5]), PI([-0
 SH('p38', A(38) - 4, 'pawnI', 'mkt', [C(A(38) - 4, PI([0.6, 1.5, 0.5]), PI([-0.9, 1.05, -0.25]), 40), C(Bn(38), PI([0.4, 1.45, 0.3]), PI([-0.9, 1.05, -0.25]), 38)]);
 TKS('p39', A(39) - 4, 'pawnI', 'mkt', 'mercy', 25, 0.64, 0.55, { fov: 32 });
 // THE ENGAGEMENT PARTY (night)
-SH('y40a', A(40) - 10, 'party', 'party', [C(A(40) - 10, PY([0.0, 3.0, 6.6]), PY([-1.0, 1.9, -3.0]), 50), C(at(40, 0.55), PY([-0.3, 2.6, 6.0]), PY([-1.0, 1.9, -3.0]), 50)], { night: true });
-SH('y40b', at(40, 0.55), 'party', 'party', [C(at(40, 0.55), PY([0.5, 1.5, 0.5]), PY([-0.4, 1.35, -2.2]), 40), C(Bn(40), PY([0.3, 1.5, 0.0]), PY([-0.45, 1.35, -2.2]), 38)], { night: true });
+SH('y40a', A(40) - 10, 'party', 'party', [C(A(40) - 10, PY([0.2, 4.2, 7.4]), PY([-0.4, 0.6, -1.2]), 52), C(at(40, 0.55), PY([0.0, 3.8, 6.8]), PY([-0.4, 0.7, -1.4]), 52)], { night: true });
+SH('y40b', at(40, 0.55), 'party', 'party', [C(at(40, 0.55), PY([0.5, 1.5, 0.5]), PY([-0.15, 1.35, -2.2]), 46), C(Bn(40), PY([0.3, 1.5, 0.0]), PY([-0.15, 1.35, -2.2]), 44)], { night: true });
 TKC('y41', A(41) - 4, 'party', 'party', 'paoB', RY_PP, 1, 0.8, 0.7, { deg: 25, night: true });
 TKC('y42', A(42) - 4, 'party', 'party', 'mercy', RY_MP, 1, 0.8, 0.7, { deg: 35, night: true });
 SH('y43', A(43) - 6, 'party', 'party', [C(A(43) - 6, PY([-3.3, 1.5, 0.2]), PY([-0.8, 1.2, -1.8]), 46), C(Bn(43), PY([-3.2, 1.5, -0.2]), PY([-1.6, 1.3, -2.0]), 42)], { night: true });
 SH('y44a', A(44) - 4, 'party', 'party', [C(A(44) - 4, PY([-3.2, 1.55, -1.1]), PY([-2.3, 1.45, -2.5]), 38), C(at(44, 0.28), PY([-3.0, 1.55, -1.4]), PY([-2.3, 1.45, -2.5]), 34)], { night: true });
 TKC('y44b', at(44, 0.28), 'party', 'party', 'paoB', RY_PP, 1, 0.74, 0.64, { deg: 25, night: true, kicks: [[at(44, 0.3), 0.01]] });
-TKC('y44c', at(44, 0.55), 'party', 'party', 'trixieP', RY_TP, 1, 0.78, 0.7, { deg: 30, night: true });
+TKC('y44c', at(44, 0.55), 'party', 'party', 'trixieP', RY_TP, -1, 0.78, 0.7, { deg: 30, night: true });
 SH('y44d', at(44, 0.78), 'party', 'party', [C(at(44, 0.78), PY([0.3, 1.75, -0.9]), PY([0.2, 0.85, 2.5]), 52), C(Bn(44), PY([0.3, 1.7, -0.6]), PY([0.2, 0.85, 2.5]), 50)], { night: true });
 TKC('y45', A(45) - 6, 'party', 'party', 'nenitaP', RY_NP, 1, 0.8, 0.7, { deg: 30, night: true });
 SH('y46', A(46) - 4, 'party', 'party', [C(A(46) - 4, PY([2.8, 1.6, 4.8]), PY([-0.2, 1.0, -0.9]), 46), C(Bn(46), PY([2.3, 1.5, 3.8]), PY([-0.2, 1.0, -0.9]), 42)], { night: true });
-TKC('y47', A(47) - 4, 'party', 'party', 'trixieP', RY_TP, 1, 0.8, 0.7, { deg: 32, night: true });
+TKC('y47', A(47) - 4, 'party', 'party', 'trixieP', RY_TP, -1, 0.8, 0.7, { deg: 32, night: true });
 SH('y48', A(48) - 4, 'party', 'party', [C(A(48) - 4, PY([-0.1, 1.45, 0.9]), PY([-0.2, 1.15, -2.25]), 42), C(Bn(48), PY([-0.15, 1.4, 0.6]), PY([-0.25, 1.1, -2.0]), 40)], { night: true, kicks: [[at(48, 0.6), 0.014]] });
 SH('y49a', A(49) - 8, 'party', 'party', [C(A(49) - 8, PY([0.3, 1.4, 1.0]), PY([-1.6, 0.9, -0.9]), 44), C(at(49, 0.4), PY([0.1, 1.3, 0.7]), PY([-1.65, 0.8, -0.95]), 42)], { night: true });
-TKS('y49b', at(49, 0.4), 'party', 'party', 'paoB', RY_K49 + 35, 0.76, 0.66, { fov: 32, night: true, up: 0.12 });
+TKS('y49b', at(49, 0.4), 'party', 'party', 'paoB', RY_K49 - 35, 0.76, 0.66, { fov: 32, night: true, up: 0.12 });
 TKS('y50', A(50) - 4, 'party', 'party', 'carlaP', RY_CP - 45, 0.74, 0.66, { fov: 32, night: true });
 TKS('y51a', A(51) - 4, 'party', 'party', 'carlaP', RY_CP - 45, 0.7, 0.62, { fov: 32, night: true });
-SH('y51b', at(51, 0.55), 'party', 'party', [C(at(51, 0.55), PY([1.9, 1.6, 2.1]), PY([-1.2, 1.0, -0.6]), 44), C(Bn(51), PY([1.6, 1.55, 1.7]), PY([-1.2, 1.0, -0.6]), 42)], { night: true });
+SH('y51b', at(51, 0.55), 'party', 'party', [C(at(51, 0.55), PY([-0.1, 1.55, 1.8]), PY([-2.0, 1.0, -1.2]), 48), C(Bn(51), PY([-0.2, 1.55, 1.6]), PY([-2.0, 1.0, -1.2]), 46)], { night: true });
 SH('b52', A(52) - 10, 'kanto', DAY, [C(A(52) - 10, KT([-6.0, 1.8, 4.6]), KT([-7.5, 1.35, -2.2]), 44), C(Bn(52), KT([-6.4, 1.7, 3.6]), KT([-7.6, 1.35, -2.2]), 44)]);
 // THE RANSOM
-SH('p53', A(53) - 10, 'pawnI', 'mkt', [C(A(53) - 10, PI([0.9, 1.5, 1.9]), PI([-0.9, 1.05, -0.3]), 42), C(Bn(53), PI([0.5, 1.45, 1.3]), PI([-0.9, 1.05, -0.3]), 38)]);
+SH('p53', A(53) - 10, 'pawnI', 'mkt', [C(A(53) - 10, PI([2.0, 1.5, 1.4]), PI([-1.0, 1.1, -0.35]), 48), C(Bn(53), PI([1.9, 1.48, 1.2]), PI([-1.0, 1.1, -0.35]), 46)]);
 TKS('p54', A(54) - 4, 'pawnI', 'mkt', 'mercy', 25, 0.66, 0.56, { fov: 32 });
 SH('p55', A(55) - 4, 'pawnI', 'mkt', [C(A(55) - 4, PI([-0.3, 1.45, -1.5]), PI([-0.9, 1.3, 0.35]), 34), C(Bn(55), PI([-0.35, 1.45, -1.4]), PI([-0.9, 1.32, 0.35]), 31)], { fx: { warm: 0.25 } });
 SH('k56', A(56) - 10, 'kanto', DAY, [C(A(56) - 10, KT([-2.4, 1.5, 3.0]), KT([-0.25, 1.2, -1.4]), 46), C(at(56, 0.5), KT([-2.2, 1.45, 2.6]), KT([-0.25, 1.2, -1.4]), 44)]);
@@ -141,7 +145,7 @@ SH('k59a', A(59) - 6, 'kanto', DAY, [C(A(59) - 6, KT([-5.6, 1.45, 2.4]), KT([-3.
 TKC('k59b', at(59, 0.55), 'kanto', DAY, 'paoS', face([-3.6, 0.9], SC), 1, 0.8, 0.72, { deg: 25, fx: { sat: 0.85 } });
 TKS('f60', A(60) - 10, 'flash', 'flash', 'rosing', 110, 0.8, 0.66, { fov: 33, fx: { sat: 0.6, warm: 0.4, vig: 0.6, bloom: 0.5 } });
 TKS('z61', A(61) - 6, 'kanto', DAY, 'carlaW', 18, 0.8, 0.7, { fov: 32, dy: -0.22, fx: { warm: 0.2 } });
-SH('z62', A(62) - 6, 'kanto', DAY, [C(A(62) - 6, KT([1.5, 1.6, 2.0]), KT([1.3, 1.45, -2.4]), 40), C(at(62, 0.5), KT([1.5, 2.4, 4.6]), KT([1.3, 1.6, -2.5]), 44), C(TOTAL, KT([1.4, 4.6, 8.4]), KT([1.3, 1.8, -2.6]), 48)], { fx: { warm: 0.22, vig: 0.45 } });
+SH('z62', A(62) - 6, 'kanto', DAY, [C(A(62) - 6, KT([1.5, 1.6, 2.0]), KT([1.3, 1.45, -2.4]), 40), C(at(62, 0.5), KT([1.5, 2.4, 4.6]), KT([1.3, 1.6, -2.5]), 44), C(TOTAL, KT([1.4, 4.0, 6.0]), KT([1.3, 1.8, -2.6]), 48)], { fx: { warm: 0.22, vig: 0.45 } });
 
 export const SHOTS = SHOTS_;
 SHOTS.forEach((s, i) => { s.b = i + 1 < SHOTS.length ? SHOTS[i + 1].a - 1 : TOTAL; });
@@ -170,9 +174,11 @@ export const OVERLAYS = [
 export const worldAt = (f) => { const S = shotAt(f), id = S.id, set = S.set; const nt = !!S.night || S.light === NT;
   const sg = { stall: !['b52', 'k56', 'k56b', 'k57', 'z58a', 'z58b', 'k59a', 'k59b', 'z61', 'z62'].includes(id), store: ['z58a', 'z58b', 'k59a', 'k59b', 'z61', 'z62'].includes(id),
     leaves: id === 'k59a' || id === 'k59b', mall: set === 'mall', spk: id === 'y44a' || id === 'y44b' || id === 'y43' && f > at(43, 0.7) };
-  if (set === 'pawnI') { sg.pbox = ['p53'].includes(id) || (id === 'p54' && f < at(54, 0.3)); sg.tk1 = id === 'p38' && f > at(38, 0.2) || id === 'p39'; }
-  if (id === 'g24' && f > at(24, 0.25) + 10) sg.spill = [X.garden + CG[0] + 0.15 * Math.sin(face(CG, NW) / D), CG[1] + 0.35 * Math.cos(face(CG, NW) / D)];
-    if (set === 'party') { sg.ringFloor = (id === 'y48' && f > at(48, 0.78)) || ['y49a', 'y49b', 'y50', 'y51a', 'y51b'].includes(id); sg.fork = (id === 'y46' && f > at(46, 0.45)) || ['y47', 'y48', 'y49a', 'y49b', 'y50', 'y51a', 'y51b'].includes(id); }
+  if (set === 'pawnI') { sg.pbox = ['p53'].includes(id) || (id === 'p54' && f < at(54, 0.3)); sg.tk1 = id === 'p38' || id === 'p39'; }
+  if (id === 'g21' || id === 'g22') { const dx = 0.707, dz = 0.707; sg.water = [X.garden + NW[0] + dx * 0.42 + 0.707 * 0.26, 0.82, NW[1] + dz * 0.42 - 0.707 * 0.26, dx * 0.8, dz * 0.8]; }
+  if (id === 'b52') sg.brgyOpen = ss(win(f, A(52) - 10, at(52, 0.4)));
+  if (id === 'g24' && f > at(24, 0.25) + 10) sg.spill = [CG[0] + 0.15 * Math.sin(face(CG, NW) / D), CG[1] + 0.35 * Math.cos(face(CG, NW) / D)];
+    if (set === 'party') { sg.ringFloor = (id === 'y48' && f > at(48, 0.9)) || ['y49a', 'y49b', 'y50', 'y51a', 'y51b'].includes(id); sg.fork = (id === 'y46' && f > at(46, 0.45)) || ['y47', 'y48', 'y49a', 'y49b', 'y50', 'y51a', 'y51b'].includes(id); }
   return { rain: 0, rainX: X.street, rainZ: 0,
     flood: false, coins: false, bread: false, garland: false, letter: false, cupDoor: false, deskCup: false, cat: null, kits: null, cart: null, cart2: null, spill: false, baonGate: false,
     trike: null, houseDay: !nt, motor: [900, 0, 0, 0, 0, 0], bench: 1, jeep: null, cake: false, phoneStand: null,
@@ -216,7 +222,7 @@ export const actorsAt = (f) => {
   if (set === 'mall') {
     const late = ['m29', 'm30a', 'm30b', 'm31', 'm32', 'm33', 'm34'].includes(id) || is('h2b'), up = is('m29') ? ss(win(f, at(29, 0.45), at(29, 0.45) + 16)) : late ? 1 : 0;
     // Trixie under the arch; the ring on her finger after "yes"
-    const t = stand('trixie', M3(TX), RY_T, { seed: 4, ex: 'smile', armL: 'mouth', armR: 'relax' }); if (is('h2a', 'm28')) t.ry = face(TX, [1.0, 0.7]);
+    const t = stand('trixie', M3(TX), RY_T, { seed: 4, ex: 'smile', armL: 'mouth', armR: 'relax' }); if (is('h2a', 'm28')) t.ry = face(TX, [0.4, 0.6]);
     if (is('h2b')) { t.ex = 'laugh'; t.armL = 'holdHi'; t.head = [-14, -8, 0]; }
     if (is('h3', 'h2a', 'm28')) { t.ex = 'shock'; t.armL = 'mouth'; t.armR = 'mouth'; }
     if (is('m29')) { t.ex = 'laugh'; t.armL = f < at(29, 0.5) ? 'mouth' : 'holdHi'; t.armR = f < at(29, 0.5) ? 'mouth' : 'relax'; t.bounce = 0.04 * Math.abs(Math.sin(f * 0.35)); }
@@ -224,9 +230,9 @@ export const actorsAt = (f) => {
     if (is('m31', 'm32', 'm33')) { t.ex = 'smile'; t.armL = 'hold'; look(t, TX, PK2, 40); }
     if (is('m32')) { t.ex = 'neutral'; t.ry = 75; look(t, TX, CA, 45); t.armR = 'open'; }
     if (is('m34')) { t.ex = 'laugh'; t.armL = 'holdHi'; }
-    if (late && !(is('m29') && f < at(29, 0.5))) prop('ringT', 'trixie', 'hand', -1, RING, { s: 1.6 });
+    if (late && !(is('m29') && f < at(29, 0.5))) prop('ringT', 'trixie', 'hand', -1, RING, { s: is('m29') ? 2.3 : 1.6 });
     // Paolo: kneeling with the open red box, then up beside her
-    const kn = 1 - up, pp = [lerp(PK[0], PK2[0], up), 0, lerp(PK[1], PK2[1], up)];
+    const kn = 1 - up, pp = [lerp(PK[0], PK2[0], up), lerp(PK[1], PK2[1], up)];
     const p = stand('pao', M3(pp), RY_P, { seed: 5, ex: 'smile', mode: 'kneel', kneel: kn, armR: kn > 0.5 ? 'offer' : 'relax', armL: 'relax' });
     if (kn > 0.5) prop('ringB', 'pao', 'hand', 1, [0, 0.02, 0.05], { s: 1.5 });
     if (is('h3')) { p.ex = 'grin'; p.head = [0, 8, 0]; }
@@ -237,10 +243,13 @@ export const actorsAt = (f) => {
     // shoppers in a loose half-ring, clapping after "yes"
     const clap = late || is('h2a');
     for (const [c, q, sd] of [['shp1', S1, 11], ['shp2', S2, 12], ['shp3', S3, 13]]) { const o = stand(c, M3(q), face(q, [0, -1.3]), { seed: sd, ex: clap ? 'laugh' : 'smile', armL: 'relax', armR: 'relax' }); if (clap) clapA(o, sd); else if (c === 'shp2') { o.armR = 'phone'; } }
+    // two more shoppers filming with their phones (behind the arch, never in front of a face)
+    if (!is('m27', 'm34')) { const a = stand('shp4', M3([-1.75, -1.95]), face([-1.75, -1.95], [0, -1.3]), { seed: 16, ex: 'laugh', armR: 'holdHi', armL: 'relax' }); prop('phone', 'shp4', 'hand', 1, [0, 0.04, 0.03]);
+      const b = stand('shp5', M3([1.75, -1.95]), face([1.75, -1.95], [0, -1.3]), { seed: 17, ex: 'smile', armR: 'holdHi', armL: 'mouth' }); prop('phone2', 'shp5', 'hand', 1, [0, 0.04, 0.03]); }
     // Carla watching from the back; walks in (27), turns away and leaves (34)
-    if (is('m27')) walk('carlaV', A(27) - 10, Bn(27) - 6, [M3(CA2), M3(CA)], { seed: 2, ex: 'sad', armLw: 'swing', armRw: 'swing', ry: RY_CA, armL: 'hold', stride: 0.95 });
+    if (is('m27')) walk('carlaV', A(27) - 10, Bn(27) - 6, [M3([6.5, 0.5]), M3([4.6, 1.6]), M3(CA)], { seed: 2, ex: 'sad', armLw: 'swing', armRw: 'swing', ry: RY_CA, armL: 'hold', stride: 0.95 });
     else if (is('m34')) { const c = walk('carlaV', at(34, 0.15), Bn(34) + 30, [M3(CA), M3(CA2), M3([5.6, 6.0])], { seed: 2, ex: 'cry', armLw: 'chest', armRw: 'swing', stride: 0.8 }); c.ex = 'cry'; if (f < at(34, 0.15)) { c.ry = RY_CA; c.ex = 'sad'; } }
-    else if (!is('h2a', 'm28', 'm29', 'h2b')) { const c = stand('carlaV', M3(CA), RY_CA, { seed: 2, ex: 'sad', armL: 'holdHi', armR: 'relax' }); prop('tk', 'carlaV', 'hand', -1, TICK, { s: 0.85 });
+    else if (!is('h2a', 'm28', 'm29', 'h2b')) { const c = stand('carlaV', M3(CA), RY_CA, { seed: 2, ex: 'sad', armL: 'holdHi', armR: 'relax' }); prop('tk', 'carlaV', 'hand', -1, TICK, { s: is('m30b') ? 1.0 : 0.85 });
       if (is('h1')) { c.ex = 'cry'; c.head = [0, -6, 0]; }
       if (is('m30b')) { c.ex = 'cry'; }
       if (is('m31')) c.ex = 'stern'; }
@@ -249,14 +258,19 @@ export const actorsAt = (f) => {
   // ---------------- KANTO (street) ----------------
   if (set === 'kanto') {
     // the stall mornings (4-10, 20): Carla behind the table
-    if (['s4a', 's4b', 's5', 's7', 's8', 's9', 's10', 's20'].includes(id)) {
+    if (['s4a', 's4b', 's5', 's5b', 's7', 's7b', 's8', 's9', 's10', 's20'].includes(id)) {
       const c = stand('carla', K3(CS), 0, { seed: 2, ex: 'smile', armL: 'relax', armR: 'counter' });
+      // the palengke is busy: two vendors behind their stalls, a shopper passing on the sidewalk
+      const v1 = stand('vnd1', K3([5.0, -1.85]), 15, { seed: 18, ex: 'smile', armL: 'relax', armR: f % 150 < 70 ? 'offer' : 'relax' }); look(v1, [5.0, -1.85], [5.5, 0.5], 30);
+      const v2 = stand('vnd2', K3([10.5, -1.9]), -10, { seed: 19, ex: 'neutral', armL: 'hips', armR: 'relax' });
+      if (is('s4a', 's4b', 's5', 's5b', 's7', 's7b')) walk('shp4', A(4) - 10, A(4) + 250, [K3([2.6, 0.5]), K3([11.8, 0.65])], { seed: 16, ex: 'smile', armLw: 'swing', armRw: 'hold', armR: 'hold', stride: 0.95 });
       if (is('s4a', 's4b')) { const cu = stand('cusA', K3(C1), face(C1, CS), { seed: 11, ex: 'smile', armR: f % 120 < 60 ? 'offer' : 'relax' }); look(cu, C1, CS, 30);
         c.armR = f % 120 < 60 ? 'offer' : 'counter'; look(c, CS, C1, 30); if (f % 120 < 60) prop('cash', 'cusA', 'hand', 1, [0, 0.02, 0.04], { s: 0.6 }); }
-      if (is('s5')) { c.ex = 'warm'; c.armL = 'holdHi'; c.head = [-6, -10, 0]; prop('ring', 'carla', 'hand', -1, RING, { s: 1.4 }); }
+      if (is('s5', 's5b')) { c.ex = 'warm'; c.armL = 'holdHi'; c.head = [-6, -10, 0]; prop('ring', 'carla', 'hand', -1, RING, { s: 1.4 }); }
       if (is('s7')) { c.ex = 'sad'; c.armL = 'chest'; c.armR = 'chest'; c.head = [0, -8, 0]; }
-      if (is('s8', 's9', 's10')) { const p = walk('pao', A(8) - 6, at(8, 0.55), [K3([10.8, 0.9]), K3([9.6, 0.3]), K3(P8)], { seed: 5, ex: 'smile', armLw: 'swing', armRw: 'swing', ry: face(P8, CS), stride: 1.0 });
-        look(c, CS, P8, 40); c.ex = 'smile'; c.armR = 'relax';
+      if (is('s7b')) { c.ex = 'warm'; c.armL = 'holdHi'; c.armR = 'counter'; c.head = [-4, -12, 0]; prop('ring', 'carla', 'hand', -1, RING, { s: 1.4 }); }
+      if (is('s8', 's9', 's10')) { const p = walk('pao', A(8) - 6, at(8, 0.55), [K3([12.2, -0.2]), K3([9.8, -0.35]), K3(P8)], { seed: 5, ex: 'smile', armLw: 'swing', armRw: 'swing', ry: face(P8, CS) + 50, stride: 1.0 });
+        c.ry = 40; look(c, CS, P8, 40); c.ex = 'smile'; c.armR = 'relax';
         if (is('s9')) { p.ex = 'smile'; p.armR = 'open'; p.armL = 'chest'; }
         if (is('s10')) { p.ex = 'grin'; p.armR = f > at(10, 0.35) ? 'hold' : 'reach'; c.armR = f < at(10, 0.4) ? 'offer' : 'relax'; prop('cash', f < at(10, 0.35) ? 'carla' : 'pao', 'hand', 1, [0, 0.02, 0.04], { s: 0.6 });
           if (f > at(10, 0.6)) { p.armL = 'hold'; prop('phone', 'pao', 'hand', -1, [0, 0.04, 0.03]); p.head = [0, -16, 0]; } } }
@@ -268,11 +282,11 @@ export const actorsAt = (f) => {
     if (is('k14a', 'k35')) { const ln = is('k14a') ? 14 : 35; walk('carlaV', A(ln) - 10, at(ln, 0.45) + 6, [K3([-0.3, 2.2]), K3([-1.3, -0.6]), K3(DOOR)], { seed: 2, ex: ln === 14 ? 'sad' : 'stern', armLw: 'swing', armRw: 'swing', armL: 'chest', stride: 0.95 });
       stand('cusB', K3([6.6, -0.4]), 180, { seed: 12, ex: 'neutral', armL: 'hold' }); return done(); }
     // the money and the hug (18-19)
-    if (is('k18', 'k19')) { const hug = is('k19') || f > at(18, 0.5), hk = is('k19') ? 1 : ss(win(f, at(18, 0.5), at(18, 0.5) + 14));
+    if (is('k18', 'k18b', 'k19')) { const hug = !is('k18'), hk = is('k18') ? 0 : is('k19') ? 1 : ss(win(f, at(18, 0.5), at(18, 0.5) + 14));
       const cq = [lerp(-2.25, CQ[0], hk), CQ[1]], pq = [lerp(-1.35, PQ[0], hk), PQ[1]];
       const c = stand('carlaV', K3(cq), face(cq, pq), { seed: 2, ex: 'smile', armR: hug ? 'wrap' : 'offer', armL: hug ? 'wrap' : 'relax', hugs: 'pao', keep: true });
       const p = stand('pao', K3(pq), face(pq, cq), { seed: 5, ex: 'cry', armR: hug ? 'wrap' : 'reach', armL: hug ? 'wrap' : 'relax', hugs: 'carlaV' });
-      if (!hug) prop('cash', f < at(18, 0.3) ? 'carlaV' : 'pao', 'hand', 1, [0, 0.02, 0.04], { s: 0.7 });
+      if (!hug) prop('cash', f < at(18, 0.25) ? 'carlaV' : 'pao', 'hand', 1, [0, 0.02, 0.04], { s: 1.2 });
       if (is('k19')) { p.ex = 'grin'; p.head = [10, -4, 0]; c.ex = 'moved'; }
       return done(); }
     // barangay (52): the tanod walks Paolo in; Mercy with the complaint
@@ -292,8 +306,9 @@ export const actorsAt = (f) => {
         if (is('z62') && f > at(62, 0.45)) { c.armR = 'wave'; c.ex = 'laugh'; } }
       const q = [['trixie', Q1, 4, 'shy'], ['cusA', Q2, 11, 'smile'], ['kidQ', Q3, 15, 'laugh'], ['cusB', Q4, 12, 'smile']];
       for (const [k, p, sd, ex] of q) { const o = stand(k, K3(p), face(p, SC), { seed: sd, ex, armL: k === 'trixie' ? 'reach' : 'relax' }); if (k === 'kidQ') o.bounce = 0.03 * Math.abs(Math.sin(f * 0.25)); }
-      if (is('k59a', 'k59b')) { const px = lerp(-2.6, -3.6, ss(win(f, A(59) - 6, Bn(59)))); const p = stand('paoS', K3([px, 0.9]), 270, { seed: 5, ex: 'sad', armR: 'hold', armL: 'hold', lean: 0.12 }); prop('broomP', 'paoS', 'hand', 1, [0, 0, 0.06]);
+      if (is('k59a', 'k59b')) { const px = lerp(-2.6, -3.6, ss(win(f, A(59) - 6, Bn(59)))); const p = stand('paoS', K3([px, 0.9]), 270, { seed: 5, ex: 'sad', armR: 'hold', armL: 'hold', lean: 0.12 }); const sw = Math.sin(f * 0.16); p.armL = 'reach'; p.armR = 'hold'; free('broomP', KT([px - 0.3 + 0.1 * sw, 1.3, 0.95]), { rz: 0.3 + 0.1 * sw });
         if (is('k59b') || f > at(59, 0.4)) { look(p, [px, 0.9], SC, 60); p.lean = 0.02; }
+        if (is('k59b')) { p.ry = face([px, 0.9], SC); p.head = breath(f, 5); }
         const t = stand('tanod', K3([-4.6, 0.0]), face([-4.6, 0.0], [px, 0.9]), { seed: 14, ex: 'stern', armL: 'cross', armR: 'cross' }); }
       return done(); }
     return done(); }
@@ -302,17 +317,17 @@ export const actorsAt = (f) => {
   if (set === 'pawnI') {
     const m = stand('mercy', I3(MW), 0, { seed: 7, ex: 'neutral', armL: 'counter', armR: 'counter' });
     let c = null;
-    if (is('p14b', 'p35b', 'p53')) { const ln = is('p14b') ? 14 : is('p35b') ? 35 : 53; c = walk('carlaV', is('p53') ? A(53) - 10 : at(ln, 0.45), is('p53') ? at(53, 0.7) : at(ln, 0.45) + 40, [I3([1.2, 1.9]), I3([0.0, 1.0]), I3(CW)], { seed: 2, ex: ln === 35 ? 'stern' : 'sad', armLw: 'swing', armRw: 'swing', ry: 180, stride: 0.9 }); }
+    if (is('p14b', 'p35b', 'p53')) { const ln = is('p14b') ? 14 : is('p35b') ? 35 : 53; c = walk('carlaV', is('p53') ? A(53) - 10 : at(ln, 0.45), is('p53') ? at(53, 0.7) : at(ln, 0.45) + 40, is('p53') ? [I3([0.6, 2.4]), I3([-0.3, 1.2]), I3(CW)] : [I3([1.2, 1.9]), I3([0.0, 1.0]), I3(CW)], { seed: 2, ex: ln === 35 ? 'stern' : 'sad', armLw: 'swing', armRw: 'swing', ry: 180, stride: 0.9 }); }
     else c = stand('carlaV', I3(CW), 180, { seed: 2, ex: 'sad', armL: 'relax', armR: 'relax' });
     look(c, CW, MW, 30); look(m, MW, CW, 30);
-    if (is('p14b') && f > at(14, 0.75)) { c.armL = 'holdHi'; c.armR = 'holdHi'; c.ex = 'cry'; prop('ring', 'carlaV', 'hand', 1, RING, { s: 1.4 }); }
+    if (is('p14c')) { c.armL = 'holdHi'; c.armR = 'holdHi'; c.ex = 'cry'; prop('ring', 'carlaV', 'hand', 1, RING, { s: 1.4 }); }
     if (is('p15')) { m.armR = 'holdHi'; m.ex = 'neutral'; prop('ring', 'mercy', 'hand', 1, RING, { s: 1.4 }); m.head = [-4, -6, 0]; if (f > at(15, 0.5)) { m.armL = 'count'; m.head = [0, 0, 0]; } }
     if (is('p16')) { m.ex = 'sad'; m.armR = 'holdHi'; prop('ring', 'mercy', 'hand', 1, RING, { s: 1.4 }); }
     if (is('p17')) { c.ex = 'cry'; c.armL = 'chest'; c.armR = 'chest'; }
-    if (is('p35b')) { m.armR = 'hold'; m.ex = 'smile'; m.head = [0, -16, 0]; prop('phone', 'mercy', 'hand', 1, [0, 0.04, 0.03]); }
+    if (is('p35b')) { m.armR = 'holdHi'; m.ex = 'smile'; m.head = [0, -18, 0]; prop('phone', 'mercy', 'hand', 1, [0, 0.04, 0.03]); }
     if (is('p36')) { m.ex = 'laugh'; m.armR = f < at(36, 0.1) ? 'hold' : 'offer'; prop('phone', 'mercy', 'hand', 1, [0, 0.04, 0.03]); if (f > at(36, 0.7)) { m.ex = 'smile'; m.armR = 'hold'; } }
     if (is('p37')) { c.ex = 'shock'; c.armL = 'mouth'; }
-    if (is('p38')) { c.ex = 'stern'; c.armR = f < at(38, 0.2) ? 'reach' : 'counter'; if (f < at(38, 0.2)) prop('tk', 'carlaV', 'hand', 1, TICK, { s: 1.3 }); m.ex = 'shock'; m.head = [0, -12, 0]; }
+    if (is('p38')) { c.ex = 'stern'; c.armR = 'counter'; m.ex = 'shock'; m.head = [0, -12, 0]; }
     if (is('p39')) { m.ex = 'stern'; m.armL = 'cross'; m.armR = 'cross'; }
     if (is('p53')) { m.ex = 'warm'; }
     if (is('p54')) { m.ex = 'moved'; m.armR = f < at(54, 0.3) ? 'counter' : 'offer'; if (f >= at(54, 0.3)) prop('ring', 'mercy', 'hand', 1, RING, { s: 1.4 }); }
@@ -355,7 +370,7 @@ export const actorsAt = (f) => {
 
   // ---------------- MERCY'S YARD PARTY ----------------
   if (set === 'party') {
-    const seats = [[1, 'gst1', 21, 'laugh'], [4, 'gst2', 22, 'smile'], [6, 'gst3', 23, 'smile'], [8, 'gst4', 24, 'laugh']];
+    const seats = [[0, 'gst5', 25, 'smile'], [1, 'gst1', 21, 'laugh'], [2, 'gst6', 26, 'laugh'], [3, 'gst7', 27, 'smile'], [4, 'gst2', 22, 'smile'], [5, 'gst8', 28, 'laugh'], [6, 'gst3', 23, 'smile'], [7, 'gst9', 29, 'smile'], [8, 'gst4', 24, 'laugh']];
     const shocked = ['y44a', 'y44b', 'y44c', 'y44d', 'y45', 'y46', 'y47', 'y48', 'y49a', 'y49b', 'y50', 'y51a', 'y51b'].includes(id);
     for (const [i, c, sd, ex] of seats) { const sp = PSEATS[i]; const o = sit(c, Y3([sp[0], sp[1]]), sp[2], 0.45, { seed: sd, ex: shocked ? 'shock' : ex, armL: 'counter', armR: 'counter' });
       look(o, [sp[0], sp[1]], is('y45') ? NP : PP, 50); if (shocked && (sd % 2)) { o.armL = 'mouth'; } if (is('y40a', 'y40b', 'y41') && sd % 2 === 0) clapA(o, sd); }
@@ -375,11 +390,11 @@ export const actorsAt = (f) => {
     if (is('y40a', 'y40b', 'y41', 'y42', 'y43') || is('y44a', 'y44b') ) prop('ringT', 'trixieP', 'hand', -1, RING, { s: 1.6 });
     if (is('y41')) { t.ex = 'moved'; t.armL = 'chest'; }
     if (is('y44b', 'y44c', 'y45', 'y46')) { t.ry = RY_TP; t.ex = 'shock'; t.armL = 'chest'; }
-    if (is('y47')) { t.ry = RY_TP; t.ex = 'stern'; t.armR = 'open'; t.armL = 'hold'; prop('ringT', 'trixieP', 'hand', -1, RING, { s: 1.6 }); }
+    if (is('y47')) { t.ry = RY_TP; t.ex = 'angry'; t.armR = 'open'; t.armL = 'hold'; prop('ringT', 'trixieP', 'hand', -1, RING, { s: 1.6 }); }
     if (is('y48')) { t.ry = RY_TP; t.ex = 'stern'; const k = win(f, at(48, 0.42), at(48, 0.6));
       t.armR = f < at(48, 0.3) ? 'holdHi' : f < at(48, 0.45) ? 'hold' : 'point'; t.armL = 'holdHi';
       if (f < at(48, 0.42)) prop('ringT', 'trixieP', 'hand', -1, RING, { s: 1.6 });
-      else if (f < at(48, 0.78)) { const a = Y3([TP[0] - 0.12, TP[1] + 0.1]), b = Y3([PP[0] + 0.05, PP[1] + 0.12]), u = clamp(k), fall = win(f, at(48, 0.6), at(48, 0.78));
+      else if (f < at(48, 0.9)) { const a = Y3([TP[0] - 0.12, TP[1] + 0.1]), b = Y3([PP[0] + 0.05, PP[1] + 0.12]), u = clamp(k), fall = win(f, at(48, 0.6), at(48, 0.9));
         free('ringT', [lerp(a[0], b[0], u), u < 1 ? 1.35 + 0.15 * Math.sin(Math.PI * u) : lerp(1.3, 0.02, fall * fall), lerp(a[2], b[2], u)], { s: 1.6, rx: f * 0.6 }); } }
     if (kneelP) { t.ry = RY_TP; t.ex = 'stern'; t.armL = 'cross'; t.armR = 'cross'; look(t, TP, PK49, 50); }
     // Mercy: stands, then plays Carla's phone into the speaker
@@ -395,7 +410,7 @@ export const actorsAt = (f) => {
     if (is('y45')) { const n = walk('nenitaP', A(45) - 6, at(45, 0.3), [Y3([2.8, 0.2]), Y3([2.0, -0.4]), Y3(NP)], { seed: 8, ex: 'stern', armLw: 'swing', armRw: 'swing', ry: RY_NP, armR: 'point', stride: 1.0 }); n.ex = 'stern'; }
     else if (['y46', 'y47', 'y48', 'y49a', 'y49b', 'y50', 'y51a', 'y51b'].includes(id)) { const n = stand('nenitaP', Y3(NP), RY_NP, { seed: 8, ex: 'sad', armL: 'chest', armR: 'relax' }); if (kneelP) look(n, NP, PK49, 50); }
     // the tanods come for Paolo (51)
-    if (is('y51b')) { walk('tanod', at(51, 0.55), Bn(51) + 10, [Y3([4.6, 4.6]), Y3([1.8, 1.0]), Y3([0.0, 0.2])], { seed: 14, ex: 'stern', armLw: 'swing', armRw: 'swing', ry: face([0, 0.2], PK49), stride: 1.0 }); }
+    if (is('y51b')) { walk('tanod', at(51, 0.55), Bn(51) + 10, [Y3([-5.6, -1.0]), Y3([-3.9, -2.0]), Y3([-3.0, -2.4])], { seed: 14, ex: 'stern', armLw: 'swing', armRw: 'swing', ry: face([-3.0, -2.4], PK49), stride: 1.0 }); }
     return done(); }
   return done();
 };

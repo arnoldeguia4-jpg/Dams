@@ -164,6 +164,7 @@ const EXPR = {
   neutral: { mouth: 'neutral', lid: 0.1, brow: [0, 0] }, smile: { mouth: 'smile', lid: 0.15, brow: [0.004, 0] },
   grin: { mouth: 'grin', lid: 0.2, brow: [0.006, 0] }, laugh: { mouth: 'laugh', lid: 0.55, brow: [0.01, 0.1] },
   sad: { mouth: 'sad', lid: 0.35, brow: [0.004, -0.35] }, cry: { mouth: 'wobble', lid: 0.45, brow: [0.006, -0.4], tears: true },
+  angry: { mouth: 'sad', lid: 0.32, brow: [-0.014, 0.62], blush: 0.45 },
   shock: { mouth: 'open', lid: -0.15, brow: [0.02, 0.1] }, stern: { mouth: 'neutral', lid: 0.25, brow: [-0.006, 0.35] },
   shy: { mouth: 'smile', lid: 0.35, brow: [0.004, -0.2], blush: 1 }, proud: { mouth: 'smile', lid: 0.3, brow: [0.006, 0.12] },
   hungry: { mouth: 'sad', lid: 0.3, brow: [0.002, -0.25] }, warm: { mouth: 'smile', lid: 0.3, brow: [0.004, -0.15], blush: 0.6 },
@@ -1085,4 +1086,28 @@ Object.assign(DEFS, {
   kidA: { h: 1.08, headR: 0.15, eyeK: 1.16, skin: '#b87a50', hair: 'messy', hairC: '#1a1414', iris: '#2a1a10', torso: 'kidA', sleeve: '#f2862a', sleeveLen: 0.3, pants: 'shorts', pantsC: '#2a5a8a', shoe: '#e8e030', slipper: true, thin: 0.95 },
   kidB: { h: 1.02, headR: 0.15, eyeK: 1.2, skin: '#c48a5e', hair: 'pony', hairC: '#231a16', iris: '#3a2416', torso: 'kidB', sleeve: '#f28ab0', sleeveLen: 0.3, pants: 'skirt', skirtC: '#f28ab0', pantsC: '#f28ab0', shoe: '#fbfbf8', slipper: true, thin: 0.95 },
   kidC: { h: 1.14, headR: 0.15, eyeK: 1.14, skin: '#9a6440', hair: 'messy', hairC: '#1a1414', iris: '#2a1a10', torso: 'kidC', sleeve: '#3a7ad0', sleeveLen: 0.3, pants: 'shorts', pantsC: '#3a3a30', shoe: '#e04a3a', slipper: true, thin: 0.95 },
+});
+
+// ===== "Sangla" revision: market vendors, more shoppers and party guests =====
+Object.assign(TEX, {
+  vnd1: () => plainTex('#e86a3a', (g, w, h) => { flowers(g, w, h, '#fbe0a0', 30); g.fillStyle = '#fbf6e0'; g.beginPath(); g.ellipse(w * 0.5, 0, 52, 24, 0, 0, Math.PI); g.fill(); }),
+  vnd2: () => plainTex('#f2f0e6', (g, w, h) => { g.fillStyle = '#2a7a4a'; for (let y = 0; y < h; y += 30) g.fillRect(0, y, w, 6); collar(g, w, '#e8e4d8', 34); }),
+  shp4: () => plainTex('#2a9a9a', (g, w, h) => { collar(g, w, '#1f7a7a', 34); btns(g, w * 0.5, [50, 90, 130], '#fbfbf8', 4); }),
+  shp5: () => plainTex('#f2b8c8', (g, w, h) => { dots(g, w, h, '#fbfbf8', 5, 28); g.fillStyle = '#fbfbf8'; g.beginPath(); g.ellipse(w * 0.5, 0, 50, 24, 0, 0, Math.PI); g.fill(); }),
+  gst5: () => plainTex('#5a3a8a', (g, w, h) => { collar(g, w, '#4a2a7a', 36); btns(g, w * 0.5, [50, 90, 130], '#f2d24a', 4); }),
+  gst6: () => plainTex('#f2d24a', (g, w, h) => { flowers(g, w, h, '#e8607a', 30); }),
+  gst7: () => plainTex('#3a5a3a', (g, w, h) => { plaid(g, w, h, '#2a4a2a', '#c8d8a0'); collar(g, w, '#2a4a2a', 34); }),
+  gst8: () => plainTex('#e8e0f2', (g, w, h) => { dots(g, w, h, '#8a6ab8', 4, 26); g.fillStyle = '#fbfbf8'; g.beginPath(); g.ellipse(w * 0.5, 0, 50, 24, 0, 0, Math.PI); g.fill(); }),
+  gst9: () => plainTex('#c86a2a', (g, w, h) => { collar(g, w, '#a85a1a', 36); g.fillStyle = '#fbf6e0'; g.fillRect(w * 0.47, 30, 10, h); }),
+});
+Object.assign(DEFS, {
+  vnd1: { h: 1.52, headR: 0.155, eyeK: 0.92, skin: '#b87a50', hair: 'bun', hairC: '#3a2a22', iris: '#2a1a10', torso: 'vnd1', sleeve: '#e86a3a', sleeveLen: 0.3, pants: 'skirt', skirtC: '#5a4a6a', pantsC: '#5a4a6a', shoe: '#e8c040', slipper: true, apron: 'apronCr', apronTie: '#c8402a', earring: true, belly: 1.06 },
+  vnd2: { h: 1.66, headR: 0.15, eyeK: 0.9, skin: '#9a6440', hair: 'cap', hairC: '#1a1414', iris: '#2a1a10', torso: 'vnd2', sleeve: '#f2f0e6', sleeveLen: 0.35, pants: 'shorts', pantsC: '#4a4a3a', shoe: '#2a6ab0', slipper: true, belly: 1.04 },
+  shp4: { h: 1.72, headR: 0.15, eyeK: 0.94, skin: '#c48a5e', hair: 'neat', hairC: '#1a1414', iris: '#2a1a10', torso: 'shp4', sleeve: '#2a9a9a', sleeveLen: 0.35, pants: 'jeans', pantsC: '#2f4a6e', shoe: '#2a2a2e' },
+  shp5: { h: 1.56, headR: 0.15, eyeK: 1.0, skin: '#e0b090', hair: 'pony', hairC: '#3a2418', iris: '#3a2416', torso: 'shp5', sleeve: '#f2b8c8', sleeveLen: 0.3, pants: 'skirt', skirtC: '#2a2a3a', pantsC: '#2a2a3a', shoe: '#fbfbf8', earring: true },
+  gst5: { h: 1.7, headR: 0.15, eyeK: 0.92, skin: '#b87a50', hair: 'messy', hairC: '#1a1414', iris: '#2a1a10', torso: 'gst5', sleeve: '#5a3a8a', sleeveLen: 0.35, pants: 'plain', pantsC: '#2a2a30', shoe: '#2a1a1a' },
+  gst6: { h: 1.52, headR: 0.15, eyeK: 0.96, skin: '#c48a5e', hair: 'curls', hairC: '#2a1a14', iris: '#2a1a10', torso: 'gst6', sleeve: '#f2d24a', sleeveLen: 0.3, pants: 'skirt', skirtC: '#2a6a5a', pantsC: '#2a6a5a', shoe: '#fbfbf8', earring: true },
+  gst7: { h: 1.66, headR: 0.15, eyeK: 0.9, skin: '#a8704a', hair: 'neat', hairC: '#6a6466', iris: '#2a1a10', torso: 'gst7', sleeve: '#3a5a3a', sleeveLen: 0.35, pants: 'plain', pantsC: '#3a3a2a', shoe: '#2a1a1a', moustache: true },
+  gst8: { h: 1.54, headR: 0.15, eyeK: 1.0, skin: '#d8a67c', hair: 'bob', hairC: '#1a1210', iris: '#3a2416', torso: 'gst8', sleeve: '#e8e0f2', sleeveLen: 0.3, pants: 'skirt', skirtC: '#5a3a8a', pantsC: '#5a3a8a', shoe: '#c8384a', earring: true },
+  gst9: { h: 1.7, headR: 0.15, eyeK: 0.94, skin: '#c98a5e', hair: 'messy', hairC: '#1a1210', iris: '#2a1a10', torso: 'gst9', sleeve: '#c86a2a', sleeveLen: 0.35, pants: 'jeans', pantsC: '#2a3a5a', shoe: '#fbfbf8' },
 });

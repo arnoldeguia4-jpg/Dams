@@ -28,7 +28,7 @@ LIGHTS.flash = { az: -50, el: 25, sun: '#ffc890', si: 1.5, sky: '#f0d0a8', gnd: 
 LIGHTS.party = { az: 10, el: 55, sun: '#ffd8a8', si: 0.9, sky: '#8a7090', gnd: '#3a2a2a', hi: 1.0, top: '#0e1028', hor: '#2a2448', fog: [30, 160], card: [1.04, 0.97, 0.92], sat: 1.08, gain: 1.0 };
 const H = build();
 const CH = {}; import { DEFS } from './char3d.js';
-for (const k of ['carla', 'carlaV', 'carlaP', 'carlaW', 'carlaY', 'pao', 'paoB', 'paoS', 'mercy', 'trixie', 'trixieP', 'rosing', 'nenita', 'nenitaP', 'shp1', 'shp2', 'shp3', 'gst1', 'gst2', 'gst3', 'gst4', 'tanod', 'cusA', 'cusB', 'kidQ']) CH[k] = makeChar(k);
+for (const k of ['carla', 'carlaV', 'carlaP', 'carlaW', 'carlaY', 'pao', 'paoB', 'paoS', 'mercy', 'trixie', 'trixieP', 'rosing', 'nenita', 'nenitaP', 'shp1', 'shp2', 'shp3', 'gst1', 'gst2', 'gst3', 'gst4', 'tanod', 'cusA', 'cusB', 'kidQ', 'vnd1', 'vnd2', 'shp4', 'shp5', 'gst5', 'gst6', 'gst7', 'gst8', 'gst9']) CH[k] = makeChar(k);
 import { scene } from './engine.js';
 const mkCupN = (parent) => { const p = new THREE.Group(); parent.add(p); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.04, 0.1, 16), new THREE.MeshToonMaterial({ color: '#f2f2ee' })); c.position.y = 0.05; p.add(c); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.025, 16), new THREE.MeshToonMaterial({ color: '#d83a2a' })); b.position.y = 0.075; p.add(b); return p; };
 const mkCamP = (parent) => { const p = new THREE.Group(); parent.add(p); const b = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.065, 0.03), new THREE.MeshToonMaterial({ color: '#1a1a1e' })); p.add(b); const l = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.02, 14), new THREE.MeshToonMaterial({ color: '#4a5a6a' })); l.rotation.x = Math.PI / 2; l.position.z = 0.02; p.add(l); p.visible = false; return p; };
@@ -71,9 +71,7 @@ window.renderFrame = (f) => {
   const st0 = camFromKeys(S.cam, f), st = { ...st0, fov: st0.fov * T.fov, roll: (st0.roll || 0) + (T.roll || 0) };
   let sh = T.shake ? [T.shake * Math.sin(f * 3.1), T.shake * Math.cos(f * 2.3)] : [0, 0];
   for (const [at, amp] of S.kicks || []) { const k = kick(f, at, amp); sh = [sh[0] + k * 0.6, sh[1] + k]; }
-  for (const k in CH) CH[k].root.visible = false; const mkBroomP = (parent) => { const p = new THREE.Group(); parent.add(p); const h = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 1.25, 8), T3('#c8a060')); h.position.y = -0.45; p.add(h); const b = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.38, 10), T3('#d8c080')); b.position.y = -1.15; p.add(b); return p; };
-Object.assign(PR, { ring: mkRingS(scene), ringB: mkRingBox(scene), tk: mkTicket(scene), supot: mkSupotS(scene), can: mkCanS(scene), cash: mkCash(scene), gbox: mkGBox(scene), broomP: mkBroomP(scene), ringT: mkRingS(scene) });
-for (const k in PR) PR[k].visible = false;
+  for (const k in CH) CH[k].root.visible = false; for (const k in PR) PR[k].visible = false;
   const acts = actorsAt(f, H, CH);
   for (const a of acts) if (a.c && CH[a.c]) setPose(CH[a.c], { f, ...a });
   for (const a of acts) if (a.p && PR[a.p]) { const o = PR[a.p]; o.visible = true; o.rotation.set(a.rx || 0, (a.ry || 0) * Math.PI / 180, a.rz || 0); o.scale.setScalar(a.s || 1);
