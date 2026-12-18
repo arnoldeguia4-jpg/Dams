@@ -501,3 +501,34 @@ const seenK = (g, o, t, tl) => { const k = backE(ss(t * 5)) * ss((1 - t) * 8); g
   g.fillStyle = '#0084ff'; rr(g, -120, -20, 520, 86, 40); g.fill(); plain(g, 'Babe, kumusta si Mama? 🙏', 140, 24, 32, '#ffffff', 480, 'center', '');
   plain(g, t > 0.3 ? 'Seen 2 days ago' : 'Delivered', 390, 104, 28, '#8a8d93', 400, 'right', ''); g.restore(); };
 Object.assign(KIND, { fbS: fbSK, twoR: twoRK, engP: engPK, seen: seenK });
+// ===== "Sa Akin Nagtagal, Sa Iba Ikinasal" inserts =====
+const kateAv = (g, x, y, r) => { g.save(); g.beginPath(); g.arc(x, y, r, 0, 7); g.clip(); g.fillStyle = '#f2c84a'; g.fillRect(x - r, y - r, 2 * r, 2 * r); g.fillStyle = '#e0b090'; g.beginPath(); g.arc(x, y + r * 0.2, r * 0.6, 0, 7); g.fill();
+  g.fillStyle = '#3a2216'; g.beginPath(); g.arc(x, y + r * 0.05, r * 0.66, Math.PI * 1.02, -0.02); g.fill(); g.fillStyle = INK; for (const s of [-1, 1]) { g.beginPath(); g.arc(x + s * r * 0.22, y + r * 0.2, r * 0.08, 0, 7); g.fill(); }
+  g.strokeStyle = INK; g.lineWidth = r * 0.07; g.beginPath(); g.arc(x, y + r * 0.36, r * 0.18, 0.2, Math.PI - 0.2); g.stroke(); g.restore(); g.lineWidth = 5; g.strokeStyle = '#fff'; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); };
+// lock-screen notification in the top band: the missed calls pile up to 14, then the voice message line
+const missedK = (g, o, t, tl) => { const k = backE(ss(t * 5)) * ss((1 - t) * 8); g.save(); g.translate(W / 2, o.y ?? 280); g.scale(k, k);
+  g.fillStyle = 'rgba(24,26,34,0.94)'; rr(g, -470, -150, 940, 300, 50); g.fill(); kateAv(g, -360, -40, 70); const n = Math.max(1, Math.min(14, Math.round(1 + 13 * ss(t * 1.6))));
+  txt(g, 'Kate ❤', -260, -78, 58, '#fff', 520, { ow: 0, align: 'left' }); plain(g, n + ' missed calls', -260, -10, 46, '#ff6a6a', 520, 'left', 'bold');
+  if (t > 0.55) { g.globalAlpha = ss((t - 0.55) * 6); plain(g, '🎤 1 voice message • 2:14 AM', -400, 90, 38, '#cfd6e0', 800, 'left', ''); } g.restore(); };
+// the voice message playing (top band): waveform + progress
+const vmsgK = (g, o, t, tl) => { const k = backE(ss(t * 5)) * ss((1 - t) * 8); g.save(); g.translate(W / 2, o.y ?? 280); g.scale(k, k);
+  g.fillStyle = 'rgba(250,250,252,0.97)'; rr(g, -460, -110, 920, 220, 50); g.fill(); kateAv(g, -370, 0, 62); g.fillStyle = '#0084ff'; g.beginPath(); g.arc(-240, 0, 44, 0, 7); g.fill(); g.fillStyle = '#fff'; g.fillRect(-256, -18, 10, 36); g.fillRect(-234, -18, 10, 36);
+  for (let i = 0; i < 34; i++) { const x = -170 + i * 16, hh = 10 + 46 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.6)); g.fillStyle = i / 34 < t ? '#0084ff' : '#c8ccd4'; rr(g, x, -hh / 2, 9, hh, 4); g.fill(); }
+  plain(g, '0:' + String(Math.min(12, Math.floor(t * 12))).padStart(2, '0') + ' / 0:12', 410, 70, 30, '#65676b', 300, 'right', ''); g.restore(); };
+// video call chip (top band): "Kate ❤ • video call 04:12", then "Call ended" in red
+const vcallK = (g, o, t, tl) => { const k = backE(ss(t * 6)) * ss((1 - t) * 10); g.save(); g.translate(W / 2, o.y ?? 250); g.scale(k, k); const end = o.end && t > o.end;
+  g.fillStyle = 'rgba(20,18,28,0.88)'; rr(g, -420, -80, 840, 160, 80); g.fill(); kateAv(g, -330, 0, 56); g.fillStyle = end ? '#e04040' : '#3ac060'; g.beginPath(); g.arc(-260, -40, 14, 0, 7); g.fill();
+  txt(g, 'Kate ❤', -240, -30, 52, '#fff', 380, { ow: 0, align: 'left' }); const s = 252 + Math.floor(tl); plain(g, end ? 'Call ended' : '📹 video call • ' + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'), -240, 34, 34, end ? '#ff6a6a' : '#cfd6e0', 600, 'left', end ? 'bold' : '');
+  g.fillStyle = '#e04040'; g.beginPath(); g.arc(340, 0, 52, 0, 7); g.fill(); g.fillStyle = '#fff'; g.save(); g.translate(340, 0); g.rotate(2.3); rr(g, -26, -9, 52, 18, 8); g.fill(); g.restore(); g.restore(); };
+// the wedding invitation (full-screen insert, nothing behind it)
+const inviteK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#120f14'); const k = 0.92 + 0.08 * backE(ss(t * 3));
+  g.translate(W / 2, Hh / 2); g.scale(k, k); g.rotate(-0.02); g.translate(-W / 2, -Hh / 2);
+  g.fillStyle = '#fbf8f0'; rr(g, 120, 330, W - 240, 1260, 20); g.fill(); g.strokeStyle = '#c8a040'; g.lineWidth = 6; rr(g, 150, 360, W - 300, 1200, 14); g.stroke(); g.lineWidth = 2; rr(g, 170, 380, W - 340, 1160, 10); g.stroke();
+  for (const [x, y] of [[200, 410], [W - 200, 410], [200, 1510], [W - 200, 1510]]) { g.fillStyle = '#f2b8c6'; for (let i = 0; i < 5; i++) { g.beginPath(); g.arc(x + 14 * Math.cos(i * 1.256), y + 14 * Math.sin(i * 1.256), 11, 0, 7); g.fill(); } g.fillStyle = '#c8a040'; g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill(); }
+  plain(g, 'Kasama ang aming mga magulang,', W / 2, 520, 34, '#7a6a5a', 760, 'center', 'italic'); plain(g, 'iniimbitahan namin kayo sa aming kasal', W / 2, 570, 34, '#7a6a5a', 760, 'center', 'italic');
+  g.font = 'italic bold 120px Georgia'; g.fillStyle = '#8a6a2a'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('Kate', W / 2, 760); g.font = 'italic 70px Georgia'; g.fillText('&', W / 2, 870); g.font = 'italic bold 120px Georgia'; g.fillText('Mike', W / 2, 980);
+  g.strokeStyle = '#c8a040'; g.lineWidth = 3; g.beginPath(); g.moveTo(300, 1090); g.lineTo(W - 300, 1090); g.stroke();
+  plain(g, 'SABADO • IKA-14 NG PEBRERO', W / 2, 1170, 44, '#3a2a1a', 760, 'center', 'bold'); plain(g, 'Simbahan ng San Roque • 3:00 NH', W / 2, 1240, 36, '#5a4a3a', 760, 'center', '');
+  const kk = ss((t - 0.35) * 4); if (kk > 0) { g.globalAlpha *= kk; plain(g, 'Best Man:', W / 2, 1360, 38, '#7a6a5a', 700, 'center', 'italic'); txt(g, 'JOHN', W / 2, 1440, 84, '#a8202a', 600, { ow: 0 }); }
+  g.restore(); };
+Object.assign(KIND, { missed: missedK, vmsg: vmsgK, vcall: vcallK, invite: inviteK });

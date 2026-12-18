@@ -76,7 +76,7 @@ export const mkTape = (parent) => { const p = new THREE.Group(); parent.add(p); 
 const tapeMesh = (parent, x, y, z, ry = 0, rx = -Math.PI / 2, c = '#2a2a30') => { const t = group({ parent, x, y, z, ry }); const b = tbox(0.1, 0.012, 0.064, toon(c), { parent: t });
   plane(0.086, 0.034, toon('#f6eed6'), { parent: t, y: 0.0065, z: -0.008, rx }); tbox(0.086, 0.001, 0.004, toon('#d84a3a'), { parent: t, y: 0.0068, z: -0.022 }); return t; };
 
-export const X = { room: 0, street: 40, hosp: 80, work: 120, house: 160, hall: 200, roof: 240, resto: 280, office: 320, mall: 360, recep: 400, bakery: 440, school: 480, gate: 520, prin: 560, cls: 600, mkt: 640, yard: 680, dubai: 720, sala: 760, studio: 800, store: 840, muni: 880, shop: 920, brgy: 960, rent: 1000, site: 1040, lorna: 1080, kwarto: 1120, condo: 1160, hk: 1200, talyer: 1240, bundok: 1500, kanto: 1700, pawnI: 1760, garden: 1800, kwarto2: 1840, party: 1880, flash: 1920 };
+export const X = { room: 0, street: 40, hosp: 80, work: 120, house: 160, hall: 200, roof: 240, resto: 280, office: 320, mall: 360, recep: 400, bakery: 440, school: 480, gate: 520, prin: 560, cls: 600, mkt: 640, yard: 680, dubai: 720, sala: 760, studio: 800, store: 840, muni: 880, shop: 920, brgy: 960, rent: 1000, site: 1040, lorna: 1080, kwarto: 1120, condo: 1160, hk: 1200, talyer: 1240, bundok: 1500, kanto: 1700, pawnI: 1760, garden: 1800, kwarto2: 1840, party: 1880, flash: 1920, church: 1960, port: 2000, cabin: 2040, court: 2080, jhouse: 2120, beach: 2160, gardenR: 2200 };
 export const mkNotebook = (parent) => { const p = new THREE.Group(); parent.add(p); const b = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.012, 0.22), toon('#2a5a8a')); b.castShadow = true; p.add(b);
   const pg = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.014, 0.21), toon('#f6f2e4')); pg.position.y = -0.002; p.add(pg); const st = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.013, 0.22), toon('#c8a030')); st.position.set(-0.065, 0.001, 0); p.add(st); p.visible = false; return p; };
 export const mkList = (parent) => { const p = new THREE.Group(); parent.add(p); const c = document.createElement('canvas'); c.width = 128; c.height = 384; const g = c.getContext('2d'); g.fillStyle = '#fbf8f0'; g.fillRect(0, 0, 128, 384); g.fillStyle = '#5a5a6a'; for (let y = 20; y < 370; y += 22) { g.fillRect(10, y, 60 + (y * 7) % 40, 5); g.fillRect(96, y, 22, 5); }
@@ -450,6 +450,16 @@ export const mkCash = (parent) => { const p = new THREE.Group(); parent.add(p); 
 // the small green box (the ring returned)
 export const mkGBox = (parent) => { const p = new THREE.Group(); parent.add(p); const b = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.045, 0.07), toon('#1f5a4a')); p.add(b); const l = new THREE.Mesh(new THREE.BoxGeometry(0.072, 0.02, 0.072), toon('#2a7a64')); l.position.y = 0.03; p.add(l); const bw = new THREE.Mesh(new THREE.BoxGeometry(0.074, 0.006, 0.012), toon('#e8c040')); bw.position.y = 0.041; p.add(bw); p.visible = false; return p; };
 
+// ===== "Sa Akin Nagtagal" props =====
+export const mkBouquet = (parent) => { const p = new THREE.Group(); parent.add(p); const st = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.015, 0.2, 10), toon('#4a7a3a')); st.position.y = -0.08; p.add(st); const rb = new THREE.Mesh(new THREE.CylinderGeometry(0.033, 0.033, 0.05, 10), toon('#f2e6c8')); rb.position.y = -0.05; p.add(rb);
+  for (let k = 0; k < 11; k++) { const a = k * 0.9, r = k ? 0.05 + 0.015 * (k % 2) : 0; const f = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), toon(['#fbfbf8', '#f2b8c6', '#fbf2e0', '#e86a8a'][k % 4])); f.position.set(Math.cos(a) * r, 0.05 + (k ? 0 : 0.02), Math.sin(a) * r); p.add(f); }
+  for (let k = 0; k < 5; k++) { const l = new THREE.Mesh(new THREE.SphereGeometry(0.025, 8, 6), toon('#3f7a3a')); l.position.set(Math.cos(k * 1.25) * 0.085, 0.02, Math.sin(k * 1.25) * 0.085); l.scale.set(1.4, 0.5, 1); p.add(l); } p.visible = false; return p; };
+export const mkFlute = (parent) => { const p = new THREE.Group(); parent.add(p); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.004, 0.09, 12), new THREE.MeshPhongMaterial({ color: '#f2d890', transparent: true, opacity: 0.8 })); b.position.y = 0.1; p.add(b);
+  const s = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.003, 0.07, 6), toon('#e8e8e8')); s.position.y = 0.03; p.add(s); p.visible = false; return p; };
+export const mkDuffel = (parent) => { const p = new THREE.Group(); parent.add(p); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.48, 14), toon('#2a3a5a')); b.rotation.z = Math.PI / 2; b.position.y = -0.22; p.add(b);
+  const h = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.012, 6, 12, Math.PI), toon('#1a1a1e')); h.position.y = -0.1; p.add(h); p.visible = false; return p; };
+export const mkBall = (parent) => { const p = new THREE.Group(); parent.add(p); const b = new THREE.Mesh(new THREE.SphereGeometry(0.12, 18, 14), toon('#e8702a')); p.add(b); const l = new THREE.Mesh(new THREE.TorusGeometry(0.121, 0.004, 4, 24), toon('#2a1a14')); p.add(l); const l2 = l.clone(); l2.rotation.y = Math.PI / 2; p.add(l2); p.visible = false; return p; };
+
 export const build = () => {
   const H = { texts: [], lights: [], bulbs: [], props: {} };
   const root = group();
@@ -548,7 +558,7 @@ export const build = () => {
     for (let i = 0; i < 3; i++) tbox(0.22, 0.04, 0.3, toon(['#c33a2c', '#2a6fb0', '#e8b830'][i]), { parent: tb, x: -0.3, y: 0.76 + i * 0.04, z: -0.05, ry: i * 0.2 });
     tbox(0.3, 0.005, 0.22, toon('#f6f6f2'), { parent: tb, x: 0.1, y: 0.75, z: 0.05 });
     const bench = group({ parent: R, x: -1.0, z: 0.1 }); tbox(1.3, 0.06, 0.4, toon('#ffffff', T.wood()), { parent: bench, y: 0.44 }); for (const sx of [-0.55, 0.55]) tbox(0.06, 0.44, 0.36, toon('#5a3a1e'), { parent: bench, x: sx, y: 0.22 });
-    const chair = group({ parent: R, x: 1.45, z: -0.9 }); tbox(0.42, 0.04, 0.42, toon('#8a5a32'), { parent: chair, y: 0.44 }); tbox(0.42, 0.5, 0.04, toon('#8a5a32'), { parent: chair, y: 0.7, z: 0.2 }); for (const [a, b] of [[-0.18, -0.18], [0.18, -0.18], [-0.18, 0.18], [0.18, 0.18]]) cyl(0.02, 0.02, 0.44, toon('#5a3a1e'), { parent: chair, x: a, z: b, y: 0.22 });
+    const chair = group({ parent: R, x: 0.75, z: 0.9, ry: 0.58 }); tbox(0.42, 0.04, 0.42, toon('#8a5a32'), { parent: chair, y: 0.44 }); tbox(0.42, 0.5, 0.04, toon('#8a5a32'), { parent: chair, y: 0.7, z: 0.2 }); for (const [a, b] of [[-0.18, -0.18], [0.18, -0.18], [-0.18, 0.18], [0.18, 0.18]]) cyl(0.02, 0.02, 0.44, toon('#5a3a1e'), { parent: chair, x: a, z: b, y: 0.22 });
     bulb(R, 0, 2.6, 0, H, 2.2, '#ffd59a', 7);
     // --- Lia & Tatay Berto's house dressing: front door (right wall), bedroom curtain + shelf (left wall), parol, lights, sopas
     const fd = group({ parent: R, x: 2.12, z: 0.75 }); tbox(0.06, 2.0, 0.9, toon('#ffffff', T.wood()), { parent: fd, y: 1.0 }); sph(0.03, toon('#e8c84a'), { parent: fd, x: -0.05, y: 1.0, z: -0.35 }); tbox(0.08, 0.08, 1.0, toon('#5a3a1e'), { parent: fd, y: 2.04 });
@@ -669,7 +679,7 @@ export const build = () => {
     const arch = group({ parent: G, z: -5.7, y: 0.3 }); for (let k = 0; k <= 24; k++) { const a = Math.PI * k / 24; sph(0.18 + 0.04 * (k % 3), toon(['#f6f2f0', '#f2b8c6', '#ffffff', '#e8e0a8'][k % 4]), { parent: arch, x: Math.cos(a) * 1.6, y: Math.sin(a) * 2.4, cast: false }); }
     for (let k = 0; k < 10; k++) sph(0.12, toon(k % 2 ? '#f2b8c6' : '#ffffff'), { parent: pt, x: -0.5 + k * 0.11, y: 0.82, z: 0.2, cast: false });
     const cake = group({ parent: G, x: 2.2, z: -4.2, y: 0.3 }); cyl(0.3, 0.3, 0.7, toon('#f4efe6'), { parent: cake, y: 0.35 }); for (const [r, y] of [[0.26, 0.82], [0.2, 1.06], [0.14, 1.26]]) { cyl(r, r, 0.22, toon('#fbf8f2'), { parent: cake, y }); cyl(r + 0.01, r + 0.01, 0.03, toon('#f2b8c6'), { parent: cake, y: y - 0.1 }); }
-    const ban = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 0.75), new THREE.MeshBasicMaterial({ map: sign('RINA & PAOLO', null, 3.6, 0.75, '#fbf6ec', '#b0805a'), fog: false })); ban.position.set(0, 4.0, -6.3); G.add(ban); H.texts.push(ban);
+    const ban = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 0.75), new THREE.MeshBasicMaterial({ map: sign('KATE & MIKE', null, 3.6, 0.75, '#fbf6ec', '#b0805a'), fog: false })); ban.position.set(0, 4.0, -6.3); G.add(ban); H.texts.push(ban);
     // guest round tables with chairs (guests placed by the story)
     H.recTables = [[-3.2, -1.6], [0, -1.4], [3.2, -1.6], [-3.4, 1.4], [0, 1.8], [3.4, 1.4]];
     for (const [x, z] of H.recTables) { const t = group({ parent: G, x, z }); cyl(0.62, 0.62, 0.04, toon('#fbfaf6'), { parent: t, y: 0.74 }); cyl(0.64, 0.66, 0.66, toon('#f4efe6'), { parent: t, y: 0.4, seg: 28 });
@@ -709,7 +719,7 @@ export const build = () => {
     // right wall: windows to the courtyard + bulletin board
     for (const z of [-8.5, -5.2, -1.9, 1.4, 4.4]) windowAt(G, 2.1, 1.75, z, 1.4, 1.0, winDay(), -Math.PI / 2);
     { const b = group({ parent: G, x: 2.1, y: 1.6, z: 2.95, ry: -Math.PI / 2 }); tbox(1.0, 0.7, 0.04, toon('#b8864a'), { parent: b }); for (let i = 0; i < 6; i++) plane(0.2, 0.24, toon(['#ffffff', '#f8e27a', '#bfe4f2'][i % 3]), { parent: b, x: -0.32 + (i % 3) * 0.32, y: i < 3 ? 0.14 : -0.16, z: 0.025, rz: (i - 2.5) * 0.04 }); }
-    const sg = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 0.55), new THREE.MeshBasicMaterial({ map: sign('SAN ISIDRO HIGH SCHOOL', null, 3.2, 0.55, '#1f3f7a', '#f2d24a') })); sg.position.set(0, 2.45, -10.9); G.add(sg); H.texts.push(sg);
+    const sg = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 0.55), new THREE.MeshBasicMaterial({ map: sign('SAN ISIDRO COLLEGE', null, 3.2, 0.55, '#1f3f7a', '#f2d24a') })); sg.position.set(0, 2.45, -10.9); G.add(sg); H.texts.push(sg);
     for (let z = -9; z <= 5; z += 2.8) { const fl = tbox(0.25, 0.05, 1.4, unlit('#f6fbff'), { parent: G, y: 2.92, z, cast: false }); fl.userData.noND = true; bulb(G, 0, 2.8, z, H, 1.6, '#f2f6ff', 6); }
     H.spill = group({ parent: G, x: 0.1, z: -1.8 }); const sp = new THREE.Mesh(new THREE.CircleGeometry(0.32, 20), new THREE.MeshPhongMaterial({ color: '#f29a2a', transparent: true, opacity: 0.85, shininess: 120 })); sp.rotation.x = -Math.PI / 2; sp.position.y = 0.006; sp.scale.set(1.3, 0.8, 1); sp.userData.noND = true; H.spill.add(sp); H.spill.visible = false;
   }
@@ -724,7 +734,7 @@ export const build = () => {
       for (let k = 0; k < 24; k++) cyl(0.02, 0.02, 1.3, toon('#2a3a5a'), { parent: G, x: s * (2.95 + k * 0.25), y: 1.35, z: -1, cast: false }); tbox(6, 0.05, 0.05, toon('#2a3a5a'), { parent: G, x: s * 5.75, y: 1.95, z: -1 });
       for (let k = 0; k < 9; k++) cyl(0.018, 0.018, 1.9, toon('#3a4a6a'), { parent: G, x: s * (3.0 + k * 0.22), y: 0.95, z: -1.35, cast: false }); }
     tbox(5.5, 0.5, 0.3, toon('#1f3f7a'), { parent: G, y: 3.45, z: -1 });
-    const sg = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 0.44), new THREE.MeshBasicMaterial({ map: sign('SAN ISIDRO HIGH SCHOOL', null, 4.6, 0.44, '#1f3f7a', '#f2d24a') })); sg.position.set(0, 3.45, -0.78); G.add(sg); H.texts.push(sg); H.gateOldSign = sg;
+    const sg = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 0.44), new THREE.MeshBasicMaterial({ map: sign('SAN ISIDRO COLLEGE', null, 4.6, 0.44, '#1f3f7a', '#f2d24a') })); sg.position.set(0, 3.45, -0.78); G.add(sg); H.texts.push(sg); H.gateOldSign = sg;
     // school building behind
     const fac = ctex(512, 256, (g, w, h) => { g.fillStyle = '#f2ead6'; g.fillRect(0, 0, w, h); g.fillStyle = '#c8b89a'; g.fillRect(0, h * 0.48, w, 8); for (let r = 0; r < 2; r++) for (let c = 0; c < 9; c++) { g.fillStyle = '#7ab0d0'; g.fillRect(14 + c * 56, 22 + r * 128, 40, 64); g.fillStyle = '#ffffff'; g.fillRect(32 + c * 56, 22 + r * 128, 4, 64); } g.fillStyle = '#4f8a6a'; g.fillRect(0, h - 14, w, 14); });
     tbox(16, 6, 1.0, [toon('#e8e0cc'), toon('#e8e0cc'), toon('#c8584a'), toon('#e8e0cc'), toon('#ffffff', fac), toon('#e8e0cc')], { parent: G, y: 3, z: -8.5 });
@@ -1581,6 +1591,165 @@ export const build = () => {
   H.carW.name = 'kotseW'; (H.movers ||= []).push(H.carW);
   for (const [m, n] of [[H.carY, 'kotse'], [H.trike, 'tricycle'], [H.trikeY, 'tricycle2'], [H.motorY, 'motor']]) if (m) { m.name = n; (H.movers ||= []).push(m); }
 
+  // ================= "SA AKIN NAGTAGAL, SA IBA IKINASAL" =================
+  // CHURCH (fronts face +z): altar platform at the back (z -7.5..-4.9, top y 0.3), red aisle carpet x -0.65..0.65, pews in two blocks
+  // (x -3.7..-1.1 and 1.1..3.7) at rows z = -3.2 .. 3.8 (sitters face -z, seat top 0.45, backrest on the +z side).
+  { const G = group({ parent: root, x: X.church }); H.churchG = G;
+    const mt = ctex(256, 256, (g, w, h) => { for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { g.fillStyle = (x + y) % 2 ? '#efe8dc' : '#ddd2c0'; g.fillRect(x * 64, y * 64, 64, 64); } noise(g, w, h, 600, ['rgba(120,100,80,0.08)', 'rgba(255,255,255,0.1)'], 3); }, true); mt.repeat.set(5, 8);
+    plane(10, 16, new THREE.MeshPhongMaterial({ map: mt, shininess: 60 }), { parent: G, rx: -Math.PI / 2, y: 0.002, z: -0.5 });
+    plane(1.3, 11.8, toon('#a8202e'), { parent: G, rx: -Math.PI / 2, y: 0.006, z: 0.9 }); for (const s of [-1, 1]) plane(0.06, 11.8, toon('#e8c050'), { parent: G, rx: -Math.PI / 2, y: 0.007, x: s * 0.62, z: 0.9 });
+    const wl = T.wall('#f2e8d6'); tbox(10, 8, 0.3, toon('#ffffff', wl), { parent: G, y: 4, z: -8.2, tm: 3 }); for (const s of [-1, 1]) tbox(0.3, 8, 16, toon('#ffffff', T.wall('#efe4d0')), { parent: G, x: s * 5, y: 4, z: -0.5, tm: 3 });
+    tbox(10, 8, 0.3, toon('#ffffff', wl), { parent: G, y: 4, z: 7.4, tm: 3 }); tbox(10.4, 0.3, 16, toon('#e8dcc8'), { parent: G, y: 8, z: -0.5, cast: false });
+    // apse: a blue-gold arch behind the altar, crucifix, two tall candles
+    const ap = group({ parent: G, z: -8.0 }); plane(3.6, 5.4, toon('#2a4a8a'), { parent: ap, y: 3.2, z: 0.06 }); for (let k = 0; k <= 20; k++) { const a = Math.PI * k / 20; sph(0.09, toon('#e8c050'), { parent: ap, x: Math.cos(a) * 1.8, y: 5.9 + Math.sin(a) * 0.9 - 0.9, z: 0.1, cast: false }); }
+    tbox(0.14, 1.6, 0.08, toon('#7a4a24'), { parent: ap, y: 3.6, z: 0.14 }); tbox(0.9, 0.14, 0.08, toon('#7a4a24'), { parent: ap, y: 3.95, z: 0.14 });
+    const alt = group({ parent: G, z: -6.2 }); tbox(6, 0.3, 2.6, toon('#e2d6c0'), { parent: alt, y: 0.15 }); tbox(4.2, 0.15, 0.45, toon('#d8ccb4'), { parent: alt, y: 0.075, z: 1.5 }); tbox(6.02, 0.04, 2.62, toon('#c8a040'), { parent: alt, y: 0.3 });
+    tbox(2.2, 1.0, 0.8, toon('#fbfaf4'), { parent: alt, y: 0.8, z: -0.8 }); tbox(2.24, 0.06, 0.84, toon('#c8a040'), { parent: alt, y: 1.32, z: -0.8 }); tbox(0.5, 0.7, 0.02, toon('#2a7a4a'), { parent: alt, y: 0.85, z: -0.39 });
+    for (const x of [-0.8, 0.8]) { cyl(0.04, 0.04, 0.4, toon('#f6f0d8'), { parent: alt, x, y: 1.55, z: -0.85 }); const fl = sph(0.03, unlit('#ffb040'), { parent: alt, x, y: 1.78, z: -0.85, cast: false }); fl.userData.noND = true; }
+    // flower stands both sides of the altar + small bunches on the aisle pew ends
+    const bunch = (par, x, y, z, s = 1) => { for (let k = 0; k < 9; k++) sph(0.09 * s, toon(['#fbfbf8', '#f2b8c6', '#fbf2e0'][k % 3]), { parent: par, x: x + 0.12 * s * Math.cos(k * 0.7), y: y + 0.06 * s * (k % 3), z: z + 0.1 * s * Math.sin(k * 0.7), cast: false }); for (let k = 0; k < 4; k++) sph(0.06 * s, toon('#5a8a4a'), { parent: par, x: x + 0.16 * s * Math.cos(k * 1.6 + 0.4), y: y - 0.05, z: z + 0.12 * s * Math.sin(k * 1.6), cast: false }); };
+    for (const s of [-1, 1]) { const st = group({ parent: G, x: s * 2.4, z: -5.6, y: 0.3 }); cyl(0.12, 0.18, 1.0, toon('#e8dcc0'), { parent: st, y: 0.5 }); bunch(st, 0, 1.12, 0, 2.2); }
+    // stained glass on the side walls
+    const sgl = () => ctex(256, 512, (g, w, h) => { g.fillStyle = '#1a1a2a'; g.fillRect(0, 0, w, h); const C = ['#d83a4a', '#2a6ad0', '#f2c230', '#3aa05a', '#8a4ac8']; for (let y = 0; y < 8; y++) for (let x = 0; x < 4; x++) { g.fillStyle = C[(x * 3 + y * 2) % 5]; g.fillRect(x * 64 + 4, y * 64 + 4, 56, 56); }
+      g.globalCompositeOperation = 'destination-in'; g.beginPath(); g.moveTo(0, h); g.lineTo(0, w * 0.5); g.arc(w / 2, w * 0.5, w / 2, Math.PI, 0); g.lineTo(w, h); g.fill(); });
+    for (const s of [-1, 1]) for (const z of [-4.5, -0.5, 3.5]) { const p = plane(1.1, 2.2, new THREE.MeshBasicMaterial({ map: sgl(), transparent: true, fog: false }), { parent: G, x: s * 4.84, y: 3.8, z, ry: -s * Math.PI / 2 }); p.userData.noND = true; }
+    for (const s of [-1, 1]) for (const z of [-6.5, -2.5, 1.5, 5.5]) { cyl(0.22, 0.26, 7.8, toon('#e8dcc4'), { parent: G, x: s * 4.6, y: 3.9, z }); }
+    // pews
+    H.pewRows = [-3.2, -2.2, -1.2, -0.2, 0.8, 1.8, 2.8, 3.8];
+    const pw = toon('#7a4a2a'), pwD = toon('#5e361c');
+    for (const z of H.pewRows) for (const s of [-1, 1]) { const p = group({ parent: G, x: s * 2.4, z }); tbox(2.6, 0.06, 0.44, pw, { parent: p, y: 0.45 }); tbox(2.6, 0.52, 0.06, pw, { parent: p, y: 0.74, z: 0.24 }); tbox(2.62, 0.05, 0.1, pwD, { parent: p, y: 1.01, z: 0.24 });
+      for (const e of [-1, 1]) tbox(0.06, 0.95, 0.5, pwD, { parent: p, x: e * 1.3, y: 0.48, z: 0.02 }); tbox(2.6, 0.42, 0.04, pwD, { parent: p, y: 0.21, z: 0.2 });
+      bunch(p, -s * 1.36, 0.98, 0.05, 0.75); }
+    for (const z of [-5, -1, 3]) { const ch = group({ parent: G, z, y: 6.6 }); cyl(0.008, 0.008, 1.4, toon('#3a3a3a'), { parent: ch, y: 0.7, cast: false }); cyl(0.5, 0.35, 0.12, toon('#c8a040'), { parent: ch }); for (let k = 0; k < 8; k++) { const b = sph(0.06, unlit('#fff2c4'), { parent: ch, x: 0.48 * Math.cos(k * 0.785), y: 0.1, z: 0.48 * Math.sin(k * 0.785), cast: false }); b.userData.noND = true; } bulb(G, 0, 6.4, z, H, 2.6, '#ffe8c0', 12); }
+    bulb(G, 0, 4.2, -5.6, H, 3.0, '#fff0d8', 8);
+  }
+  // PORT (day): concrete pier z -2..8 (edge at z -2), water below to -z, the ship's hull along x at z -6.5; containers + a warehouse behind (+z)
+  { const G = group({ parent: root, x: X.port }); H.portG = G;
+    const ct = ctex(256, 256, (g, w, h) => { g.fillStyle = '#b8b4aa'; g.fillRect(0, 0, w, h); noise(g, w, h, 2500, ['#a8a49a', '#c4c0b6', '#9a968c']); g.strokeStyle = '#9a968c'; g.lineWidth = 3; g.strokeRect(0, 0, w, h); }, true); ct.repeat.set(8, 4);
+    plane(30, 11, toon('#ffffff', ct), { parent: G, rx: -Math.PI / 2, y: 0.002, z: 3.5 }); tbox(30, 0.06, 0.25, toon('#f2c230'), { parent: G, y: 0.03, z: -1.9 }); tbox(30, 1.2, 0.4, toon('#8a8680'), { parent: G, y: -0.6, z: -2.2 });
+    const wt = ctex(512, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#2a6a9a'); gr.addColorStop(1, '#1a4a78'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(220,240,255,0.35)'; g.lineWidth = 3; for (let i = 0; i < 90; i++) { const x = (i * 137) % w, y = (i * 71) % h; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 12, y - 5, x + 24, y); g.stroke(); } }, true); wt.repeat.set(6, 4);
+    H.portWater = plane(60, 40, toon('#ffffff', wt), { parent: G, rx: -Math.PI / 2, y: -0.7, z: -22 });
+    // the ship: navy hull with a white band, white superstructure with windows, a funnel, the name on the bow
+    const sh = group({ parent: G, z: -6.6 }); tbox(26, 4.2, 5, toon('#1d2a55'), { parent: sh, y: 1.2 }); tbox(26.05, 0.5, 5.05, toon('#fbfbf8'), { parent: sh, y: 2.9 }); tbox(26.05, 0.3, 5.05, toon('#c8282a'), { parent: sh, y: -0.6 });
+    tbox(26, 0.12, 5, toon('#8a8a90'), { parent: sh, y: 3.36 }); for (let x = -12.5; x <= 12.5; x += 0.5) cyl(0.02, 0.02, 0.8, toon('#f2f2f0'), { parent: sh, x, y: 3.8, z: 2.45, cast: false }); tbox(26, 0.04, 0.04, toon('#f2f2f0'), { parent: sh, y: 4.2, z: 2.45 });
+    const sup = group({ parent: sh, x: 5, y: 3.4 }); tbox(8, 3.6, 4, toon('#fbfbf8'), { parent: sup, y: 1.8 }); tbox(6, 1.4, 3.6, toon('#fbfbf8'), { parent: sup, y: 4.3 }); for (let k = 0; k < 9; k++) { tbox(0.5, 0.4, 0.05, toon('#2a3a5a'), { parent: sup, x: -3.4 + k * 0.85, y: 2.4, z: 2.02 }); tbox(0.5, 0.4, 0.05, toon('#2a3a5a'), { parent: sup, x: -3.4 + k * 0.85, y: 1.2, z: 2.02 }); }
+    for (let k = 0; k < 7; k++) tbox(0.6, 0.5, 0.05, toon('#2a3a5a'), { parent: sup, x: -2.6 + k * 0.85, y: 4.4, z: 1.82 }); const fn = cyl(0.6, 0.7, 2.2, toon('#c8282a'), { parent: sup, x: 2, y: 6.0, z: -0.5 }); cyl(0.62, 0.62, 0.4, toon('#1a1a1e'), { parent: sup, x: 2, y: 7.0, z: -0.5 });
+    for (let k = 0; k < 14; k++) { const p = cyl(0.14, 0.14, 0.04, toon('#cfe0f0'), { parent: sh, x: -11 + k * 1.2, y: 1.9, z: 2.52, rx: Math.PI / 2, cast: false }); }
+    H.shipName = plane(4.4, 0.6, new THREE.MeshBasicMaterial({ map: sign('MV PACIFIC STAR', null, 4.4, 0.6, '#1d2a55', '#fbfbf8') }), { parent: sh, x: -8.5, y: 1.25, z: 2.53 }); H.texts.push(H.shipName);
+    // gangway (stairs up the hull side) with rails
+    const gw = group({ parent: G, x: -3.2, y: 1.72, z: -2.95 }); { const th = Math.atan2(3.4, 2.7), L = 4.4; const b = tbox(0.9, 0.08, L, toon('#9aa0a8'), { parent: gw }); b.rotation.x = th;
+      for (let k = 1; k < 12; k++) { const u = -L / 2 + k * L / 12; const st = tbox(0.86, 0.04, 0.1, toon('#c8ccd0'), { parent: gw, y: -u * Math.sin(th) + 0.05, z: u * Math.cos(th) }); }
+      for (const s of [-1, 1]) { const r = tbox(0.04, 0.04, L, toon('#e8e8e8'), { parent: gw, x: s * 0.44, y: 0.85 }); r.rotation.x = th; for (let k = 0; k <= 4; k++) { const u = -L / 2 + k * L / 4; cyl(0.02, 0.02, 0.85, toon('#e8e8e8'), { parent: gw, x: s * 0.44, y: -u * Math.sin(th) + 0.42, z: u * Math.cos(th), cast: false }); } } }
+    // bollards, ropes, crates, containers, a lamp post; the warehouse wall behind
+    for (const x of [-9, -4.5, 4.5, 9]) { const b = group({ parent: G, x, z: -1.4 }); cyl(0.18, 0.22, 0.5, toon('#1a1a1e'), { parent: b, y: 0.25 }); sph(0.2, toon('#1a1a1e'), { parent: b, y: 0.52 }); }
+    const rope = cyl(0.03, 0.03, 4.6, toon('#c8b48a'), { parent: G, x: 9, y: 0.1, z: -3.6, rx: 1.4 });
+    for (const [x, z, c] of [[6.2, 1.0, '#a87a4a'], [6.9, 1.2, '#8a6a3a'], [6.5, 1.1, '#b8894f']]) tbox(0.7, 0.7, 0.7, toon(c), { parent: G, x, y: c === '#b8894f' ? 1.05 : 0.35, z });
+    for (const [x, c] of [[-10, '#c8382a'], [-7.4, '#2a6ab0'], [7.6, '#2a8a5a'], [10.2, '#e8a030']]) { const k = group({ parent: G, x, z: 6.6 }); tbox(2.5, 2.6, 6, toon(c), { parent: k, y: 1.3 }); for (let i = 0; i < 9; i++) tbox(0.05, 2.4, 0.05, toon('#1a1a1e'), { parent: k, y: 1.3, z: -2.6 + i * 0.65, x: 1.27 }); }
+    tbox(30, 6, 0.3, toon('#ffffff', T.wall('#d8d2c4')), { parent: G, y: 3, z: 9.6, tm: 3 });
+    H.portS = plane(3.0, 0.6, new THREE.MeshBasicMaterial({ map: sign('PIER 4', 'PASAHERO • CREW', 3.0, 0.6, '#2a5aa0', '#fbfbf8') }), { parent: G, y: 3.8, z: 9.44, ry: Math.PI }); H.texts.push(H.portS);
+    for (const x of [-6, 2]) { const lp = group({ parent: G, x, z: 1.6 }); cyl(0.06, 0.08, 4.4, toon('#4a5a64'), { parent: lp, y: 2.2 }); tbox(0.7, 0.08, 0.16, toon('#4a5a64'), { parent: lp, x: 0.3, y: 4.4 }); }
+    for (let k = 0; k < 8; k++) { const gl = group({ parent: G, x: -14 + k * 4, y: 9 + (k % 3), z: -30 }); }
+  }
+  // SHIP CABIN (night): 3.2 x 3.0, bunk bed along the left wall (lower top 0.45, upper 1.6), desk on the right (top 0.75) with a chair, porthole on the back wall
+  { const mw = ctex(256, 256, (g, w, h) => { g.fillStyle = '#dcdcd2'; g.fillRect(0, 0, w, h); g.fillStyle = '#c8c8be'; for (let x = 0; x < w; x += 64) g.fillRect(x, 0, 3, h); for (const y of [40, 216]) for (let x = 12; x < w; x += 32) { g.fillStyle = '#a8a89e'; g.beginPath(); g.arc(x, y, 3, 0, 7); g.fill(); } }, true);
+    const fl = ctex(256, 256, (g, w, h) => { g.fillStyle = '#5a6a5a'; g.fillRect(0, 0, w, h); noise(g, w, h, 800, ['#526252', '#627262']); }, true);
+    const R = room(root, X.cabin, 3.2, 3.0, 2.4, mw, fl, [2, 2]); H.cabinR = R;
+    const pr = group({ parent: R, x: 0.2, y: 1.45, z: -1.42 }); cyl(0.36, 0.36, 0.06, toon('#b8b8b0'), { parent: pr, rx: Math.PI / 2 }); const pg = new THREE.Mesh(new THREE.CircleGeometry(0.29, 28), new THREE.MeshBasicMaterial({ map: ctex(128, 128, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0a1030'); gr.addColorStop(0.55, '#1a2a5a'); gr.addColorStop(0.56, '#0a1428'); gr.addColorStop(1, '#06101e'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = '#f6f0d0'; g.beginPath(); g.arc(90, 34, 10, 0, 7); g.fill(); g.fillStyle = 'rgba(240,240,200,0.5)'; for (let i = 0; i < 8; i++) g.fillRect(70 + i * 4, 76 + i * 3, 30 - i * 3, 2); }), fog: false }));
+    pg.position.z = 0.035; pg.userData.noND = true; pr.add(pg); for (let k = 0; k < 8; k++) sph(0.025, toon('#8a8a84'), { parent: pr, x: 0.33 * Math.cos(k * 0.785), y: 0.33 * Math.sin(k * 0.785), z: 0.04, cast: false });
+    const bk = group({ parent: R, x: -1.05, z: -0.35 }); const bm = toon('#4a5a6a');
+    for (const [x, z] of [[-0.48, -0.98], [0.48, -0.98], [-0.48, 0.98], [0.48, 0.98]]) cyl(0.03, 0.03, 2.0, bm, { parent: bk, x, z, y: 1.0 });
+    for (const y of [0.3, 1.42]) { tbox(1.0, 0.1, 2.0, bm, { parent: bk, y }); tbox(0.92, 0.14, 1.92, toon('#e8ecf0'), { parent: bk, y: y + 0.12 }); tbox(0.92, 0.04, 1.2, toon('#3a5a8a'), { parent: bk, y: y + 0.2, z: 0.35 }); tbox(0.5, 0.1, 0.3, toon('#fbfbf8'), { parent: bk, y: y + 0.24, z: -0.75 }); }
+    tbox(1.0, 0.12, 0.04, bm, { parent: bk, y: 1.75, x: 0, z: 0.98 }); H.bunkCurtain = plane(0.9, 0.8, toon('#3a5a8a', null, { side: THREE.DoubleSide }), { parent: bk, x: 0.5, y: 1.95, z: 0, ry: Math.PI / 2 });
+    const dk = group({ parent: R, x: 1.2, z: -0.7 }); tbox(0.7, 0.05, 1.2, toon('#8a6a4a'), { parent: dk, y: 0.75 }); tbox(0.66, 0.7, 0.05, toon('#6a5038'), { parent: dk, y: 0.37, z: -0.56 }); tbox(0.05, 0.72, 1.16, toon('#6a5038'), { parent: dk, x: 0.33, y: 0.37 });
+    H.cabPhone = group({ parent: dk, x: -0.15, y: 0.785, z: 0.15 }); tbox(0.08, 0.012, 0.15, toon('#1a1a1e'), { parent: H.cabPhone }); H.cabGlow = plane(0.07, 0.13, unlit('#9ad8ff'), { parent: H.cabPhone, y: 0.008, rx: -Math.PI / 2 }); H.cabGlow.userData.noND = true;
+    const lmp = group({ parent: dk, x: 0.15, y: 0.775, z: -0.4 }); cyl(0.06, 0.07, 0.03, toon('#2a2a30'), { parent: lmp }); cyl(0.01, 0.01, 0.3, toon('#2a2a30'), { parent: lmp, y: 0.15 }); cone(0.09, 0.1, toon('#c8a040'), { parent: lmp, y: 0.32 }); bulb(R, 1.35, 1.05, -1.1, H, 1.4, '#ffd8a0', 4);
+    const ph = group({ parent: dk, x: 0.2, y: 1.45, z: -0.62 }); tbox(0.3, 0.38, 0.02, toon('#6a4a2a'), { parent: ph }); plane(0.26, 0.34, toon('#ffffff', ctex(130, 170, (g, w, h) => { g.fillStyle = '#f2d8b0'; g.fillRect(0, 0, w, h); g.fillStyle = '#c98a5e'; for (const [x, c] of [[45, '#2f5aa0'], [85, '#f2c84a']]) { g.beginPath(); g.arc(x, 70, 16, 0, 7); g.fill(); g.fillStyle = c; g.fillRect(x - 18, 88, 36, 60); g.fillStyle = '#c98a5e'; } g.fillStyle = '#2a1a14'; g.beginPath(); g.arc(45, 64, 16, Math.PI, 0); g.fill(); g.beginPath(); g.arc(85, 64, 16, Math.PI, 0); g.fill(); })), { parent: ph, z: 0.012 });
+    const ch = group({ parent: R, x: 0.62, z: -0.55, ry: Math.PI / 2 }); tbox(0.42, 0.05, 0.42, toon('#3a4a5a'), { parent: ch, y: 0.46 }); tbox(0.42, 0.5, 0.05, toon('#3a4a5a'), { parent: ch, y: 0.72, z: -0.2 }); for (const [a, b] of [[-0.18, -0.18], [0.18, -0.18], [-0.18, 0.18], [0.18, 0.18]]) cyl(0.015, 0.015, 0.46, toon('#1a1a1e'), { parent: ch, x: a, z: b, y: 0.23 });
+    tbox(0.6, 1.9, 0.5, toon('#7a8a96'), { parent: R, x: 1.25, y: 0.95, z: 0.95 }); tbox(0.02, 0.3, 0.06, toon('#c8c8c0'), { parent: R, x: 0.94, y: 1.0, z: 0.95 });
+    bulb(R, 0, 2.3, 0.2, H, 1.2, '#f2f0e0', 5);
+  }
+  // BASKETBALL COURT (dusk): concrete court, hoop at x -6 facing +x, three bleacher tiers along z -2.7..-4.5 (seat tops 0.4 / 0.8 / 1.2), chain-link fence, houses beyond
+  { const G = group({ parent: root, x: X.court }); H.courtG = G;
+    const ctx = ctex(1024, 768, (g, w, h) => { g.fillStyle = '#6a8a7a'; g.fillRect(0, 0, w, h); g.fillStyle = '#b8643a'; g.fillRect(60, 60, w - 120, h - 120); noise(g, w, h, 3000, ['rgba(0,0,0,0.05)', 'rgba(255,255,255,0.05)'], 4);
+      g.strokeStyle = '#fbfbf2'; g.lineWidth = 8; g.strokeRect(60, 60, w - 120, h - 120); g.beginPath(); g.moveTo(w / 2, 60); g.lineTo(w / 2, h - 60); g.stroke(); g.beginPath(); g.arc(w / 2, h / 2, 90, 0, 7); g.stroke();
+      g.strokeRect(60, h / 2 - 110, 210, 220); g.beginPath(); g.arc(60, h / 2, 330, -1.2, 1.2); g.stroke(); g.strokeRect(w - 270, h / 2 - 110, 210, 220); g.beginPath(); g.arc(w - 60, h / 2, 330, Math.PI - 1.2, Math.PI + 1.2); g.stroke(); });
+    plane(16, 10, toon('#ffffff', ctx), { parent: G, rx: -Math.PI / 2, y: 0.003, z: 0.6 }); plane(30, 24, toon('#8a8a82'), { parent: G, rx: -Math.PI / 2, y: 0.001, z: 0 });
+    const hp = group({ parent: G, x: -7.2, z: 0.6 }); cyl(0.08, 0.1, 3.4, toon('#2a4a8a'), { parent: hp, y: 1.7 }); tbox(0.9, 0.08, 0.08, toon('#2a4a8a'), { parent: hp, x: 0.45, y: 3.3 }); const bb = tbox(0.05, 1.05, 1.8, toon('#fbfbf8'), { parent: hp, x: 0.9, y: 3.3 }); tbox(0.06, 0.45, 0.6, toon('#c8282a'), { parent: hp, x: 0.93, y: 3.1 }); tbox(0.065, 0.39, 0.54, toon('#fbfbf8'), { parent: hp, x: 0.935, y: 3.1 });
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.23, 0.02, 8, 24), toon('#e8602a')); rim.rotation.x = Math.PI / 2; rim.position.set(1.18, 3.0, 0); hp.add(rim); cyl(0.23, 0.15, 0.4, toon('#fbfbf8', null, { transparent: true, opacity: 0.6 }), { parent: hp, x: 1.18, y: 2.8, open: true, cast: false });
+    const hp2 = group({ parent: G, x: 7.2, z: 0.6, ry: Math.PI }); cyl(0.08, 0.1, 3.4, toon('#2a4a8a'), { parent: hp2, y: 1.7 }); tbox(0.9, 0.08, 0.08, toon('#2a4a8a'), { parent: hp2, x: 0.45, y: 3.3 }); tbox(0.05, 1.05, 1.8, toon('#fbfbf8'), { parent: hp2, x: 0.9, y: 3.3 });
+    const bl = toon('#a8a49a'), blT = toon('#c8c4ba'); for (let t = 0; t < 3; t++) { tbox(12, 0.4 * (t + 1), 0.6, bl, { parent: G, y: 0.2 * (t + 1), z: -3.0 - t * 0.6 }); tbox(12, 0.04, 0.62, blT, { parent: G, y: 0.4 * (t + 1) + 0.02, z: -3.0 - t * 0.6 }); }
+    const fz = ctex(128, 128, (g, w, h) => { g.clearRect(0, 0, w, h); g.strokeStyle = 'rgba(200,200,200,0.9)'; g.lineWidth = 2; for (let k = -w; k < w * 2; k += 16) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k + h, h); g.stroke(); g.beginPath(); g.moveTo(k + h, 0); g.lineTo(k, h); g.stroke(); } }, true); fz.repeat.set(20, 3);
+    const fe = plane(26, 3.2, new THREE.MeshBasicMaterial({ map: fz, transparent: true, alphaTest: 0.3, side: THREE.DoubleSide }), { parent: G, y: 1.6, z: -5.0 }); fe.userData.noND = true; for (let x = -13; x <= 13; x += 2.6) cyl(0.04, 0.04, 3.2, toon('#7a7a7a'), { parent: G, x, y: 1.6, z: -5.0 });
+    const fe2 = plane(26, 3.2, new THREE.MeshBasicMaterial({ map: fz, transparent: true, alphaTest: 0.3, side: THREE.DoubleSide }), { parent: G, y: 1.6, z: 6.6 }); fe2.userData.noND = true;
+    const hc = ['#e8c8a0', '#c8d8e8', '#f2d8d8', '#d8e8c8', '#f0e0b0']; for (let k = 0; k < 6; k++) { const h = group({ parent: G, x: -12.5 + k * 5, z: -8.5 }); tbox(4.4, 3.2 + (k % 2) * 1.2, 0.3, toon('#ffffff', T.wall(hc[k % 5])), { parent: h, y: 1.6 + (k % 2) * 0.6, tm: 2 }); windowAt(h, -0.9, 1.7, 0.16, 1.0, 0.8, winNightP()); tbox(4.6, 0.2, 1.2, toon('#8a4a3a'), { parent: h, y: 3.3 + (k % 2) * 1.2, z: 0.4, rx: 0.3 }); }
+    for (let k = 0; k < 6; k++) { const h = group({ parent: G, x: -12.5 + k * 5, z: 9.4, ry: Math.PI }); tbox(4.4, 3.4, 0.3, toon('#ffffff', T.wall(hc[(k + 2) % 5])), { parent: h, y: 1.7, tm: 2 }); windowAt(h, 0.9, 1.7, 0.16, 1.0, 0.8, winNightP()); }
+    H.courtS = plane(3.6, 0.6, new THREE.MeshBasicMaterial({ map: sign('BRGY. SAN ROQUE COVERED COURT', null, 3.6, 0.6, '#1f3f7a', '#f2d24a') }), { parent: G, y: 3.4, z: -4.9 }); H.texts.push(H.courtS);
+    for (const x of [-4, 4]) { const lp = group({ parent: G, x, z: -4.6 }); cyl(0.06, 0.08, 5, toon('#4a5a64'), { parent: lp, y: 2.5 }); tbox(0.7, 0.1, 0.24, toon('#4a5a64'), { parent: lp, y: 5.0, z: 0.3 }); bulb(G, x, 4.85, -4.3, H, 3.2, '#ffe6b0', 14); }
+    H.duffel = group({ parent: G }); { const d = H.duffel; cyl(0.17, 0.17, 0.6, toon('#2a3a5a'), { parent: d, y: 0.17, rz: Math.PI / 2 }); tbox(0.4, 0.02, 0.06, toon('#1a1a1e'), { parent: d, y: 0.35 }); } H.duffel.visible = false;
+  }
+  // JOHN'S HOUSE (night): front wall at z 0 with the doorway (x -0.5..0.5, 2.1 high); the door hinges at x -0.5 and swings inside;
+  // the sala inside (z 0..-3.6) with a sofa and the barkada photo; the porch outside (z 0..2.4), a low gate at z 3.4, the dark street beyond
+  { const G = group({ parent: root, x: X.jhouse }); H.jhouseG = G; const wl = toon('#ffffff', T.wall('#e8dcc4'));
+    plane(7, 3.8, toon('#ffffff', T.wood()), { parent: G, rx: -Math.PI / 2, y: 0.003, z: -1.8 }); const pt = T.tiles(); pt.repeat.set(5, 2); plane(7, 2.6, toon('#ffffff', pt), { parent: G, rx: -Math.PI / 2, y: 0.004, z: 1.3 });
+    plane(20, 12, toon('#3a3a40'), { parent: G, rx: -Math.PI / 2, y: 0.001, z: 8 });
+    tbox(3.0, 2.8, 0.2, wl, { parent: G, x: -2.0, y: 1.4 }); tbox(3.0, 2.8, 0.2, wl, { parent: G, x: 2.0, y: 1.4 }); tbox(1.0, 0.7, 0.2, wl, { parent: G, y: 2.45 }); tbox(1.08, 0.06, 0.24, toon('#6a4a2a'), { parent: G, y: 2.1 });
+    for (const s of [-1, 1]) tbox(0.06, 2.1, 0.24, toon('#6a4a2a'), { parent: G, x: s * 0.53, y: 1.05 });
+    H.jDoor = group({ parent: G, x: -0.5, z: -0.06 }); tbox(1.0, 2.08, 0.05, toon('#7a4e2a'), { parent: H.jDoor, x: 0.5, y: 1.04 }); for (const y of [0.55, 1.5]) tbox(0.7, 0.6, 0.02, toon('#6a4222'), { parent: H.jDoor, x: 0.5, y, z: 0.03 }); sph(0.03, toon('#c8a040'), { parent: H.jDoor, x: 0.88, y: 1.0, z: 0.05 });
+    windowAt(G, -2.0, 1.55, 0.11, 1.2, 0.9, ctex(256, 256, (g, w, h) => { g.fillStyle = '#ffd890'; g.fillRect(0, 0, w, h); g.fillStyle = '#e8b870'; g.fillRect(0, 0, w * 0.2, h); g.fillRect(w * 0.8, 0, w * 0.2, h); }));
+    windowAt(G, 2.0, 1.55, 0.11, 1.2, 0.9, ctex(256, 256, (g, w, h) => { g.fillStyle = '#ffd890'; g.fillRect(0, 0, w, h); g.fillStyle = '#e8b870'; g.fillRect(0, 0, w * 0.2, h); g.fillRect(w * 0.8, 0, w * 0.2, h); }));
+    tbox(7, 2.8, 0.2, toon('#ffffff', T.wall('#f2e6cc')), { parent: G, y: 1.4, z: -3.7 }); for (const s of [-1, 1]) tbox(0.2, 2.8, 3.8, toon('#ffffff', T.wall('#f2e6cc')), { parent: G, x: s * 3.5, y: 1.4, z: -1.8 }); tbox(7.2, 0.15, 3.9, toon('#d8d0c0'), { parent: G, y: 2.8, z: -1.8, cast: false });
+    tbox(7.4, 0.15, 2.8, toon('#8a4a3a'), { parent: G, y: 2.9, z: 1.2, rx: -0.12, cast: false }); for (const s of [-1, 1]) cyl(0.07, 0.07, 2.8, toon('#e8dcc4'), { parent: G, x: s * 3.3, y: 1.4, z: 2.4 });
+    const sf = group({ parent: G, x: -1.4, z: -3.1 }); tbox(1.9, 0.42, 0.8, toon('#4a6a8a'), { parent: sf, y: 0.21 }); tbox(1.9, 0.5, 0.2, toon('#3a5a7a'), { parent: sf, y: 0.6, z: -0.3 }); for (const s of [-1, 1]) tbox(0.2, 0.55, 0.8, toon('#3a5a7a'), { parent: sf, x: s * 0.95, y: 0.3 });
+    photo(G, 1.4, 1.6, -3.58, (g, w, h) => { g.fillStyle = '#bfe0f2'; g.fillRect(0, 0, w, h); g.fillStyle = '#f2d8a0'; g.fillRect(0, h * 0.7, w, h); for (const [x, c] of [[40, '#2f5aa0'], [80, '#f2c84a'], [120, '#2a7a4a']]) { g.fillStyle = '#c98a5e'; g.beginPath(); g.arc(x, 90, 15, 0, 7); g.fill(); g.fillStyle = '#2a1a14'; g.beginPath(); g.arc(x, 84, 15, Math.PI, 0); g.fill(); g.fillStyle = c; g.fillRect(x - 17, 106, 34, 56); } }, 0.5, 0.4);
+    const tb = group({ parent: G, x: 1.6, z: -2.6 }); tbox(0.8, 0.05, 0.5, toon('#8a5a32'), { parent: tb, y: 0.72 }); for (const [a, b] of [[-0.35, -0.2], [0.35, -0.2], [-0.35, 0.2], [0.35, 0.2]]) cyl(0.02, 0.02, 0.72, toon('#5a3a1e'), { parent: tb, x: a, z: b, y: 0.36 }); cyl(0.12, 0.08, 0.2, toon('#f2e8d0'), { parent: tb, y: 0.85 }); bulb(G, 1.6, 1.4, -2.6, H, 1.2, '#ffcf90', 4);
+    bulb(G, 0, 2.6, -1.8, H, 1.6, '#ffd8a0', 6); bulb(G, 0, 2.55, 0.5, H, 1.8, '#ffe6b0', 5);
+    for (const x of [-3.0, 3.0]) { const p = group({ parent: G, x, z: 2.0 }); cyl(0.22, 0.16, 0.42, toon('#b8643a'), { parent: p, y: 0.21 }); for (let k = 0; k < 6; k++) sph(0.17, toon('#3f7a3a'), { parent: p, x: 0.1 * Math.cos(k), y: 0.58 + k * 0.05, z: 0.1 * Math.sin(k) }); }
+    for (let x = -3.4; x <= 3.4; x += 0.2) if (Math.abs(x) > 0.75) cyl(0.015, 0.015, 1.0, toon('#2a2a30'), { parent: G, x, y: 0.5, z: 3.4, cast: false }); tbox(6.8, 0.04, 0.04, toon('#2a2a30'), { parent: G, y: 1.0, z: 3.4 });
+    for (let k = 0; k < 4; k++) { const h = group({ parent: G, x: -9 + k * 6, z: 11, ry: Math.PI }); tbox(5, 3.2, 0.3, toon('#ffffff', T.wall(['#c8b8a0', '#a8b8c8', '#c8a8a8', '#b8c8a8'][k])), { parent: h, y: 1.6, tm: 2 }); windowAt(h, 0, 1.6, 0.16, 1.0, 0.8, winNightP()); }
+    const sl = group({ parent: G, x: 4.6, z: 5 }); cyl(0.05, 0.06, 4.2, toon('#4a5a64'), { parent: sl, y: 2.1 }); bulb(G, 4.6, 4.0, 5, H, 1.6, '#ffd8a0', 10);
+  }
+  // BEACH (sunset): sand to z -5, the sea beyond, a driftwood log along x at z -0.9 (seat top 0.36), a cooler (seat 0.42) at x 1.5, a small bonfire at z 0.7; palms both sides
+  { const G = group({ parent: root, x: X.beach }); H.beachG = G;
+    const sd = ctex(256, 256, (g, w, h) => { g.fillStyle = '#e8cfa0'; g.fillRect(0, 0, w, h); noise(g, w, h, 3000, ['#d8bc8a', '#f2dcb0', '#c8ac7a']); }, true); sd.repeat.set(10, 6);
+    plane(40, 22, toon('#ffffff', sd), { parent: G, rx: -Math.PI / 2, y: 0.002, z: 5.5 });
+    const se = ctex(512, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#f2a070'); gr.addColorStop(0.25, '#5a7ab0'); gr.addColorStop(1, '#2a5a8a'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(255,220,160,0.55)'; for (let i = 0; i < 60; i++) { const y = 10 + i * 4, ww = 160 - i * 2; g.fillRect(w / 2 - ww / 2 + Math.sin(i) * 10, y, ww, 2); } });
+    const sea = plane(80, 50, toon('#ffffff', se), { parent: G, rx: -Math.PI / 2, y: -0.02, z: -30 }); sea.userData.keepTex = true;
+    H.foam = group({ parent: G }); for (let k = 0; k < 40; k++) { const f = plane(0.9, 0.12, unlit('#fbfbf8', null, { transparent: true, opacity: 0.8 }), { parent: H.foam, rx: -Math.PI / 2, x: -18 + k * 0.92, y: 0.006, z: -5.3 + 0.12 * Math.sin(k * 1.7) }); f.userData.noND = true; }
+    const sun = new THREE.Mesh(new THREE.CircleGeometry(4, 32), new THREE.MeshBasicMaterial({ color: '#ffd08a', fog: false })); sun.position.set(0, 4, -58); G.add(sun); sun.userData.noND = true;
+    const log = cyl(0.18, 0.2, 2.4, toon('#8a6a4a'), { parent: G, y: 0.18, z: -0.9, rz: Math.PI / 2 }); for (const s of [-1, 1]) cyl(0.17, 0.17, 0.01, toon('#c8a878'), { parent: G, x: s * 1.205, y: 0.18, z: -0.9, rz: Math.PI / 2 });
+    const cl = group({ parent: G, x: 1.75, z: -0.6 }); tbox(0.5, 0.4, 0.36, toon('#2a6ab0'), { parent: cl, y: 0.2 }); tbox(0.52, 0.06, 0.38, toon('#fbfbf8'), { parent: cl, y: 0.42 });
+    H.fire = group({ parent: G, z: 0.8 }); for (let k = 0; k < 6; k++) cyl(0.04, 0.04, 0.6, toon('#5a3a22'), { parent: H.fire, y: 0.06, ry: k * 0.52, rz: Math.PI / 2 - 0.3 }); for (let k = 0; k < 8; k++) sph(0.07, toon('#6a6a68'), { parent: H.fire, x: 0.32 * Math.cos(k * 0.785), y: 0.04, z: 0.32 * Math.sin(k * 0.785) });
+    H.flames = []; for (let k = 0; k < 5; k++) { const fl = cone(0.09 - k * 0.01, 0.35, unlit(['#ffb030', '#ff7a20', '#ffd060', '#ff9030', '#fff0a0'][k], null, { transparent: true, opacity: 0.9 }), { parent: H.fire, x: 0.08 * Math.cos(k * 1.3), y: 0.25, z: 0.08 * Math.sin(k * 1.3), cast: false }); fl.userData.noND = true; H.flames.push(fl); }
+    const fireL = new THREE.PointLight('#ffa050', 0, 6, 1.4); fireL.position.set(0, 0.6, 0.8); G.add(fireL); fireL.userData.base = 1.8; H.lights.push(fireL);
+    const palm = (x, z, lean) => { const p = group({ parent: G, x, z }); for (let k = 0; k < 10; k++) cyl(0.13 - k * 0.006, 0.14 - k * 0.006, 0.55, toon(k % 2 ? '#8a6a4a' : '#7a5a3a'), { parent: p, x: lean * k * k * 0.012, y: 0.27 + k * 0.52 });
+      const tx = lean * 81 * 0.012, ty = 5.2; for (let k = 0; k < 8; k++) { const a = k * 0.785; const lf = tbox(0.5, 0.03, 2.2, toon(k % 2 ? '#3f8a3a' : '#2f7a34'), { parent: p, x: tx + Math.cos(a) * 0.9, y: ty - 0.3, z: Math.sin(a) * 0.9 }); lf.rotation.set(0.35, -a + Math.PI / 2, 0, 'YXZ'); } for (let k = 0; k < 3; k++) sph(0.12, toon('#6a5a2a'), { parent: p, x: tx + 0.12 * Math.cos(k * 2), y: ty - 0.1, z: 0.12 * Math.sin(k * 2) }); };
+    palm(-5.5, -2.5, 1); palm(-7.5, 1.5, 0.6); palm(5.2, -2.0, -1); palm(7.6, 2.4, -0.5);
+    const mat = plane(1.6, 1.0, toon('#ffffff', ctex(128, 80, (g, w, h) => { for (let x = 0; x < w; x += 16) { g.fillStyle = (x / 16) % 2 ? '#e8402a' : '#fbf2d8'; g.fillRect(x, 0, 16, h); } })), { parent: G, rx: -Math.PI / 2, x: -2.2, y: 0.005, z: 0.2 });
+  }
+  // GARDEN outside the reception (night): lawn, a path from the venue doors (z -3.8) toward +z, string lights, lamp posts, a bench; the venue facade with glowing glass doors
+  { const G = group({ parent: root, x: X.gardenR }); H.gardenRG = G;
+    const ln = ctex(256, 256, (g, w, h) => { g.fillStyle = '#4a7a3a'; g.fillRect(0, 0, w, h); noise(g, w, h, 3000, ['#3f6a32', '#568a44', '#447436']); }, true); ln.repeat.set(8, 8);
+    plane(30, 22, toon('#ffffff', ln), { parent: G, rx: -Math.PI / 2, y: 0.002, z: 5 }); const pv = T.tiles(); pv.repeat.set(1, 6); plane(1.6, 12, toon('#ffffff', pv), { parent: G, rx: -Math.PI / 2, y: 0.005, z: 2.2 });
+    tbox(16, 4.6, 0.3, toon('#ffffff', T.wall('#f2ead8')), { parent: G, y: 2.3, z: -4.1, tm: 3 }); tbox(16.4, 0.3, 1.6, toon('#8a4a3a'), { parent: G, y: 4.7, z: -3.6, rx: -0.1 });
+    for (const x of [-0.7, 0.7]) { const d = plane(1.3, 2.5, new THREE.MeshBasicMaterial({ color: '#ffe0a8', fog: false }), { parent: G, x, y: 1.25, z: -3.94 }); d.userData.noND = true; tbox(0.08, 2.6, 0.12, toon('#c8a040'), { parent: G, x: x * 2 - (x > 0 ? 0.65 : -0.65), y: 1.3, z: -3.92 }); }
+    tbox(0.06, 2.6, 0.12, toon('#c8a040'), { parent: G, y: 1.3, z: -3.92 }); tbox(2.9, 0.1, 0.14, toon('#c8a040'), { parent: G, y: 2.6, z: -3.92 });
+    for (const x of [-5, -3, 3, 5]) { const w2 = plane(1.2, 1.6, new THREE.MeshBasicMaterial({ color: '#ffd890', fog: false }), { parent: G, x, y: 1.7, z: -3.94 }); w2.userData.noND = true; }
+    H.recOutS = plane(3.0, 0.5, new THREE.MeshBasicMaterial({ map: sign('KATE & MIKE', 'SALAMAT SA PAGDALO', 3.0, 0.5, '#fbf6ec', '#b0805a') }), { parent: G, y: 3.25, z: -3.93 }); H.texts.push(H.recOutS);
+    for (let r = 0; r < 3; r++) for (let k = 0; k < 26; k++) { const x = -6.5 + k * 0.52, z = -2 + r * 3, y = 3.6 - 0.45 * Math.sin(Math.PI * k / 25); const b = sph(0.05, unlit(['#ffe6a0', '#fff6d8', '#ffd0a0'][k % 3]), { parent: G, x, y, z, cast: false }); b.userData.noND = true; }
+    for (const x of [-6.8, 6.8]) cyl(0.05, 0.05, 3.8, toon('#3a3a3a'), { parent: G, x, y: 1.9, z: 1 });
+    for (const [x, z] of [[-2.4, 0.5], [2.4, 3.5], [-2.4, 6.5]]) { const lp = group({ parent: G, x, z }); cyl(0.05, 0.06, 2.6, toon('#2a2a30'), { parent: lp, y: 1.3 }); const gl = sph(0.16, unlit('#fff2c4'), { parent: lp, y: 2.7, cast: false }); gl.userData.noND = true; bulb(G, x, 2.6, z, H, 1.8, '#ffe0a8', 7); }
+    const bn = group({ parent: G, x: 2.2, z: 1.2, ry: -Math.PI / 2 }); tbox(1.4, 0.06, 0.42, toon('#8a5a32'), { parent: bn, y: 0.45 }); tbox(1.4, 0.4, 0.05, toon('#8a5a32'), { parent: bn, y: 0.72, z: -0.2 }); for (const s of [-1, 1]) tbox(0.06, 0.45, 0.42, toon('#2a2a30'), { parent: bn, x: s * 0.66, y: 0.225 });
+    for (const [x, z] of [[-1.4, -2.6], [1.4, -2.6], [-1.4, 0.6], [1.4, 4.0], [-1.4, 4.0]]) for (let k = 0; k < 5; k++) sph(0.22, toon(k % 2 ? '#2f6a2a' : '#3f7a3a'), { parent: G, x: x + 0.18 * Math.cos(k * 1.3), y: 0.22, z: z + 0.18 * Math.sin(k * 1.3) });
+    for (const [x, z] of [[-1.4, -2.6], [1.4, -2.6], [1.4, 4.0]]) for (let k = 0; k < 6; k++) sph(0.06, toon(['#fbfbf8', '#f2b8c6'][k % 2]), { parent: G, x: x + 0.22 * Math.cos(k), y: 0.42, z: z + 0.2 * Math.sin(k), cast: false });
+  }
+  // extra props for this story: the wall clock in the restaurant (hands set by w.ks.clock), the enrollment papers, the registrar table, the reception toast glasses
+  { const R = H.restoClock = group({ parent: root, x: X.resto + 1.5, y: 2.2, z: -2.12 }); cyl(0.26, 0.26, 0.05, toon('#fbfaf4'), { parent: R, rx: Math.PI / 2 }); const rim = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.025, 8, 28), toon('#2a2a30')); R.add(rim);
+    for (let k = 0; k < 12; k++) tbox(0.015, 0.04, 0.01, toon('#2a2a30'), { parent: R, x: 0.21 * Math.sin(k * 0.5236), y: 0.21 * Math.cos(k * 0.5236), z: 0.03, rz: -k * 0.5236 });
+    H.clkH = group({ parent: R, z: 0.035 }); tbox(0.018, 0.12, 0.008, toon('#1a1a1e'), { parent: H.clkH, y: 0.05 }); H.clkM = group({ parent: R, z: 0.04 }); tbox(0.012, 0.18, 0.008, toon('#1a1a1e'), { parent: H.clkM, y: 0.08 }); }
+  { const S = group({ parent: root, x: X.school }); H.papersF = group({ parent: S, x: 0.45, z: -0.9 }); for (let k = 0; k < 6; k++) tbox(0.21, 0.004, 0.29, toon(k % 3 ? '#fbfbf8' : '#f2e8a0'), { parent: H.papersF, x: 0.3 * Math.cos(k * 1.9) * (k % 2 ? 1 : 0.6), y: 0.003 + k * 0.001, z: 0.25 * Math.sin(k * 1.7), ry: k * 0.7 }); H.papersF.visible = false;
+    const rt = group({ parent: S, z: -9.6 }); tbox(2.4, 0.05, 0.7, toon('#8a5a32'), { parent: rt, y: 0.75 }); tbox(2.4, 0.7, 0.05, toon('#6a4222'), { parent: rt, y: 0.38, z: 0.33 }); for (let k = 0; k < 4; k++) tbox(0.24, 0.02 + 0.02 * k, 0.32, toon('#fbfbf8'), { parent: rt, x: -0.9 + k * 0.6, y: 0.79 });
+    H.regS = plane(2.2, 0.4, new THREE.MeshBasicMaterial({ map: sign('ENROLLMENT • 1ST SEMESTER', null, 2.2, 0.4, '#2a5aa0', '#fbfbf8') }), { parent: rt, y: 1.85, z: -0.5 }); H.texts.push(H.regS); }
+  H.flutes = group({ parent: root, x: X.recep }); for (const [x, z] of [[-0.6, -4.45], [-0.3, -4.45], [0.3, -4.45], [0.6, -4.45]]) { const f = group({ parent: H.flutes, x, y: 1.07, z }); cyl(0.025, 0.002, 0.08, new THREE.MeshPhongMaterial({ color: '#f2e0a0', transparent: true, opacity: 0.75 }), { parent: f, y: 0.12 }); cyl(0.003, 0.003, 0.08, toon('#e8e8e8'), { parent: f, y: 0.04 }); cyl(0.03, 0.03, 0.005, toon('#e8e8e8'), { parent: f }); }
   H.update = (w) => {
     H.rainAt(w.f || 0, w.rain || 0, w.rainX ?? X.street, w.rainZ ?? 0);
     if (H.winHD) { H.winHD.visible = !!w.houseDay; H.winHN.visible = !w.houseDay; }
@@ -1647,6 +1816,12 @@ export const build = () => {
       const hin = !!k.hin; H.hinOut.userData.gate = hin; H.hinSign.userData.gate = hin; H.talyerOut.userData.gate = !hin; H.talyerSign.userData.gate = !hin;
       if (hin) { H.talyerMotor.visible = false; H.crate.visible = false; H.talyerBench.visible = false; H.carW.visible = false; } else { H.talyerMotor.visible = true; H.crate.visible = true; H.talyerBench.visible = true; }
       H.colSign.userData.gate = !!k.college; if (H.gateOldSign) H.gateOldSign.userData.gate = !k.college; }
+    // ----- Sa Akin Nagtagal -----
+    if (H.churchG) { const k = w.ks || {}, f = w.f || 0;
+      H.jDoor.rotation.y = (k.door || 0) * 1.5; H.duffel.visible = !!k.duffel; if (k.duffel) H.duffel.position.set(k.duffel[0], 0, k.duffel[1]);
+      H.papersF.visible = !!k.papers; H.flutes.visible = k.flutes !== false; H.cabGlow.visible = !!k.phoneLit && Math.floor(f / 10) % 3 !== 0; H.cabPhone.position.y = 0.785 + (k.phoneLit ? 0.004 * Math.sin(f * 2.5) : 0);
+      const ck = k.clock ?? 7.0; H.clkH.rotation.z = -(ck % 12) / 12 * Math.PI * 2; H.clkM.rotation.z = -(ck % 1) * Math.PI * 2;
+      H.flames.forEach((m, i) => { m.scale.set(1, 0.8 + 0.35 * Math.abs(Math.sin(f * 0.3 + i * 1.7)), 1); }); H.foam.position.z = 0.15 * Math.sin(f * 0.05); }
     // ----- Sinangla Ko ang Singsing -----
     if (H.kantoG) { const s = w.sg || {}, f = w.f || 0;
       H.storeShut.visible = !s.store; H.storeOpen.visible = !!s.store; H.storeS.userData.gate = !!s.store; H.stall.visible = s.stall !== false; H.stallS.userData.gate = s.stall !== false; H.leaves.visible = !!s.leaves;
