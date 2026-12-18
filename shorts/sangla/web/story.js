@@ -216,11 +216,11 @@ export const actorsAt = (f) => {
   if (set === 'mall') {
     const late = ['m29', 'm30a', 'm30b', 'm31', 'm32', 'm33', 'm34'].includes(id) || is('h2b'), up = is('m29') ? ss(win(f, at(29, 0.45), at(29, 0.45) + 16)) : late ? 1 : 0;
     // Trixie under the arch; the ring on her finger after "yes"
-    const t = stand('trixie', M3(TX), RY_T, { seed: 4, ex: 'smile', armL: 'mouth', armR: 'relax' });
+    const t = stand('trixie', M3(TX), RY_T, { seed: 4, ex: 'smile', armL: 'mouth', armR: 'relax' }); if (is('h2a', 'm28')) t.ry = face(TX, [1.0, 0.7]);
     if (is('h2b')) { t.ex = 'laugh'; t.armL = 'holdHi'; t.head = [-14, -8, 0]; }
     if (is('h3', 'h2a', 'm28')) { t.ex = 'shock'; t.armL = 'mouth'; t.armR = 'mouth'; }
     if (is('m29')) { t.ex = 'laugh'; t.armL = f < at(29, 0.5) ? 'mouth' : 'holdHi'; t.armR = f < at(29, 0.5) ? 'mouth' : 'relax'; t.bounce = 0.04 * Math.abs(Math.sin(f * 0.35)); }
-    if (is('m30a')) { t.ex = 'laugh'; t.armL = 'holdHi'; t.armR = 'relax'; }
+    if (is('m30a')) { t.ex = 'laugh'; t.armL = 'holdHi'; t.armR = 'relax'; t.ry = face(TX, [-0.6, 3.0]); }
     if (is('m31', 'm32', 'm33')) { t.ex = 'smile'; t.armL = 'hold'; look(t, TX, PK2, 40); }
     if (is('m32')) { t.ex = 'neutral'; t.ry = 75; look(t, TX, CA, 45); t.armR = 'open'; }
     if (is('m34')) { t.ex = 'laugh'; t.armL = 'holdHi'; }
