@@ -1,0 +1,392 @@
+[
+{
+"id": 1,
+"spk": "JOHN",
+"text": "Sa akin nagtagal… sa iba ikinasal.",
+"tag": "mahina, mapait"
+},
+{
+"id": 2,
+"spk": "PARI",
+"text": "Ang singsing, best man?",
+"tag": "mahinahon"
+},
+{
+"id": 3,
+"spk": "JOHN",
+"text": "Hawak ko ang singsing na isusuot ng ibang lalaki… sa babaeng limang taon kong minahal.",
+"tag": "pigil ang boses"
+},
+{
+"id": 4,
+"spk": "JOHN",
+"text": "Ako si John. Bente-sais na ako ngayon. Pero nagsimula ang kwentong ito noong disi-otso kami.",
+"tag": ""
+},
+{
+"id": 5,
+"spk": "JOHN",
+"text": "Unang araw ng college. Mahaba ang pila sa enrollment, mainit, at may babaeng nalaglagan ng mga papel sa harap ko.",
+"tag": ""
+},
+{
+"id": 6,
+"spk": "KATE",
+"text": "Ay, sorry! Ang lampa ko talaga ngayong araw.",
+"tag": "nahihiya, natatawa"
+},
+{
+"id": 7,
+"spk": "JOHN",
+"text": "Siya si Kate. At sa tabi ko, nakatitig din sa kanya ang barkada kong si Mike.",
+"tag": ""
+},
+{
+"id": 8,
+"spk": "MIKE",
+"text": "Pare… ang ganda. Kunin ko kaya number niya?",
+"tag": "pabulong, kinikilig"
+},
+{
+"id": 9,
+"spk": "JOHN",
+"text": "Pare, ako muna. Ako nakakita.",
+"tag": "mabilis"
+},
+{
+"id": 10,
+"spk": "MIKE",
+"text": "Sige… ikaw na. Ako na lang ang taga-sundo.",
+"tag": "natahimik sandali, saka tumawa"
+},
+{
+"id": 11,
+"spk": "JOHN",
+"text": "Hindi ko napansin noon kung gaano katagal siyang natahimik bago siya tumawa.",
+"tag": ""
+},
+{
+"id": 12,
+"spk": "JOHN",
+"text": "Dalawang taon ko siyang niligawan. Si Mike ang taga-abot ng bulaklak, taga-bantay ng motor, taga-sabing \"Pare, sasagutin ka na niyan.\"",
+"tag": ""
+},
+{
+"id": 13,
+"spk": "KATE",
+"text": "Oo na, John. Oo na! Tayo na.",
+"tag": "kinikilig"
+},
+{
+"id": 14,
+"spk": "JOHN",
+"text": "Bente kami nang maging kami. Sine, beach, inuman: laging tatlo. Si Kate, ako… at si Mike.",
+"tag": ""
+},
+{
+"id": 15,
+"spk": "MIKE",
+"text": "Ako na naman ang third wheel. Sana may sweldo 'to.",
+"tag": "biro"
+},
+{
+"id": 16,
+"spk": "JOHN",
+"text": "Limang taon. Limang birthday, limang Pasko. At bawat taon, iisa ang tanong ni Kate.",
+"tag": ""
+},
+{
+"id": 17,
+"spk": "KATE",
+"text": "Babe… kailan mo ba ako papakasalan?",
+"tag": "malambing pero seryoso"
+},
+{
+"id": 18,
+"spk": "JOHN",
+"text": "Next year, babe. Pag may sarili na tayong bahay.",
+"tag": "kampante"
+},
+{
+"id": 19,
+"spk": "JOHN",
+"text": "Para mabilis makaipon, nag-apply ako sa barko. Siyam na buwan ang kontrata.",
+"tag": ""
+},
+{
+"id": 20,
+"spk": "KATE",
+"text": "Siyam na buwan lang ha. Pagbalik mo, wala nang next year.",
+"tag": "umiiyak pero nakangiti"
+},
+{
+"id": 21,
+"spk": "JOHN",
+"text": "Bago ako umalis, ipinagbilin ko siya sa taong pinagkakatiwalaan ko nang buo.",
+"tag": ""
+},
+{
+"id": 22,
+"spk": "JOHN",
+"text": "Pare, ikaw na bahala kay Kate habang wala ako.",
+"tag": "sa pantalan, tinapik si Mike"
+},
+{
+"id": 23,
+"spk": "MIKE",
+"text": "Makakaasa ka, pare.",
+"tag": "seryoso"
+},
+{
+"id": 24,
+"spk": "JOHN",
+"text": "Sa gitna ng dagat, mahina ang signal. Isang gabi, labing-apat na missed call ang sabay-sabay na pumasok.",
+"tag": ""
+},
+{
+"id": 25,
+"spk": "KATE",
+"text": "John… si Papa, na-stroke! Nasa ospital kami. Sagutin mo naman, please…",
+"tag": "voice message, umiiyak, nagmamadali"
+},
+{
+"id": 26,
+"spk": "JOHN",
+"text": "Tulog ako noon. Pagod sa duty. Kinabukasan ko na narinig.",
+"tag": ""
+},
+{
+"id": 27,
+"spk": "JOHN",
+"text": "Si Mike ang nagbuhat kay Mang Rudy papunta sa taxi. Si Mike ang natulog sa upuan ng ospital nang tatlong gabi.",
+"tag": ""
+},
+{
+"id": 28,
+"spk": "RUDY",
+"text": "Iha… nasaan si John?",
+"tag": "mahina, garalgal, nakahiga"
+},
+{
+"id": 29,
+"spk": "KATE",
+"text": "Nasa barko po, Pa. Busy lang po.",
+"tag": "pilit na ngiti"
+},
+{
+"id": 30,
+"spk": "JOHN",
+"text": "Nangako akong uuwi sa ika-bente-singko na birthday ni Kate.",
+"tag": ""
+},
+{
+"id": 31,
+"spk": "JOHN",
+"text": "Pero inalok ako ng isa pang kontrata. Doble ang sahod. Sabi ko sa sarili ko, para sa amin naman 'to. Pumirma ako… at hindi ko agad sinabi.",
+"tag": ""
+},
+{
+"id": 32,
+"spk": "JOHN",
+"text": "Naghintay siya sa restawran mula alas-siyete hanggang magsara. May cake. May dalawang plato.",
+"tag": ""
+},
+{
+"id": 33,
+"spk": "KATE",
+"text": "John, hindi ako galit. Pagod lang. Limang taon akong nakapila sa \"next year\" mo.",
+"tag": "video call, kalmado pero pagod"
+},
+{
+"id": 34,
+"spk": "KATE",
+"text": "Mahal kita. Pero ayoko nang maghintay sa taong laging may mas mahalagang dahilan. Tapusin na natin 'to.",
+"tag": "humihikbi"
+},
+{
+"id": 35,
+"spk": "JOHN",
+"text": "Kate, teka— isang kontrata na lang…",
+"tag": "nauutal"
+},
+{
+"id": 36,
+"spk": "JOHN",
+"text": "Naputol ang tawag. Hindi dahil sa signal.",
+"tag": ""
+},
+{
+"id": 37,
+"spk": "JOHN",
+"text": "Makalipas ang walong buwan, umuwi ako. Dala ko ang singsing na matagal ko nang nabili… pero hindi ko naibigay.",
+"tag": ""
+},
+{
+"id": 38,
+"spk": "JOHN",
+"text": "Dumiretso ako sa basketball court namin. Doon ko sila nakita. Si Kate… nakasandal sa balikat ni Mike.",
+"tag": ""
+},
+{
+"id": 39,
+"spk": "JOHN",
+"text": "Mike! Kaibigan kita!",
+"tag": "galit, sigaw"
+},
+{
+"id": 40,
+"spk": "MIKE",
+"text": "Sige, suntukin mo pa ako. Pero pakinggan mo muna ako.",
+"tag": "hinihingal, hawak ang panga"
+},
+{
+"id": 41,
+"spk": "MIKE",
+"text": "Hiniwalayan ka niya bago pa ako umamin. Anim na buwan kong pinigilan. Anim na buwan ko siyang iniwasan.",
+"tag": ""
+},
+{
+"id": 42,
+"spk": "KATE",
+"text": "Totoo 'yon, John. Ako ang lumapit. Siya ang nandoon tuwing gabing hindi ka sumasagot.",
+"tag": "umiiyak"
+},
+{
+"id": 43,
+"spk": "MIKE",
+"text": "At pare… disi-otso pa lang tayo, gusto ko na siya. Ako ang unang nakakita. Pero sabi mo, \"ako muna.\" Kaya umatras ako. Pitong taon.",
+"tag": "mababa, masakit"
+},
+{
+"id": 44,
+"spk": "JOHN",
+"text": "Doon ko naalala ang tawang matagal bago lumabas, sa pila ng enrollment.",
+"tag": ""
+},
+{
+"id": 45,
+"spk": "JOHN",
+"text": "Isang taon ang lumipas. Isang gabi, kumatok si Mike sa amin, may hawak na puting sobre.",
+"tag": ""
+},
+{
+"id": 46,
+"spk": "MIKE",
+"text": "Pare… ikakasal na kami. Wala akong ibang kapatid. Ikaw sana… ang best man ko.",
+"tag": "kinakabahan"
+},
+{
+"id": 47,
+"spk": "JOHN",
+"text": "Gusto kong isara ang pinto. Pero naalala ko kung sino ang nagbuhat kay Mang Rudy noong wala ako.",
+"tag": ""
+},
+{
+"id": 48,
+"spk": "JOHN",
+"text": "Sige, pare. Ako ang bahala sa singsing.",
+"tag": "mahina, buo ang loob"
+},
+{
+"id": 49,
+"spk": "JOHN",
+"text": "Araw ng kasal. Parehong simbahan na pinangarap namin ni Kate noon.",
+"tag": ""
+},
+{
+"id": 50,
+"spk": "PARI",
+"text": "Ang singsing.",
+"tag": ""
+},
+{
+"id": 51,
+"spk": "JOHN",
+"text": "Inabot ko kay Mike. Hindi nanginig ang kamay ko. Sa unang pagkakataon, hindi ako nag-\"next year.\"",
+"tag": ""
+},
+{
+"id": 52,
+"spk": "KATE",
+"text": "Mike, tinatanggap kita… hindi bilang kapalit, kundi bilang pinili ko.",
+"tag": "umiiyak, nakangiti"
+},
+{
+"id": 53,
+"spk": "RUDY",
+"text": "Iho, alagaan mo ang anak ko. Nakita ko na kung paano mo siya alagaan.",
+"tag": "sa reception, proud, hawak ang balikat ni Mike"
+},
+{
+"id": 54,
+"spk": "JOHN",
+"text": "Sa reception, inabot nila sa akin ang mikropono. Tumahimik ang lahat. Alam ng lahat ang kwento namin.",
+"tag": ""
+},
+{
+"id": 55,
+"spk": "JOHN",
+"text": "Kate, patawad sa lahat ng \"next year.\" Hindi ka nagkulang sa paghihintay. Ako ang nagkulang sa pagdating.",
+"tag": "steady, may luha"
+},
+{
+"id": 56,
+"spk": "JOHN",
+"text": "Mike… pitong taon kang nagparaya para sa akin. Ngayon, ako naman. Alagaan mo siya, pare. Mas magaling ka doon kaysa sa akin.",
+"tag": ""
+},
+{
+"id": 57,
+"spk": "JOHN",
+"text": "Cheers! Para sa dalawang taong hindi naghintay ng next year!",
+"tag": "itinaas ang baso"
+},
+{
+"id": 58,
+"spk": "MIKE",
+"text": "Salamat, pare. Kapatid kita habambuhay.",
+"tag": "umiiyak, yakap"
+},
+{
+"id": 59,
+"spk": "JOHN",
+"text": "Paglabas ko ng reception, may humabol sa akin. Si Bea, pinsan ni Kate, ang bridesmaid. Hawak pa niya ang bouquet na nasalo niya.",
+"tag": ""
+},
+{
+"id": 60,
+"spk": "BEA",
+"text": "Ang ganda ng speech mo. Pero sabi nila, ikaw daw si Mr. Next Year?",
+"tag": "natatawa"
+},
+{
+"id": 61,
+"spk": "JOHN",
+"text": "Dati. Retired na.",
+"tag": "natawa"
+},
+{
+"id": 62,
+"spk": "BEA",
+"text": "Talaga? Eh di… kape tayo bukas?",
+"tag": "pabiro"
+},
+{
+"id": 63,
+"spk": "JOHN",
+"text": "Bakit bukas pa? Ngayon na.",
+"tag": "walang alinlangan"
+},
+{
+"id": 64,
+"spk": "JOHN",
+"text": "Ang singsing na hindi ko naibigay, itinago ko. Hindi na bilang sugat… kundi bilang paalala.",
+"tag": ""
+},
+{
+"id": 65,
+"spk": "JOHN",
+"text": "Sa akin nagtagal… sa iba ikinasal. Pero natutunan ko: ang pag-ibig, hindi naghihintay ng next year. Kaya ngayon, hindi na rin ako naghihintay.",
+"tag": ""
+}
+]
