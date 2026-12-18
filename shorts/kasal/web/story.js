@@ -52,11 +52,11 @@ const RH = [-0.4, -0.85], KH = [0.32, -0.5], MH = [0.75, 0.9];
 // Kate's room: on the bed edge
 const KB = [-0.3, -0.72];
 // court: the bleacher (tier 1 seat 0.4 at z -3.0); John comes in from +x; the punch spot
-const MCt = [-0.3, -3.0], KCt = [0.12, -3.0], JC0 = [6.5, 2.4], JC1 = [1.6, -1.2], JC2 = [0.35, -1.95], MC2 = [-0.28, -2.38], MCf = [-0.75, -2.05], KC2 = [0.55, -2.55], MC3 = [-0.4, -2.3];
+const MCt = [-0.3, -3.0], KCt = [0.12, -3.0], JC0 = [6.5, 2.4], JC1 = [1.6, -1.2], JC2 = [0.35, -1.95], MC2 = [-0.28, -2.38], MCf = [-0.75, -2.05], KC2 = [1.05, -2.25], MC3 = [-0.4, -2.3];
 // John's house: John inside the doorway, Mike on the porch
 const JHs = [-0.15, -0.35], MHs = [0, 0.75];
 // reception: couple seated behind the presidential table (stage y 0.3), Rudy beside Mike; John speaks from the floor in front of the stage
-const MS = [-0.45, -5.2], KS = [0.45, -5.2], RR = [-1.05, -5.05], JS = [0.2, -3.25], MS2 = [-0.22, -3.3];
+const MS = [-0.45, -5.2], KS = [0.45, -5.2], RR = [-1.0, -5.2], JS = [0.2, -3.25], MS2 = [-0.22, -3.3];
 // garden: the venue doors at z -3.8, the path toward +z
 const JG0 = [0, -3.5], JG1 = [0.15, 0.6], BG1 = [-0.3, 0.05], JG2 = [0.3, 0.7];
 
@@ -371,7 +371,7 @@ export const actorsAt = (f) => {
     if (is('p22')) { j.armR = 'reach'; j.ex = 'proud'; }
     if (is('p23')) { m.ex = 'stern'; m.armR = 'chest'; if (f > at(23, 0.6)) look(m, MP, KP, 40); }
     if (is('p23b')) { j.ry = face(JP, [-3.2, -1.6]); j.armR = 'wave'; j.ex = 'smile'; }
-    if (!is('p19a')) { walk('crew', A(19) - 10, A(24), [T3([-6.5, 0.8]), T3([-3.2, -0.6]), T3([-3.2, -1.4])], { seed: 33, ex: 'neutral', armLw: 'swing', armRw: 'carry', armR: 'carry', ry: 180, stride: 0.95 }); }
+    if (!is('p19a')) { walk('crew', A(19) - 10, A(24), [T3([-6.5, 0.8]), T3([-3.2, -0.6]), T3([-3.2, -1.05])], { seed: 33, ex: 'neutral', armLw: 'swing', armRw: 'carry', armR: 'carry', ry: 180, stride: 0.95 }); }
     return done(); }
 
   // ---------------- SHIP CABIN ----------------
@@ -445,7 +445,7 @@ export const actorsAt = (f) => {
   if (set === 'recep') {
     const mv = is('y57b') ? 0 : is('y58') ? 1 : -1;
     const k = sit('kateG', Y3(KS, 0.3), 0, 0.46, { seed: 4, ex: 'smile', armL: 'counter', armR: 'counter' });
-    let m; if (is('y57b')) m = walk('mikeB', at(57, 0.55), A(58) + 4, [Y3(MS, 0.3), Y3([-1.6, -5.0], 0.3), Y3([-1.55, -3.95], 0.3), Y3([-1.2, -3.5]), Y3(MS2)], { seed: 5, ex: 'cry', armLw: 'swing', armRw: 'swing', ry: face(MS2, JS), stride: 0.85 });
+    let m; if (is('y57b')) m = walk('mikeB', at(57, 0.55), A(58) + 4, [Y3([-0.92, -5.22], 0.3), Y3([-1.55, -5.05], 0.3), Y3([-1.6, -3.95], 0.3), Y3([-1.2, -3.5]), Y3(MS2)], { seed: 5, ex: 'cry', armLw: 'swing', armRw: 'swing', ry: face(MS2, JS), stride: 0.85 });
     else if (is('y58')) m = stand('mikeB', Y3(MS2), face(MS2, JS), { seed: 5, ex: 'cry', armL: 'wrap', armR: 'wrap' });
     else m = sit('mikeB', Y3(MS, 0.3), 0, 0.46, { seed: 5, ex: 'smile', armL: 'counter', armR: 'counter' });
     const speech = !is('y53'), j = speech ? stand('johnB', Y3(JS), 180, { seed: 2, ex: 'proud', armR: 'mouth', armL: 'relax' }) : null;
