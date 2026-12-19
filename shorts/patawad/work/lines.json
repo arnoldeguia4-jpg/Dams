@@ -1,0 +1,392 @@
+[
+{
+"id": 1,
+"spk": "KEVIN",
+"text": "Pinatawad niya ako nung may nagawa akong kasalanan sa kanya. Ang mali ko… naniwala ako.",
+"tag": "mahina, mapait"
+},
+{
+"id": 2,
+"spk": "RAMON",
+"text": "Love, nakauwi ka na? Miss na kita agad.",
+"tag": "voice message, malambing"
+},
+{
+"id": 3,
+"spk": "KEVIN",
+"text": "\"Love.\" Hindi ako ang tinatawag niyang love.",
+"tag": "pigil ang boses"
+},
+{
+"id": 4,
+"spk": "KEVIN",
+"text": "Ako si Kevin. Tatlong taon na kami ni Joy. Nurse siya, ako naman sa opisina. Maliit lang ang apartment namin, pero masaya.",
+"tag": ""
+},
+{
+"id": 5,
+"spk": "JOY",
+"text": "Kev! Sinunog mo na naman ang sinangag! Ilang beses ko bang sasabihin, mahina lang ang apoy!",
+"tag": "masigla, natatawa"
+},
+{
+"id": 6,
+"spk": "KEVIN",
+"text": "Ganyan naman talaga ang luto ng pagmamahal. Medyo sunog.",
+"tag": "natatawa"
+},
+{
+"id": 7,
+"spk": "KEVIN",
+"text": "Tuwing uuwi siya galing night shift, nakaabang ako sa pinto. Kape, yakap, tapos tulog siya sa balikat ko.",
+"tag": ""
+},
+{
+"id": 8,
+"spk": "JOY",
+"text": "Kev… pag nakaipon na tayo, kasal na ha? Pangako mo.",
+"tag": "antok, malambing"
+},
+{
+"id": 9,
+"spk": "KEVIN",
+"text": "Pangako. Sa susunod na Pasko, may singsing ka na.",
+"tag": "buong puso"
+},
+{
+"id": 10,
+"spk": "KEVIN",
+"text": "Pero bago dumating ang Paskong iyon, dumating muna ang Christmas party namin sa opisina.",
+"tag": ""
+},
+{
+"id": 11,
+"spk": "KEVIN",
+"text": "Isang baso. Dalawa. Lima. Hindi ko na nabilang. Doon lumapit si Trina, ang bago naming katrabaho.",
+"tag": ""
+},
+{
+"id": 12,
+"spk": "TRINA",
+"text": "Kevin… ang seryoso mo naman. Sayaw tayo! Minsan lang ang Pasko!",
+"tag": "lasing, malandi"
+},
+{
+"id": 13,
+"spk": "KEVIN",
+"text": "Sumayaw kami. Tumawa kami. At sa parking lot, habang naghihintay ng taxi… hinalikan niya ako. At hindi ako agad umiwas.",
+"tag": ""
+},
+{
+"id": 14,
+"spk": "TRINA",
+"text": "Sa condo ko na lang tayo, malapit lang.",
+"tag": "pabulong"
+},
+{
+"id": 15,
+"spk": "KEVIN",
+"text": "Hindi. Hindi, Trina. May Joy ako. Uuwi na ako.",
+"tag": "natauhan"
+},
+{
+"id": 16,
+"spk": "KEVIN",
+"text": "Walang nangyari sa amin. Pero may nakakita. At may kumuha ng litrato.",
+"tag": ""
+},
+{
+"id": 17,
+"spk": "KEVIN",
+"text": "Kinabukasan, nasa group chat na ng opisina ang litrato. Pagdating ng tanghali, nasa cellphone na ni Joy.",
+"tag": ""
+},
+{
+"id": 18,
+"spk": "JOY",
+"text": "Kevin… ano 'to? Sino 'to? Habang nasa duty ako, ito ang ginagawa mo?!",
+"tag": "nanginginig, umiiyak"
+},
+{
+"id": 19,
+"spk": "KEVIN",
+"text": "Joy, lasing ako. Hinalikan niya ako, pero tinulak ko siya. Umuwi ako. Wala nang ibang nangyari, maniwala ka.",
+"tag": "nagmamakaawa"
+},
+{
+"id": 20,
+"spk": "JOY",
+"text": "Paano ako maniniwala?! Tatlong taon, Kevin! Tatlong taon!",
+"tag": "sumisigaw"
+},
+{
+"id": 21,
+"spk": "KEVIN",
+"text": "Lumuhod ako sa harap niya. Ipinakita ko ang lahat: ang chat, ang resibo ng taxi, ang oras ng uwi ko. Wala akong itinago.",
+"tag": ""
+},
+{
+"id": 22,
+"spk": "JOY",
+"text": "Sige. Pinapatawad na kita. Basta huwag mo nang uulitin.",
+"tag": "matagal na katahimikan, saka mahina"
+},
+{
+"id": 23,
+"spk": "KEVIN",
+"text": "Ganoon lang. Isang gabi lang ng iyak… pinatawad niya ako. Akala ko, ganoon katindi ang pagmamahal niya.",
+"tag": ""
+},
+{
+"id": 24,
+"spk": "KEVIN",
+"text": "Lumipat ako ng department para hindi na makasama si Trina. Ginawa ko ang lahat para bumawi.",
+"tag": ""
+},
+{
+"id": 25,
+"spk": "KEVIN",
+"text": "Pero unti-unti, may mga bagay akong napansin. Laging nakataob ang cellphone niya. Bago ang password.",
+"tag": ""
+},
+{
+"id": 26,
+"spk": "JOY",
+"text": "Overtime ulit ako bukas, Kev. Kulang kami sa tao. Huwag mo na akong hintayin.",
+"tag": "iwas"
+},
+{
+"id": 27,
+"spk": "KEVIN",
+"text": "Dumami ang overtime. May bagong bracelet siya na hindi galing sa akin. At may ngiti siya sa cellphone na matagal ko nang hindi nakikita.",
+"tag": ""
+},
+{
+"id": 28,
+"spk": "KEVIN",
+"text": "Gusto kong magtanong. Pero sino ba ako para magduda? Ako ang nagkasala, 'di ba?",
+"tag": "mapait"
+},
+{
+"id": 29,
+"spk": "JOY",
+"text": "Kev, pagod ako. Kung pagdududahan mo lang ako, sana hindi na lang kita pinatawad.",
+"tag": "inis"
+},
+{
+"id": 30,
+"spk": "KEVIN",
+"text": "Kaya nanahimik ako. Dahil sa bawat tanong ko, ibinabalik niya sa akin ang kasalanan ko.",
+"tag": ""
+},
+{
+"id": 31,
+"spk": "KEVIN",
+"text": "Isang gabi, nagluto ako ng paborito niyang sopas. Dinala ko sa ospital, sorpresa sana para sa overtime niya.",
+"tag": ""
+},
+{
+"id": 32,
+"spk": "LIZA",
+"text": "Si Joy? Kev, wala siyang duty ngayon. Off niya. Tatlong linggo na siyang walang overtime.",
+"tag": "nagtataka"
+},
+{
+"id": 33,
+"spk": "KEVIN",
+"text": "Tatlong… linggo?",
+"tag": "natigilan"
+},
+{
+"id": 34,
+"spk": "LIZA",
+"text": "Kev… pasensya na. Akala ko alam mo na. Lagi siyang sinusundo ni Ramon.",
+"tag": "nag-aalangan, mahina"
+},
+{
+"id": 35,
+"spk": "KEVIN",
+"text": "Ramon. Ang pangalang laging tumatawag na naka-save sa phone niya bilang \"Ma'am Head Nurse.\"",
+"tag": ""
+},
+{
+"id": 36,
+"spk": "KEVIN",
+"text": "Umuwi ako. Naghintay ako sa dilim. Alas-dos na nang dumating siya. Doon tumunog ang cellphone niyang naiwan sa mesa.",
+"tag": ""
+},
+{
+"id": 37,
+"spk": "RAMON",
+"text": "Love, nakauwi ka na? Miss na kita agad.",
+"tag": "voice message"
+},
+{
+"id": 38,
+"spk": "JOY",
+"text": "Kev… gising ka pa pala.",
+"tag": "gulat, nanlalamig"
+},
+{
+"id": 39,
+"spk": "KEVIN",
+"text": "Sino si Ramon, Joy?",
+"tag": "mahina, wasak"
+},
+{
+"id": 40,
+"spk": "JOY",
+"text": "Kev… hindi ko sinasadya.",
+"tag": "matagal na tahimik, umiiyak"
+},
+{
+"id": 41,
+"spk": "KEVIN",
+"text": "Kailan pa?",
+"tag": "pigil ang galit"
+},
+{
+"id": 42,
+"spk": "JOY",
+"text": "Bago pa ang Christmas party.",
+"tag": "halos pabulong"
+},
+{
+"id": 43,
+"spk": "KEVIN",
+"text": "Doon ako tuluyang nadurog. Hindi pala ako pinatawad dahil mahal niya ako. Pinatawad niya ako… para hindi ko na siya tanungin.",
+"tag": ""
+},
+{
+"id": 44,
+"spk": "JOY",
+"text": "Nung nakita ko ang litrato mo, galit ako. Pero mas galit ako sa sarili ko. Paano kita sisigawan, kung mas malala ang ginagawa ko?",
+"tag": "umiiyak"
+},
+{
+"id": 45,
+"spk": "KEVIN",
+"text": "Lumuhod ako sa harap mo, Joy. Ipinakita ko ang lahat. Ikaw… ilang buwan mo akong pinaniwalang ako lang ang may kasalanan.",
+"tag": "basag ang boses"
+},
+{
+"id": 46,
+"spk": "JOY",
+"text": "Tatapusin ko na kay Ramon. Kev, please. Patawarin mo rin ako, gaya ng pagpapatawad ko sa'yo.",
+"tag": "desperada"
+},
+{
+"id": 47,
+"spk": "KEVIN",
+"text": "Hindi mo ako pinatawad, Joy. Itinago mo lang ako.",
+"tag": "mahina, pagod"
+},
+{
+"id": 48,
+"spk": "KEVIN",
+"text": "Kinabukasan, nag-impake ako. Iniwan ko ang susi sa mesa, katabi ng singsing na binili ko para sa Pasko.",
+"tag": ""
+},
+{
+"id": 49,
+"spk": "JOY",
+"text": "Kev, saan ka pupunta? Huwag mo akong iwan!",
+"tag": "umiiyak, sa pinto"
+},
+{
+"id": 50,
+"spk": "KEVIN",
+"text": "Hindi kita iniiwan para saktan ka. Iniiwan kita para matuto tayong dalawa.",
+"tag": "pigil ang luha"
+},
+{
+"id": 51,
+"spk": "KEVIN",
+"text": "Hindi rin nagtagal si Ramon. May asawa pala siya. Nalaman ni Joy nang huli na ang lahat.",
+"tag": ""
+},
+{
+"id": 52,
+"spk": "KEVIN",
+"text": "Mahabang taon iyon. Nagtrabaho ako, nagpa-counseling, at natuto akong uminom ng kape sa halip na alak.",
+"tag": ""
+},
+{
+"id": 53,
+"spk": "KEVIN",
+"text": "Isang taon ang lumipas. Bisperas ng Pasko. Simbang gabi. Sa labas ng simbahan, may kamay na tumapik sa balikat ko.",
+"tag": ""
+},
+{
+"id": 54,
+"spk": "JOY",
+"text": "Kev. Kumusta ka na?",
+"tag": "mahinahon, nakangiti nang malungkot"
+},
+{
+"id": 55,
+"spk": "KEVIN",
+"text": "Okay na ako, Joy. Ikaw?",
+"tag": "mahinahon"
+},
+{
+"id": 56,
+"spk": "JOY",
+"text": "Mag-isa na ako. Lumipat ako ng ospital, nag-aaral ulit. At natutunan ko nang hindi magtago… kahit sa sarili ko.",
+"tag": "taos-puso"
+},
+{
+"id": 57,
+"spk": "JOY",
+"text": "Hindi ako humihingi ng balikan, Kev. Gusto ko lang sabihin nang totoo: patawarin mo ako.",
+"tag": "mahina"
+},
+{
+"id": 58,
+"spk": "KEVIN",
+"text": "Pinapatawad na kita, Joy. At ngayon… totoo na ito.",
+"tag": "matagal na tahimik, saka ngumiti"
+},
+{
+"id": 59,
+"spk": "JOY",
+"text": "Salamat. Sana maging masaya ka. Talagang masaya.",
+"tag": "naiiyak, nakangiti"
+},
+{
+"id": 60,
+"spk": "ANDREA",
+"text": "Kev! Ubos na raw ang bibingka, bilisan mo!",
+"tag": "masigla, mula sa likod"
+},
+{
+"id": 61,
+"spk": "KEVIN",
+"text": "Si Andrea. Nakilala ko siya sa volunteer gift drive noong Hunyo. Hindi siya perpekto. Pero sa kanya, wala akong kailangang itago.",
+"tag": ""
+},
+{
+"id": 62,
+"spk": "JOY",
+"text": "Siya ba? Ang ganda ng ngiti niya. Alagaan mo siya, Kev.",
+"tag": "nakangiti"
+},
+{
+"id": 63,
+"spk": "KEVIN",
+"text": "Ikaw rin, Joy. Alagaan mo ang sarili mo.",
+"tag": "nakangiti"
+},
+{
+"id": 64,
+"spk": "KEVIN",
+"text": "Pinatawad niya ako noon, at naniwala ako. Ngayon, pinatawad ko siya. At sa wakas, pareho na kaming malaya.",
+"tag": ""
+},
+{
+"id": 65,
+"spk": "KEVIN",
+"text": "Ang tunay na kapatawaran, hindi tinatakpan ang kasalanan. Binubuksan nito ang pinto… para makalabas tayong dalawa.",
+"tag": "mahinahon, masaya"
+}
+]
