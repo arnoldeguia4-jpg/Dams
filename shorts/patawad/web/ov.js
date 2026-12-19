@@ -532,3 +532,34 @@ const inviteK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#120f14'); c
   const kk = ss((t - 0.35) * 4); if (kk > 0) { g.globalAlpha *= kk; plain(g, 'Best Man:', W / 2, 1360, 38, '#7a6a5a', 700, 'center', 'italic'); txt(g, 'JOHN', W / 2, 1440, 84, '#a8202a', 600, { ow: 0 }); }
   g.restore(); };
 Object.assign(KIND, { missed: missedK, vmsg: vmsgK, vcall: vcallK, invite: inviteK });
+// ===== "Pinatawad Niya Ako" inserts =====
+const faceAv = (g, x, y, r, bg, skin, hair, top = '#3a3a4a') => { g.save(); g.beginPath(); g.arc(x, y, r, 0, 7); g.clip(); g.fillStyle = bg; g.fillRect(x - r, y - r, 2 * r, 2 * r); g.fillStyle = top; g.beginPath(); g.ellipse(x, y + r * 0.95, r * 0.75, r * 0.45, 0, 0, 7); g.fill();
+  g.fillStyle = skin; g.beginPath(); g.arc(x, y + r * 0.05, r * 0.5, 0, 7); g.fill(); g.fillStyle = hair; g.beginPath(); g.arc(x, y - r * 0.05, r * 0.54, Math.PI * 1.02, -0.02); g.fill(); g.restore(); g.lineWidth = 5; g.strokeStyle = '#fff'; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); };
+const nurseIcon = (g, x, y, r) => { g.save(); g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = '#e8eef4'; g.fill(); g.fillStyle = '#e04a4a'; g.fillRect(x - r * 0.14, y - r * 0.5, r * 0.28, r); g.fillRect(x - r * 0.5, y - r * 0.14, r, r * 0.28); g.restore(); g.lineWidth = 5; g.strokeStyle = '#fff'; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); };
+// lock-screen voice-message notification (top band): "Ma'am Head Nurse" + the waveform playing; o.reveal strikes the fake name and shows RAMON
+const rmsgK = (g, o, t, tl) => { const k = backE(ss(t * 5)) * ss((1 - t) * 8); g.save(); g.translate(W / 2, o.y ?? 290); g.scale(k, k);
+  g.fillStyle = 'rgba(22,24,32,0.94)'; rr(g, -470, -150, 940, 300, 50); g.fill(); nurseIcon(g, -370, -50, 62);
+  plain(g, "Ma'am Head Nurse", -280, -92, 50, '#ffffff', 560, 'left', 'bold'); plain(g, o.time || '2:07 AM', 420, -92, 30, '#9aa0ac', 200, 'right', '');
+  if (o.reveal) { const r = ss((t - 0.2) * 3); if (r > 0) { g.strokeStyle = '#ff4a5a'; g.lineWidth = 7; g.beginPath(); g.moveTo(-284, -92); g.lineTo(-284 + 420 * r, -92); g.stroke(); }
+    if (t > 0.45) { g.globalAlpha = ss((t - 0.45) * 5); txt(g, '= RAMON', 0, 40, 96, '#ff5a6a', 760, {}); } }
+  else { g.fillStyle = '#3ac060'; g.beginPath(); g.arc(-370, 70, 34, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(-382, 52); g.lineTo(-352, 70); g.lineTo(-382, 88); g.fill(); const p = o.play ? cl((t - 0.12) / 0.8) : 0;
+    for (let i = 0; i < 36; i++) { const x = -300 + i * 19, hh = 12 + 52 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.6)); g.fillStyle = i / 36 < p ? '#3ac060' : '#5a5e6a'; rr(g, x, 70 - hh / 2, 11, hh, 5); g.fill(); }
+    plain(g, '🎤 Voice message • 0:0' + Math.min(4, Math.floor(p * 4) + (o.play ? 0 : 4)), -300, 128, 28, '#9aa0ac', 600, 'left', ''); }
+  g.restore(); };
+// the office group chat with the parking-lot photo (full-screen insert, nothing behind it)
+const gchatK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#0e1016'); const k = 0.94 + 0.06 * backE(ss(t * 3)); g.translate(W / 2, Hh / 2); g.scale(k, k); g.translate(-W / 2, -Hh / 2);
+  g.fillStyle = '#f2f3f6'; rr(g, 110, 300, W - 220, 1320, 50); g.fill(); g.fillStyle = '#1f7a7a'; rr(g, 110, 300, W - 220, 150, 50); g.fill(); g.fillRect(110, 400, W - 220, 50);
+  plain(g, 'DELTA OFFICE GC 🎄', 200, 375, 46, '#fff', 700, 'left', 'bold'); plain(g, '38 members', 200, 425, 28, '#cfe8e8', 600, 'left', '');
+  const ph = [190, 500, W - 380, 560]; g.save(); rr(g, ...ph, 24); g.clip(); const gr = g.createLinearGradient(0, ph[1], 0, ph[1] + ph[3]); gr.addColorStop(0, '#141a30'); gr.addColorStop(1, '#2a2a3a'); g.fillStyle = gr; g.fillRect(...ph);
+  g.fillStyle = '#ffe6b0'; g.fillRect(ph[0] + 30, ph[1] + 40, 150, 120); g.fillStyle = '#e8e8ea'; rr(g, ph[0] + 380, ph[1] + 330, 300, 120, 30); g.fill(); g.fillStyle = '#f2c230'; g.fillRect(ph[0] + 480, ph[1] + 312, 80, 24);
+  for (const [x, c, hc] of [[ph[0] + 250, '#7a1e2a', '#17110e'], [ph[0] + 318, '#127a5a', '#5a2a18']]) { g.fillStyle = c; rr(g, x - 40, ph[1] + 250, 80, 220, 30); g.fill(); g.fillStyle = '#c98a5e'; g.beginPath(); g.arc(x, ph[1] + 215, 38, 0, 7); g.fill(); g.fillStyle = hc; g.beginPath(); g.arc(x, ph[1] + 205, 40, Math.PI, 0); g.fill(); }
+  g.fillStyle = 'rgba(255,255,255,0.08)'; for (let i = 0; i < 400; i++) g.fillRect((i * 97) % W, ph[1] + (i * 53) % ph[3], 3, 3); g.restore();
+  const msgs = [['Rex', '👀👀👀 si Kevin ba \'yan?!', 0.25], ['Mae', 'grabe ang Christmas party 😱', 0.45], ['Rex', 'pa-send sa GC ng ospital 😂', 0.65]];
+  msgs.forEach(([n, m, at], i) => { const a = ss((t - at) * 6); if (a <= 0) return; g.globalAlpha = a; const y = 1130 + i * 150; g.fillStyle = '#ffffff'; rr(g, 190, y, 640, 120, 36); g.fill(); plain(g, n, 230, y + 34, 28, '#1f7a7a', 400, 'left', 'bold'); plain(g, m, 230, y + 80, 34, '#1a1c24', 580, 'left', ''); });
+  g.globalAlpha = 1; g.restore(); };
+// the proof Kevin shows (top band card): chat, taxi receipt, time home
+const proofK = (g, o, t, tl) => { const k = backE(ss(t * 5)) * ss((1 - t) * 8); g.save(); g.translate(W / 2, o.y ?? 300); g.scale(k, k);
+  g.fillStyle = 'rgba(250,250,252,0.97)'; rr(g, -460, -170, 920, 340, 44); g.fill(); const items = [['💬', 'Text kay Joy: "Pauwi na ako, Love."', 0.1], ['🧾', 'Taxi receipt • 11:42 PM', 0.35], ['🏠', 'Nakauwi: 12:15 AM', 0.6]];
+  items.forEach(([ic, s, at], i) => { const a = ss((t - at) * 6); if (a <= 0) return; g.globalAlpha = a; plain(g, ic, -410, -95 + i * 100, 48, '#000', 80, 'left', ''); plain(g, s, -330, -95 + i * 100, 38, '#1a1c24', 760, 'left', 'bold'); g.fillStyle = '#3ac060'; plain(g, '✔', 420, -95 + i * 100, 44, '#3ac060', 60, 'right', 'bold'); });
+  g.restore(); };
+Object.assign(KIND, { rmsg: rmsgK, gchat: gchatK, proof: proofK });

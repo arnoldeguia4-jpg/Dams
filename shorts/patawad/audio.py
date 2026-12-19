@@ -1,4 +1,4 @@
-# Synthesized stems for "Sa Akin Nagtagal, Sa Iba Ikinasal": out/music.wav (score per scene) and out/sfx.wav, timed from work/timing.json.
+# Synthesized stems for "Pinatawad Niya Ako": out/music.wav (score per scene) and out/sfx.wav, timed from work/timing.json.
 import json, numpy as np, wave, os
 SR = 48000
 TM = json.load(open('work/timing.json')); LT = {int(k): v for k, v in TM['LT'].items()}
@@ -101,39 +101,32 @@ def musicbox(t0, t1, notes, step=0.42, g=0.1):
     while t < t1 - 0.3: put(music, bell(NOTE(notes[k % len(notes)] + 12), 1.2), t, g); t += step; k += 1
 mbox = [72, 76, 79, 76, 77, 74, 71, 74, 72, 76, 79, 84, 81, 77, 79, 76]
 TT = N / SR
-# Kasal: hook (church organ, sad) -> enrollment line (light groove) -> the bouquet at the gate (groove) -> the beach (warm groove, waves)
-#   -> 5 years, the anniversary (romantic piano) -> the pier (sad piano, ship horn) -> missed calls / hospital (sad piano, pad)
-#   -> ring box on the ship (music box) -> the contract (low pad) -> Kate alone (piano, clock) -> the video call (cold pad, heartbeat)
-#   -> the court (hope, then the betrayal sting, punch impact, low drone) -> flashback (music box) -> Mike at the door (drone -> warm)
-#   -> the wedding (organ, bells) -> the speech (warm piano, applause) -> the hug -> the garden (warm groove, music box finale)
+# Patawad: hook (2 AM, cold drone + sparse piano) -> three years (warm light groove, music box) -> the office party (bright party groove)
+#   -> the parking lot (low pulse, heartbeat) -> the group chat + the fight (tension pad, sad piano) -> the little things (uneasy pad, slow piano)
+#   -> the sopas (warm piano) -> the nurse station (cold drone) -> 2 AM truth (drone, heartbeat, near silence, heartbreak piano)
+#   -> leaving (sad piano) -> Simbang Gabi (bells, warm pad, music-box carol) -> new beginnings (warm groove, piano finale)
 lull = [72, 76, 79, 76, 74, 72, 71, 74, 72, 69, 67, 69, 72, 74, 72, 76]
 def organline(t0, t1, prog, beat=2.4, gain=0.1):
     t = t0; k = 0
     while t < t1 - 0.4:
         b, ch = prog[k % len(prog)]; d = min(beat, t1 - t); put(music, organ([NOTE(m) for m in [b] + ch], d + 0.2), t, gain); t += beat; k += 1
-organline(0.1, A(4) - 0.6, sad, 2.6, 0.07); put(music, drone(NOTE(38), A(4)), 0.2, 0.03)                          # hook in the church
-groove(A(4) - 0.4, A(12) - 0.4, 100, warm, melW, drums=True, gain=0.16, kit='light')                               # enrollment line
-musicbox(A(7), A(8) - 0.3, lull, 0.5, 0.02)                                                                         # first look
-groove(A(12) - 0.3, A(14) - 0.4, 108, win, melV, drums=True, gain=0.18, kit='light')                                # the bouquet
-groove(A(14) - 0.3, A(16) - 0.4, 92, warm, melW, drums=False, gain=0.15, kit='light')                               # the beach
-pianoline(A(16) - 0.3, A(19) - 0.4, warm, 1.4, 0.14); musicbox(A(16), A(17), lull, 0.6, 0.02)                     # 5 years
-pianoline(A(19) - 0.3, A(24) - 0.4, sad, 1.6, 0.13); sustain(A(19), A(24) - 0.4, [38, 45, 50], 0.06, 500)         # the pier
-sustain(A(24) - 0.3, A(30) - 0.3, [36, 43, 48, 51], 0.09, 500); pianoline(A(25) + 0.4, A(30) - 0.4, sad, 1.7, 0.12) # missed calls, hospital
-musicbox(A(30) - 0.2, A(31) - 0.3, lull, 0.55, 0.025); sustain(A(30), A(31), [36, 43, 48, 52], 0.06, 700)          # the ring box
-sustain(A(31) - 0.2, A(32) - 0.3, [33, 40, 45, 48], 0.09, 500)                                                     # the contract
-pianoline(A(32) - 0.3, A(33) - 0.3, sad, 1.8, 0.12)                                                                # Kate alone
-sustain(A(33) - 0.2, A(37) - 0.4, [38, 45, 50, 53], 0.1, 450); put(music, drone(NOTE(38), A(37) - A(33)), A(33), 0.04) # the call
-pianoline(A(37) - 0.3, A(38) - 0.2, warm, 1.4, 0.13)                                                               # coming home
-sustain(A(38) - 0.1, A(39) - 0.1, [37, 44, 49, 52], 0.11, 600)                                                     # what he sees
-sustain(A(40) - 0.2, A(45) - 0.4, [36, 43, 48, 51], 0.09, 500); put(music, drone(NOTE(36), A(45) - A(40)), A(40), 0.04)
-musicbox(AT(43, 0.3), B(44), lull, 0.6, 0.02)                                                                       # flashback
-sustain(A(45) - 0.3, A(48) - 0.2, [38, 45, 50, 53], 0.08, 500); pianoline(A(48) - 0.2, A(49) - 0.4, warm, 1.4, 0.13)
-organline(A(49) - 0.3, A(53) - 0.4, win, 2.2, 0.09)                                                                # the wedding
-pianoline(A(53) - 0.3, A(57) - 0.2, warm, 1.4, 0.13); musicbox(A(55), A(56) - 0.4, lull, 0.6, 0.02)               # the speech
-groove(A(57) - 0.2, A(59) - 0.4, 104, win, melV, drums=True, gain=0.17, kit='light')                               # the toast, the hug
-musicbox(A(59) - 0.2, A(60) - 0.3, lull, 0.6, 0.022); sustain(A(59) - 0.2, A(60), [36, 43, 48, 52], 0.07, 700)
-groove(A(60) - 0.3, A(64) - 0.3, 100, win, melV, drums=True, gain=0.15, kit='light')                               # the garden
-pianoline(A(64) - 0.3, TT - 0.5, win, 1.3, 0.16); sustain(A(64) - 0.3, TT - 0.5, [36, 43, 48, 52], 0.1, 800); musicbox(A(65), TT - 1.0, lull, 0.55, 0.02)
+pianoline(0.3, A(4) - 0.6, sad, 2.0, 0.09); put(music, drone(NOTE(38), A(4)), 0.2, 0.035)                          # hook, 2 AM
+groove(A(4) - 0.4, A(10) - 0.4, 96, warm, melW, drums=True, gain=0.14, kit='light')                                # three years
+musicbox(A(7), A(10) - 0.6, lull, 0.5, 0.02)
+groove(A(10) - 0.3, AT(13, 0.42), 120, win, melV, drums=True, gain=0.16, kit='full')                               # the party
+sustain(AT(13, 0.42), A(17) - 0.3, [36, 43, 48, 51], 0.08, 500); put(music, drone(NOTE(36), A(17) - AT(13, 0.42)), AT(13, 0.42), 0.03)  # parking lot
+sustain(A(17) - 0.3, A(18) - 0.2, [37, 44, 49, 52], 0.1, 600)                                                     # the group chat
+pianoline(A(18) - 0.2, A(24) - 0.4, sad, 1.7, 0.12); sustain(A(18), A(24) - 0.4, [33, 40, 45, 48], 0.06, 450)       # the fight, the forgiveness
+sustain(A(24) - 0.3, A(31) - 0.4, [38, 45, 50, 53], 0.07, 500); pianoline(A(25), A(31) - 0.4, sad, 2.2, 0.09)       # the little things
+pianoline(A(31) - 0.3, A(32) - 0.2, warm, 1.4, 0.12)                                                               # the sopas
+sustain(A(32) - 0.2, A(36) - 0.4, [36, 43, 48, 51], 0.1, 450); put(music, drone(NOTE(36), A(36) - A(32)), A(32), 0.04)  # the nurse station
+put(music, drone(NOTE(34), A(43) - A(36)), A(36), 0.045); sustain(A(36), A(38), [34, 41, 46, 49], 0.06, 400)      # 2 AM
+pianoline(A(43) - 0.2, A(48) - 0.4, sad, 1.8, 0.12); sustain(A(43), A(48) - 0.4, [33, 40, 45, 48], 0.07, 450)      # heartbreak
+pianoline(A(48) - 0.3, A(53) - 0.4, sad, 1.9, 0.11); musicbox(A(52), A(53) - 0.5, lull, 0.62, 0.016)              # leaving, the long year
+sustain(A(53) - 0.3, A(60) - 0.3, [36, 43, 48, 52], 0.09, 800); musicbox(A(53) + 1.5, A(60) - 0.4, lull, 0.55, 0.022)  # Simbang Gabi
+pianoline(A(57) - 0.2, A(60) - 0.3, warm, 1.5, 0.1)
+groove(A(60) - 0.3, A(64) - 0.3, 98, win, melV, drums=True, gain=0.14, kit='light')                               # Andrea, new beginnings
+pianoline(A(64) - 0.3, TT - 0.5, win, 1.3, 0.15); sustain(A(64) - 0.3, TT - 0.5, [36, 43, 48, 52], 0.1, 800); musicbox(A(65), TT - 1.0, lull, 0.55, 0.02)
 def whoosh(d=0.45):
     n = int(d * SR); x = rng.standard_normal(n); t = np.arange(n) / n
     lo = filt(x, lo=400, hi=3500); return lo * np.sin(np.pi * t) ** 2
@@ -279,33 +272,35 @@ def horn(d=2.6): t = t_(d); return fade(filt(np.sign(np.sin(2 * np.pi * 98 * t))
 def tick(t0, t1, g=0.03):
     t = t0
     while t < t1: put(sfx, click(), t, g); t += 1.0
-for i in (4, 12, 14, 16, 19, 24, 32, 33, 37, 45, 49, 53, 59): put(sfx, whoosh(), A(i) - 0.45, 0.03)
-put(sfx, murmur(A(4), 0.12), 0.0, 0.012)                                                                            # church
-put(sfx, murmur(A(12) - A(4), 0.2), A(4), 0.02); put(sfx, paper(), AT(5, 0.66), 0.05); put(sfx, paper(), AT(6, 0.2), 0.03)  # enrollment
-put(sfx, birds(A(14) - A(12)), A(12), 0.012); put(sfx, motor(3.0, True) * 0.4, A(12), 0.01); put(sfx, cheer(1.5) * 0.4, AT(13, 0.6), 0.02)
-put(sfx, waves(A(16) - A(14)), A(14), 0.03); put(sfx, laugh(2.0, 6) * 0.4, AT(15, 0.4), 0.02)                    # beach
-put(sfx, murmur(A(19) - A(16), 0.15), A(16), 0.015); put(sfx, applause(1.2) * 0.3, A(16) + 0.1, 0.015)            # resto
-put(sfx, waves(A(24) - A(19)), A(19), 0.015); put(sfx, horn(), A(19) + 0.3, 0.04); put(sfx, horn(3.2), AT(23, 0.7), 0.04)  # pier
-put(sfx, waves(A(25) - A(24)) * 0.5, A(24), 0.012); buzzes = [AT(24, 0.35), AT(24, 0.6), AT(24, 0.85)]
-for t in buzzes: put(sfx, buzz(), t, 0.035)
-beeps(A(25) - 0.3, A(26) - 0.3, 0.03); put(sfx, ding(), A(25) - 0.1, 0.035)                                        # voice message, hospital
-put(sfx, buzz(), AT(26, 0.45), 0.04); put(sfx, gasp(1) * 0.5, AT(26, 0.5), 0.02)
-beeps(A(27) - 0.3, A(30) - 0.3, 0.025)
-put(sfx, waves(A(32) - A(30)) * 0.4, A(30), 0.01); put(sfx, paper(), AT(31, 0.3), 0.04); put(sfx, pen(), AT(31, 0.55), 0.04)  # ship
-tick(A(32) - 0.3, A(33) - 0.3, 0.03); put(sfx, murmur(A(33) - A(32), 0.1), A(32), 0.01)                          # resto alone
-put(sfx, ding(), A(33) - 0.2, 0.03); heartbeat(A(34), B(34), 0.85, 0.02); put(sfx, click(), B(36) - 0.2, 0.05)    # the call
-put(sfx, crickets(A(45) - A(37)), A(37), 0.012); steps(A(37), AT(37, 0.9), 0.5, 0.025)                            # the court
-put(sfx, impact() * 0.4, AT(38, 0.8), 0.03); put(sfx, gasp(8) * 0.4, Bn39 := B(39) - 0.1, 0.03); put(sfx, impact(), B(39) + 0.1, 0.06)
-put(sfx, crickets(A(49) - A(45)), A(45), 0.01); [put(sfx, knock(), AT(45, 0.1) + k * 0.3, 0.06) for k in range(3)]  # the door
-put(sfx, door(True), AT(45, 0.48), 0.03); put(sfx, paper(), AT(46, 0.6), 0.03)
-put(sfx, murmur(A(53) - A(49), 0.12), A(49), 0.012)                                                                # wedding
-for k in range(6): put(sfx, bell(NOTE(84 - (k % 3) * 3), 1.4) * 0.6, AT(52, 0.5) + k * 0.45, 0.03)
-put(sfx, applause(3.0) * 0.6, AT(52, 0.6), 0.03); put(sfx, cheer(2.0) * 0.5, AT(52, 0.7), 0.02)
-put(sfx, murmur(A(59) - A(53), 0.15), A(53), 0.015)                                                                # reception
-for k in range(3): put(sfx, bell(NOTE(100), 0.4) * 0.5, A(54) - 0.8 + k * 0.18, 0.025)                            # glass tap
-put(sfx, applause(3.0), B(57) - 0.2, 0.035); put(sfx, cheer(2.5) * 0.6, B(57), 0.025); put(sfx, bell(NOTE(98), 0.5) * 0.6, AT(57, 0.85), 0.03)
-put(sfx, applause(4.0) * 0.6, AT(58, 0.3), 0.025)
-put(sfx, crickets(TT - A(59)), A(59), 0.01); put(sfx, murmur(TT - A(59), 0.1), A(59), 0.008); steps(AT(59, 0.35), AT(59, 0.8), 0.3, 0.02)
+def sizzle(d): t = t_(d); return fade(filt(rng.standard_normal(len(t)), lo=2500, hi=9000) * (0.6 + 0.4 * (rng.random(len(t)) > 0.997)) * 0.3, 0.3, 0.5)
+def shutter(): return np.concatenate([click() * 1.2, np.zeros(int(0.05 * SR)), click()])
+def clink(at, g=0.03): put(sfx, bell(NOTE(103), 0.35) * 0.5, at, g); put(sfx, bell(NOTE(106), 0.3) * 0.4, at + 0.04, g)
+for i in (4, 7, 10, 17, 18, 24, 25, 31, 36, 48, 51, 52, 53, 60): put(sfx, whoosh(), A(i) - 0.45, 0.03)
+put(sfx, whoosh(), AT(13, 0.42) - 0.3, 0.03); put(sfx, whoosh(), AT(17, 0.55) - 0.3, 0.03); put(sfx, whoosh(), AT(31, 0.45) - 0.3, 0.03)
+tick(0.2, A(4) - 0.4, 0.03); put(sfx, buzz(), A(2) - 0.5, 0.035)                                                   # hook
+put(sfx, sizzle(A(7) - A(4) - 0.8), A(4), 0.02); put(sfx, birds(A(10) - A(4)), A(4), 0.008)                       # the sinangag
+put(sfx, door(True), A(7) + 0.4, 0.03); steps(A(7) + 0.4, A(7) + 2.2, 0.45, 0.02); put(sfx, door(False), AT(7, 0.42), 0.025)
+put(sfx, murmur(AT(13, 0.42) - A(10), 0.3), A(10), 0.02); put(sfx, laugh(2.2, 10) * 0.5, AT(10, 0.4), 0.02)      # the party
+for t in (AT(11, 0.1), AT(11, 0.25), AT(11, 0.42)): clink(t, 0.03)
+put(sfx, laugh(1.8, 8) * 0.5, AT(12, 0.85), 0.02); put(sfx, cheer(1.6) * 0.4, A(13) + 0.3, 0.02)
+put(sfx, crickets(A(17) - AT(13, 0.42)), AT(13, 0.42), 0.01); put(sfx, motor(3.0, False) * 0.5, AT(13, 0.5), 0.012) # parking lot
+heartbeat(A(14), B(15), 0.8, 0.018); put(sfx, shutter(), A(16) + 40 / 30, 0.06); put(sfx, motor(4.0, True) * 0.5, A(16), 0.015)
+for k in range(4): put(sfx, ding(), A(17) + 0.4 + k * 0.7, 0.03)                                                   # the group chat
+put(sfx, buzz(), AT(17, 0.6), 0.04); put(sfx, gasp(1) * 0.5, AT(17, 0.7), 0.02)
+put(sfx, impact() * 0.3, A(21) + 0.4, 0.03); put(sfx, paper(), AT(21, 0.4), 0.02)                                 # the kneel
+put(sfx, murmur(A(25) - A(24), 0.15), A(24), 0.012); steps(A(24) - 0.2, B(24), 0.55, 0.02)                         # office
+put(sfx, buzz(), AT(25, 0.5), 0.035); put(sfx, door(True), A(26) - 0.2, 0.025); put(sfx, buzz(0.5), AT(27, 0.3), 0.02)
+put(sfx, door(False), AT(30, 0.6), 0.025)
+put(sfx, sizzle(AT(31, 0.4) - A(31)) * 0.6, A(31), 0.015); beeps(AT(31, 0.45), A(36) - 0.4, 0.022)               # sopas, hospital
+put(sfx, murmur(A(36) - AT(31, 0.45), 0.1), AT(31, 0.45), 0.008); heartbeat(A(33), B(35), 0.85, 0.02)
+tick(A(36), A(38), 0.035); put(sfx, door(True), AT(36, 0.55), 0.03); steps(AT(36, 0.6), B(36) - 0.3, 0.5, 0.02)    # 2 AM
+put(sfx, buzz(), AT(36, 0.82), 0.045); put(sfx, gasp(1) * 0.5, A(38) - 0.2, 0.02); heartbeat(A(39), B(42), 0.9, 0.02)
+for k in range(2): put(sfx, click(), AT(48, 0.42) + k * 0.12, 0.05)                                                # the keys
+steps(A(49) - 0.2, A(49) + 1.0, 0.25, 0.03); put(sfx, door(False), B(50) + 0.6, 0.035)
+put(sfx, murmur(A(53) - A(52), 0.1), A(52), 0.01)
+for k in range(8): put(sfx, bell(NOTE(76 - (k % 4) * 2), 1.8) * 0.7, A(53) - 0.3 + k * 0.6, 0.03)               # church bells
+put(sfx, murmur(TT - A(53), 0.18), A(53), 0.014); put(sfx, crickets(TT - A(53)), A(53), 0.006); steps(AT(53, 0.1), AT(53, 0.5), 0.5, 0.015)
+put(sfx, laugh(1.5, 6) * 0.4, AT(60, 0.2), 0.015); steps(A(61), AT(61, 0.45), 0.42, 0.015)
 os.makedirs('out', exist_ok=True)
 for name, x in (('music', music), ('sfx', sfx)):
     x = x / max(1e-9, np.abs(x).max()) * 0.9
