@@ -1,0 +1,952 @@
+{
+"words": [
+{
+"text": "Si",
+"start": 0.22,
+"end": 0.34,
+"type": "word"
+},
+{
+"text": "Maria,",
+"start": 0.38,
+"end": 0.88,
+"type": "word"
+},
+{
+"text": "mahilig",
+"start": 1.46,
+"end": 1.9,
+"type": "word"
+},
+{
+"text": "siyang",
+"start": 1.92,
+"end": 2.08,
+"type": "word"
+},
+{
+"text": "gumawa",
+"start": 2.1,
+"end": 2.52,
+"type": "word"
+},
+{
+"text": "ng",
+"start": 2.54,
+"end": 2.66,
+"type": "word"
+},
+{
+"text": "mga",
+"start": 2.68,
+"end": 2.86,
+"type": "word"
+},
+{
+"text": "papel",
+"start": 2.92,
+"end": 3.24,
+"type": "word"
+},
+{
+"text": "na",
+"start": 3.26,
+"end": 3.38,
+"type": "word"
+},
+{
+"text": "ibon.",
+"start": 3.42,
+"end": 3.9,
+"type": "word"
+},
+{
+"text": "Nung",
+"start": 4.38,
+"end": 4.54,
+"type": "word"
+},
+{
+"text": "na-ospital",
+"start": 4.54,
+"end": 5.1,
+"type": "word"
+},
+{
+"text": "siya,",
+"start": 5.16,
+"end": 5.36,
+"type": "word"
+},
+{
+"text": "sabi",
+"start": 5.76,
+"end": 6.04,
+"type": "word"
+},
+{
+"text": "niya",
+"start": 6.06,
+"end": 6.16,
+"type": "word"
+},
+{
+"text": "sa",
+"start": 6.2,
+"end": 6.3,
+"type": "word"
+},
+{
+"text": "akin,",
+"start": 6.38,
+"end": 6.74,
+"type": "word"
+},
+{
+"text": "\"Pag",
+"start": 7.14,
+"end": 7.3,
+"type": "word"
+},
+{
+"text": "nakabuo",
+"start": 7.32,
+"end": 7.8,
+"type": "word"
+},
+{
+"text": "ako",
+"start": 7.84,
+"end": 8.02,
+"type": "word"
+},
+{
+"text": "ng",
+"start": 8.039,
+"end": 8.16,
+"type": "word"
+},
+{
+"text": "isandaan,",
+"start": 8.2,
+"end": 8.84,
+"type": "word"
+},
+{
+"text": "uuwi",
+"start": 9.24,
+"end": 9.6,
+"type": "word"
+},
+{
+"text": "na",
+"start": 9.62,
+"end": 9.72,
+"type": "word"
+},
+{
+"text": "tayo.\"",
+"start": 9.76,
+"end": 10.12,
+"type": "word"
+},
+{
+"text": "Kaya",
+"start": 10.6,
+"end": 10.84,
+"type": "word"
+},
+{
+"text": "araw-araw,",
+"start": 10.88,
+"end": 11.66,
+"type": "word"
+},
+{
+"text": "pagkatapos",
+"start": 11.86,
+"end": 12.44,
+"type": "word"
+},
+{
+"text": "ng",
+"start": 12.46,
+"end": 12.58,
+"type": "word"
+},
+{
+"text": "trabaho,",
+"start": 12.62,
+"end": 13.1,
+"type": "word"
+},
+{
+"text": "diretso",
+"start": 13.56,
+"end": 14.0,
+"type": "word"
+},
+{
+"text": "ako",
+"start": 14.04,
+"end": 14.18,
+"type": "word"
+},
+{
+"text": "sa",
+"start": 14.2,
+"end": 14.28,
+"type": "word"
+},
+{
+"text": "ospital.",
+"start": 14.3,
+"end": 14.9,
+"type": "word"
+},
+{
+"text": "Tinuruan",
+"start": 15.24,
+"end": 15.8,
+"type": "word"
+},
+{
+"text": "niya",
+"start": 15.82,
+"end": 15.96,
+"type": "word"
+},
+{
+"text": "akong",
+"start": 15.98,
+"end": 16.14,
+"type": "word"
+},
+{
+"text": "tumupi,",
+"start": 16.18,
+"end": 16.64,
+"type": "word"
+},
+{
+"text": "pero",
+"start": 17.02,
+"end": 17.34,
+"type": "word"
+},
+{
+"text": "ang",
+"start": 17.34,
+"end": 17.42,
+"type": "word"
+},
+{
+"text": "pangit",
+"start": 17.56,
+"end": 17.94,
+"type": "word"
+},
+{
+"text": "ng",
+"start": 17.96,
+"end": 18.1,
+"type": "word"
+},
+{
+"text": "gawa",
+"start": 18.12,
+"end": 18.46,
+"type": "word"
+},
+{
+"text": "ko.",
+"start": 18.52,
+"end": 18.68,
+"type": "word"
+},
+{
+"text": "Tawa",
+"start": 19.68,
+"end": 20.02,
+"type": "word"
+},
+{
+"text": "siya",
+"start": 20.06,
+"end": 20.18,
+"type": "word"
+},
+{
+"text": "nang",
+"start": 20.22,
+"end": 20.36,
+"type": "word"
+},
+{
+"text": "tawa.",
+"start": 20.42,
+"end": 20.84,
+"type": "word"
+},
+{
+"text": "Isang",
+"start": 21.42,
+"end": 21.7,
+"type": "word"
+},
+{
+"text": "gabi,",
+"start": 21.72,
+"end": 22.06,
+"type": "word"
+},
+{
+"text": "si",
+"start": 22.58,
+"end": 22.7,
+"type": "word"
+},
+{
+"text": "Dra.",
+"start": 22.72,
+"end": 23.18,
+"type": "word"
+},
+{
+"text": "Ana",
+"start": 23.24,
+"end": 23.64,
+"type": "word"
+},
+{
+"text": "hindi",
+"start": 24.14,
+"end": 24.44,
+"type": "word"
+},
+{
+"text": "na",
+"start": 24.46,
+"end": 24.56,
+"type": "word"
+},
+{
+"text": "makatingin",
+"start": 24.6,
+"end": 25.06,
+"type": "word"
+},
+{
+"text": "ng",
+"start": 25.06,
+"end": 25.18,
+"type": "word"
+},
+{
+"text": "diretso",
+"start": 25.22,
+"end": 25.64,
+"type": "word"
+},
+{
+"text": "sa",
+"start": 25.66,
+"end": 25.74,
+"type": "word"
+},
+{
+"text": "akin.",
+"start": 25.82,
+"end": 26.2,
+"type": "word"
+},
+{
+"text": "Siyamnapu't",
+"start": 26.78,
+"end": 27.14,
+"type": "word"
+},
+{
+"text": "siyam",
+"start": 27.18,
+"end": 27.62,
+"type": "word"
+},
+{
+"text": "na",
+"start": 27.64,
+"end": 27.78,
+"type": "word"
+},
+{
+"text": "ang",
+"start": 27.82,
+"end": 27.94,
+"type": "word"
+},
+{
+"text": "ibon",
+"start": 28.04,
+"end": 28.42,
+"type": "word"
+},
+{
+"text": "nang",
+"start": 28.44,
+"end": 28.58,
+"type": "word"
+},
+{
+"text": "manghina",
+"start": 28.6,
+"end": 29.2,
+"type": "word"
+},
+{
+"text": "na",
+"start": 29.24,
+"end": 29.38,
+"type": "word"
+},
+{
+"text": "ang",
+"start": 29.38,
+"end": 29.46,
+"type": "word"
+},
+{
+"text": "mga",
+"start": 29.48,
+"end": 29.7,
+"type": "word"
+},
+{
+"text": "kamay",
+"start": 29.72,
+"end": 30.04,
+"type": "word"
+},
+{
+"text": "ni",
+"start": 30.06,
+"end": 30.16,
+"type": "word"
+},
+{
+"text": "Maria.",
+"start": 30.18,
+"end": 30.68,
+"type": "word"
+},
+{
+"text": "\"Juan,\"",
+"start": 31.14,
+"end": 31.52,
+"type": "word"
+},
+{
+"text": "bulong",
+"start": 32.0,
+"end": 32.299,
+"type": "word"
+},
+{
+"text": "niya,",
+"start": 32.32,
+"end": 32.5,
+"type": "word"
+},
+{
+"text": "\"pag",
+"start": 32.92,
+"end": 33.08,
+"type": "word"
+},
+{
+"text": "wala",
+"start": 33.1,
+"end": 33.36,
+"type": "word"
+},
+{
+"text": "na",
+"start": 33.4,
+"end": 33.54,
+"type": "word"
+},
+{
+"text": "ako,",
+"start": 33.62,
+"end": 33.88,
+"type": "word"
+},
+{
+"text": "ikaw",
+"start": 34.42,
+"end": 34.68,
+"type": "word"
+},
+{
+"text": "na",
+"start": 34.7,
+"end": 34.86,
+"type": "word"
+},
+{
+"text": "ang",
+"start": 34.88,
+"end": 34.98,
+"type": "word"
+},
+{
+"text": "tumapos.\"",
+"start": 35.0,
+"end": 35.72,
+"type": "word"
+},
+{
+"text": "Nagalit",
+"start": 36.1,
+"end": 36.58,
+"type": "word"
+},
+{
+"text": "ako,",
+"start": 36.62,
+"end": 36.82,
+"type": "word"
+},
+{
+"text": "\"Hindi!",
+"start": 37.22,
+"end": 37.58,
+"type": "word"
+},
+{
+"text": "Ikaw",
+"start": 38.02,
+"end": 38.32,
+"type": "word"
+},
+{
+"text": "ang",
+"start": 38.34,
+"end": 38.44,
+"type": "word"
+},
+{
+"text": "tatapos",
+"start": 38.46,
+"end": 38.9,
+"type": "word"
+},
+{
+"text": "niyan.",
+"start": 38.94,
+"end": 39.22,
+"type": "word"
+},
+{
+"text": "Uuwi",
+"start": 39.56,
+"end": 39.92,
+"type": "word"
+},
+{
+"text": "pa",
+"start": 39.96,
+"end": 40.04,
+"type": "word"
+},
+{
+"text": "tayo!\"",
+"start": 40.1,
+"end": 40.46,
+"type": "word"
+},
+{
+"text": "Kinaumagahan,",
+"start": 41.78,
+"end": 42.82,
+"type": "word"
+},
+{
+"text": "tahimik",
+"start": 43.24,
+"end": 43.74,
+"type": "word"
+},
+{
+"text": "na",
+"start": 43.76,
+"end": 43.88,
+"type": "word"
+},
+{
+"text": "ang",
+"start": 43.9,
+"end": 44.0,
+"type": "word"
+},
+{
+"text": "kuwarto.",
+"start": 44.04,
+"end": 44.5,
+"type": "word"
+},
+{
+"text": "Sa",
+"start": 45.02,
+"end": 45.12,
+"type": "word"
+},
+{
+"text": "kama,",
+"start": 45.16,
+"end": 45.62,
+"type": "word"
+},
+{
+"text": "may",
+"start": 46.06,
+"end": 46.2,
+"type": "word"
+},
+{
+"text": "isang",
+"start": 46.24,
+"end": 46.52,
+"type": "word"
+},
+{
+"text": "papel",
+"start": 46.56,
+"end": 46.9,
+"type": "word"
+},
+{
+"text": "na",
+"start": 46.92,
+"end": 47.04,
+"type": "word"
+},
+{
+"text": "hindi",
+"start": 47.06,
+"end": 47.38,
+"type": "word"
+},
+{
+"text": "pa",
+"start": 47.42,
+"end": 47.52,
+"type": "word"
+},
+{
+"text": "natutupi.",
+"start": 47.56,
+"end": 48.2,
+"type": "word"
+},
+{
+"text": "May",
+"start": 48.58,
+"end": 48.72,
+"type": "word"
+},
+{
+"text": "sulat",
+"start": 48.76,
+"end": 49.1,
+"type": "word"
+},
+{
+"text": "sa",
+"start": 49.14,
+"end": 49.24,
+"type": "word"
+},
+{
+"text": "loob,",
+"start": 49.28,
+"end": 49.64,
+"type": "word"
+},
+{
+"text": "\"Huwag",
+"start": 50.12,
+"end": 50.42,
+"type": "word"
+},
+{
+"text": "mo",
+"start": 50.46,
+"end": 50.6,
+"type": "word"
+},
+{
+"text": "akong",
+"start": 50.62,
+"end": 50.8,
+"type": "word"
+},
+{
+"text": "hintayin",
+"start": 50.82,
+"end": 51.28,
+"type": "word"
+},
+{
+"text": "dito.",
+"start": 51.32,
+"end": 51.7,
+"type": "word"
+},
+{
+"text": "Tupiin",
+"start": 52.1,
+"end": 52.5,
+"type": "word"
+},
+{
+"text": "mo",
+"start": 52.54,
+"end": 52.64,
+"type": "word"
+},
+{
+"text": "'to",
+"start": 52.66,
+"end": 52.86,
+"type": "word"
+},
+{
+"text": "at",
+"start": 53.26,
+"end": 53.38,
+"type": "word"
+},
+{
+"text": "ibigay",
+"start": 53.42,
+"end": 53.8,
+"type": "word"
+},
+{
+"text": "mo",
+"start": 53.86,
+"end": 54.0,
+"type": "word"
+},
+{
+"text": "sa",
+"start": 54.04,
+"end": 54.18,
+"type": "word"
+},
+{
+"text": "batang",
+"start": 54.2,
+"end": 54.56,
+"type": "word"
+},
+{
+"text": "malungkot.\"",
+"start": 54.58,
+"end": 55.24,
+"type": "word"
+},
+{
+"text": "Sa",
+"start": 55.86,
+"end": 55.96,
+"type": "word"
+},
+{
+"text": "parke,",
+"start": 56.0,
+"end": 56.4,
+"type": "word"
+},
+{
+"text": "may",
+"start": 56.88,
+"end": 57.02,
+"type": "word"
+},
+{
+"text": "batang",
+"start": 57.08,
+"end": 57.4,
+"type": "word"
+},
+{
+"text": "umiiyak.",
+"start": 57.44,
+"end": 58.1,
+"type": "word"
+},
+{
+"text": "Ibinigay",
+"start": 58.46,
+"end": 58.9,
+"type": "word"
+},
+{
+"text": "ko",
+"start": 58.92,
+"end": 59.02,
+"type": "word"
+},
+{
+"text": "sa",
+"start": 59.06,
+"end": 59.14,
+"type": "word"
+},
+{
+"text": "kanya",
+"start": 59.18,
+"end": 59.54,
+"type": "word"
+},
+{
+"text": "ang",
+"start": 59.58,
+"end": 59.7,
+"type": "word"
+},
+{
+"text": "ika-isandaang",
+"start": 59.74,
+"end": 60.5,
+"type": "word"
+},
+{
+"text": "ibon.",
+"start": 60.58,
+"end": 61.02,
+"type": "word"
+},
+{
+"text": "Ngumiti",
+"start": 61.46,
+"end": 61.84,
+"type": "word"
+},
+{
+"text": "siya",
+"start": 61.98,
+"end": 62.18,
+"type": "word"
+},
+{
+"text": "at",
+"start": 62.58,
+"end": 62.68,
+"type": "word"
+},
+{
+"text": "sa",
+"start": 62.72,
+"end": 62.88,
+"type": "word"
+},
+{
+"text": "unang",
+"start": 63.0,
+"end": 63.24,
+"type": "word"
+},
+{
+"text": "pagkakataon",
+"start": 63.28,
+"end": 64.0,
+"type": "word"
+},
+{
+"text": "mula",
+"start": 64.04,
+"end": 64.319,
+"type": "word"
+},
+{
+"text": "nang",
+"start": 64.36,
+"end": 64.48,
+"type": "word"
+},
+{
+"text": "mawala",
+"start": 64.519,
+"end": 64.9,
+"type": "word"
+},
+{
+"text": "si",
+"start": 64.94,
+"end": 65.04,
+"type": "word"
+},
+{
+"text": "Maria,",
+"start": 65.08,
+"end": 65.5,
+"type": "word"
+},
+{
+"text": "ngumiti",
+"start": 65.88,
+"end": 66.36,
+"type": "word"
+},
+{
+"text": "rin",
+"start": 66.42,
+"end": 66.54,
+"type": "word"
+},
+{
+"text": "ako.",
+"start": 66.6,
+"end": 66.86,
+"type": "word"
+},
+{
+"text": "Buo",
+"start": 67.34,
+"end": 67.62,
+"type": "word"
+},
+{
+"text": "na,",
+"start": 67.68,
+"end": 67.82,
+"type": "word"
+},
+{
+"text": "Maria.",
+"start": 68.08,
+"end": 68.56,
+"type": "word"
+},
+{
+"text": "Uuwi",
+"start": 68.96,
+"end": 69.36,
+"type": "word"
+},
+{
+"text": "na",
+"start": 69.42,
+"end": 69.6,
+"type": "word"
+},
+{
+"text": "ako.",
+"start": 69.6,
+"end": 69.8,
+"type": "word"
+}
+]
+}
