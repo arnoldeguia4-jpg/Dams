@@ -179,7 +179,7 @@ export const worldAt = (f) => { const S = shotAt(f), id = S.id, set = S.set; con
     pw.pan = is('a4a', 'a4b', 'a5', 'a6'); pw.smoke = pw.pan; pw.pot = is('a31a');
     pw.plates = is('a25a', 'a25b'); pw.phoneT = is('h1a') ? false : is('a25a', 'a36a', 'a36b') || (is('a25b')); pw.phoneLit = is('a36b') && f > at(36, 0.8);
     pw.mugs = is('a7b', 'a8', 'a9'); pw.keys = is('a48b', 'a49', 'a50', 'a51') || (is('a48a') && f > at(48, 0.35)); pw.ring = pw.keys; pw.bag = false;
-    pw.door = is('a7a') ? ss(win(f, A(7) + 10, A(7) + 40)) * (1 - ss(win(f, at(7, 0.42), at(7, 0.5)))) : is('a36b') ? ss(win(f, at(36, 0.55), at(36, 0.7))) : is('a37', 'a38') ? 1 : is('a26') ? 1
+    pw.door = is('a7a') ? ss(win(f, A(7) + 10, A(7) + 40)) * (1 - ss(win(f, at(7, 0.42), at(7, 0.5)))) : is('a36b') ? ss(win(f, at(36, 0.5), at(36, 0.6))) : is('a37', 'a38') ? 1 : is('a26') ? 1
       : is('a49', 'a50') ? 1 : 0;
   }
   const ks = { xmas: set === 'recep', sgabi: set === 'gardenR' };
@@ -234,7 +234,7 @@ export const actorsAt = (f) => {
       if (hold) { k.armR = 'holdHi'; k.armL = 'counter'; prop('phoneJ', 'kevN', 'hand', 1, PH, { s: 1.1 }); k.head = [10, 16, 0]; }
       if (is('h1b')) k.ex = 'cry'; if (is('h3')) { k.ex = 'cry'; k.head = [14, 10, 0]; }
       if (is('a36b')) look(k, CHL, [0, -0.4], 40);
-      if (is('a36b', 'a37')) { const t0 = at(36, 0.6), t1 = Bn(36) - 10;
+      if (is('a36b', 'a37')) { const t0 = at(36, 0.66), t1 = Bn(36) - 6;
         const j = walk('jyO', t0, t1, [A3([0, 1.4]), A3([0, 0.2]), A3(JDR)], { seed: 3, ex: 'neutral', armLw: 'swing', armRw: 'hold', armR: 'hold', ry: face(JDR, CHL) }); if (is('a37')) { j.ex = 'shock'; j.armR = 'chest'; } }
       return done(); }
     if (is('a38')) { sit('kevN', A3(CHL), 90, 0.47, { seed: 2, ex: 'sad', armR: 'holdHi', head: [20, 6, 0] }); prop('phoneJ', 'kevN', 'hand', 1, PH, { s: 1.1 });
@@ -298,7 +298,7 @@ export const actorsAt = (f) => {
     if (is('a27a', 'a27b', 'a28', 'a29')) {
       const j = sit('jyH', A3(SOJ), is('a29') ? face(SOJ, [-0.55, -1.95]) * 0.5 : 0, 0.46, { seed: 3, ex: 'shy', armR: 'holdHi', armL: 'counter' }); prop('phone2', 'jyH', 'hand', 1, PH, { s: 1.1 });
       if (is('a27b')) { j.head = [0, 22, 0]; j.ex = 'warm'; } if (is('a29')) { j.ex = 'angry'; j.armR = 'counter'; j.armL = 'open'; }
-      const k = stand('kev', A3([-0.55, -1.95]), face([-0.55, -1.95], SOJ), { seed: 2, ex: 'sad', armL: 'cross', armR: 'cross' }); if (is('a29')) { k.armL = 'relax'; k.armR = 'relax'; }
+      const k = stand('kev', A3([-0.5, -1.72]), face([-0.5, -1.72], SOJ), { seed: 2, ex: 'sad', armL: 'cross', armR: 'cross' }); if (is('a29')) { k.armL = 'relax'; k.armR = 'relax'; }
       if (is('a27a', 'a27b')) k.keep = false;
       return done(); }
     if (is('a30')) {
@@ -388,7 +388,7 @@ export const actorsAt = (f) => {
   // ---------------- CHURCHYARD (Simbang Gabi) ----------------
   if (set === 'gardenR') {
     // the crowd after mass
-    const cw = [['gw1', [-1.9, -2.1], 30], ['gw2', [-1.4, -2.25], -20], ['gw3', [2.1, -2.4], -40], ['gw4', [2.6, -2.1], -120], ['og1', [-2.4, 2.2], 120], ['og4', [3.2, 0.8], -90], ['gw6', [-2.5, -0.4], 90], ['og6', [2.6, 3.4], -150]];
+    const cw = [['gw1', [-1.9, -2.1], 30], ['gw2', [-1.1, -1.85], -20], ['gw3', [2.1, -2.4], -40], ['gw4', [2.6, -2.1], -120], ['og1', [-2.4, 2.2], 120], ['og4', [3.2, 0.8], -90], ['gw6', [-2.5, -0.4], 90], ['og6', [2.6, 3.4], -150]];
     cw.forEach(([c, p, r], i) => { const o = stand(c, Z3(p), r, { seed: 20 + i, ex: i % 2 ? 'smile' : 'laugh', armL: 'relax', armR: i % 3 ? 'relax' : 'hold' }); });
     const vend = stand('gw5', Z3([-4.15, 0.6]), 90, { seed: 30, ex: 'smile', armL: 'counter', armR: 'counter' });
     const andrea = () => { let a;
@@ -399,7 +399,7 @@ export const actorsAt = (f) => {
       prop('bibingka', 'andr', 'hand', -1, [0, 0.01, 0.06], { s: 0.6 }); return a; };
     if (is('s53a')) { const t0 = at(53, 0.1), t1 = at(53, 0.5);
       walk('kevC', t0, t1, [Z3([0, -3.6]), Z3([0.1, -1.6]), Z3([KZ[0], KZ[1]])], { seed: 2, ex: 'warm', armLw: 'swing', armRw: 'pocket', ry: 0 });
-      walk('jyC', t0 + 30, t1 + 20, [Z3([0.3, -3.6]), Z3([0.6, -1.4]), Z3([0.8, -0.3])], { seed: 3, ex: 'smile', armLw: 'swing', armRw: 'swing', ry: 10 });
+      walk('jyC', t0 + 30, t1 + 20, [Z3([0.8, -3.6]), Z3([0.9, -1.4]), Z3([0.8, -0.3])], { seed: 3, ex: 'smile', armLw: 'swing', armRw: 'swing', ry: 10 });
       andrea(); return done(); }
     const tap = is('s53b') ? blend(A(53) + 10, at(53, 0.85)) : 1;
     const k = stand('kevC', Z3(KZ), is('s53b') ? lerp(0, KZR, ss(win(f, at(53, 0.8), Bn(53)))) : KZR, { seed: 2, ex: 'warm', armL: 'pocket', armR: 'relax' });

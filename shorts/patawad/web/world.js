@@ -1771,6 +1771,7 @@ export const build = () => {
     tbox(1.08, 0.06, 0.24, toon('#6a4a2a'), { parent: G, y: 2.1 }); for (const s of [-1, 1]) tbox(0.06, 2.1, 0.24, toon('#6a4a2a'), { parent: G, x: s * 0.53, y: 1.05 });
     H.aDoor = group({ parent: G, x: -0.5, z: -0.06 }); tbox(1.0, 2.08, 0.05, toon('#8a5a32'), { parent: H.aDoor, x: 0.5, y: 1.04 }); for (const y of [0.55, 1.5]) tbox(0.7, 0.6, 0.02, toon('#74482a'), { parent: H.aDoor, x: 0.5, y, z: 0.03 }); sph(0.03, toon('#c8a040'), { parent: H.aDoor, x: 0.88, y: 1.0, z: 0.05 }); sph(0.03, toon('#c8a040'), { parent: H.aDoor, x: 0.88, y: 1.0, z: -0.05 });
     const wreath = group({ parent: H.aDoor, x: 0.5, y: 1.62, z: 0.05 }); for (let k = 0; k < 14; k++) sph(0.06, toon(k % 3 ? '#2f7a3a' : '#3f8a44'), { parent: wreath, x: 0.16 * Math.cos(k * 0.45), y: 0.16 * Math.sin(k * 0.45) }); tbox(0.08, 0.06, 0.03, toon('#c8302a'), { parent: wreath, y: -0.17, z: 0.04 });
+    H.aDoor.traverse((o) => { o.userData.dyn = true; });
     tbox(7.2, 2.8, 0.2, wi, { parent: G, y: 1.4, z: -4.4, tm: 2 }); for (const s of [-1, 1]) tbox(0.2, 2.8, 4.4, wi, { parent: G, x: s * 3.5, y: 1.4, z: -2.2, tm: 2 }); tbox(7.2, 0.15, 4.6, toon('#e8e0d0'), { parent: G, y: 2.82, z: -2.2, cast: false });
     // outside: the apartment-building corridor (neighbour doors, railing, a wall lamp)
     for (const x of [-3.2, 3.2]) { tbox(0.95, 2.05, 0.04, toon('#6a5a7a'), { parent: G, x, y: 1.03, z: 0.12 }); tbox(0.2, 0.12, 0.02, toon('#e8e0c8'), { parent: G, x, y: 1.75, z: 0.14 }); }
