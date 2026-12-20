@@ -116,7 +116,7 @@ TKC('t50', A(50) - 4, 'hosp', HSP, 'lpP', 0, 1, 0.52, 0.46, { deg: 34, dy: -0.08
 TKS('t51', A(51) - 4, 'hosp', HSP, 'lpP', 40, 0.44, 0.38, { fov: 32, dy: -0.08 });
 TKC('t52', A(52) - 4, 'hosp', HSP, 'bnH', -90, 1, 0.52, 0.48, { deg: 30 });
 TKC('t53', A(53) - 8, 'hosp', WK, 'doc', face(DR, LB), -1, 0.62, 0.56, { deg: 30 });
-SH2('t54', A(54) - 6, Bn(54) + 14, 'hosp', WK, [1.6, 1.5, 1.9], [0.0, 0.8, -0.4], 46, [1.4, 1.6, 2.2], [0.0, 0.8, -0.4], 50);
+SH2('t54', A(54) - 6, Bn(54) + 14, 'hosp', WK, [0.25, 1.6, 2.4], [0.4, 0.85, -0.35], 56, [0.25, 1.7, 2.75], [0.4, 0.85, -0.35], 58);
 // ANG LATA NG BISKWIT
 SH2('l55', A(55) - 10, Bn(55), 'bahay', HM, [1.25, 1.2, -1.7], [1.8, 0.6, -2.9], 48, [1.3, 1.15, -1.9], [1.8, 0.6, -2.9], 44, { night: true, lampK: 0.55 });
 TKC('l56', A(56) - 4, 'bahay', HM, 'mcB', 95, 1, 0.6, 0.54, { deg: 30, night: true, lampK: 0.55 });
@@ -387,7 +387,7 @@ export const actorsAt = (f) => {
     const gone = is('t53', 't54') || (is('t46b'));
     const n = gone ? lie('lpP', H3([-0.4, 0.4], 0.62), 0, { seed: 3 }) : sit('lpP', H3(LB), 0, 0.64, { seed: 3, ex: 'warm', armL: 'relax', armR: 'relax', straight: true, lean: -0.3, head: [14, 6, 0] });
     if (is('t46b')) { const m = stand('mcP', H3(MF), 20, { seed: 4, ex: 'cry', armR: 'chest', armL: 'relax' }); ear('mcP', 'phone'); return done(); }
-    const b = gone ? stand('bnH', H3([0.62, -0.35]), -90, { seed: 2, ex: 'cry', armL: 'reach', armR: 'face', head: [0, 18, 0] }) : sit('bnH', H3(BS), -90, 0.48, { seed: 2, ex: 'cry', armR: 'reach', armL: 'counter' });
+    const b = gone ? stand('bnH', H3([1.02, -0.12]), -70, { seed: 2, ex: 'cry', armL: 'reach', armR: 'face', head: [0, 18, 0] }) : sit('bnH', H3(BS), -90, 0.48, { seed: 2, ex: 'cry', armR: 'reach', armL: 'counter' });
     const m = stand('mcP', H3(gone ? [-1.3, 0.3] : MF), face(gone ? [-1.3, 0.3] : MF, LB), { seed: 4, ex: 'cry', armL: 'face', armR: 'chest' });
     if (!gone) { n.armR = is('t50', 't51', 't52') ? 'reach' : 'relax'; n.head = headTo(LB, 0, BS, f, 3, 40); n.head[1] = 8;
       if (is('t48')) n.ex = 'warm'; if (is('t50', 't51')) n.ex = 'warm'; if (is('t51')) n.ex = 'grin'; if (is('t52')) { b.ex = 'laugh'; b.armL = 'face'; } if (is('t49')) { b.armR = 'open'; } }
