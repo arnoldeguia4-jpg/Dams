@@ -1,0 +1,392 @@
+[
+{
+"id": 1,
+"spk": "TONTON",
+"text": "LIMA KAMI DATI SA HAPAG TUWING NOCHE BUENA! Ngayong Pasko… dalawa na lang kami ni Nanay!",
+"tag": "malakas, nanginginig, halos sumisigaw"
+},
+{
+"id": 2,
+"spk": "NANAY",
+"text": "Hayaan mo na, anak. Busy lang ang mga kapatid mo. Ihanda mo pa rin ang limang plato… baka sakali.",
+"tag": "mahina, pilit ang ngiti"
+},
+{
+"id": 3,
+"spk": "TONTON",
+"text": "Limang plato. Taon-taon. Kahit alam naming walang darating.",
+"tag": ""
+},
+{
+"id": 4,
+"spk": "TONTON",
+"text": "Ako si Tonton, ang bunso. Noon, ang Pasko sa bahay namin sa Malabon ay parang piyesta. Si Tatay ang nagsasabit ng parol, si Nanay ang nagluluto ng spaghetti at hamon.",
+"tag": ""
+},
+{
+"id": 5,
+"spk": "TATAY",
+"text": "O, mga anak! Sino ang tutulong kay Tatay sa parol? Ang hindi tumulong, walang hamon!",
+"tag": "masigla, malakas ang tawa"
+},
+{
+"id": 6,
+"spk": "GRACE",
+"text": "Ako, Tay! Ako ang panganay, ako ang hahawak ng hagdan!",
+"tag": "batang-bata pa, masaya"
+},
+{
+"id": 7,
+"spk": "NONOY",
+"text": "Ako ang magsasabit ng ilaw! Tonton, ikaw na lang ang taga-abot ng tape!",
+"tag": "makulit, natatawa"
+},
+{
+"id": 8,
+"spk": "TONTON",
+"text": "Laging ako ang taga-abot. Pero masaya ako. Kasi buo kami.",
+"tag": ""
+},
+{
+"id": 9,
+"spk": "NANAY",
+"text": "Kain na! Bawal ang cellphone sa mesa, bawal ang tampuhan sa Pasko!",
+"tag": "tawag mula sa kusina, malambing"
+},
+{
+"id": 10,
+"spk": "TATAY",
+"text": "Hangga't buhay ako, walang Paskong hindi tayo magkakasama. Pangako 'yan ng Tatay.",
+"tag": "nakataas ang baso, buong puso"
+},
+{
+"id": 11,
+"spk": "TONTON",
+"text": "Pero lumalaki ang mga anak. At ang mga anak, nagkakapamilya.",
+"tag": ""
+},
+{
+"id": 12,
+"spk": "TONTON",
+"text": "Unang umalis si Ate Grace. Ikinasal siya, lumipat sa Cebu, sa pamilya ng asawa niya.",
+"tag": ""
+},
+{
+"id": 13,
+"spk": "GRACE",
+"text": "Nay, pasensya na po. Sa biyenan ko kami magpa-Pasko ngayong taon. Bawi kami sa susunod, promise.",
+"tag": "sa video call, nagmamadali"
+},
+{
+"id": 14,
+"spk": "TONTON",
+"text": "Ang \"susunod\" ay naging tatlong taon.",
+"tag": ""
+},
+{
+"id": 15,
+"spk": "TONTON",
+"text": "Sumunod si Kuya Nonoy. Nag-abroad sa Dubai para sa anak niyang si Bea.",
+"tag": ""
+},
+{
+"id": 16,
+"spk": "NONOY",
+"text": "Tonton, ikaw muna ang bahala kina Nanay at Tatay ha. Ikaw ang lalaking maiiwan sa bahay.",
+"tag": "sa airport, pilit ang tapang"
+},
+{
+"id": 17,
+"spk": "TONTON",
+"text": "At naiwan nga ako. Ako, si Nanay, at si Tatay. Tatlong plato na lang ang may laman, pero lima pa rin ang inihahanda ni Nanay.",
+"tag": ""
+},
+{
+"id": 18,
+"spk": "TONTON",
+"text": "Dalawang taon na ang nakalipas, Disyembre din, inatake si Tatay.",
+"tag": ""
+},
+{
+"id": 19,
+"spk": "TATAY",
+"text": "Ton… sabihin mo sa mga kapatid mo… umuwi sila. Kahit isang Pasko lang. Buo ulit.",
+"tag": "mahina, hirap huminga"
+},
+{
+"id": 20,
+"spk": "TONTON",
+"text": "Opo, Tay. Uuwi sila. Pangako.",
+"tag": "pigil ang iyak"
+},
+{
+"id": 21,
+"spk": "TONTON",
+"text": "Hindi na umabot si Tatay sa Pasko.",
+"tag": ""
+},
+{
+"id": 22,
+"spk": "TONTON",
+"text": "Umuwi nga sila. Pero sa lamay. At doon nangyari ang pinakamasakit.",
+"tag": ""
+},
+{
+"id": 23,
+"spk": "GRACE",
+"text": "Nasaan ka, Nonoy, nung naospital si Tatay? Puro padala ka lang! Akala mo pera lang ang kailangan niya!",
+"tag": "galit, umiiyak"
+},
+{
+"id": 24,
+"spk": "NONOY",
+"text": "At ikaw, Ate? Tatlong Pasko kang wala! Ang lapit-lapit ng Cebu, pero mas mahalaga sa'yo ang biyenan mo!",
+"tag": "sumisigaw"
+},
+{
+"id": 25,
+"spk": "GRACE",
+"text": "Ibenta na lang natin ang bahay. Hatiin na natin. Tapos na.",
+"tag": "malamig"
+},
+{
+"id": 26,
+"spk": "NANAY",
+"text": "Tumigil kayo! Nasa harap kayo ng Tatay ninyo!",
+"tag": "sumisigaw, unang beses"
+},
+{
+"id": 27,
+"spk": "TONTON",
+"text": "Umalis sila nang hindi nagpapaalam sa isa't isa. Dalawang taon. Walang tawag. Walang bati. Kahit sa birthday ni Nanay.",
+"tag": ""
+},
+{
+"id": 28,
+"spk": "TONTON",
+"text": "Ngayong taon, si Nanay na ang nagsabit ng parol. Mag-isa. Sa lumang hagdan na laging hinahawakan ni Ate.",
+"tag": ""
+},
+{
+"id": 29,
+"spk": "NANAY",
+"text": "Romy, tingnan mo… baluktot na naman ang bituin. Ikaw lang kasi ang marunong dito.",
+"tag": "mahina, sa sarili, habang nagsasabit"
+},
+{
+"id": 30,
+"spk": "TONTON",
+"text": "Nakita ko siyang umiiyak habang nakatingin sa parol. Doon ko naisip: hindi ko pa natutupad ang pangako ko kay Tatay.",
+"tag": ""
+},
+{
+"id": 31,
+"spk": "TONTON",
+"text": "Kinuha ko ang lumang kahon ni Tatay sa aparador. Nandoon ang mga litrato namin, at isang lumang cassette.",
+"tag": ""
+},
+{
+"id": 32,
+"spk": "TATAY",
+"text": "Merry Christmas, mga anak ko! Grace, Nonoy, Tonton… pag malalaki na kayo, pakinggan ninyo ito. Kahit saan kayo mapunta, dito pa rin ang uwian ninyo.",
+"tag": "recording, masaya, may tawanan sa likod"
+},
+{
+"id": 33,
+"spk": "TONTON",
+"text": "Tay…",
+"tag": "humihikbi"
+},
+{
+"id": 34,
+"spk": "TONTON",
+"text": "Ni-record ko ang boses ni Tatay at ipinadala ko kina Ate at Kuya. Walang ibang mensahe. Boses lang niya.",
+"tag": ""
+},
+{
+"id": 35,
+"spk": "TONTON",
+"text": "Isang araw, walang sumagot. Dalawang araw. Tatlo.",
+"tag": ""
+},
+{
+"id": 36,
+"spk": "GRACE",
+"text": "Ton… ilang beses ko nang pinakinggan. Hindi ako makatulog.",
+"tag": "video call, gabi, namamaga ang mata"
+},
+{
+"id": 37,
+"spk": "GRACE",
+"text": "Ang totoo… nahihiya ako kay Nanay. At kay Nonoy. Ako ang panganay, pero ako ang unang lumayo.",
+"tag": "umiiyak"
+},
+{
+"id": 38,
+"spk": "TONTON",
+"text": "Ate, hindi galit si Nanay. Lima pa rin ang platong inihahanda niya. Taon-taon.",
+"tag": ""
+},
+{
+"id": 39,
+"spk": "GRACE",
+"text": "Lima pa rin?",
+"tag": "natigilan, tapos humagulgol"
+},
+{
+"id": 40,
+"spk": "TONTON",
+"text": "Si Kuya Nonoy, nag-\"seen\" lang. Akala ko, wala na talaga.",
+"tag": ""
+},
+{
+"id": 41,
+"spk": "TONTON",
+"text": "Bisperas ng Pasko. Tapos na ang Simbang Gabi. Kami lang ulit ni Nanay sa mesa.",
+"tag": ""
+},
+{
+"id": 42,
+"spk": "NANAY",
+"text": "Anak, kumain na tayo. Malamig na ang spaghetti.",
+"tag": "mahina, pilit ngumiti"
+},
+{
+"id": 43,
+"spk": "TONTON",
+"text": "Wala na akong masabi. Ang pangako ko kay Tatay, mukhang hindi ko na matutupad.",
+"tag": ""
+},
+{
+"id": 44,
+"spk": "TATAY",
+"text": "Aling Celia! May naghahanap po sa inyo sa labas!",
+"tag": "sigaw mula sa labas"
+},
+{
+"id": 45,
+"spk": "NANAY",
+"text": "Sino naman ang dadalaw nang ganitong oras?",
+"tag": "nagtataka"
+},
+{
+"id": 46,
+"spk": "GRACE",
+"text": "NAY! Merry Christmas po! Pasensya na po… pasensya na po sa lahat!",
+"tag": "umiiyak, malakas"
+},
+{
+"id": 47,
+"spk": "NANAY",
+"text": "Grace… anak ko… umuwi ka!",
+"tag": "napahawak sa bibig, humagulgol"
+},
+{
+"id": 48,
+"spk": "GRACE",
+"text": "Nay, sabi ko sa biyenan ko… ngayong taon, sa Nanay ko muna. Kasi baka wala nang susunod.",
+"tag": ""
+},
+{
+"id": 49,
+"spk": "TONTON",
+"text": "Pero may isa pang sasakyang huminto sa labas. Isang taxi galing airport.",
+"tag": ""
+},
+{
+"id": 50,
+"spk": "NONOY",
+"text": "Nay! Umabot ba ako? Umabot ba ako sa Noche Buena?",
+"tag": "hingal, umiiyak, malakas"
+},
+{
+"id": 51,
+"spk": "NANAY",
+"text": "Nonoy! Diyos ko, Nonoy!",
+"tag": "sumisigaw sa tuwa"
+},
+{
+"id": 52,
+"spk": "NONOY",
+"text": "Nag-\"seen\" lang ako kasi nasa eroplano na ako, Ton. Gusto ko sanang sorpresa.",
+"tag": ""
+},
+{
+"id": 53,
+"spk": "NONOY",
+"text": "Ate… sorry sa mga sinabi ko sa lamay. Ako ang mali. Ako ang wala nung kailangan ni Tatay.",
+"tag": "mahina, nahihiya"
+},
+{
+"id": 54,
+"spk": "GRACE",
+"text": "Hindi, Nonoy. Pareho tayong nagkulang. At pareho tayong mahal ni Tatay.",
+"tag": "umiiyak, yumakap"
+},
+{
+"id": 55,
+"spk": "TONTON",
+"text": "At sa unang pagkakataon sa loob ng limang taon, nagyakap ang mga kapatid ko. Sa harap mismo ng parol ni Tatay.",
+"tag": ""
+},
+{
+"id": 56,
+"spk": "GRACE",
+"text": "Hindi na natin ibebenta ang bahay. Dito tayo magpa-Pasko. Taon-taon.",
+"tag": "natatawa sa iyak"
+},
+{
+"id": 57,
+"spk": "NONOY",
+"text": "At ako na ang magsasabit ng parol, Nay. Baluktot pala ang bituin, eh.",
+"tag": "masaya"
+},
+{
+"id": 58,
+"spk": "TONTON",
+"text": "Kulang ang limang plato. Kinailangan pa naming humiram ng mesa sa kapitbahay.",
+"tag": ""
+},
+{
+"id": 59,
+"spk": "NANAY",
+"text": "Bawal ang cellphone sa mesa! Bawal ang tampuhan sa Pasko!",
+"tag": "masigla, natatawa"
+},
+{
+"id": 60,
+"spk": "TONTON",
+"text": "Sabay-sabay kaming sumagot, parang mga bata ulit: \"Opo, Nay!\"",
+"tag": "natatawa"
+},
+{
+"id": 61,
+"spk": "TONTON",
+"text": "Pinatugtog ko ang cassette ni Tatay. At sa gitna ng tawanan ng mga apo niya, parang naririnig ko siyang tumatawa.",
+"tag": ""
+},
+{
+"id": 62,
+"spk": "TATAY",
+"text": "Kahit saan kayo mapunta, dito pa rin ang uwian ninyo.",
+"tag": "recording, masaya"
+},
+{
+"id": 63,
+"spk": "NANAY",
+"text": "Romy… umuwi na sila. Buo na ulit tayo.",
+"tag": "nakatingin sa parol, mahina, masaya"
+},
+{
+"id": 64,
+"spk": "TONTON",
+"text": "Lima kami dati sa hapag tuwing Noche Buena. Ngayong Pasko… labing-isa na kami.",
+"tag": ""
+},
+{
+"id": 65,
+"spk": "TONTON",
+"text": "Kung may kapatid kang matagal mo nang hindi kinakausap, tawagan mo na. Hindi naghihintay ang Pasko. Hindi rin naghihintay ang mga magulang natin. Maligayang Pasko!",
+"tag": "mainit, masaya"
+}
+]
