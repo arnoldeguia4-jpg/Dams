@@ -563,3 +563,21 @@ const proofK = (g, o, t, tl) => { const k = backE(ss(t * 5)) * ss((1 - t) * 8); 
   items.forEach(([ic, s, at], i) => { const a = ss((t - at) * 6); if (a <= 0) return; g.globalAlpha = a; plain(g, ic, -410, -95 + i * 100, 48, '#000', 80, 'left', ''); plain(g, s, -330, -95 + i * 100, 38, '#1a1c24', 760, 'left', 'bold'); g.fillStyle = '#3ac060'; plain(g, '✔', 420, -95 + i * 100, 44, '#3ac060', 60, 'right', 'bold'); });
   g.restore(); };
 Object.assign(KIND, { rmsg: rmsgK, gchat: gchatK, proof: proofK });
+// ===== "Lima Kami Dati sa Hapag" inserts (top band cards; never over a face) =====
+// video call chip: the caller's avatar, name, "video call • m:ss"
+const pcallK = (g, o, t, tl) => { const k = backE(ss(t * 6)) * ss((1 - t) * 10); g.save(); g.translate(W / 2, o.y ?? 260); g.scale(k, k);
+  g.fillStyle = 'rgba(20,18,28,0.9)'; rr(g, -430, -84, 860, 168, 84); g.fill(); faceAv(g, -340, 0, 58, o.bg || '#f2d8a0', '#c48a60', '#2a1612', o.top || '#f6f6f2'); g.fillStyle = '#3ac060'; g.beginPath(); g.arc(-292, -44, 14, 0, 7); g.fill();
+  txt(g, o.name || 'Ate Grace', -250, -28, 50, '#fff', 400, { ow: 0, align: 'left' }); const s = (o.t0 || 12) + Math.floor(tl); plain(g, '📹 video call • ' + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'), -250, 36, 32, '#cfd6e0', 520, 'left', '');
+  g.fillStyle = '#e04040'; g.beginPath(); g.arc(350, 0, 50, 0, 7); g.fill(); g.fillStyle = '#fff'; g.save(); g.translate(350, 0); g.rotate(2.3); rr(g, -25, -9, 50, 18, 8); g.fill(); g.restore(); g.restore(); };
+// the voice recording sent to the siblings: waveform bubble + the two names getting a check each
+const psendK = (g, o, t, tl) => { const k = backE(ss(t * 5)) * ss((1 - t) * 8); g.save(); g.translate(W / 2, o.y ?? 320); g.scale(k, k);
+  g.fillStyle = 'rgba(250,250,252,0.97)'; rr(g, -460, -190, 920, 380, 46); g.fill(); plain(g, 'Ipadala kay:', -400, -130, 32, '#65676b', 400, 'left', '');
+  g.fillStyle = '#0084ff'; rr(g, -400, -86, 800, 92, 46); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(-362, -62); g.lineTo(-330, -40); g.lineTo(-362, -18); g.fill();
+  for (let i = 0; i < 30; i++) { const x = -300 + i * 19, hh = 10 + 46 * Math.abs(Math.sin(i * 1.3) * Math.cos(i * 0.7)); g.fillStyle = 'rgba(255,255,255,0.9)'; rr(g, x, -40 - hh / 2, 10, hh, 5); g.fill(); } plain(g, '0:21', 360, -40, 30, '#ffffff', 120, 'right', 'bold');
+  [['Ate Grace', 0.35], ['Kuya Nonoy', 0.6]].forEach(([n, at], i) => { const a = ss((t - at) * 6); plain(g, n, -400 + i * 420, 80, 40, '#1a1c24', 380, 'left', 'bold'); if (a > 0) { g.globalAlpha = a; plain(g, '✓✓ Sent', -400 + i * 420, 130, 30, '#0084ff', 380, 'left', 'bold'); g.globalAlpha = 1; } }); g.restore(); };
+// Kuya Nonoy: the voice message, "Seen" under it, no reply
+const pseenK = (g, o, t, tl) => { const k = backE(ss(t * 5)) * ss((1 - t) * 8); g.save(); g.translate(W / 2, o.y ?? 320); g.scale(k, k);
+  g.fillStyle = 'rgba(250,250,252,0.97)'; rr(g, -450, -150, 900, 300, 40); g.fill(); faceAv(g, -370, -70, 40, '#cfe4f2', '#b98256', '#1a1210', '#5a6a3a'); plain(g, 'Kuya Nonoy', -310, -82, 38, '#1a1c24', 400, 'left', 'bold');
+  g.fillStyle = '#0084ff'; rr(g, -80, -24, 480, 86, 43); g.fill(); for (let i = 0; i < 18; i++) { const hh = 8 + 34 * Math.abs(Math.sin(i * 1.3)); g.fillStyle = 'rgba(255,255,255,0.9)'; rr(g, -30 + i * 20, 19 - hh / 2, 9, hh, 4); g.fill(); }
+  plain(g, t > 0.3 ? 'Seen ✓' : 'Delivered', 400, 104, 30, '#8a8d93', 400, 'right', t > 0.3 ? 'bold' : ''); g.restore(); };
+Object.assign(KIND, { pcall: pcallK, psend: psendK, pseen: pseenK });
