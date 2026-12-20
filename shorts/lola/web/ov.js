@@ -581,3 +581,39 @@ const pseenK = (g, o, t, tl) => { const k = backE(ss(t * 5)) * ss((1 - t) * 8); 
   g.fillStyle = '#0084ff'; rr(g, -80, -24, 480, 86, 43); g.fill(); for (let i = 0; i < 18; i++) { const hh = 8 + 34 * Math.abs(Math.sin(i * 1.3)); g.fillStyle = 'rgba(255,255,255,0.9)'; rr(g, -30 + i * 20, 19 - hh / 2, 9, hh, 4); g.fill(); }
   plain(g, t > 0.3 ? 'Seen ✓' : 'Delivered', 400, 104, 30, '#8a8d93', 400, 'right', t > 0.3 ? 'bold' : ''); g.restore(); };
 Object.assign(KIND, { pcall: pcallK, psend: psendK, pseen: pseenK });
+// ===== "Laging Wala si Lola" inserts =====
+// voice call chip (top band): avatar, name, "tumatawag" or a running timer, red end button
+const lcallK = (g, o, t, tl) => { const k = backE(ss(t * 6)) * ss((1 - t) * 10); g.save(); g.translate(W / 2, o.y ?? 260); g.scale(k, k);
+  g.fillStyle = 'rgba(20,18,28,0.9)'; rr(g, -430, -84, 860, 168, 84); g.fill(); faceAv(g, -340, 0, 58, o.bg || '#f2d8a0', o.skin || '#b07a52', o.hair || '#c8c4c8', o.top || '#b8a8e0'); g.fillStyle = '#3ac060'; g.beginPath(); g.arc(-292, -44, 14, 0, 7); g.fill();
+  txt(g, o.name || 'Lola ❤', -250, -28, 50, '#fff', 420, { ow: 0, align: 'left' }); const s = (o.t0 || 5) + Math.floor(tl);
+  plain(g, o.ring ? '📞 tumatawag…' : '📞 ' + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'), -250, 36, 32, '#cfd6e0', 520, 'left', '');
+  g.fillStyle = '#e04040'; g.beginPath(); g.arc(350, 0, 50, 0, 7); g.fill(); g.fillStyle = '#fff'; g.save(); g.translate(350, 0); g.rotate(2.3); rr(g, -25, -9, 50, 18, 8); g.fill(); g.restore(); g.restore(); };
+// Lola's little folded note (top band): "Huwag mong sasabihin sa Tita Mercy mo."
+const lnoteK = (g, o, t, tl) => { const k = backE(ss(t * 5)) * ss((1 - t) * 8); g.save(); g.translate(W / 2, o.y ?? 330); g.scale(k, k); g.rotate(-0.03);
+  g.fillStyle = 'rgba(0,0,0,0.25)'; rr(g, -404, -150, 820, 310, 18); g.fill(); g.fillStyle = '#fbf3d6'; rr(g, -410, -160, 820, 310, 18); g.fill();
+  g.strokeStyle = 'rgba(160,120,60,0.3)'; g.lineWidth = 3; for (let y = -70; y < 140; y += 62) { g.beginPath(); g.moveTo(-370, y); g.lineTo(370, y); g.stroke(); }
+  g.fillStyle = '#2a2a6a'; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; const L = o.lines || ['Huwag mong sasabihin', 'sa Tita Mercy mo.'];
+  L.forEach((ln, i) => { const kk = ss((t * 3 - i * 0.5) * 2); if (kk <= 0) return; g.globalAlpha = kk; g.font = HAND(56); g.fillText(ln, -360, -84 + i * 64); });
+  g.globalAlpha = ss((t - 0.5) * 5); g.font = HAND(50); g.textAlign = 'right'; g.fillText('— Lola', 360, 120); heart(g, 330, -110, 20, '#d84a5a'); g.restore(); };
+// the envelopes from the biscuit tin, each with Lola's handwriting (full-screen insert, nothing behind it)
+const envL = (g, x, y, w, h, lab, rot, k) => { g.save(); g.translate(x, y); g.rotate(rot); g.globalAlpha *= k; g.fillStyle = 'rgba(0,0,0,0.3)'; rr(g, -w / 2 + 8, -h / 2 + 10, w, h, 10); g.fill();
+  g.fillStyle = '#efe0b8'; rr(g, -w / 2, -h / 2, w, h, 10); g.fill(); g.strokeStyle = '#c8b07a'; g.lineWidth = 4; g.beginPath(); g.moveTo(-w / 2, -h / 2); g.lineTo(0, 0); g.lineTo(w / 2, -h / 2); g.stroke();
+  g.fillStyle = '#23324f'; g.textAlign = 'center'; g.textBaseline = 'middle'; let px = 58; g.font = HAND(px); while (g.measureText(lab).width > w - 60 && px > 20) { px -= 2; g.font = HAND(px); } g.fillText(lab, 0, h * 0.27); g.restore(); };
+const envsK = (g, o, t, tl) => { g.save(); const al = insertBg(g, o, t, tl, '#16110c'); const z = 1 + 0.05 * ss(t); g.translate(W / 2, Hh / 2); g.scale(z, z); g.translate(-W / 2, -Hh / 2);
+  const E = o.items || []; E.forEach(([lab, y, rot], i) => { const k = ss((t * (E.length + 0.6) - i * 0.9) * 2.5); if (k > 0) envL(g, W / 2, y, 860, 380, lab, rot, k); }); g.restore(); };
+// Lola's letter (full-screen insert): handwriting appears line by line
+const lletterK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#120f0c'); const z = 1 + 0.04 * ss(t); g.translate(W / 2, Hh / 2); g.scale(z, z); g.rotate(-0.01); g.translate(-W / 2, -Hh / 2);
+  g.fillStyle = '#f8eed2'; rr(g, 80, 200, W - 160, 1520, 10); g.fill(); const gr = g.createRadialGradient(W / 2, Hh / 2, 200, W / 2, Hh / 2, 1000); gr.addColorStop(0, 'rgba(255,250,230,0)'); gr.addColorStop(1, 'rgba(150,110,60,0.35)'); g.fillStyle = gr; rr(g, 80, 200, W - 160, 1520, 10); g.fill();
+  g.strokeStyle = 'rgba(160,120,60,0.25)'; g.lineWidth = 3; for (let y = 470; y < 1660; y += 96) { g.beginPath(); g.moveTo(140, y); g.lineTo(W - 140, y); g.stroke(); }
+  g.fillStyle = '#23324f'; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.font = HAND(80); g.fillText('Apo,', 150, 380);
+  const lines = handWrap(g, o.text, 58, W - 320); const total = lines.reduce((s, l) => s + l.length, 0); let left = Math.round(total * cl((t - 0.06) / 0.8));
+  lines.forEach((ln, i) => { if (left <= 0) return; const p = ln.slice(0, left); left -= ln.length; g.font = HAND(58); g.fillText(p, 150, 460 + i * 96); });
+  if (t > 0.88) { g.globalAlpha = ss((t - 0.88) * 8); g.font = HAND(70); g.textAlign = 'right'; g.fillText('— Lola', W - 150, 460 + lines.length * 96 + 70); heart(g, W - 430, 460 + lines.length * 96 + 50, 24, '#d84a5a'); }
+  g.restore(); };
+// "Next week po, La." six times, each one crossed out (top band)
+const nweekK = (g, o, t, tl) => { const out = ss((1 - t) * 8); g.save(); g.globalAlpha = out;
+  for (let i = 0; i < 6; i++) { const k = backE(ss((t * 7 - i) * 3)); if (k <= 0) continue; g.save(); g.translate(W / 2 + (i % 2 ? 150 : -150), 180 + i * 92); g.scale(k, k); g.rotate((i % 2 ? 1 : -1) * 0.03);
+    g.fillStyle = 'rgba(250,250,252,0.95)'; rr(g, -300, -38, 600, 76, 38); g.fill(); plain(g, 'Next week po, La. 🙏', -260, 2, 38, '#1a1c24', 520, 'left', 'bold');
+    const x = ss((t * 7 - i - 0.6) * 3); if (x > 0) { g.strokeStyle = '#e04040'; g.lineWidth = 7; g.beginPath(); g.moveTo(-280, 0); g.lineTo(-280 + 560 * x, 0); g.stroke(); } g.restore(); }
+  g.restore(); };
+Object.assign(KIND, { lcall: lcallK, lnote: lnoteK, envs: envsK, lletter: lletterK, nweek: nweekK });

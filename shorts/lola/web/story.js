@@ -1,5 +1,5 @@
-// "Lima Kami Dati sa Hapag": shots, cameras, actors and overlays keyed to timing.js (30 fps). Tonton narrates.
-// Sets: bahay (the family house in Malabon: dining room, porch, gate, street; the wake), airport, hosp (Tatay's room), condo (Grace in Cebu).
+// "Laging Wala si Lola… Pero Laging Meron": shots, cameras, actors and overlays keyed to timing.js (30 fps). Ben narrates.
+// Sets: bahay (Lola Pacing's house in Malolos: kitchen, table, papag, aparador, porch, gate, street), reg (the university registrar), office + condo (Makati), hosp, street (rain), gate (school).
 // Close-up cameras sit on the face side of whoever talks; nothing stands between the camera and the speaker.
 import { ss, win, clamp, lerp } from './engine.js';
 import { LT, TOTAL as TT } from './timing.js';
@@ -30,182 +30,179 @@ const path = (f, fa, fb, pts, strideM = 1.1, lin = false) => {
 const at3 = (x0) => (p) => [x0 + p[0], p[1], p[2]];
 const SH2 = (id, a, b, set, light, p0, l0, v0, p1, l1, v1, o = {}) => { const T = at3(X[set]); SH(id, a, set, light, [C(a, T(p0), T(l0), v0), C(b, T(p1 || p0), T(l1 || l0), v1 || v0)], o); };
 
-// ===== places (local, [x, z]) =====
-// house: seats at the dining table (far side faces +z, near side faces -z, Tatay's head chair faces +x); T2 = the borrowed table
+// ===== places (bahay local [x, z]) =====
+const STOVE = [-2.42, -1.5];                    // Lola at the steamer (faces -x)
+const PB = [1.95, -1.42], PL = [1.3, -1.42], PSH = 0.46;   // sitting on the papag edge, facing -z (toward the table)
 const HEAD = [-1.95, -2.7], F1 = [-1.15, -3.45], F2 = [-0.35, -3.45], N1 = [-1.15, -1.95], N2 = [-0.35, -1.95];
-const G1 = [1.0, -3.45], G2 = [1.6, -3.45], G3 = [2.2, -3.45], M1 = [1.0, -1.95], M2 = [1.6, -1.95], M3 = [2.2, -1.95];
-const LAD = [1.9, 0.95], LADY = 0.75;               // standing on the ladder's second rung, facing the house (-z) or the street
-const AP_ = [2.4, -3.3];                             // in front of the aparador (faces +x)
-const RAD = [2.0, -3.95];                            // by the cassette radio (faces -z to use it)
-// wake: the three by the casket
-const WG = [-0.9, -2.55], WN = [0.1, -2.55], WM = [-0.4, -3.35], WT = [0.95, -3.25];
-// porch (homecoming): Nanay, Tonton, Grace kneeling, Nonoy, the hug under the parol
-const PN = [0.35, 1.45], PT = [-0.75, 1.25], PG = [0.35, 2.05], PNo = [0.05, 2.45];
-const HG = [1.05, 1.3], HN = [0.35, 1.3];
-// hospital (X.hosp): Tatay sits up in bed; Tonton on the stool beside it; Nanay at the foot
-const TB = [-0.4, -0.65], TS = [0.62, -0.5], NF = [0.55, 0.95];
-// condo (Grace in Cebu): the sofa
-const GS = [-1.2, -1.2];
-// airport
-const AF = [[-0.9, 0.4], [-1.6, 0.6], [-1.25, 1.1]], AN = [0.15, 0.4];
+const MRC = [1.15, -2.55];                      // Tita Mercy standing in the open patch (faces -x toward the table)
+const KN = [1.8, -3.1];                         // Ben kneeling before the open tin (faces +z), the aparador on his right
+const DOORI = [0.0, -0.7];
+const SL = [-1.45, 1.38], SC1 = [-1.8, 2.85], SC2 = [-1.05, 2.9], SM = [0.25, 0.75];   // the stall: Ben behind it, customers in front, Mercy by the door
+// registrar (X.reg): the window at z -1, the clerk behind it, Ben at the window, Lola's side door at x 3.3 z 1.6
+const CLK = [0, -1.6], WIN = [0.0, -0.5], RB = [0.35, 0.75], RL = [0.95, 0.85];
+// hospital (X.hosp): Lola in the bed (sits up), Ben on the stool, Mercy at the foot, the doctor
+const KS = [0.55, -1.8], L16 = [-1.4, -1.0], T24 = [-1.3, -1.2], LT17 = [-0.3, 4.6], TM17 = [1.4, 4.3];
+const LB = [-0.4, -0.65], BS = [0.62, -0.5], MF = [0.55, 0.95], DR = [1.45, 1.15];
 
 // ===== shots =====
-const HM = 'home', NT = 'night', FL = 'flash', DY = 'day', HSP = 'hosp', WK = 'gloom', DU = 'dusk', PY = 'party';
-// HOOK: Noche Buena now. Two at a table set for five.
-SH2('h1a', 0, at(1, 0.42), 'bahay', HM, [0.7, 1.75, -0.2], [-0.7, 0.95, -3.0], 54, [0.25, 1.55, -1.0], [-0.75, 1.0, -3.1], 46, { night: true });
-TKC('h1b', at(1, 0.42), 'bahay', HM, 'tonH', 0, 1, 0.62, 0.5, { deg: 26, night: true });
-TKC('h2', A(2) - 4, 'bahay', HM, 'nanX', 0, -1, 0.66, 0.58, { deg: 28, night: true });
-SH2('h3a', A(3) - 4, at(3, 0.5), 'bahay', HM, [-0.6, 2.1, -0.6], [-0.75, 0.92, -2.85], 52, [-0.6, 2.0, -0.8], [-0.75, 0.92, -2.85], 48, { night: true });
-SH2('h3b', at(3, 0.5), Bn(3) + 8, 'bahay', HM, [0.5, 1.25, -1.55], [-1.95, 0.85, -2.7], 44, [0.3, 1.22, -1.6], [-1.95, 0.85, -2.7], 40, { night: true });
-// NOONG BUO PA KAMI: the parol (flashback, warm day)
-SH2('f4a', A(4) - 8, at(4, 0.5), 'bahay', FL, [2.4, 1.6, 7.6], [1.4, 1.5, 0.8], 46, [2.1, 1.6, 5.6], [1.5, 1.5, 0.9], 44);
-SH2('f4b', at(4, 0.5), Bn(4), 'bahay', FL, [0.6, 1.25, 0.35], [1.9, 1.7, 1.1], 58, [0.7, 1.3, 0.3], [1.9, 1.75, 1.1], 54);
-TKC('f5', A(5) - 4, 'bahay', FL, 'taY', -20, -1, 0.62, 0.54, { deg: 28, dy: -0.1 });
-TKC('f6', A(6) - 4, 'bahay', FL, 'grK', 70, -1, 0.52, 0.46, { deg: 34, dy: -0.06 });
-TKC('f7', A(7) - 4, 'bahay', FL, 'noK', -40, 1, 0.52, 0.46, { deg: 34, dy: -0.06 });
-TKC('f8', A(8) - 4, 'bahay', FL, 'tonK', 18, 1, 0.56, 0.5, { deg: 30, dy: -0.06 });
-TKC('f9', A(9) - 4, 'bahay', FL, 'nanY', 70, 1, 0.66, 0.58, { deg: 30 });
-SH2('f10', A(10) - 6, Bn(10), 'bahay', FL, [1.0, 1.9, -0.6], [-1.2, 1.0, -2.9], 54, [0.8, 1.8, -0.8], [-1.2, 1.0, -2.9], 50, { night: true });
-// ISA-ISANG UMALIS
-SH2('d11', A(11) - 10, Bn(11), 'bahay', DY, [-0.4, 1.72, -3.3], [-0.4, 1.74, -4.9], 44, [-0.4, 1.74, -4.15], [-0.4, 1.74, -4.9], 36);
-SH2('d12', A(12) - 4, Bn(12), 'bahay', DY, [0.6, 1.7, 9.0], [0.4, 1.2, 2.2], 48, [0.6, 1.65, 8.2], [0.8, 1.2, 3.2], 46);
-TKC('c13', A(13) - 4, 'condo', DY, 'grC', 0, 1, 0.68, 0.6, { deg: 26 });
-TKC('h13', at(13, 0.62), 'bahay', DY, 'nanD', 0, -1, 0.66, 0.6, { deg: 28 });
-SH2('d14', A(14) - 6, Bn(14), 'bahay', HM, [-2.4, 1.6, -0.9], [-0.4, 1.0, -2.2], 52, [-2.3, 1.55, -1.0], [-0.6, 1.0, -2.2], 48, { night: true });
-SH2('a15', A(15) - 6, Bn(15), 'airport', DY, [0.2, 1.6, 5.2], [-0.4, 1.4, -1.5], 52, [0.0, 1.6, 4.2], [-0.4, 1.35, -0.8], 48);
-TKC('a16', A(16) - 4, 'airport', DY, 'noA', face(AN, AF[0]), 1, 0.66, 0.58, { deg: 32 });
-SH2('d17', A(17) - 6, Bn(17), 'bahay', HM, [0.3, 1.6, -0.5], [-1.2, 0.95, -2.9], 50, [0.1, 1.5, -1.0], [-1.2, 0.95, -2.9], 46, { night: true });
-// ANG PASKONG WALANG TATAY (hospital)
-SH2('p18', A(18) - 10, Bn(18), 'hosp', HSP, [1.5, 1.7, 1.6], [-0.3, 0.9, -0.6], 50, [1.3, 1.6, 1.3], [-0.3, 0.95, -0.6], 46);
-TKC('p19', A(19) - 4, 'hosp', HSP, 'taP', 0, 1, 0.64, 0.56, { deg: 34, dy: -0.08 });
-TKC('p20', A(20) - 4, 'hosp', HSP, 'tonB', -90, 1, 0.64, 0.56, { deg: 32 });
-SH2('p21', A(21) - 4, Bn(21) + 12, 'hosp', WK, [0.75, 1.45, 2.4], [0.75, 1.2, 0.75], 48, [0.75, 1.45, 2.2], [0.75, 1.22, 0.75], 46);
-// ANG AWAY SA LAMAY (the wake at home)
-SH2('w22', A(22) - 10, Bn(22), 'bahay', WK, [-0.4, 1.75, -0.35], [-0.4, 1.0, -4.0], 54, [-0.4, 1.7, -0.9], [-0.4, 1.05, -4.0], 48, { night: true, lampK: 0.7 });
-TKC('w23', A(23) - 4, 'bahay', WK, 'grB', 90, -1, 0.68, 0.6, { deg: 34, night: true, lampK: 0.7 });
-TKC('w24', A(24) - 4, 'bahay', WK, 'noB', -90, 1, 0.68, 0.6, { deg: 34, night: true, lampK: 0.7 });
-TKC('w25', A(25) - 4, 'bahay', WK, 'grB', 90, -1, 0.6, 0.54, { deg: 30, night: true, lampK: 0.7 });
-TKS('w26', A(26) - 4, 'bahay', WK, 'nanB', 0, 0.72, 0.62, { fov: 34, night: true, lampK: 0.7 });
-SH2('w27', A(27) - 6, Bn(27), 'bahay', WK, [1.2, 1.7, -0.5], [-0.4, 1.0, -2.6], 54, [1.0, 1.65, -0.7], [-0.4, 1.0, -2.6], 50, { night: true, lampK: 0.7 });
-// NGAYONG DISYEMBRE: Nanay hangs the parol alone
-SH2('n28a', A(28) - 10, at(28, 0.55), 'bahay', DU, [3.6, 1.5, 6.4], [1.9, 1.9, 0.9], 42, [3.2, 1.5, 5.6], [1.9, 1.95, 0.9], 38, { night: true });
-SH2('n28b', at(28, 0.55), Bn(28), 'bahay', DU, [0.55, 1.55, 0.3], [1.9, 1.75, 1.0], 60, [0.6, 1.55, 0.3], [1.9, 1.8, 1.0], 56, { night: true });
-TKS('n29', A(29) - 4, 'bahay', DU, 'nanD', 200, 0.34, 0.3, { fov: 40, dy: -0.1, night: true });
-TKC('n30', A(30) - 4, 'bahay', DU, 'tonD', 77, -1, 0.66, 0.58, { deg: 30, night: true });
-// ANG PLANO NI TONTON
-SH2('k31a', A(31) - 10, at(31, 0.5), 'bahay', HM, [2.3, 1.6, -1.25], [2.85, 1.25, -3.3], 52, [2.25, 1.58, -1.45], [2.85, 1.25, -3.3], 48, { night: true });
-SH2('k31b', at(31, 0.5), Bn(31), 'bahay', HM, [-0.35, 1.5, -1.45], [-0.5, 0.9, -3.1], 46, [-0.38, 1.45, -1.75], [-0.5, 0.88, -3.1], 42, { night: true });
-SH2('k32a', A(32) - 6, at(32, 0.25), 'bahay', HM, [1.6, 1.12, -3.55], [1.8, 0.86, -4.62], 42, [1.65, 1.08, -3.75], [1.8, 0.86, -4.62], 38, { night: true });
-TKC('k32b', at(32, 0.25), 'bahay', FL, 'taY', 90, 1, 0.66, 0.58, { deg: 30, night: true });
-TKC('k32c', at(32, 0.8), 'bahay', HM, 'tonD', 0, 1, 0.7, 0.6, { deg: 28, night: true });
-TKC('k33', A(33) - 4, 'bahay', HM, 'tonD', 0, -1, 0.56, 0.5, { deg: 26, night: true });
-TKC('k34', A(34) - 4, 'bahay', HM, 'tonD', 0, 1, 0.7, 0.62, { deg: 28, night: true });
-// ANG SAGOT
-SH2('k35', A(35) - 6, Bn(35), 'bahay', DU, [-1.3, 1.35, 2.7], [-2.0, 1.0, 0.6], 44, [-1.45, 1.3, 2.4], [-2.0, 1.0, 0.6], 40, { night: true });
-TKC('c36', A(36) - 4, 'condo', NT, 'grN', 0, 1, 0.66, 0.58, { deg: 26, night: true, lampK: 0.7 });
-TKC('c37', A(37) - 2, 'condo', NT, 'grN', 0, -1, 0.6, 0.52, { deg: 24, night: true, lampK: 0.7 });
-TKC('k38', A(38) - 4, 'bahay', DU, 'tonD', 0, 1, 0.66, 0.58, { deg: 28, night: true });
-TKC('c39', A(39) - 4, 'condo', NT, 'grN', 0, 1, 0.52, 0.46, { deg: 22, night: true, lampK: 0.7 });
-TKC('k40', A(40) - 4, 'bahay', DU, 'tonD', 0, -1, 0.68, 0.6, { deg: 30, night: true });
-// DISYEMBRE 24 — NOCHE BUENA
-SH2('k41', A(41) - 10, Bn(41), 'bahay', HM, [0.6, 1.8, -0.3], [-0.7, 0.95, -3.0], 50, [0.4, 1.65, -0.8], [-0.75, 0.95, -3.0], 46, { night: true });
-TKC('k42', A(42) - 4, 'bahay', HM, 'nanX', 0, -1, 0.64, 0.58, { deg: 28, night: true });
-TKC('k43', A(43) - 4, 'bahay', HM, 'tonH', 0, 1, 0.64, 0.56, { deg: 28, night: true });
-SH2('k44', A(44) - 8, Bn(44), 'bahay', NT, [0.35, 1.5, 1.5], [0.0, 1.45, 3.9], 42, [0.3, 1.5, 1.8], [0.0, 1.45, 3.9], 38, { night: true });
-TKC('k45', A(45) - 4, 'bahay', HM, 'nanX', 0, -1, 0.66, 0.58, { deg: 32, night: true });
-// ANG PAGBALIK
-SH2('g46a', A(46) - 12, at(46, 0.45), 'bahay', NT, [1.3, 1.6, 0.8], [0.1, 1.3, 3.4], 48, [1.25, 1.58, 0.95], [0.2, 1.3, 2.8], 46, { night: true });
-TKC('g46b', at(46, 0.45), 'bahay', NT, 'grX', 180, 1, 0.66, 0.58, { deg: 30, night: true });
-TKC('g47', A(47) - 4, 'bahay', NT, 'nanX', 0, -1, 0.62, 0.56, { deg: 30, night: true });
-SH2('g48a', A(48) - 4, at(48, 0.45), 'bahay', NT, [2.6, 1.3, 1.8], [0.35, 1.0, 1.75], 44, [2.4, 1.28, 1.8], [0.35, 1.0, 1.75], 40, { night: true });
-TKC('g48b', at(48, 0.45), 'bahay', NT, 'grX', 180, -1, 0.6, 0.54, { deg: 60, dy: -0.06, night: true });
-SH2('g49', A(49) - 6, Bn(49), 'bahay', NT, [0.9, 2.0, 1.0], [-2.0, 1.1, 5.4], 50, [0.9, 1.95, 1.2], [1.4, 1.1, 5.4], 48, { night: true });
-SH2('n50a', A(50) - 4, at(50, 0.55), 'bahay', NT, [-0.5, 1.6, 1.1], [0.5, 1.3, 3.8], 50, [-0.45, 1.58, 1.0], [0.15, 1.35, 2.9], 46, { night: true });
-TKC('n50b', at(50, 0.55), 'bahay', NT, 'noX', 180, -1, 0.66, 0.58, { deg: 30, night: true });
-TKC('g51', A(51) - 4, 'bahay', NT, 'nanX', 0, 1, 0.64, 0.58, { deg: 30, night: true });
-TKC('n52a', A(52) - 4, 'bahay', NT, 'noX', face(PNo, PT), 1, 0.66, 0.58, { deg: 30, night: true });
-// ANG PATAWAD (under the parol)
-TKC('p53', A(53) - 6, 'bahay', NT, 'noX', 90, 1, 0.66, 0.58, { deg: 32, night: true });
-TKC('p54a', A(54) - 4, 'bahay', NT, 'grX', -90, -1, 0.66, 0.6, { deg: 32, night: true });
-SH2('p54b', at(54, 0.5), Bn(54), 'bahay', NT, [0.7, 1.55, 2.9], [0.7, 1.35, 1.3], 44, [0.7, 1.52, 2.6], [0.7, 1.35, 1.3], 40, { night: true });
-SH2('p55', A(55) - 4, Bn(55), 'bahay', NT, [1.2, 1.35, 2.3], [0.7, 1.55, 1.1], 50, [1.15, 1.4, 2.15], [0.7, 1.65, 1.1], 46, { night: true });
-TKC('p56', A(56) - 4, 'bahay', NT, 'grX', -90, -1, 0.66, 0.6, { deg: 30, night: true });
-TKC('p57', A(57) - 4, 'bahay', NT, 'noX', 90, 1, 0.66, 0.6, { deg: 30, night: true });
-// ANG BUONG HAPAG
-SH2('t58', A(58) - 10, Bn(58), 'bahay', PY, [0.5, 2.5, 0.0], [0.3, 0.8, -2.8], 58, [0.4, 2.2, -0.4], [0.3, 0.85, -2.8], 54, { night: true });
-TKC('t59', A(59) - 4, 'bahay', PY, 'nanX', 0, 1, 0.64, 0.58, { deg: 28, night: true });
-SH2('t60', A(60) - 4, Bn(60), 'bahay', PY, [-2.9, 2.0, -0.9], [0.5, 0.9, -2.8], 56, [-2.8, 1.9, -1.1], [0.5, 0.95, -2.8], 52, { night: true });
-SH2('t61a', A(61) - 4, at(61, 0.4), 'bahay', PY, [1.55, 1.15, -3.85], [1.8, 0.86, -4.62], 44, [1.6, 1.12, -3.95], [1.8, 0.86, -4.62], 40, { night: true });
-SH2('t61b', at(61, 0.4), Bn(61), 'bahay', PY, [2.4, 1.8, -0.9], [1.5, 0.9, -3.3], 48, [2.3, 1.75, -1.05], [1.5, 0.9, -3.3], 44, { night: true });
-SH2('t62', A(62) - 4, Bn(62), 'bahay', PY, [-1.25, 1.12, -2.55], [-2.02, 0.86, -2.7], 46, [-1.35, 1.1, -2.6], [-2.02, 0.86, -2.7], 40, { night: true });
-TKC('t63', A(63) - 4, 'bahay', PY, 'nanX', 0, -1, 0.6, 0.54, { deg: 26, night: true });
+const DY = 'day', HM = 'home', NT = 'night', FL = 'flash', DU = 'dusk', DW = 'dawn', HSP = 'hosp', WK = 'gloom', ST = 'storm', HL = 'hall';
+// HOOK: the night after the funeral. Ben on his knees before the open biscuit tin.
+SH2('h1a', 0, at(1, 0.5), 'bahay', HM, [0.2, 1.5, -1.0], [1.8, 0.7, -2.9], 52, [0.9, 1.25, -1.7], [1.8, 0.75, -2.9], 44, { night: true, lampK: 0.55 });
+TKS('h1b', at(1, 0.5), 'bahay', HM, 'bnB', 0, 0.62, 0.5, { fov: 34, night: true, lampK: 0.55, dy: -0.1 });
+SH2('h2a', A(2) - 4, at(2, 0.45), 'bahay', HM, [1.15, 1.45, -1.75], [1.8, 0.1, -2.55], 44, [1.2, 1.3, -1.85], [1.8, 0.1, -2.55], 38, { night: true, lampK: 0.55 });
+TKC('h2b', at(2, 0.45), 'bahay', HM, 'bnB', 0, -1, 0.56, 0.5, { deg: 26, night: true, lampK: 0.55 });
+SH2('h3', A(3) - 4, Bn(3) + 10, 'bahay', HM, [1.95, 1.2, -3.45], [2.3, 1.0, -4.38], 40, [2.05, 1.15, -3.7], [2.3, 1.0, -4.38], 34, { night: true, lampK: 0.55 });
+// ANG LOLA KONG TINDERA (memory): Mama leaves; the dawn kitchen; the market road
+SH2('m4a', A(4) - 10, at(4, 0.55), 'bahay', FL, [0.1, 1.45, 8.8], [0.15, 1.0, 4.0], 48, [0.15, 1.4, 7.8], [0.15, 1.0, 4.0], 44);
+TKC('m4b', at(4, 0.55), 'bahay', FL, 'bnK', 0, 1, 0.52, 0.46, { deg: 24, dy: -0.06 });
+SH2('m5a', A(5) - 8, at(5, 0.4), 'bahay', DW, [-0.6, 1.6, -0.5], [-2.6, 1.0, -1.5], 50, [-0.9, 1.5, -0.7], [-2.6, 1.05, -1.5], 46, { night: true });
+TKC('m5b', at(5, 0.4), 'bahay', DW, 'lpD', 60, 1, 0.62, 0.55, { deg: 30, night: true });
+TKC('m6', A(6) - 4, 'bahay', DW, 'bnK', 180, -1, 0.5, 0.44, { deg: 24, dy: -0.06, night: true });
+SH2('m7', A(7) - 8, Bn(7), 'bahay', DY, [-3.2, 1.4, 9.2], [-2.6, 1.4, 6.0], 46, [1.6, 1.4, 9.2], [1.6, 1.35, 6.0], 46);
+TKC('m8', A(8) - 4, 'bahay', DY, 'bnK', face(KS, PL), 1, 0.5, 0.44, { deg: 30, dy: -0.06 });
+TKC('m9', A(9) - 4, 'bahay', DY, 'lpD', 180, -1, 0.6, 0.54, { deg: 30 });
+SH2('m10', A(10) - 6, Bn(10) + 4, 'bahay', HM, [0.7, 1.7, -0.6], [-1.1, 0.9, -3.2], 50, [0.6, 1.6, -0.8], [-1.1, 0.9, -3.2], 46, { night: true, lampK: 0.6 });
+TKC('m11', A(11) - 4, 'bahay', DY, 'bnK', 180, 1, 0.62, 0.56, { deg: 26, dy: 0.0 });
+// ANG PATAGONG BIGAY
+TKC('p12', A(12) - 6, 'bahay', DY, 'mcD', -90, 1, 0.62, 0.55, { deg: 32 });
+TKC('p13', A(13) - 4, 'bahay', DY, 'lpD', 90, -1, 0.6, 0.54, { deg: 30 });
+TKC('p14b', A(14) - 4, 'bahay', DY, 'lpD', 90, 1, 0.56, 0.5, { deg: 34 });
+SH2('p15', A(15) - 6, Bn(15), 'bahay', DY, [-0.6, 1.3, -3.25], [-0.35, 0.85, -2.0], 46, [-0.5, 1.2, -3.15], [-0.35, 0.82, -2.0], 40);
+TKC('p16', A(16) - 2, 'bahay', DY, 'lpD', face(L16, N2), -1, 0.6, 0.54, { deg: 30 });
+SH2('p17a', A(17) - 8, at(17, 0.4), 'bahay', DU, [0.55, 1.5, 9.6], [0.55, 1.2, 4.5], 50, [0.55, 1.45, 8.8], [0.55, 1.2, 4.5], 46, { night: true });
+TKC('p17b', at(17, 0.4), 'bahay', DU, 'tmA', face(TM17, LT17), -1, 0.62, 0.55, { deg: 30, night: true });
+TKC('p18', A(18) - 4, 'bahay', DU, 'lpM', face(LT17, TM17), -1, 0.6, 0.54, { deg: 30, night: true });
+// ANG SAPATOS AT ANG HIKAW
+SH2('s19', A(19) - 8, Bn(19), 'gate', DY, [0.25, 1.4, 6.3], [0.25, 1.0, 1.2], 50, [0.3, 1.35, 5.4], [0.35, 1.0, 1.6], 46);
+TKS('s20', A(20) - 4, 'bahay', HM, 'bnT', 180, 0.56, 0.5, { fov: 34, night: true, lampK: 0.7, dy: -0.08 });
+SH2('s21', A(21) - 4, Bn(21) + 6, 'bahay', HM, [1.62, 1.2, -3.5], [1.62, 0.9, -1.42], 48, [1.62, 1.15, -3.3], [1.62, 0.9, -1.42], 44, { night: true, lampK: 0.7 });
+SH2('s22a', A(22) - 6, at(22, 0.5), 'bahay', DY, [0.0, 0.75, -1.5], [0.75, 0.12, -0.45], 40, [0.2, 1.3, -2.4], [-0.6, 1.05, -1.0], 46);
+TKC('s22b', at(22, 0.5), 'bahay', DY, 'bnTn', 0, 1, 0.56, 0.5, { deg: 40 });
+TKS('s23', A(23) - 4, 'bahay', DW, 'lpMn', -40, 0.46, 0.38, { fov: 32, night: true, dy: -0.06 });
+TKC('s24', A(24) - 4, 'bahay', DW, 'bnTn', face(T24, STOVE), -1, 0.56, 0.5, { deg: 30, night: true });
+TKC('s25', A(25) - 4, 'bahay', DW, 'lpMn', face(STOVE, T24), 1, 0.6, 0.54, { deg: 30, night: true });
+TKS('s26', A(26) - 4, 'bahay', HM, 'lpMn', 60, 0.5, 0.44, { fov: 32, night: true, lampK: 0.55 });
+// ANG ARAW NA NASAKTAN KO SIYA
+TKC('a27', A(27) - 8, 'bahay', DY, 'bnS', -90, 1, 0.64, 0.56, { deg: 40 });
+TKC('a28', A(28) - 4, 'bahay', DY, 'bnS', -90, -1, 0.6, 0.54, { deg: 32 });
+TKC('a29', A(29) - 4, 'bahay', DY, 'lpMn', 90, 1, 0.6, 0.54, { deg: 30 });
+TKS('a30a', A(30) - 6, 'bahay', HM, 'lpMn', 70, 0.62, 0.52, { fov: 34, night: true, lampK: 0.5 });
+TKS('a30b', at(30, 0.62), 'bahay', HM, 'bnS', -90, 0.56, 0.5, { fov: 34, night: true, lampK: 0.5 });
+// ANG ENROLLMENT
+SH2('e31', A(31) - 8, Bn(31), 'bahay', DY, [-0.45, 1.3, -3.2], [-0.35, 0.95, -1.95], 46, [-0.4, 1.22, -3.1], [-0.35, 0.92, -1.95], 40);
+TKC('e32', A(32) - 4, 'bahay', DY, 'mcD', -90, -1, 0.62, 0.56, { deg: 30 });
+TKC('e33', A(33) - 4, 'bahay', DY, 'lpC', 90, 1, 0.6, 0.54, { deg: 30 });
+SH2('e34', A(34) - 8, Bn(34), 'reg', HL, [-1.9, 1.6, 2.9], [0.2, 1.2, -0.6], 50, [-1.6, 1.55, 2.5], [0.3, 1.2, 0.0], 46);
+SH2('e35', A(35) - 4, Bn(35), 'reg', HL, [-0.15, 1.5, 0.75], [0.0, 1.45, -1.6], 40, [-0.12, 1.5, 0.55], [0.0, 1.45, -1.6], 36);
+SH2('e36', A(36) - 6, Bn(36) + 8, 'reg', HL, [-1.5, 1.45, 3.0], [1.6, 1.1, 1.2], 48, [-1.2, 1.4, 2.8], [1.2, 1.1, 1.0], 46);
+TKC('e37', A(37) - 4, 'reg', HL, 'lpC', face(RL, RB), 1, 0.56, 0.5, { deg: 55 });
+SH2('e38', A(38) - 4, Bn(38), 'reg', HL, [0.75, 1.45, 2.7], [0.65, 1.2, 0.8], 46, [0.7, 1.42, 2.45], [0.65, 1.22, 0.8], 42);
+// ANG LUNGSOD (Makati)
+SH2('c39', A(39) - 8, Bn(39), 'office', DY, [1.6, 1.6, 2.2], [0.0, 1.0, -0.5], 50, [1.3, 1.5, 1.8], [0.0, 1.0, -0.5], 46);
+TKC('c40', A(40) - 4, 'bahay', DY, 'lpC', 90, -1, 0.6, 0.54, { deg: 30 });
+TKC('c41', A(41) - 2, 'office', DY, 'bnA', 70, -1, 0.6, 0.54, { deg: 30 });
+TKC('c42', A(42) - 2, 'bahay', DY, 'lpC', 90, 1, 0.56, 0.5, { deg: 28 });
+TKC('c43', A(43) - 2, 'office', DY, 'bnA', 70, 1, 0.58, 0.52, { deg: 28 });
+SH2('c44', A(44) - 6, Bn(44) + 6, 'condo', NT, [0.9, 1.4, 1.3], [-1.2, 0.9, -1.2], 46, [0.6, 1.35, 1.0], [-1.2, 0.9, -1.2], 42, { night: true, lampK: 0.8 });
+TKC('c45', A(45) - 4, 'bahay', HM, 'lpC', 180, 1, 0.58, 0.52, { deg: 28, night: true, lampK: 0.55 });
+// ANG TAWAG
+TKC('t46a', A(46) - 10, 'office', DY, 'bnA', 70, 1, 0.6, 0.54, { deg: 26 });
+TKC('t46b', at(46, 0.3), 'hosp', WK, 'mcP', 20, 1, 0.6, 0.54, { deg: 30 });
+TKC('t46c', at(46, 0.82), 'office', DY, 'bnA', 70, -1, 0.5, 0.46, { deg: 22 });
+TKS('t47', A(47) - 8, 'street', ST, 'bnH', 60, 1.0, 0.85, { fov: 40, dy: -0.25 });
+TKC('t48', A(48) - 4, 'hosp', HSP, 'lpP', 0, 1, 0.56, 0.5, { deg: 32, dy: -0.08 });
+TKC('t49', A(49) - 4, 'hosp', HSP, 'bnH', -90, 1, 0.6, 0.54, { deg: 32 });
+TKC('t50', A(50) - 4, 'hosp', HSP, 'lpP', 0, 1, 0.52, 0.46, { deg: 34, dy: -0.08 });
+TKS('t51', A(51) - 4, 'hosp', HSP, 'lpP', 40, 0.44, 0.38, { fov: 32, dy: -0.08 });
+TKC('t52', A(52) - 4, 'hosp', HSP, 'bnH', -90, 1, 0.52, 0.48, { deg: 30 });
+TKC('t53', A(53) - 8, 'hosp', WK, 'doc', face(DR, LB), -1, 0.62, 0.56, { deg: 30 });
+SH2('t54', A(54) - 6, Bn(54) + 14, 'hosp', WK, [1.6, 1.5, 1.9], [0.0, 0.8, -0.4], 46, [1.4, 1.6, 2.2], [0.0, 0.8, -0.4], 50);
+// ANG LATA NG BISKWIT
+SH2('l55', A(55) - 10, Bn(55), 'bahay', HM, [1.25, 1.2, -1.7], [1.8, 0.6, -2.9], 48, [1.3, 1.15, -1.9], [1.8, 0.6, -2.9], 44, { night: true, lampK: 0.55 });
+TKC('l56', A(56) - 4, 'bahay', HM, 'mcB', 95, 1, 0.6, 0.54, { deg: 30, night: true, lampK: 0.55 });
+TKC('l57', A(57) - 4, 'bahay', HM, 'bnB', 0, 1, 0.52, 0.46, { deg: 24, night: true, lampK: 0.55 });
+SH2('l58', A(58) - 6, Bn(58), 'bahay', HM, [1.6, 1.3, -1.9], [1.8, 0.8, -3.1], 44, [1.62, 1.25, -2.0], [1.8, 0.8, -3.1], 40, { night: true, lampK: 0.55 });
+TKS('l59', A(59) - 6, 'bahay', DW, 'lpD', 60, 0.62, 0.5, { fov: 34, night: true, fx: { warm: 0.3 } });
+SH2('l60', A(60) - 4, Bn(60) + 10, 'bahay', FL, [0.1, 1.45, 6.4], [0.0, 1.25, 2.6], 44, [0.1, 1.45, 5.6], [0.0, 1.28, 2.6], 38);
+// ANG PAGPAPATULOY (a year later): the puto stall
+SH2('k61a', A(61) - 10, at(61, 0.5), 'bahay', DY, [-1.45, 1.8, 4.9], [-1.45, 1.6, 1.6], 56, [-1.45, 1.75, 4.5], [-1.45, 1.55, 1.6], 52);
+TKC('k61b', at(61, 0.5), 'bahay', DY, 'bnP', 0, 1, 0.58, 0.52, { deg: 30 });
+TKC('k62', A(62) - 4, 'bahay', DY, 'tmB', 180, -1, 0.58, 0.52, { deg: 30 });
+TKC('k63', A(63) - 4, 'bahay', DY, 'jj', 180, 1, 0.5, 0.44, { deg: 30, dy: -0.04 });
+TKC('k64', A(64) - 4, 'bahay', DY, 'bnP', 0, -1, 0.58, 0.52, { deg: 28 });
+TKC('k65', A(65) - 4, 'bahay', DY, 'bnP', face(SL, SC2), 1, 0.6, 0.54, { deg: 50 });
+TKC('k66', A(66) - 4, 'bahay', DY, 'mcX', face(SM, SL), -1, 0.6, 0.54, { deg: 30 });
 // ENDING
-SH2('e64', A(64) - 6, Bn(64), 'bahay', PY, [2.9, 1.6, -0.4], [-0.2, 0.95, -2.8], 56, [2.9, 2.4, -0.2], [-0.2, 0.9, -2.8], 58, { night: true });
-SH2('e65', A(65) - 6, TT, 'bahay', NT, [1.6, 1.9, 2.6], [1.9, 2.0, 0.45], 42, [0.6, 2.7, 10.0], [0.4, 1.5, 0.0], 54, { night: true });
+TKC('z67', A(67) - 8, 'bahay', DU, 'bnP', 0, 1, 0.56, 0.5, { deg: 24, night: true });
+TKS('z68a', A(68) - 6, 'bahay', DU, 'bnP', 0, 0.6, 0.46, { fov: 34, night: true });
+SH2('z68b', at(68, 0.72), TT, 'bahay', DU, [-1.7, 1.45, 3.4], [-1.9, 1.0, 0.7], 46, [-0.7, 2.4, 9.0], [-1.5, 1.2, 0.8], 50, { night: true });
 
 export const SHOTS = SHOTS_;
 SHOTS.forEach((s, i) => { s.b = i + 1 < SHOTS.length ? SHOTS[i + 1].a - 1 : TOTAL; });
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
 
-export const TRANSITIONS = [[A(4) - 8, 'iris'], [A(11) - 10, 'zoom'], [A(15) - 6, 'whip'], [A(18) - 10, 'iris'], [A(22) - 10, 'zoom'], [A(28) - 10, 'iris'], [A(31) - 10, 'whip'], [at(32, 0.25), 'zoom'], [at(32, 0.8), 'zoom'],
-  [A(35) - 6, 'whip'], [A(41) - 10, 'iris'], [A(44) - 8, 'whip'], [A(49) - 6, 'whip'], [A(53) - 6, 'iris'], [A(58) - 10, 'zoom'], [A(64) - 6, 'whip']];
+export const TRANSITIONS = [[A(4) - 10, 'iris'], [A(7) - 8, 'whip'], [A(12) - 6, 'zoom'], [A(17) - 8, 'whip'], [A(19) - 8, 'iris'], [A(27) - 8, 'zoom'], [A(31) - 8, 'iris'], [A(34) - 8, 'whip'],
+  [A(39) - 8, 'iris'], [A(46) - 10, 'zoom'], [A(47) - 8, 'whip'], [A(48) - 4, 'whip'], [A(55) - 10, 'iris'], [A(59) - 6, 'zoom'], [A(61) - 10, 'iris'], [A(67) - 8, 'zoom']];
 export const lookAt = (f) => ({ flash: 0, fade: f > TT - 20 ? (f - (TT - 20)) / 20 : 0 });
 
 // ===== overlays (no text in the first or last seconds; cards only in empty bands, never over a face) =====
+const LOLA_AV = { bg: '#f2d8e8', skin: '#b07a52', hair: '#c8c4c4', top: '#8a8a94' };
 export const OVERLAYS = [
-  { a: A(4) + 10, b: at(4, 0.3), k: 'chip', text: 'NOONG BUO PA KAMI', col: '#ffd88a', y: 300 },
-  { a: at(4, 0.55), b: Bn(4), k: 'name', name: 'TONTON', sub: 'ang bunso • 7 taon noon', col: '#c8302a', y: 1660 },
-  { a: A(5) + 6, b: Bn(5), k: 'name', name: 'TATAY ROMY', sub: '', col: '#c8202a', y: 1660 },
-  { a: A(6) + 4, b: Bn(6) + 4, k: 'name', name: 'ATE GRACE', sub: 'ang panganay', col: '#f2c84a', y: 1660 },
-  { a: A(7) + 4, b: Bn(7) + 4, k: 'name', name: 'KUYA NONOY', sub: 'ang gitna', col: '#2a6ab0', y: 1660 },
-  { a: A(9) + 4, b: Bn(9), k: 'name', name: 'NANAY CELIA', sub: '', col: '#f29ab0', y: 1660 },
-  { a: A(13), b: at(13, 0.6) - 2, k: 'pcall', name: 'Nanay ❤', bg: '#cfe4f2', top: '#2a8a8a', t0: 8, y: 1640 },
-  { a: A(18) - 2, b: at(18, 0.7), k: 'chip', text: 'DALAWANG TAON NA ANG NAKALIPAS', col: '#ffd88a', y: 300 },
-  { a: A(28) - 4, b: at(28, 0.45), k: 'chip', text: 'NGAYONG DISYEMBRE', col: '#ffd88a', y: 300 },
-  { a: at(34, 0.25), b: Bn(34) + 6, k: 'psend', y: 280 },
-  { a: A(36) - 2, b: Bn(37) + 4, k: 'pcall', name: 'Ate Grace', bg: '#f2d8a0', top: '#b8a8e0', t0: 3, y: 1640 },
-  { a: at(40, 0.1), b: Bn(40) + 6, k: 'pseen', y: 330 },
-  { a: A(41) - 4, b: at(41, 0.55), k: 'chip', text: 'DISYEMBRE 24 • NOCHE BUENA', col: '#ffd88a', y: 300 },
+  { a: A(4) + 12, b: at(4, 0.42), k: 'chip', text: 'MALOLOS, BULACAN • 1998', col: '#ffd88a', y: 300 },
+  { a: at(4, 0.6), b: Bn(4), k: 'name', name: 'BEN', sub: 'walong taon noon', col: '#f2c84a', y: 1660 },
+  { a: at(5, 0.45), b: Bn(5), k: 'name', name: 'LOLA PACING', sub: 'tindera ng puto', col: '#b89ad8', y: 1660 },
+  { a: at(11, 0.42), b: Bn(11) + 4, k: 'lnote', y: 330 },
+  { a: A(12) + 6, b: at(12, 0.6), k: 'name', name: 'TITA MERCY', sub: 'anak ni Lola', col: '#d8a030', y: 1660 },
+  { a: at(17, 0.45), b: Bn(17), k: 'name', name: 'MANG TOMAS', sub: 'kapitbahay', col: '#e8843a', y: 1660 },
+  { a: A(19) - 2, b: at(19, 0.4), k: 'chip', text: 'LABING-APAT NA TAON', col: '#ffd88a', y: 300 },
+  { a: A(31) - 2, b: at(31, 0.4), k: 'chip', text: 'LABING-WALONG TAON', col: '#ffd88a', y: 300 },
+  { a: A(34), b: at(34, 0.45), k: 'chip', text: 'HULING ARAW NG ENROLLMENT', col: '#ff9a8a', y: 300 },
+  { a: A(39) - 2, b: at(39, 0.45), k: 'chip', text: 'MAKATI • 10 TAON ANG LUMIPAS', col: '#ffd88a', y: 300 },
+  { a: A(41), b: Bn(41) + 4, k: 'lcall', name: 'Lola ❤', t0: 14, ...LOLA_AV, y: 260 },
+  { a: A(43), b: Bn(43) + 4, k: 'lcall', name: 'Lola ❤', t0: 31, ...LOLA_AV, y: 260 },
+  { a: at(44, 0.08), b: Bn(44) + 4, k: 'nweek' },
+  { a: A(46) - 8, b: at(46, 0.28), k: 'lcall', name: 'Tita Mercy', ring: true, bg: '#f2e0b0', skin: '#b8804e', hair: '#2a1e1a', top: '#7a1e2e', y: 260 },
+  { a: A(55) + 30, b: Bn(55), k: 'envs', items: [['Pang-tuition ni Ben', 560, -0.05], ['Pambili ng sapatos', 960, 0.04], ['Para sa kasal mo, apo ❤', 1360, -0.03]] },
+  { a: at(57, 0.45), b: Bn(57) + 6, k: 'envs', items: [['Pamasahe pauwi ❤', 960, -0.03]] },
+  { a: A(58) - 2, b: Bn(58) + 6, k: 'lletter', text: 'Lagi kong sinasabing wala, kasi gusto kong matuto kang magsikap at hindi umasa. Pero tuwing kailangan mo, laging meron. Ikaw lang ang tunay na yaman ni Lola. Itong huling sobre, pamasahe mo pauwi.' },
+  { a: A(61) - 4, b: at(61, 0.35), k: 'chip', text: 'ISANG TAON ANG LUMIPAS', col: '#ffd88a', y: 300 },
 ];
 
 // ===== world state =====
 const inR = (f, a, b) => f >= a && f <= b;
-export const worldAt = (f) => { const S = shotAt(f), id = S.id, set = S.set; const nt = !!S.night || S.light === HM || S.light === NT;
-  const is = (...k) => k.includes(id), pre = (p) => id.startsWith(p); const pk = { parol: true };
+export const worldAt = (f) => { const S = shotAt(f), id = S.id, set = S.set; const nt = !!S.night;
+  const is = (...k) => k.includes(id), pre = (p) => id.startsWith(p); let lp = null;
+  const pk = { parol: false, xl: false };
   if (set === 'bahay') {
-    const now = f >= A(41) || f < A(4);                                     // Noche Buena (hook + the end)
-    pk.plates = f < A(4) || inR(f, A(10) - 6, Bn(10)) || inR(f, A(14) - 6, Bn(14)) || inR(f, A(17) - 6, Bn(17)) || inR(f, A(41) - 10, Bn(45)) || f >= A(58) - 10;
-    pk.food = f < A(4) || is('f10', 'k32b', 'd17') || f >= A(41) - 10; pk.feast = pk.food && !is('d17'); pk.lechon = f >= A(58) - 10; pk.t2 = f >= A(58) - 10; pk.tPhoto = f >= A(58) - 10;
-    pk.wake = pre('w'); pk.ladder = pre('f4') || is('f5', 'f6', 'f7', 'f8') || pre('n28') || is('n29', 'n30');
-    pk.parolY = pre('f4') || is('f5', 'f6', 'f7', 'f8') ? lerp(1.55, 2.25, ss(win(f, A(5) - 10, A(8) + 40))) : 2.25; pk.parolR = pre('f') || is('k32b') ? 0 : 0.14;
-    pk.parol = !(pk.wake) && !is('d11'); pk.xl = !pk.wake;
-    pk.ap = is('k31a') ? ss(win(f, A(31) + 10, A(31) + 40)) : 0; pk.boxOut = is('k31a') ? f > at(31, 0.32) : (f >= at(31, 0.32) && f < A(41) - 10);
-    pk.boxT = is('k31b', 'k32b', 'k32c', 'k33', 'k34');
-    pk.radioOn = is('k32a', 'k32c', 'k33', 't61a', 't61b', 't62', 't63');
-    pk.door = pre('g') || pre('n5') || pre('p5') || is('k44', 'e65', 'w27', 'd12', 'n30') ? 1 : 0;
-    pk.gate = is('d12') ? ss(win(f, A(12), A(12) + 20)) : is('g46a') ? ss(win(f, A(46) - 12, A(46) + 10)) : (pre('g4') || is('g49', 'n50a', 'n50b', 'g51', 'n52a', 'n52b')) ? 1 : 0;
-    pk.van = is('d12') ? [3.6, 5.4] : (pre('g4') || is('g49', 'n50a', 'n50b', 'g51', 'n52a', 'n52b', 'p55', 'e65')) ? [-3.2, 5.4] : null;
-    const tx = (f2) => [lerp(-14, 1.6, ss(win(f2, A(49) - 6, at(49, 0.85)))), 5.6];
-    pk.taxi = is('g49') ? tx(f) : (is('n50a', 'n50b', 'g51', 'n52a', 'n52b', 'p55', 'e65')) ? [1.6, 5.6] : null; pk.taxiDoor = is('n50a', 'n50b', 'g51', 'n52a') ? 1 : 0;
+    lp = { steamOn: is('m5a', 'm5b', 'm6', 's23', 's24', 's25', 'l59') };
+    lp.bilao = is('p12', 'p13', 'p14a', 'p14b', 'e31', 'e32', 'e33', 'm9', 'm8') ; lp.coins = is('m10', 'a30a', 'a30b', 's26');
+    lp.robot = is('m10'); if (is('m10')) lp.robotPos = [-1.3, 0.79, -2.95];
+    lp.shoes = is('s22a'); lp.pic = pre('h') || pre('l5') || is('k61a', 'k61b', 'k62', 'k63', 'k64', 'k65', 'k66', 'z67', 'z68a', 'z68b');
+    lp.tinOpen = pre('h') || is('l55', 'l56', 'l57', 'l58'); lp.tinOut = lp.tinOpen;
+    lp.stall = pre('k6') || pre('z6');
+    pk.ap = lp.tinOpen ? 1 : 0; pk.door = is('m4a', 'p17a', 'p18', 'l60', 'k61a', 'k66', 'z68b', 'p12', 'k65') || pre('k6') || pre('z6') ? 1 : 0;
+    pk.gate = is('m4a', 'p17a', 'p18', 'l60') ? 1 : 0;
+    const tx = (f2) => [lerp(1.6, 14, ss(win(f2, at(4, 0.15), at(4, 0.6)))), 7.0];
+    pk.taxi = is('m4a') ? tx(f) : null; pk.taxiDoor = 0;
   }
-  return { rain: 0, rainX: X.street, rainZ: 0,
+  return { rain: is('t47') ? 1 : 0, rainX: X.street, rainZ: 0,
     flood: false, coins: false, bread: false, garland: false, letter: false, cupDoor: false, deskCup: false, cat: null, kits: null, cart: null, cart2: null, spill: false, baonGate: false,
     trike: null, houseDay: !nt, motor: [900, 0, 0, 0, 0, 0], bench: 1, jeep: null, cake: false, phoneStand: null,
     sopas: false, envs: false, money: false, coinsH: false, tinShelf: false, tinTable: false, fish: true, tarps: false, nbStall: false, medalWall: false, sick: false,
-    party: false, banner2: false, noBanner: true, banner3: false, bday: false, kakanin: false, school: false, trikeY: null, motorY: null, chairY: false, clothT: 0,
+    party: false, banner2: false, noBanner: true, banner3: false, bday: false, kakanin: false, school: true, trikeY: null, motorY: null, chairY: false, clothT: 0,
     night: nt, salaDoor: 0, cases: false, chairSala: false, papers: false, broken: false, chairStudio: false, sacks: false,
     stairOpen: 0, boxIn: false, boxT: null, dining: null, toyBox: false, rec: false, tvOn: false, nbFloor: false, deedCT: false, sigCT: false, carY: null,
     rcptB: false, boxB: false, rcptT: false, wb: null, alas: { handUp: false, plugged: true, mday: false, noFront: false }, anak: { car: null, carDoor: [0, 0], door: 0, court: false, fday: false }, kal: {}, sg: { stall: false }, ks: { xmas: false, sgabi: false, flutes: false },
-    pw: { taxi: null }, pk,
+    pw: { taxi: null }, pk, lp,
     lampK: S.lampK ?? (nt ? 1.1 : 0.75) }; };
 
 // ===== actors =====
-// lip-sync: dialogue lines only (Tonton's narration has no mouth). 32 and 62 are Tatay's cassette: 32 is seen in the flashback (the recording being made).
-const SPK = { 2: 'nanay', 5: 'tatay', 6: 'grace', 7: 'nonoy', 9: 'nanay', 10: 'tatay', 13: 'grace', 16: 'nonoy', 19: 'tatay', 20: 'tonton', 23: 'grace', 24: 'nonoy', 25: 'grace', 26: 'nanay',
-  29: 'nanay', 32: 'tatay', 33: 'tonton', 36: 'grace', 37: 'grace', 38: 'tonton', 39: 'grace', 42: 'nanay', 44: 'kap', 45: 'nanay', 46: 'grace', 47: 'nanay', 48: 'grace', 50: 'nonoy', 51: 'nanay',
-  52: 'nonoy', 53: 'nonoy', 54: 'grace', 56: 'grace', 57: 'nonoy', 59: 'nanay', 63: 'nanay' };
-const BASE = { tonH: 'tonton', tonD: 'tonton', tonB: 'tonton', nanX: 'nanay', nanD: 'nanay', nanB: 'nanay', nanY: 'nanay', grK: 'grace', grC: 'grace', grB: 'grace', grN: 'grace', grX: 'grace',
-  noK: 'nonoy', noA: 'nonoy', noB: 'nonoy', noX: 'nonoy', taY: 'tatay', taP: 'tatay', kap: 'kap' };
+// lip-sync: dialogue lines only; Ben's narration has no mouth (1, 2 he cries aloud; 68 he speaks to the viewer). 58-60 are Lola's letter: no mouth.
+const SPK = { 1: 'ben', 2: 'ben', 5: 'lola', 6: 'bata', 8: 'bata', 9: 'lola', 12: 'mercy', 13: 'lola', 14: 'lola', 17: 'tomas', 18: 'lola', 20: 'bata', 21: 'lola', 24: 'bata', 25: 'lola',
+  28: 'bata', 29: 'lola', 32: 'mercy', 33: 'lola', 35: 'reg', 36: 'lola', 37: 'lola', 40: 'lola', 41: 'ben', 42: 'lola', 43: 'ben', 45: 'lola', 46: 'mercy', 48: 'lola', 49: 'ben', 50: 'lola', 51: 'lola',
+  52: 'ben', 53: 'doc', 56: 'mercy', 62: 'tomas', 63: 'jj', 64: 'ben', 65: 'ben', 66: 'mercy', 68: 'ben' };
+const BASE = { lpD: 'lola', lpDn: 'lola', lpM: 'lola', lpMn: 'lola', lpC: 'lola', lpP: 'lola', bnK: 'bata', bnT: 'bata', bnTn: 'bata', bnS: 'bata', bnE: 'bata',
+  bnA: 'ben', bnH: 'ben', bnB: 'ben', bnP: 'ben', mcD: 'mercy', mcP: 'mercy', mcB: 'mercy', mcX: 'mercy', tmA: 'tomas', tmB: 'tomas', regR: 'reg', doc: 'doc', jj: 'jj' };
 const talking = (c, f) => { const b = BASE[c] || c; for (const id in SPK) if (SPK[id] === b && f >= A(+id) && f <= Bn(+id)) return true; return false; };
 const PH = [0, 0.02, 0.05];
 
@@ -214,7 +211,7 @@ export const actorsAt = (f) => {
   const add = (o) => (L.push(o), o);
   const stand = (c, p, ry, o = {}) => add({ c, x: p[0], y: p[1], z: p[2], ry, seed: o.seed ?? 1, ex: 'neutral', armL: 'relax', armR: 'relax', head: breath(f, o.seed ?? 1), ...o });
   const sit = (c, p, ry, sh, o = {}) => add({ c, x: p[0], y: p[1], z: p[2], ry, mode: 'sit', seatH: sh, seed: o.seed ?? 1, ex: 'neutral', armL: 'counter', armR: 'counter', head: breath(f, o.seed ?? 1), ...o });
-  const walk = (c, f0, f1, pts, o = {}) => { const w = path(f, f0, f1, pts, o.stride ?? 1.05); return add({ c, ...w, mode: w.moving ? (o.run ? 'run' : 'walk') : 'stand', ry: w.moving ? w.ry : (o.ry ?? w.ry), seed: o.seed ?? 1, ex: o.ex ?? 'neutral', lean: o.lean, armL: w.moving ? o.armLw : (o.armL ?? 'relax'), armR: w.moving ? o.armRw : (o.armR ?? 'relax'), head: w.moving ? [0, 0, 0] : breath(f, o.seed ?? 1), keep: o.keep }); };
+  const walk = (c, f0, f1, pts, o = {}) => { const w = path(f, f0, f1, pts, o.stride ?? 1.05); return add({ c, ...w, mode: w.moving ? (o.run ? 'run' : 'walk') : 'stand', ry: w.moving ? w.ry : (o.ry ?? w.ry), seed: o.seed ?? 1, ex: o.ex ?? 'neutral', lean: o.lean, armL: w.moving ? o.armLw : (o.armL ?? 'relax'), armR: w.moving ? o.armRw : (o.armR ?? 'relax'), head: w.moving ? [0, 0, 0] : breath(f, o.seed ?? 1) }); };
   const prop = (p, on, part, side, off, o = {}) => add({ p, on, part, side, off, follow: true, ...o });
   const look = (o, from, to, lim = 32) => { o.head = headTo(from, o.ry, to, f, o.seed, lim); return o; };
   const done = () => {
@@ -227,153 +224,174 @@ export const actorsAt = (f) => {
     return L; };
   const is = (...k) => k.includes(id), pre = (p) => id.startsWith(p);
   const blend = (a, b) => ss(win(f, a, b));
-  const B3 = (p, y = 0) => [X.bahay + p[0], y, p[1]], AP3 = (p, y = 0) => [X.airport + p[0], y, p[1]], H3 = (p, y = 0) => [X.hosp + p[0], y, p[1]], C3 = (p, y = 0) => [X.condo + p[0], y, p[1]];
+  const at_ = (x0) => (p, y = 0) => [x0 + p[0], y, p[1]];
+  const B3 = at_(X.bahay), H3 = at_(X.hosp), R3 = at_(X.reg), O3 = at_(X.office), C3 = at_(X.condo), G3 = at_(X.gate), S3 = at_(X.street);
   const SH_ = 0.48;
   const seat = (c, p, ry, o = {}) => sit(c, B3(p), ry, SH_, o);
+  const papag = (c, p, ry, o = {}) => sit(c, B3(p), ry, PSH, o);
+  const kneel = (c, p, ry, o = {}) => add({ c, x: p[0], y: p[1], z: p[2], ry, mode: 'kneel', kneel: 1, seed: o.seed ?? 1, ex: 'neutral', armL: 'relax', armR: 'relax', head: breath(f, o.seed ?? 1), ...o });
+  const EAR = [1.32, 0.58, 2.62]; const ear = (c, key = 'phone', side = -1) => { const o = L.find((a) => a.c === c); if (o) { if (side < 0) o.armL = EAR; else o.armR = EAR; } return prop(key, c, 'hand', side, [0, 0.05, 0.02], { rx: 0.1 }); };
+  const lie = (c, p, ry, o = {}) => add({ c, x: p[0], y: p[1], z: p[2], ry, rx: -90, seed: o.seed ?? 1, ex: 'sleep', armL: 'relax', armR: 'relax', head: [0, 0, 0], noClip: true, ...o });
 
   // ---------------- THE HOUSE ----------------
   if (set === 'bahay') {
-    // Noche Buena, the two of them (hook, 41-45)
-    if (f < A(4) || is('k41', 'k42', 'k43', 'k45')) {
-      const n = seat('nanX', F1, 0, { seed: 3, ex: 'sad', armR: 'holdHi', armL: 'counter' }); prop('phone', 'nanX', 'hand', 1, PH, { s: 1.1 });
-      const t = seat('tonH', F2, 0, { seed: 2, ex: 'sad', armL: 'counter', armR: 'counter' });
-      if (is('h1a', 'h1b')) { t.ex = 'cry'; t.armR = 'chest'; t.head = [0, -6, 0]; if (is('h1b')) { t.armL = 'open'; t.ex = f > at(1, 0.7) ? 'cry' : 'angry'; } }
-      if (is('h2')) { n.ex = 'warm'; n.armR = 'holdHi'; n.head = [-14, 8, 0]; look(t, F2, F1, 30); }
-      if (is('h3a', 'h3b', 'k41')) { n.head = [0, 16, 0]; t.head = [0, 12, 0]; }
-      if (is('k42')) { n.ex = 'warm'; n.armR = 'counter'; n.armL = 'open'; look(n, F1, F2, 34); L.splice(L.indexOf(L.find((o) => o.p === 'phone')), 1); }
-      if (is('k43')) { t.ex = 'cry'; t.head = [0, 14, 0]; }
-      if (is('k45')) { n.ex = 'shock'; n.head = [0, -4, 0]; t.ex = 'shock'; t.head = [0, -4, 0]; n.ry = 12; t.ry = 18; }
+    // hook + the tin (night after the funeral): Ben on his knees before the aparador
+    if (pre('h') || is('l55', 'l56', 'l57', 'l58')) {
+      const b = kneel('bnB', B3(KN), 0, { seed: 2, ex: 'cry', armL: 'hold', armR: 'hold', head: [0, 18, 0] }); prop('env', 'bnB', 'hand', 1, [0, 0, 0.05], { s: 1.0 });
+      if (is('h1b')) { b.armL = 'open'; b.armR = 'hold'; b.head = [0, -4, 0]; b.ex = f > at(1, 0.75) ? 'cry' : 'angry'; }
+      if (is('h2b')) { b.head = [0, 10, 0]; }
+      if (is('l56', 'l57', 'l58')) { const m = stand('mcB', B3([0.95, -3.0]), face([0.95, -3.0], KN), { seed: 4, ex: 'cry', armL: 'mouth', armR: 'chest' }); if (is('l57')) m.armL = 'face'; }
+      if (is('l57')) { b.ex = 'moved'; b.head = [0, 14, 0]; }
       return done(); }
-    // flashback: the parol (porch, day). Tatay on the ladder; Grace holds it; Nonoy has the lights; Tonton the tape
-    if (pre('f4') || is('f5', 'f6', 'f7', 'f8')) {
-      const turn = is('f5') || (is('f4b') && f > at(4, 0.8));
-      const t = stand('taY', B3(LAD, LADY), turn ? -20 : 180, { seed: 5, ex: 'laugh', armL: 'reach', armR: 'reach', head: [0, -14, 0] });
-      if (turn) { t.armR = 'open'; t.armL = 'hips'; t.head = [0, 6, 0]; } if (is('f6', 'f7', 'f8')) { t.ry = 180; t.armL = 'reach'; t.armR = 'reach'; t.ex = 'smile'; }
-      t.noClip = true;
-      const g = stand('grK', B3([1.35, 1.2]), face([1.35, 1.2], LAD), { seed: 6, ex: 'laugh', armL: 'reach', armR: 'reach', head: [0, -18, 0] }); if (is('f6')) { g.ry = 70; g.armR = 'chest'; g.armL = 'reach'; g.head = [0, -12, 0]; }
-      const nn = stand('noK', B3([2.65, 1.35]), face([2.65, 1.35], LAD), { seed: 7, ex: 'grin', armL: 'holdHi', armR: 'holdHi', head: [0, -12, 0] }); if (is('f7')) { nn.armR = 'point'; nn.armL = 'holdHi'; nn.ex = 'laugh'; nn.ry = -40; }
-      const tk = stand('tonK', B3([2.45, 0.75]), face([2.45, 0.75], [2.65, 1.35]), { seed: 8, ex: 'smile', armR: 'offer', armL: 'relax', head: [0, -16, 0] }); prop('tape', 'tonK', 'hand', 1, [0, 0, 0.04], { s: 1.2 });
-      if (is('f8')) { tk.ex = 'laugh'; nn.armL = 'reach'; }
-      const nm = stand('nanY', B3([-0.6, 0.6]), 30, { seed: 9, ex: 'laugh', armL: 'hips', armR: 'wave' }); if (is('f4b', 'f5', 'f6', 'f7')) L.splice(L.indexOf(nm), 1);
+    // Mama leaves (the gate, morning)
+    if (pre('m4')) {
+      const n = stand('lpD', B3([-0.2, 3.95]), 10, { seed: 3, ex: 'sad', armR: 'reach', armL: 'relax' }); const k = stand('bnK', B3([0.45, 4.05]), 0, { seed: 2, ex: 'cry', armR: 'wave', armL: 'relax' });
+      look(k, [0.45, 4.05], [lerp(1.6, 14, ss(win(f, at(4, 0.15), at(4, 0.6)))), 7.0], 50); look(n, [-0.2, 3.95], [0.45, 4.05], 30); n.head[1] = 14;
+      if (f > at(4, 0.6)) { k.armR = 'face'; k.ex = 'cry'; }
       return done(); }
-    if (is('f9')) { const n = stand('nanY', B3([-2.5, -1.2]), lerp(-90, 70, blend(A(9) - 4, A(9) + 14)), { seed: 9, ex: 'laugh', armL: 'mouth', armR: 'hold' }); prop('cupK', 'nanY', 'hand', 1, [0, 0, 0.04], { s: 1 }); return done(); }
-    // flashback dinner: Tatay stands at the head with his glass (10); the recording is made the same night (32)
-    if (is('f10', 'k32b')) {
-      const t = stand('taY', B3([-2.42, -2.7]), 90, { seed: 5, ex: 'laugh', armR: 'holdHi', armL: 'relax' }); prop('flute', 'taY', 'hand', 1, [0, 0, 0.03], { s: 1.2 });
-      if (is('k32b')) { t.armR = 'holdHi'; t.armL = 'open'; t.ex = 'smile'; L.splice(L.indexOf(L.find((o) => o.p === 'flute')), 1); prop('tapeR', 'taY', 'hand', 1, [0, 0, 0.04], { s: 1 }); }
-      const n = seat('nanY', F1, 0, { seed: 9, ex: 'laugh', armL: 'counter', armR: 'chest' }); look(n, F1, [-2.4, -2.7], 40);
-      const g = seat('grK', F2, 0, { seed: 6, ex: 'laugh', armR: 'clap', armL: 'clap' }); look(g, F2, [-2.4, -2.7], 40);
-      const nn = seat('noK', N1, 180, { seed: 7, ex: 'laugh', armR: 'wave' }); const tk = seat('tonK', N2, 180, { seed: 8, ex: 'laugh', armR: 'clap', armL: 'clap' });
+    // dawn: the steamer; the kid on the papag
+    if (pre('m5') || is('m6')) {
+      const r = is('m5a') ? 45 : face(STOVE, PB);
+      const n = stand('lpD', B3(STOVE), r, { seed: 3, ex: 'laugh', armR: 'offer', armL: 'hold' }); if (is('m5a')) { n.armR = 'hold'; n.armL = 'hold'; n.ex = 'smile'; }
+      prop('putoP', 'lpD', 'hand', 1, [0, 0.02, 0.04], { s: 1.0 });
+      const k = papag('bnK', PB, 180, { seed: 2, ex: 'drowsy', armL: 'counter', armR: 'counter' }); look(k, PB, STOVE, 40);
+      if (is('m6')) { k.ex = f > at(6, 0.55) ? 'grin' : 'drowsy'; k.armR = f > at(6, 0.55) ? 'hold' : 'face'; if (f > at(6, 0.55)) prop('putoP', 'bnK', 'hand', 1, [0, 0.02, 0.04], { s: 1.0 }), L.splice(L.findIndex((o) => o.p === 'putoP' && o.on === 'lpD'), 1); }
       return done(); }
-    // the empty nest: Nanay sets five plates (14); three at the table, two plates for no one (17)
-    if (is('d14')) { const n = walk('nanD', A(14) - 6, Bn(14) - 10, [B3([0.4, -1.5]), B3([-0.35, -1.45]), B3([-1.15, -1.45])], { seed: 3, ex: 'sad', armLw: 'hold', armRw: 'hold', armL: 'reach', armR: 'reach', stride: 0.7, ry: 180 }); return done(); }
-    if (is('d17')) { seat('taA', HEAD, 90, { seed: 5, ex: 'sad', armR: 'counter' }); seat('nanD', F1, 0, { seed: 3, ex: 'sad' }); const t = seat('tonD', F2, 0, { seed: 2, ex: 'sad' }); look(t, F2, N1, 30); return done(); }
-    if (is('h13')) { const n = seat('nanD', F1, 0, { seed: 3, ex: 'sad', armR: 'holdHi' }); prop('phone', 'nanD', 'hand', 1, PH, { s: 1.1 }); n.head = [-10, 10, 0]; return done(); }
-    // Grace leaves for Cebu (day, the gate)
-    if (is('d12')) {
-      const n = stand('nanD', B3([-0.8, 1.6]), 20, { seed: 3, ex: 'sad', armR: 'wave', armL: 'chest' }); const t = stand('taA', B3([-1.6, 1.5]), 15, { seed: 5, ex: 'smile', armR: 'wave', armL: 'relax' });
-      const tk = stand('tonD', B3([0.9, 1.4]), -15, { seed: 2, ex: 'sad', armL: 'pocket', armR: 'relax' });
-      const g = walk('grC', A(12) + 6, Bn(12) - 10, [B3([0.0, 1.5]), B3([0.0, 3.4]), B3([0.05, 4.5]), B3([1.4, 4.65])], { seed: 4, ex: 'sad', armLw: 'swing', armRw: 'wave', armR: 'wave', ry: 200 });
-      const m = walk('mark', A(12) - 4, Bn(12) - 40, [B3([0.3, 2.4]), B3([0.2, 3.4]), B3([0.25, 4.5]), B3([2.1, 4.65])], { seed: 10, ex: 'smile', armLw: 'swing', armRw: 'hold', armR: 'hold' }); prop('case1', 'mark', 'hand', 1, [0, 0.02, 0], { s: 0.9 });
-      look(n, [-0.8, 1.6], [0.4, 3.8], 40); look(t, [-1.6, 1.5], [0.4, 3.8], 40); look(tk, [0.9, 1.4], [0.4, 3.8], 40);
+    // the market road: bilao on her head, umbrella in hand; the kid trails her
+    if (is('m7')) {
+      const n = walk('lpD', A(7) - 8, Bn(7), [B3([-4.2, 6.0]), B3([3.0, 6.0])], { seed: 3, ex: 'smile', armLw: 'holdHi', armRw: 'hold', stride: 0.75 }); prop('bilaoH', 'lpD', 'head', 1, [0, 0.2, 0], { s: 1.0 }); prop('umbY', 'lpD', 'hand', 1, [0, 0, 0], { s: 1.0 });
+      walk('bnK', A(7) - 8, Bn(7), [B3([-5.0, 5.55]), B3([2.2, 5.55])], { seed: 2, ex: 'grin', armLw: 'swing', armRw: 'swing', stride: 0.55 });
       return done(); }
-    // the wake
-    if (pre('w')) {
-      sit('mr1', B3([-2.6, -2.35]), 20, SH_, { seed: 21, ex: 'sad' }); sit('mr2', B3([-2.05, -1.45]), 15, SH_, { seed: 22, ex: 'sad' }); sit('og5', B3([1.8, -2.35]), -20, SH_, { seed: 23, ex: 'sad' });
-      const out = is('w27'); const g = out ? walk('grB', A(27) + 10, A(27) + 120, [B3(WG), B3([-0.5, -1.2]), B3([0, -0.3]), B3([0, 1.4])], { seed: 4, ex: 'cry', armLw: 'face', armRw: 'swing' }) : stand('grB', B3(WG), 90, { seed: 4, ex: 'angry', armR: 'point', armL: 'relax' });
-      const n = stand('noB', B3(WN), out ? 160 : -90, { seed: 7, ex: 'angry', armL: 'hips', armR: 'open' });
-      const m = stand('nanB', B3(WM), 0, { seed: 3, ex: 'cry', armL: 'chest', armR: 'relax' }); const t = stand('tonB', B3(WT), face(WT, WM), { seed: 2, ex: 'sad', armL: 'relax', armR: 'relax' });
-      if (is('w22')) { g.ry = 180; g.ex = 'cry'; g.armR = 'chest'; n.ry = 180; n.ex = 'sad'; n.armR = 'relax'; m.ry = 20; }
-      if (is('w23')) { g.ex = 'cry'; g.armR = 'point'; n.ex = 'shock'; } if (is('w24')) { n.ex = 'angry'; n.armR = 'open'; n.armL = 'hips'; g.ex = 'cry'; g.armR = 'relax'; }
-      if (is('w25')) { g.ex = 'stern'; g.armR = 'relax'; g.armL = 'relax'; } if (is('w26')) { m.ex = 'angry'; m.armR = 'open'; m.armL = 'open'; g.ex = 'shock'; n.ex = 'shock'; g.armR = 'relax'; n.armR = 'relax'; }
-      if (is('w27')) { m.ex = 'cry'; m.armL = 'face'; n.ex = 'sad'; t.ex = 'cry'; if (f > A(27) + 150) L.splice(L.indexOf(n), 1); }
-      if (out && f > A(27) + 118) L.splice(L.indexOf(g), 1);
+    // the robot plea (on the papag)
+    if (is('m8', 'm9')) {
+      const n = papag('lpD', PL, 180, { seed: 3, ex: 'smile', armL: 'counter', armR: 'counter' }); look(n, PL, KS, 30);
+      const k = stand('bnK', B3(KS), face(KS, PL), { seed: 2, ex: 'shy', armL: 'reach', armR: 'reach', head: [0, -10, 0] });
+      if (is('m9')) { n.ex = 'laugh'; n.armR = 'open'; k.ex = 'sad'; k.armL = 'relax'; k.armR = 'relax'; k.head = [0, 6, 0]; }
       return done(); }
-    // Nanay alone with the parol (dusk); Tonton watches from the doorway
-    if (pre('n28') || is('n29', 'n30')) {
-      const n = stand('nanD', B3(LAD, LADY), 180, { seed: 3, ex: 'sad', armL: 'reach', armR: 'reach', head: [0, -16, 0] }); n.noClip = true;
-      if (is('n28b')) { n.armL = 'holdHi'; n.armR = 'holdHi'; } if (is('n29')) { n.ex = 'warm'; n.armR = 'reach'; n.armL = 'relax'; n.head = [0, -8, 0]; } if (is('n30')) { n.ex = 'cry'; n.armL = 'face'; n.armR = 'reach'; }
-      if (is('n30')) { const t = stand('tonD', B3([0.1, 0.55]), face([0.1, 0.55], LAD), { seed: 2, ex: 'sad', armL: 'relax', armR: 'relax', head: [0, -10, 0] }); }
+    // night: Lola counts coins at the table; the kid asleep on the papag; the robot
+    if (is('m10')) { const n = seat('lpD', F1, 0, { seed: 3, ex: 'sad', armR: 'count', armL: 'counter', head: [0, 18, 0] });
+      lie('bnK', B3([1.3, -1.25], 0.47), -90, { seed: 2 }); return done(); }
+    if (is('m11')) { const k = papag('bnK', PB, 180, { seed: 2, ex: 'laugh', armL: 'hold', armR: 'hold' }); prop('robotP', 'bnK', 'hand', 1, [0, 0.0, 0.08], { s: 0.9 }); return done(); }
+    // Tita Mercy scolds; Lola gives in, then slips the bill to the kid
+    if (pre('p12') || is('p13')) {
+      const m = stand('mcD', B3(MRC), -90, { seed: 4, ex: 'stern', armL: 'hips', armR: 'point' }); const n = seat('lpD', HEAD, 90, { seed: 3, ex: 'sad', armL: 'counter', armR: 'counter' }); look(n, HEAD, MRC, 30);
+      const k = seat('bnK', F2, 0, { seed: 2, ex: 'sad', armL: 'counter', armR: 'counter' }); look(k, F2, MRC, 40);
+      if (is('p13')) { m.armR = 'cross'; m.armL = 'cross'; n.ex = 'warm'; n.armR = 'open'; }
       return done(); }
-    // the plan: the box from the aparador, the box on the table, the cassette, sending the voice
-    if (is('k31a')) { const t = stand('tonD', B3(AP_), 90, { seed: 2, ex: 'sad', armL: 'reach', armR: 'reach' }); if (f > at(31, 0.32)) { t.armL = 'carry'; t.armR = 'carry'; t.ry = lerp(90, 160, blend(at(31, 0.32), at(31, 0.48))); prop('box', 'tonD', 'hand', 1, [-0.12, -0.12, 0.12], { s: 1.0 }); } return done(); }
-    if (is('k31b', 'k34')) { const t = seat('tonD', F2, 0, { seed: 2, ex: 'sad', armR: 'reach', armL: 'counter' }); t.head = [-12, 14, 0];
-      if (is('k34')) { t.armR = 'holdHi'; t.ex = 'stern'; t.head = [-6, 10, 0]; prop('phone', 'tonD', 'hand', 1, PH, { s: 1.1 }); } return done(); }
-    if (is('k32a')) { const t = stand('tonD', B3([2.45, -3.95]), -150, { seed: 2, ex: 'sad', armR: 'reach', armL: 'relax' }); t.keep = true; return done(); }
-    if (is('k32c', 'k33')) { const t = stand('tonD', B3([2.0, -3.9]), 0, { seed: 2, ex: 'cry', armL: 'face', armR: 'chest', head: [0, 8, 0] }); if (is('k33')) { t.armL = 'face'; t.armR = 'face'; t.head = [0, 18, 0]; } return done(); }
-    // waiting for an answer (the porch bench, dusk)
-    if (is('k35', 'k38', 'k40')) { const t = sit('tonD', B3([-2.0, 0.62]), 0, 0.47, { seed: 2, ex: 'sad', armR: 'holdHi', armL: 'counter' }); prop('phone', 'tonD', 'hand', 1, PH, { s: 1.1 }); t.head = [-8, 12, 0];
-      if (is('k38')) { t.ex = 'warm'; t.head = [-14, 6, 0]; } if (is('k40')) { t.ex = 'sad'; t.head = [-4, 18, 0]; } return done(); }
-    // the neighbour at the gate
-    if (is('k44')) { const k = stand('kap', B3([0.0, 3.95]), 180, { seed: 31, ex: 'grin', armR: 'mouth', armL: 'wave' }); return done(); }
-    // THE HOMECOMING (porch + gate, night)
-    if (pre('g') || pre('n5') || pre('p5')) {
-      const n = stand('nanX', B3(PN), 0, { seed: 3, ex: 'shock', armL: 'mouth', armR: 'chest' }); const t = stand('tonH', B3(PT), face(PT, [0.2, 3.0]), { seed: 2, ex: 'shock', armL: 'relax', armR: 'relax' });
-      // Grace's family
-      const gIn = is('g46a') ? walk('grX', A(46) - 6, at(46, 0.42), [B3([0.0, 4.6]), B3([0.1, 3.4]), B3(PG)], { seed: 4, ex: 'cry', armLw: 'swing', armRw: 'swing', run: true, stride: 1.15, ry: 180 }) : null;
-      const g = gIn || stand('grX', B3(pre('p5') ? HG : PG), pre('p5') ? -90 : 180, { seed: 4, ex: 'cry', armL: 'reach', armR: 'reach' });
-      if (pre('g4') || is('g51')) { if (is('g47')) { g.armL = 'wrap'; g.armR = 'wrap'; n.armL = 'wrap'; n.armR = 'wrap'; g.x = B3([0.35, 1.88])[0]; g.z = 1.88; g.hugs = 'nanX'; n.hugs = 'grX'; n.ex = 'cry'; g.ex = 'cry'; }
-        if (is('g48a', 'g48b')) { g.mode = 'kneel'; g.kneel = is('g48a') ? blend(A(48), A(48) + 30) : 1; g.ex = 'cry'; g.armL = 'reach'; g.armR = 'reach'; g.head = [0, -14, 0]; n.ex = 'cry'; n.armL = 'reach'; n.armR = 'reach'; n.head = [0, 16, 0]; if (is('g48b')) { n.armL = 'chest'; n.armR = 'chest'; } } }
-      if (is('g46b')) { g.ex = 'cry'; g.armR = 'open'; g.armL = 'chest'; }
-      const fam = (pre('g') || pre('n5') || pre('p5'));
-      if (fam) { const mk = is('g46a') ? walk('mark', A(46), at(46, 0.45) + 20, [B3([-0.2, 5.0]), B3([-0.2, 3.4]), B3([-0.6, 2.75])], { seed: 10, ex: 'smile', armLw: 'hold', armRw: 'hold', armL: 'hold', armR: 'hold', stride: 0.9, ry: 160 }) : stand('mark', B3([-0.6, 2.75]), pre('p5') ? 120 : 160, { seed: 10, ex: 'moved', armL: 'hold', armR: 'hold' });
-        prop('bibingka', 'mark', 'hand', 1, [-0.12, -0.02, 0.1], { s: 1.2 }); mk.armL = mk.armR = 'carry';
-        const kids = [['gab', [-1.25, 2.6], 30, [-0.9, 5.6]], ['liaP', [-1.0, 3.05], 60, [0.6, 5.7]]]; kids.forEach(([c, p, d, s0], i) => { if (is('g46a')) walk(c, A(46) + d, at(46, 0.5) + 20 + d, [B3(s0), B3([-0.1, 3.6]), B3([-0.4, 3.25]), B3([-1.0, 3.05]), B3(p)], { seed: 40 + i, ex: 'smile', armLw: 'swing', armRw: 'swing', stride: 0.7, ry: 170 }); else stand(c, B3(p), 165, { seed: 40 + i, ex: 'smile', armL: 'relax', armR: 'wave' }); }); }
-      // Nonoy's family (taxi)
-      if (is('n50a', 'n50b', 'g51', 'n52a', 'n52b') || pre('p5')) {
-        const no = is('n50a') ? walk('noX', A(50) - 4, at(50, 0.55), [B3([1.6, 4.75]), B3([0.6, 4.2]), B3([0.25, 3.45]), B3(PNo)], { seed: 7, ex: 'cry', armLw: 'swing', armRw: 'swing', run: true, stride: 1.2, ry: 180 })
-          : stand('noX', B3(pre('p5') ? HN : PNo), pre('p5') ? 90 : 180, { seed: 7, ex: 'cry', armL: 'open', armR: 'open' });
-        if (is('n52a')) { no.ry = face(PNo, PT); no.ex = 'moved'; no.armR = 'chest'; no.armL = 'relax'; } if (is('n52b')) { no.ry = face(PNo, PG); no.ex = 'sad'; no.armL = 'relax'; no.armR = 'relax'; g.ry = face(PG, PNo); g.ex = 'sad'; g.armL = 'relax'; g.armR = 'relax'; }
-        const fm = [['rnP', [1.15, 2.95], 8, 'suit'], ['beaP', [1.55, 2.55], 9], ['migo', [1.75, 2.95], 11]];
-        fm.forEach(([c, p, s2, pr]) => { const dl = s2 === 8 ? 0 : s2 === 9 ? 18 : 36, s0 = s2 === 8 ? [2.1, 4.8] : s2 === 9 ? [2.5, 4.8] : [2.9, 4.85]; const o = is('n50a') ? walk(c, A(50) + 20 + dl, at(50, 0.9) + dl, [B3(s0), B3([0.35, 4.4]), B3([0.25, 3.4]), B3([0.7, 3.0]), B3(p)], { seed: s2, ex: 'smile', armLw: 'swing', armRw: pr ? 'hold' : 'swing', stride: 0.8, ry: 200 }) : stand(c, B3(p), 200, { seed: s2, ex: 'smile', armL: 'relax', armR: pr ? 'hold' : 'wave' }); if (pr) prop(pr, c, 'hand', 1, [0, 0.02, 0], { s: 0.85 }); });
-        if (is('g51')) { n.ex = 'laugh'; n.armL = 'open'; n.armR = 'open'; n.head = [0, -4, 0]; }
-        if (is('n50a', 'n50b')) { n.ex = 'shock'; n.armL = 'mouth'; } }
-      if (pre('p5')) { g.ex = 'sad'; n.x = B3([-0.15, 1.75])[0]; n.z = 1.75; n.ry = face([-0.15, 1.75], [0.7, 1.3]); t.ry = face(PT, HN);
-        const hug = (is('p54a') && f > at(54, 0.55)) || is('p54b', 'p55', 'p56'); const no = L.find((o) => o.c === 'noX');
-        if (is('p53')) { no.ex = 'sad'; no.armR = 'chest'; no.armL = 'relax'; no.head = [0, 10, 0]; g.ex = 'moved'; g.armL = 'relax'; g.armR = 'relax'; }
-        if (is('p54a') && !hug) { g.ex = 'cry'; g.armR = 'reach'; g.armL = 'reach'; }
-        if (hug) { g.x = B3([0.9, 1.3])[0]; no.x = B3([0.48, 1.3])[0]; g.armL = g.armR = 'wrap'; no.armL = no.armR = 'wrap'; g.hugs = 'noX'; no.hugs = 'grX'; g.ex = is('p56') ? 'laugh' : 'cry'; no.ex = 'cry'; n.ex = 'moved'; n.armL = 'chest'; n.armR = 'chest'; t.ex = 'moved'; }
-        if (is('p56')) { g.armR = 'open'; g.armL = 'wrap'; } if (is('p57')) { no.ex = 'laugh'; no.armR = 'point'; no.armL = 'relax'; no.head = [0, -16, 0]; g.ex = 'laugh'; n.ex = 'laugh'; t.ex = 'laugh'; } }
-      if (is('g49')) { look(n, PN, [1.6, 5.6], 40); look(t, PT, [1.6, 5.6], 40); look(g, PG, [1.6, 5.6], 40); n.ex = 'shock'; }
+    if (pre('p14')) {
+      const n = stand('lpD', B3([-0.55, -1.35]), face([-0.55, -1.35], [0.05, -1.6]), { seed: 3, ex: 'grin', armR: 'offer', armL: 'mouth' }); prop('bill', 'lpD', 'hand', 1, [0, 0, 0.04], { s: 1.0 });
+      const k = stand('bnK', B3([0.05, -1.6]), face([0.05, -1.6], [-0.55, -1.35]), { seed: 2, ex: 'grin', armR: 'reach', armL: 'relax' }); look(n, [-0.55, -1.35], [0.05, -1.6], 30); n.head[1] = 10;
       return done(); }
-    // the full table
-    if (pre('t') || is('e64')) {
-      const lafs = is('t60') || is('t61b'); const ex = (e) => (lafs ? 'laugh' : e);
-      const n = seat('nanX', F1, 0, { seed: 3, ex: ex('warm') }); const g = seat('grX', F2, 0, { seed: 4, ex: ex('smile') }); const t = seat('tonH', N1, 180, { seed: 2, ex: ex('smile') }); const no = seat('noX', N2, 180, { seed: 7, ex: ex('smile') });
-      const ppl = [['mark', G1, 0, 10], ['liaP', G2, 0, 41], ['gab', G3, 0, 40], ['rnP', M1, 180, 8], ['beaP', M2, 180, 9], ['migo', M3, 180, 11]].map(([c, p, r, s2]) => seat(c, p, r, { seed: s2, ex: ex('smile') }));
-      if (is('t59')) { n.ex = 'laugh'; n.armR = 'point'; n.armL = 'counter'; } if (is('t60')) { for (const o of [g, t, no, ...ppl]) { o.armR = 'wave'; } }
-      if (is('t61b')) { ppl[1].armR = 'clap'; ppl[1].armL = 'clap'; ppl[2].armR = 'wave'; ppl[0].armR = 'chest'; }
-      if (is('t63')) { n.ex = 'moved'; n.head = [-6, -6, 0]; n.armR = 'chest'; }
-      for (const o of [g, ppl[0], ppl[1], ppl[2]]) if (!is('t59', 't63')) o.head = [Math.sin(f * 0.03 + o.seed) * 14, 4, 0];
+    if (is('p15', 'p16')) {
+      const k = seat('bnK', N2, 180, { seed: 2, ex: 'smile', armR: 'reach', armL: 'counter', head: [0, 20, 0] }); add({ p: 'drawing', at: B3([-0.35, -2.4], 0.8), rx: -1.45, ry: 180, s: 0.6 });
+      if (is('p16')) { const n = stand('lpD', B3(L16), face(L16, N2), { seed: 3, ex: 'warm', armL: 'chest', armR: 'relax' }); look(n, L16, N2, 30); }
       return done(); }
-    // the ending: Nanay and Tonton at the door, waving
-    if (is('e65')) { stand('nanX', B3([-0.25, 1.2]), 0, { seed: 3, ex: 'laugh', armR: 'wave' }); stand('tonH', B3([0.35, 1.25]), 0, { seed: 2, ex: 'laugh', armR: 'wave', armL: 'relax' });
-      stand('gab', B3([1.2, 1.6]), 20, { seed: 40, ex: 'laugh', armR: 'wave', armL: 'wave' }); stand('beaP', B3([1.8, 1.8]), -20, { seed: 9, ex: 'laugh', armR: 'wave' }); return done(); }
+    // dusk: home late from the market; Mang Tomas at his gate across the street
+    if (pre('p17') || is('p18')) {
+      const n = is('p17a') ? walk('lpM', A(17) - 8, at(17, 0.36), [B3([-1.3, 4.85]), B3(LT17)], { seed: 3, ex: 'smile', armLw: 'holdHi', armRw: 'swing', ry: face(LT17, TM17), stride: 0.75 }) : stand('lpM', B3(LT17), face(LT17, TM17), { seed: 3, ex: 'smile', armL: 'holdHi', armR: 'relax' });
+      prop('bilaoH', 'lpM', 'head', 1, [0, 0.2, 0], { s: 1.0 }); if (!n.moving) { n.armL = 'relax'; n.armR = is('p18') ? 'chest' : 'wave'; }
+      const t = stand('tmA', B3(TM17), face(TM17, LT17), { seed: 5, ex: 'laugh', armR: 'point', armL: 'hips' });
+      if (is('p18')) { n.ex = 'warm'; t.ex = 'smile'; t.armR = 'relax'; }
+      return done(); }
+    // 14: the torn shoes; the night on the papag
+    if (is('s20', 's21')) {
+      const k = papag('bnT', PB, 180, { seed: 2, ex: 'cry', armL: 'face', armR: 'counter', head: [0, 14, 0] });
+      const n = papag('lpM', PL, 120, { seed: 3, ex: 'warm', armR: 'reach', armL: 'counter' }); look(n, PL, PB, 30);
+      if (is('s20')) { n.ex = 'sad'; n.armR = 'counter'; k.armL = 'open'; k.armR = 'face'; k.ex = 'cry'; k.head = [0, -2, 0]; }
+      return done(); }
+    if (pre('s22')) {
+      const c = is('s22a') ? 'bnT' : 'bnTn'; const k = stand(c, B3(is('s22a') ? [-0.6, -1.0] : [0.35, -1.15]), is('s22a') ? face([-0.6, -1.0], [0.75, -0.45]) : 0, { seed: 2, ex: is('s22a') ? 'shock' : 'laugh', armL: 'mouth', armR: 'relax' });
+      if (is('s22b')) { k.armL = 'open'; k.armR = 'open'; k.head = [0, 22, 0]; } else k.head = [0, 18, 0];
+      return done(); }
+    if (is('s23', 's24', 's25')) {
+      const n = stand('lpMn', B3(STOVE), is('s23') ? -90 : face(STOVE, T24), { seed: 3, ex: is('s25') ? 'grin' : 'neutral', armR: 'hold', armL: 'hold' });
+      if (is('s25')) { n.armR = 'open'; n.armL = 'relax'; }
+      const k = stand('bnTn', B3(T24), face(T24, STOVE), { seed: 2, ex: 'sad', armL: 'relax', armR: 'relax' }); if (is('s23')) L.splice(L.indexOf(k), 1); if (is('s25')) k.ex = 'sad';
+      return done(); }
+    if (is('s26')) { const n = seat('lpMn', HEAD, 90, { seed: 3, ex: 'sad', armL: 'chest', armR: 'counter', head: [0, 12, 0] }); return done(); }
+    // the day he hurt her
+    if (is('a27', 'a28', 'a29')) {
+      const LP_ = [-0.9, -1.4], TP_ = [0.3, -1.4];
+      const n = stand('lpMn', B3(LP_), 90, { seed: 3, ex: 'sad', armL: 'hold', armR: 'hold' }); prop('bilaoH', 'lpMn', 'hand', 1, [-0.12, -0.05, 0.12], { s: 1.0 });
+      const k = stand('bnS', B3(TP_), -90, { seed: 2, ex: 'angry', armR: 'point', armL: 'hips' });
+      if (is('a27')) { k.armR = 'relax'; k.armL = 'relax'; k.ex = 'stern'; }
+      if (is('a28') && f > at(28, 0.5)) { k.armR = 'open'; k.armL = 'open'; }
+      if (is('a29')) { n.ex = 'sad'; n.armL = 'relax'; n.armR = 'chest'; k.ex = 'stern'; k.armR = 'relax'; k.armL = 'relax'; L.splice(L.findIndex((o) => o.p === 'bilaoH'), 1); }
+      return done(); }
+    if (is('a30a', 'a30b')) {
+      if (is('a30a')) { seat('lpMn', HEAD, 90, { seed: 3, ex: 'cry', armR: 'count', armL: 'face', head: [0, 14, 0] }); }
+      else { stand('bnS', B3([1.4, -2.1]), -90, { seed: 2, ex: 'cry', armL: 'chest', armR: 'relax', head: [0, 6, 0] }); }
+      return done(); }
+    // enrollment: the acceptance letter, Mercy says no
+    if (pre('e3')) {
+      const k = seat('bnE', N2, 180, { seed: 2, ex: 'sad', armR: 'holdHi', armL: 'counter' }); prop('paper2', 'bnE', 'hand', 1, [0, 0.02, 0.06], { s: 1.0 });
+      const m = stand('mcD', B3(MRC), -100, { seed: 4, ex: 'stern', armL: 'cross', armR: 'cross' }); const n = seat('lpC', HEAD, 90, { seed: 3, ex: 'sad', armL: 'counter', armR: 'counter' });
+      if (is('e31')) { k.ex = 'smile'; L.splice(L.indexOf(m), 1); }
+      if (is('e32')) { m.armR = 'open'; m.armL = 'hips'; look(m, MRC, N2, 30); } if (is('e33')) { n.ex = 'sad'; n.head = [0, 12, 0]; }
+      look(k, N2, is('e33') ? HEAD : MRC, 40);
+      return done(); }
+    // Lola on the phone (Ben in Makati)
+    if (is('c40', 'c42')) { const n = seat('lpC', HEAD, 90, { seed: 3, ex: 'laugh', armR: 'counter', armL: 'counter' }); ear('lpC', 'phoneL'); if (is('c42')) n.ex = 'grin'; return done(); }
+    if (is('c45')) { const n = papag('lpC', PL, 180, { seed: 3, ex: 'sad', armR: 'mouth', armL: 'counter' }); ear('lpC', 'phoneL'); if (f > at(45, 0.3)) n.ex = 'smile'; return done(); }
+    // memory: dawn at the steamer; Lola waving at the gate
+    if (is('l59')) { stand('lpD', B3(STOVE), 45, { seed: 3, ex: 'warm', armR: 'offer', armL: 'chest' }); prop('putoP', 'lpD', 'hand', 1, [0, 0.02, 0.04], { s: 1.0 }); return done(); }
+    if (is('l60')) { stand('lpD', B3([0.0, 2.9]), 0, { seed: 3, ex: 'warm', armR: 'wave', armL: 'chest' }); return done(); }
+    // a year later: the stall
+    if (pre('k6')) {
+      const b = stand('bnP', B3(SL), 0, { seed: 2, ex: 'smile', armL: 'hold', armR: 'hold' });
+      if (!is('k61a', 'k61b')) {
+        const t = stand('tmB', B3(SC1), face(SC1, SL), { seed: 5, ex: 'laugh', armR: 'relax', armL: 'relax' }); const j = stand('jj', B3(SC2), face(SC2, SL), { seed: 6, ex: 'grin', armR: 'reach', armL: 'relax', head: [0, -12, 0] });
+        if (is('k62')) { t.ex = 'moved'; t.armR = 'chest'; b.ex = 'moved'; } if (is('k63')) { j.armR = 'point'; j.armL = 'reach'; }
+        if (is('k64')) { b.ex = 'grin'; b.armR = 'open'; b.armL = 'relax'; look(b, SL, SC2, 30); }
+        if (is('k65', 'k66')) { b.ry = face(SL, SC2); b.ex = 'grin'; b.armR = is('k65') ? 'offer' : 'relax'; j.ex = 'laugh'; if (is('k65')) prop('bill2', 'bnP', 'hand', 1, [0, 0, 0.04], { s: 1.0 }); }
+        if (is('k66')) { const m = stand('mcX', B3(SM), face(SM, SL), { seed: 4, ex: 'laugh', armR: 'point', armL: 'chest' }); b.ex = 'laugh'; b.ry = face(SL, SM); }
+      }
+      return done(); }
+    // ending: the porch bench at dusk, the last envelope
+    if (pre('z')) { const b = sit('bnP', B3([-2.0, 0.62]), 0, 0.47, { seed: 2, ex: 'moved', armR: 'hold', armL: 'counter', head: [0, 14, 0] }); prop('env', 'bnP', 'hand', 1, [0, 0, 0.05], { s: 1.0 });
+      if (pre('z68')) { b.ex = 'warm'; b.head = breath(f, 2); } return done(); }
     return done(); }
 
-  // ---------------- AIRPORT ----------------
-  if (set === 'airport') {
-    const t = stand('taA', AP3(AF[0]), face(AF[0], AN), { seed: 5, ex: 'sad', armL: 'relax', armR: 'relax' }); const n = stand('nanD', AP3(AF[1]), face(AF[1], AN), { seed: 3, ex: 'cry', armL: 'face', armR: 'relax' });
-    const tk = stand('tonD', AP3(AF[2]), face(AF[2], AN), { seed: 2, ex: 'sad', armL: 'pocket', armR: 'relax' });
-    const no = stand('noA', AP3(AN), face(AN, AF[2]), { seed: 7, ex: 'sad', armR: 'hold', armL: 'relax' }); prop('case3', 'noA', 'hand', 1, [0, 0.02, 0], { s: 0.9 });
-    if (is('a16')) { no.ex = 'moved'; no.armL = 'open'; }
-    stand('og1', AP3([3.2, -2.6]), 180, { seed: 51, ex: 'neutral', armR: 'hold' }); stand('og2', AP3([4.4, -2.5]), 180, { seed: 52, ex: 'neutral' }); stand('og4', AP3([-3.6, -1.0]), 30, { seed: 53, ex: 'smile' });
+  // ---------------- SCHOOL GATE (14) ----------------
+  if (set === 'gate') {
+    const k = walk('bnT', A(19) - 8, Bn(19) - 20, [G3([0.2, 0.2]), G3([0.4, 2.0])], { seed: 2, ex: 'sad', armLw: 'relax', armRw: 'relax', stride: 0.6, ry: 10 }); k.head = [0, 20, 0];
+    [['tB', [-1.05, 1.4], 21, 'point'], ['tG', [1.05, 1.1], 22, 'mouth'], ['kB', [-0.85, 0.45], 23, 'point']].forEach(([c, p, s2, a]) => { const o = stand(c, G3(p), face(p, [0.4, 1.8]), { seed: s2, ex: 'laugh', armR: a, armL: 'hips' }); });
     return done(); }
+
+  // ---------------- REGISTRAR ----------------
+  if (set === 'reg') {
+    const c = stand('regR', R3(CLK), 0, { seed: 9, ex: 'stern', armL: 'relax', armR: 'relax' }); if (is('e35')) { c.armR = 'open'; }
+    if (is('e34')) { walk('bnE', A(34) - 8, Bn(34) - 10, [R3([0.0, -0.45]), R3(RB)], { seed: 2, ex: 'sad', armLw: 'relax', armRw: 'hold', armR: 'hold', ry: 170, stride: 0.6 }); prop('paper2', 'bnE', 'hand', 1, [0, 0.02, 0.04], { s: 1.0 }); return done(); }
+    const b = stand('bnE', R3(RB), is('e35') ? 170 : 60, { seed: 2, ex: 'sad', armL: 'relax', armR: 'hold' });
+    const run = is('e36');
+    const n = run ? walk('lpC', A(36) - 6, at(36, 0.75), [R3([3.7, 1.6]), R3([2.4, 1.3]), R3(RL)], { seed: 3, ex: 'laugh', armLw: 'swing', armRw: 'hold', armR: 'hold', run: true, stride: 0.95, ry: face(RL, RB) }) : stand('lpC', R3(RL), face(RL, RB), { seed: 3, ex: 'laugh', armR: 'offer', armL: 'chest' });
+    if (!is('e35')) prop('supot', 'lpC', 'hand', 1, [0, -0.04, 0.03], { s: 1.0 }); else L.splice(L.indexOf(n), 1);
+    if (run) { b.ex = 'shock'; b.ry = 60; look(b, RB, [2.4, 1.3], 50); }
+    if (is('e37')) { b.ex = 'cry'; b.armL = 'mouth'; n.ex = 'laugh'; }
+    if (is('e38')) { n.x = R3([0.85, 0.8])[0]; n.z = 0.8; b.x = R3([0.45, 0.8])[0]; b.z = 0.8; n.ry = -90; b.ry = 90; b.armL = b.armR = 'wrapLo'; n.armL = n.armR = 'wrap'; b.hugs = 'lpC'; n.hugs = 'bnE'; b.ex = 'cry'; n.ex = 'moved'; n.head = [30, 0, 0]; b.head = [-25, 8, 0]; L.splice(L.findIndex((o) => o.p === 'supot'), 1); }
+    return done(); }
+
+  // ---------------- OFFICE / CONDO (Makati) ----------------
+  if (set === 'office') {
+    const b = sit('bnA', O3([0, -0.55]), 70, 0.48, { seed: 2, ex: 'smile', armL: 'relax', armR: 'relax' });
+    if (is('c41', 'c43', 't46a', 't46c')) { ear('bnA', 'phone'); b.armR = 'relax'; b.ex = is('c41') ? 'laugh' : 'neutral'; }
+    if (is('t46a')) { b.ex = f > A(46) + 30 ? 'shock' : 'neutral'; } if (is('t46c')) { b.ex = 'cry'; b.armR = 'mouth'; }
+    return done(); }
+  if (set === 'condo') { const b = sit('bnA', C3([-1.2, -1.3]), 0, 0.43, { seed: 2, ex: 'sad', armR: 'holdHi', armL: 'counter', head: [0, 14, 0] }); prop('phone', 'bnA', 'hand', 1, PH, { s: 1.0 }); return done(); }
+
+  // ---------------- THE STORM ROAD ----------------
+  if (set === 'street') { walk('bnH', A(47) - 8, Bn(47) + 8, [S3([-4.6, 1.0]), S3([3.6, 1.0])], { seed: 2, ex: 'cry', armLw: 'swing', armRw: 'hold', run: true, stride: 1.2, lean: 0.2 }); prop('duffel', 'bnH', 'hand', 1, [0, 0.02, 0], { s: 0.9 }); return done(); }
 
   // ---------------- HOSPITAL ----------------
   if (set === 'hosp') {
-    const empty = is('p21');
-    if (!empty) { const t = sit('taP', H3(TB), 0, 0.64, { seed: 5, ex: 'sad', armL: 'relax', armR: 'reach', straight: true, lean: -0.3, head: [14, 6, 0] }); if (is('p19')) { t.ex = 'warm'; t.head = [24, 4, 0]; } if (is('p20')) t.armR = 'relax'; }
-    const tk = sit('tonB', H3(TS), -90, 0.48, { seed: 2, ex: 'sad', armR: 'reach', armL: 'counter' }); if (is('p20')) { tk.ex = 'cry'; tk.armR = 'chest'; }
-    const n = stand('nanD', H3(NF), face(NF, TB), { seed: 3, ex: 'cry', armL: 'face', armR: 'chest' });
-    if (empty) { L.splice(L.indexOf(tk), 1); L.splice(L.indexOf(n), 1); const n2 = stand('nanD', H3([0.95, 0.75]), -90, { seed: 3, ex: 'cry', armL: 'wrap', armR: 'wrap' }); const t2 = stand('tonB', H3([0.55, 0.75]), 90, { seed: 2, ex: 'cry', armL: 'wrap', armR: 'wrap' }); n2.hugs = 'tonB'; t2.hugs = 'nanD'; }
-    return done(); }
-
-  // ---------------- CONDO (Grace in Cebu) ----------------
-  if (set === 'condo') {
-    if (is('c13')) { const g = stand('grC', C3([0.2, -0.8]), 0, { seed: 4, ex: 'stern', armR: 'holdHi', armL: 'hips' }); prop('phone', 'grC', 'hand', 1, PH, { s: 1.1 }); g.head = [-10, 8, 0]; return done(); }
-    const g = sit('grN', C3(GS), 0, 0.43, { seed: 4, ex: 'cry', armR: 'holdHi', armL: 'counter' }); prop('phone', 'grN', 'hand', 1, PH, { s: 1.1 }); g.head = [-10, 8, 0];
-    if (is('c37')) { g.armL = 'face'; } if (is('c39')) { g.ex = 'shock'; g.armL = 'mouth'; }
+    const gone = is('t53', 't54') || (is('t46b'));
+    const n = gone ? lie('lpP', H3([-0.4, 0.4], 0.62), 0, { seed: 3 }) : sit('lpP', H3(LB), 0, 0.64, { seed: 3, ex: 'warm', armL: 'relax', armR: 'relax', straight: true, lean: -0.3, head: [14, 6, 0] });
+    if (is('t46b')) { const m = stand('mcP', H3(MF), 20, { seed: 4, ex: 'cry', armR: 'chest', armL: 'relax' }); ear('mcP', 'phone'); return done(); }
+    const b = gone ? stand('bnH', H3([0.62, -0.35]), -90, { seed: 2, ex: 'cry', armL: 'reach', armR: 'face', head: [0, 18, 0] }) : sit('bnH', H3(BS), -90, 0.48, { seed: 2, ex: 'cry', armR: 'reach', armL: 'counter' });
+    const m = stand('mcP', H3(gone ? [-1.3, 0.3] : MF), face(gone ? [-1.3, 0.3] : MF, LB), { seed: 4, ex: 'cry', armL: 'face', armR: 'chest' });
+    if (!gone) { n.armR = is('t50', 't51', 't52') ? 'reach' : 'relax'; n.head = headTo(LB, 0, BS, f, 3, 40); n.head[1] = 8;
+      if (is('t48')) n.ex = 'warm'; if (is('t50', 't51')) n.ex = 'warm'; if (is('t51')) n.ex = 'grin'; if (is('t52')) { b.ex = 'laugh'; b.armL = 'face'; } if (is('t49')) { b.armR = 'open'; } }
+    if (is('t53', 't54')) { const d = stand('doc', H3(DR), face(DR, LB), { seed: 8, ex: 'sad', armL: 'relax', armR: 'chest' }); if (is('t54')) L.splice(L.indexOf(d), 1); }
     return done(); }
   return done();
 };
