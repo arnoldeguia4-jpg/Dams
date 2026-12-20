@@ -79,7 +79,7 @@ SH2('d17', A(17) - 6, Bn(17), 'bahay', HM, [0.3, 1.6, -0.5], [-1.2, 0.95, -2.9],
 SH2('p18', A(18) - 10, Bn(18), 'hosp', HSP, [1.5, 1.7, 1.6], [-0.3, 0.9, -0.6], 50, [1.3, 1.6, 1.3], [-0.3, 0.95, -0.6], 46);
 TKC('p19', A(19) - 4, 'hosp', HSP, 'taP', 0, 1, 0.64, 0.56, { deg: 34, dy: -0.08 });
 TKC('p20', A(20) - 4, 'hosp', HSP, 'tonB', -90, 1, 0.64, 0.56, { deg: 32 });
-SH2('p21', A(21) - 4, Bn(21) + 12, 'hosp', WK, [0.45, 1.45, 2.0], [0.45, 1.2, 0.35], 48, [0.45, 1.45, 1.8], [0.45, 1.22, 0.35], 46);
+SH2('p21', A(21) - 4, Bn(21) + 12, 'hosp', WK, [0.75, 1.45, 2.4], [0.75, 1.2, 0.75], 48, [0.75, 1.45, 2.2], [0.75, 1.22, 0.75], 46);
 // ANG AWAY SA LAMAY (the wake at home)
 SH2('w22', A(22) - 10, Bn(22), 'bahay', WK, [-0.4, 1.75, -0.35], [-0.4, 1.0, -4.0], 54, [-0.4, 1.7, -0.9], [-0.4, 1.05, -4.0], 48, { night: true, lampK: 0.7 });
 TKC('w23', A(23) - 4, 'bahay', WK, 'grB', 90, -1, 0.68, 0.6, { deg: 34, night: true, lampK: 0.7 });
@@ -266,15 +266,15 @@ export const actorsAt = (f) => {
       const nn = seat('noK', N1, 180, { seed: 7, ex: 'laugh', armR: 'wave' }); const tk = seat('tonK', N2, 180, { seed: 8, ex: 'laugh', armR: 'clap', armL: 'clap' });
       return done(); }
     // the empty nest: Nanay sets five plates (14); three at the table, two plates for no one (17)
-    if (is('d14')) { const n = walk('nanD', A(14) - 6, Bn(14) - 10, [B3([0.4, -1.9]), B3([-0.35, -1.85]), B3([-1.15, -1.85])], { seed: 3, ex: 'sad', armLw: 'hold', armRw: 'hold', armL: 'reach', armR: 'reach', stride: 0.7, ry: 180 }); return done(); }
+    if (is('d14')) { const n = walk('nanD', A(14) - 6, Bn(14) - 10, [B3([0.4, -1.5]), B3([-0.35, -1.45]), B3([-1.15, -1.45])], { seed: 3, ex: 'sad', armLw: 'hold', armRw: 'hold', armL: 'reach', armR: 'reach', stride: 0.7, ry: 180 }); return done(); }
     if (is('d17')) { seat('taA', HEAD, 90, { seed: 5, ex: 'sad', armR: 'counter' }); seat('nanD', F1, 0, { seed: 3, ex: 'sad' }); const t = seat('tonD', F2, 0, { seed: 2, ex: 'sad' }); look(t, F2, N1, 30); return done(); }
     if (is('h13')) { const n = seat('nanD', F1, 0, { seed: 3, ex: 'sad', armR: 'holdHi' }); prop('phone', 'nanD', 'hand', 1, PH, { s: 1.1 }); n.head = [-10, 10, 0]; return done(); }
     // Grace leaves for Cebu (day, the gate)
     if (is('d12')) {
       const n = stand('nanD', B3([-0.8, 1.6]), 20, { seed: 3, ex: 'sad', armR: 'wave', armL: 'chest' }); const t = stand('taA', B3([-1.6, 1.5]), 15, { seed: 5, ex: 'smile', armR: 'wave', armL: 'relax' });
       const tk = stand('tonD', B3([0.9, 1.4]), -15, { seed: 2, ex: 'sad', armL: 'pocket', armR: 'relax' });
-      const g = walk('grC', A(12) + 6, Bn(12) - 10, [B3([0.0, 1.5]), B3([0.0, 3.4]), B3([0.6, 4.3]), B3([1.4, 4.4])], { seed: 4, ex: 'sad', armLw: 'swing', armRw: 'wave', armR: 'wave', ry: 200 });
-      const m = walk('mark', A(12) - 4, Bn(12) - 40, [B3([0.3, 2.4]), B3([0.25, 3.4]), B3([0.9, 4.3]), B3([2.1, 4.4])], { seed: 10, ex: 'smile', armLw: 'swing', armRw: 'hold', armR: 'hold' }); prop('case1', 'mark', 'hand', 1, [0, 0.02, 0], { s: 0.9 });
+      const g = walk('grC', A(12) + 6, Bn(12) - 10, [B3([0.0, 1.5]), B3([0.0, 3.4]), B3([0.05, 4.5]), B3([1.4, 4.65])], { seed: 4, ex: 'sad', armLw: 'swing', armRw: 'wave', armR: 'wave', ry: 200 });
+      const m = walk('mark', A(12) - 4, Bn(12) - 40, [B3([0.3, 2.4]), B3([0.2, 3.4]), B3([0.25, 4.5]), B3([2.1, 4.65])], { seed: 10, ex: 'smile', armLw: 'swing', armRw: 'hold', armR: 'hold' }); prop('case1', 'mark', 'hand', 1, [0, 0.02, 0], { s: 0.9 });
       look(n, [-0.8, 1.6], [0.4, 3.8], 40); look(t, [-1.6, 1.5], [0.4, 3.8], 40); look(tk, [0.9, 1.4], [0.4, 3.8], 40);
       return done(); }
     // the wake
@@ -316,19 +316,19 @@ export const actorsAt = (f) => {
         if (is('g48a', 'g48b')) { g.mode = 'kneel'; g.kneel = is('g48a') ? blend(A(48), A(48) + 30) : 1; g.ex = 'cry'; g.armL = 'reach'; g.armR = 'reach'; g.head = [0, -14, 0]; n.ex = 'cry'; n.armL = 'reach'; n.armR = 'reach'; n.head = [0, 16, 0]; if (is('g48b')) { n.armL = 'chest'; n.armR = 'chest'; } } }
       if (is('g46b')) { g.ex = 'cry'; g.armR = 'open'; g.armL = 'chest'; }
       const fam = (pre('g') || pre('n5') || pre('p5'));
-      if (fam) { const mk = is('g46a') ? walk('mark', A(46), at(46, 0.45) + 20, [B3([-0.6, 5.0]), B3([-0.4, 3.4]), B3([-0.6, 2.75])], { seed: 10, ex: 'smile', armLw: 'hold', armRw: 'hold', armL: 'hold', armR: 'hold', stride: 0.9, ry: 160 }) : stand('mark', B3([-0.6, 2.75]), pre('p5') ? 120 : 160, { seed: 10, ex: 'moved', armL: 'hold', armR: 'hold' });
+      if (fam) { const mk = is('g46a') ? walk('mark', A(46), at(46, 0.45) + 20, [B3([-0.2, 5.0]), B3([-0.2, 3.4]), B3([-0.6, 2.75])], { seed: 10, ex: 'smile', armLw: 'hold', armRw: 'hold', armL: 'hold', armR: 'hold', stride: 0.9, ry: 160 }) : stand('mark', B3([-0.6, 2.75]), pre('p5') ? 120 : 160, { seed: 10, ex: 'moved', armL: 'hold', armR: 'hold' });
         prop('bibingka', 'mark', 'hand', 1, [-0.12, -0.02, 0.1], { s: 1.2 }); mk.armL = mk.armR = 'carry';
-        const kids = [['gab', [-1.25, 2.6], 4], ['liaP', [-1.0, 3.05], 8]]; kids.forEach(([c, p, d], i) => { if (is('g46a')) walk(c, A(46) + d, at(46, 0.5) + 20 + d, [B3([-1.2 + i * 0.3, 5.0]), B3([-0.4, 3.45]), B3(p)], { seed: 40 + i, ex: 'smile', armLw: 'swing', armRw: 'swing', stride: 0.7, ry: 170 }); else stand(c, B3(p), 165, { seed: 40 + i, ex: 'smile', armL: 'relax', armR: 'wave' }); }); }
+        const kids = [['gab', [-1.25, 2.6], 30, [-0.9, 5.6]], ['liaP', [-1.0, 3.05], 60, [0.6, 5.7]]]; kids.forEach(([c, p, d, s0], i) => { if (is('g46a')) walk(c, A(46) + d, at(46, 0.5) + 20 + d, [B3(s0), B3([-0.1, 3.6]), B3([-0.4, 3.25]), B3([-1.0, 3.05]), B3(p)], { seed: 40 + i, ex: 'smile', armLw: 'swing', armRw: 'swing', stride: 0.7, ry: 170 }); else stand(c, B3(p), 165, { seed: 40 + i, ex: 'smile', armL: 'relax', armR: 'wave' }); }); }
       // Nonoy's family (taxi)
       if (is('n50a', 'n50b', 'g51', 'n52a', 'n52b') || pre('p5')) {
         const no = is('n50a') ? walk('noX', A(50) - 4, at(50, 0.55), [B3([1.6, 4.75]), B3([0.6, 4.2]), B3([0.25, 3.45]), B3(PNo)], { seed: 7, ex: 'cry', armLw: 'swing', armRw: 'swing', run: true, stride: 1.2, ry: 180 })
           : stand('noX', B3(pre('p5') ? HN : PNo), pre('p5') ? 90 : 180, { seed: 7, ex: 'cry', armL: 'open', armR: 'open' });
         if (is('n52a')) { no.ry = face(PNo, PT); no.ex = 'moved'; no.armR = 'chest'; no.armL = 'relax'; } if (is('n52b')) { no.ry = face(PNo, PG); no.ex = 'sad'; no.armL = 'relax'; no.armR = 'relax'; g.ry = face(PG, PNo); g.ex = 'sad'; g.armL = 'relax'; g.armR = 'relax'; }
         const fm = [['rnP', [1.15, 2.95], 8, 'suit'], ['beaP', [1.55, 2.55], 9], ['migo', [1.75, 2.95], 11]];
-        fm.forEach(([c, p, s2, pr]) => { const o = is('n50a') ? walk(c, A(50) + 20, at(50, 0.9), [B3([1.6, 4.75]), B3([1.2, 3.8]), B3(p)], { seed: s2, ex: 'smile', armLw: 'swing', armRw: pr ? 'hold' : 'swing', stride: 0.8, ry: 200 }) : stand(c, B3(p), 200, { seed: s2, ex: 'smile', armL: 'relax', armR: pr ? 'hold' : 'wave' }); if (pr) prop(pr, c, 'hand', 1, [0, 0.02, 0], { s: 0.85 }); });
+        fm.forEach(([c, p, s2, pr]) => { const dl = s2 === 8 ? 0 : s2 === 9 ? 18 : 36, s0 = s2 === 8 ? [2.1, 4.8] : s2 === 9 ? [2.5, 4.8] : [2.9, 4.85]; const o = is('n50a') ? walk(c, A(50) + 20 + dl, at(50, 0.9) + dl, [B3(s0), B3([0.35, 4.4]), B3([0.25, 3.4]), B3([0.7, 3.0]), B3(p)], { seed: s2, ex: 'smile', armLw: 'swing', armRw: pr ? 'hold' : 'swing', stride: 0.8, ry: 200 }) : stand(c, B3(p), 200, { seed: s2, ex: 'smile', armL: 'relax', armR: pr ? 'hold' : 'wave' }); if (pr) prop(pr, c, 'hand', 1, [0, 0.02, 0], { s: 0.85 }); });
         if (is('g51')) { n.ex = 'laugh'; n.armL = 'open'; n.armR = 'open'; n.head = [0, -4, 0]; }
         if (is('n50a', 'n50b')) { n.ex = 'shock'; n.armL = 'mouth'; } }
-      if (pre('p5')) { g.ex = 'sad'; n.ry = 20; t.ry = face(PT, HN);
+      if (pre('p5')) { g.ex = 'sad'; n.x = B3([-0.15, 1.75])[0]; n.z = 1.75; n.ry = face([-0.15, 1.75], [0.7, 1.3]); t.ry = face(PT, HN);
         const hug = (is('p54a') && f > at(54, 0.55)) || is('p54b', 'p55', 'p56'); const no = L.find((o) => o.c === 'noX');
         if (is('p53')) { no.ex = 'sad'; no.armR = 'chest'; no.armL = 'relax'; no.head = [0, 10, 0]; g.ex = 'moved'; g.armL = 'relax'; g.armR = 'relax'; }
         if (is('p54a') && !hug) { g.ex = 'cry'; g.armR = 'reach'; g.armL = 'reach'; }
@@ -347,7 +347,7 @@ export const actorsAt = (f) => {
       for (const o of [g, ppl[0], ppl[1], ppl[2]]) if (!is('t59', 't63')) o.head = [Math.sin(f * 0.03 + o.seed) * 14, 4, 0];
       return done(); }
     // the ending: Nanay and Tonton at the door, waving
-    if (is('e65')) { stand('nanX', B3([-0.25, 0.35]), 0, { seed: 3, ex: 'laugh', armR: 'wave' }); stand('tonH', B3([0.35, 0.45]), 0, { seed: 2, ex: 'laugh', armR: 'wave', armL: 'relax' });
+    if (is('e65')) { stand('nanX', B3([-0.25, 1.2]), 0, { seed: 3, ex: 'laugh', armR: 'wave' }); stand('tonH', B3([0.35, 1.25]), 0, { seed: 2, ex: 'laugh', armR: 'wave', armL: 'relax' });
       stand('gab', B3([1.2, 1.6]), 20, { seed: 40, ex: 'laugh', armR: 'wave', armL: 'wave' }); stand('beaP', B3([1.8, 1.8]), -20, { seed: 9, ex: 'laugh', armR: 'wave' }); return done(); }
     return done(); }
 
@@ -366,7 +366,7 @@ export const actorsAt = (f) => {
     if (!empty) { const t = sit('taP', H3(TB), 0, 0.64, { seed: 5, ex: 'sad', armL: 'relax', armR: 'reach', straight: true, lean: -0.3, head: [14, 6, 0] }); if (is('p19')) { t.ex = 'warm'; t.head = [24, 4, 0]; } if (is('p20')) t.armR = 'relax'; }
     const tk = sit('tonB', H3(TS), -90, 0.48, { seed: 2, ex: 'sad', armR: 'reach', armL: 'counter' }); if (is('p20')) { tk.ex = 'cry'; tk.armR = 'chest'; }
     const n = stand('nanD', H3(NF), face(NF, TB), { seed: 3, ex: 'cry', armL: 'face', armR: 'chest' });
-    if (empty) { L.splice(L.indexOf(tk), 1); L.splice(L.indexOf(n), 1); const n2 = stand('nanD', H3([0.65, 0.35]), -90, { seed: 3, ex: 'cry', armL: 'wrap', armR: 'wrap' }); const t2 = stand('tonB', H3([0.25, 0.35]), 90, { seed: 2, ex: 'cry', armL: 'wrap', armR: 'wrap' }); n2.hugs = 'tonB'; t2.hugs = 'nanD'; }
+    if (empty) { L.splice(L.indexOf(tk), 1); L.splice(L.indexOf(n), 1); const n2 = stand('nanD', H3([0.95, 0.75]), -90, { seed: 3, ex: 'cry', armL: 'wrap', armR: 'wrap' }); const t2 = stand('tonB', H3([0.55, 0.75]), 90, { seed: 2, ex: 'cry', armL: 'wrap', armR: 'wrap' }); n2.hugs = 'tonB'; t2.hugs = 'nanD'; }
     return done(); }
 
   // ---------------- CONDO (Grace in Cebu) ----------------
