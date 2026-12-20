@@ -1,0 +1,342 @@
+[
+{
+"id": 1,
+"spk": "BEN",
+"text": "LOLA! Sabi mo lagi, WALA kang pera! Eh ano 'tong lahat ng 'to?!"
+},
+{
+"id": 2,
+"spk": "BEN",
+"text": "Dalawampu't walong sobre. Isa para sa bawat taon ng buhay ko."
+},
+{
+"id": 3,
+"spk": "BEN",
+"text": "Ako si Ben. At ito ang kwento ng lola kong laging walang pera… pero hindi ako kailanman pinabayaan."
+},
+{
+"id": 4,
+"spk": "BEN",
+"text": "Walong taon ako nang iwan ako ni Mama kay Lola. Nag-abroad siya sa Hong Kong. Hindi na siya bumalik."
+},
+{
+"id": 5,
+"spk": "LOLA",
+"text": "Ben! Gising na, apo! Tikman mo 'tong unang luto. Ikaw lagi ang unang tikim, 'di ba?"
+},
+{
+"id": 6,
+"spk": "BATANG BEN",
+"text": "La, alas-kuwatro pa lang po… Pero sige po, isa lang."
+},
+{
+"id": 7,
+"spk": "BEN",
+"text": "Tuwing umaga, naglalako si Lola ng puto sa palengke. Bilao sa ulo, payong sa kamay."
+},
+{
+"id": 8,
+"spk": "BATANG BEN",
+"text": "La, pabili naman po ng robot. Yung nasa tindahan ni Mang Tomas."
+},
+{
+"id": 9,
+"spk": "LOLA",
+"text": "Naku, apo, wala si Lola niyan. Wala tayong pera. Puto lang ang meron tayo."
+},
+{
+"id": 10,
+"spk": "BEN",
+"text": "\"Wala.\" Iyan ang paboritong salita ni Lola."
+},
+{
+"id": 11,
+"spk": "BEN",
+"text": "Pero kinabukasan, may robot sa ilalim ng unan ko. At may maliit na papel: \"Huwag mong sasabihin sa Tita Mercy mo.\""
+},
+{
+"id": 12,
+"spk": "TITA MERCY",
+"text": "'Nay, tigilan n'yo na ang pagbibigay kay Ben. Lalaki 'yang spoiled. Wala na nga tayong pambayad ng kuryente."
+},
+{
+"id": 13,
+"spk": "LOLA",
+"text": "Oo na, Mercy. Wala na. Wala na akong ibibigay."
+},
+{
+"id": 14,
+"spk": "LOLA",
+"text": "Pang-meryenda mo. Sssh. Atin-atin lang 'to."
+},
+{
+"id": 15,
+"spk": "BEN",
+"text": "Field trip. Proyekto. Pambili ng krayola. Lagi niyang sinasabing wala…"
+},
+{
+"id": 16,
+"spk": "BEN",
+"text": "…pero tuwing kailangan ko na talaga, laging meron."
+},
+{
+"id": 17,
+"spk": "MANG TOMAS",
+"text": "Aling Pacing! Ikaw na naman ang huling umuwi galing palengke. Para kanino na naman 'yang dagdag na luto?"
+},
+{
+"id": 18,
+"spk": "LOLA",
+"text": "Para sa apo ko, Tomas. Para kanino pa ba?"
+},
+{
+"id": 19,
+"spk": "BEN",
+"text": "Labing-apat ako nang masira ang sapatos ko. Butas ang swelas. Pinagtawanan ako ng mga kaklase ko."
+},
+{
+"id": 20,
+"spk": "BATANG BEN",
+"text": "La, ayoko nang pumasok! Pinagtatawanan nila ako!"
+},
+{
+"id": 21,
+"spk": "LOLA",
+"text": "Shhh. Matulog ka na muna, apo. Bukas, iba na."
+},
+{
+"id": 22,
+"spk": "BEN",
+"text": "Kinabukasan, may bagong sapatos sa may pinto. Puting-puti."
+},
+{
+"id": 23,
+"spk": "BEN",
+"text": "Pero napansin ko… wala na ang gintong hikaw ni Lola. Yung iniwan pa daw ni Lolo."
+},
+{
+"id": 24,
+"spk": "BATANG BEN",
+"text": "La… nasaan po yung hikaw n'yo?"
+},
+{
+"id": 25,
+"spk": "LOLA",
+"text": "Ah, 'yon? Nawala ko yata sa palengke. Matanda na kasi si Lola, makakalimutin na."
+},
+{
+"id": 26,
+"spk": "BEN",
+"text": "Hindi siya nakalimot. Isinangla niya."
+},
+{
+"id": 27,
+"spk": "BEN",
+"text": "At may araw na hinding-hindi ko mapapatawad ang sarili ko."
+},
+{
+"id": 28,
+"spk": "BATANG BEN",
+"text": "Puro na lang kayo \"wala\"! Lahat ng kaklase ko may cellphone! Ako lang ang wala! Sana si Mama na lang ang kasama ko!"
+},
+{
+"id": 29,
+"spk": "LOLA",
+"text": "Sige, apo… pasensya na kung ito lang ang kaya ni Lola."
+},
+{
+"id": 30,
+"spk": "BEN",
+"text": "Nang gabing iyon, narinig ko siyang umiiyak sa kusina. Mag-isa. Habang nagbibilang ng barya."
+},
+{
+"id": 31,
+"spk": "BEN",
+"text": "Pagka-graduate ko ng high school, pumasa ako sa engineering sa Maynila. Pero kulang ang pambayad."
+},
+{
+"id": 32,
+"spk": "TITA MERCY",
+"text": "Ben, mag-trabaho ka na lang muna. Wala na tayong maibibigay. Matanda na ang Lola mo."
+},
+{
+"id": 33,
+"spk": "LOLA",
+"text": "Tama ang Tita mo, apo. Wala si Lola niyan…"
+},
+{
+"id": 34,
+"spk": "BEN",
+"text": "Huling araw ng enrollment. Kulang ako ng siyam na libo. Uuwi na sana ako."
+},
+{
+"id": 35,
+"spk": "MANG TOMAS",
+"text": "Iho, magsasara na kami. Kung wala kang pambayad, sa susunod na sem ka na lang."
+},
+{
+"id": 36,
+"spk": "LOLA",
+"text": "Sandali! Sandali lang po! Heto na po!"
+},
+{
+"id": 37,
+"spk": "LOLA",
+"text": "Siyam na libo, apo. Saktong-sakto. Huwag mong sasabihin sa Tita Mercy mo, ha?"
+},
+{
+"id": 38,
+"spk": "BEN",
+"text": "Tatlong buwan pala siyang gumigising ng alas-dos para magdagdag ng luto. Kaya pala lagi siyang hinihingal."
+},
+{
+"id": 39,
+"spk": "BEN",
+"text": "Nakatapos ako. Nagkatrabaho sa Makati. At gaya ng maraming apo… naging busy ako."
+},
+{
+"id": 40,
+"spk": "LOLA",
+"text": "Apo! Kumain ka na ba? May pera ka pa ba? Nagpadala ako kay Tomas, i-GCash daw niya sa'yo."
+},
+{
+"id": 41,
+"spk": "BEN",
+"text": "La naman! Ako na dapat ang nagbibigay sa inyo! Itabi n'yo na 'yan!"
+},
+{
+"id": 42,
+"spk": "LOLA",
+"text": "Wala 'yon, apo. Barya lang. Kailan ka uuwi? Ipagluluto kita ng puto."
+},
+{
+"id": 43,
+"spk": "BEN",
+"text": "Next week po, La. Promise. Medyo busy lang talaga."
+},
+{
+"id": 44,
+"spk": "BEN",
+"text": "\"Next week.\" Sinabi ko 'yon nang anim na beses."
+},
+{
+"id": 45,
+"spk": "LOLA",
+"text": "Wala 'to, apo. Ubo lang. Huwag mo akong alalahanin. Basta kumain ka nang mabuti."
+},
+{
+"id": 46,
+"spk": "TITA MERCY",
+"text": "Ben… umuwi ka na. Bumagsak si Nanay sa palengke. Nasa ospital siya. Matagal na pala siyang may sakit sa puso… itinago niya sa'tin."
+},
+{
+"id": 47,
+"spk": "BEN",
+"text": "Tatlong oras ang biyahe pauwi. Pinakamahabang tatlong oras ng buhay ko."
+},
+{
+"id": 48,
+"spk": "LOLA",
+"text": "Ayan na ang apo ko… Ang pogi-pogi. Kumain ka na ba?"
+},
+{
+"id": 49,
+"spk": "BEN",
+"text": "La, bakit hindi n'yo sinabi? Bakit lagi n'yong sinasabing wala?"
+},
+{
+"id": 50,
+"spk": "LOLA",
+"text": "Kasi apo… kung sinabi ko, uuwi ka. At ayokong maabala ang pangarap mo."
+},
+{
+"id": 51,
+"spk": "LOLA",
+"text": "May iniwan ako sa'yo… sa lata ng biskwit sa aparador. Huwag mong sasabihin sa Tita Mercy mo, ha?"
+},
+{
+"id": 52,
+"spk": "BEN",
+"text": "La naman…"
+},
+{
+"id": 53,
+"spk": "MANG TOMAS",
+"text": "Pasensya na po. Wala na po siya."
+},
+{
+"id": 54,
+"spk": "BEN",
+"text": "Hanggang sa huli… ako pa rin ang inaalala niya."
+},
+{
+"id": 55,
+"spk": "BEN",
+"text": "Bawat sobre, may sulat-kamay ni Lola. \"Pang-tuition ni Ben.\" \"Pambili ng sapatos.\" \"Para sa kasal mo, apo.\""
+},
+{
+"id": 56,
+"spk": "TITA MERCY",
+"text": "Diyos ko, 'Nay… Lahat pala ng sinasabi mong wala… itinatabi mo para sa kanya."
+},
+{
+"id": 57,
+"spk": "BEN",
+"text": "At sa ilalim ng lahat, isang sulat. Isang huling sobre: \"Pamasahe pauwi.\""
+},
+{
+"id": 58,
+"spk": "LOLA",
+"text": "Apo, lagi kong sinasabing wala. Kasi gusto kong matuto kang magsikap, at hindi umasa."
+},
+{
+"id": 59,
+"spk": "LOLA",
+"text": "Pero tuwing kailangan mo, laging meron. Kasi ikaw lang ang tunay na yaman ni Lola."
+},
+{
+"id": 60,
+"spk": "LOLA",
+"text": "Itong huling sobre, pamasahe mo pauwi. Para kahit wala na ako… lagi ka pa ring umuwi."
+},
+{
+"id": 61,
+"spk": "BEN",
+"text": "Isang taon na ang lumipas. Binuksan ko ulit ang lumang tindahan ni Lola. \"Puto ni Lola Pacing.\" Ako na ang gumigising nang alas-kuwatro."
+},
+{
+"id": 62,
+"spk": "MANG TOMAS",
+"text": "Ben, kalasa na ng kay Aling Pacing! Kung nakikita ka lang niya."
+},
+{
+"id": 63,
+"spk": "JUN-JUN",
+"text": "Tito Ben, pabili naman po ng laruan!"
+},
+{
+"id": 64,
+"spk": "BEN",
+"text": "Naku, Jun-Jun… wala si Tito niyan. Wala tayong pera."
+},
+{
+"id": 65,
+"spk": "BEN",
+"text": "Pang-meryenda mo. Huwag mong sasabihin sa Tita Mercy mo, ha?"
+},
+{
+"id": 66,
+"spk": "TITA MERCY",
+"text": "Narinig ko 'yon! Kagaya ka talaga ng Lola mo!"
+},
+{
+"id": 67,
+"spk": "BEN",
+"text": "Hanggang ngayon, hindi ko pa rin nagagastos ang huling sobre. Pamasahe pauwi. Kasi tuwing gusto kong umuwi… bumabalik ako sa kanya."
+},
+{
+"id": 68,
+"spk": "BEN",
+"text": "Kung buhay pa ang lola mo, o ang nanay mo… umuwi ka. Tawagan mo siya ngayon. Hindi mo alam kung ilan na lang ang \"next week\" n'yo."
+}
+]
