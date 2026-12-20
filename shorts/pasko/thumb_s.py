@@ -1,4 +1,4 @@
-# Thumbnails for "Pinatawad Niya Ako": Kevin in tears at 2 AM (hero) + the Christmas-party kiss in the parking lot (inset).
+# Thumbnails for "Lima Kami Dati sa Hapag": Tonton in tears at the table set for five (hero) + the whole family back at the table (inset).
 # out/thumbnail_vertical.jpg (1080x1920) + out/thumbnail_youtube.jpg (1280x720). Never stretched: crops keep the aspect.
 import os
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance
@@ -23,7 +23,7 @@ def circle(src, box, size, ring=RED):
     out = Image.new('RGBA', (size + 28, size + 28), (0, 0, 0, 0)); d = ImageDraw.Draw(out)
     d.ellipse([0, 0, size + 27, size + 27], fill=INK); d.ellipse([6, 6, size + 21, size + 21], fill=ring)
     out.paste(c, (14, 14), m); return out
-FACE = (60, 200, 860, 1000)                       # the kiss: Kevin and Trina (square crop of the 1080x1920 still)
+FACE = tuple(int(v) for v in os.environ.get('FACE', '0,500,1080,1580').split(','))   # the full table (square crop)
 
 os.makedirs('out', exist_ok=True)
 # ---- vertical: hero pushed down 280 px (top band holds the title, never over his head); kiss inset bottom-right below his chin
@@ -31,17 +31,17 @@ V = Image.new('RGBA', (1080, 1920), INK + (255,)); V.paste(HERO.crop((0, 0, 1080
 V = band(V, 0, 470, 255, 0); V = band(V, 1600, 1920, 0, 245)
 V.alpha_composite(circle(CARLA, FACE, 340, RED), (700, 1240))
 d = ImageDraw.Draw(V)
-s = 'PINATAWAD NIYA AKO...'; text(d, (540, 110), s, fit(s, 120, 1010), WHITE, stroke=9)
-s = 'ANG MALI KO,'; text(d, (540, 245), s, fit(s, 120, 1000), YEL)
-d.rounded_rectangle([40, 1470, 420, 1550], 20, fill=RED, outline=INK, width=6); text(d, (230, 1512), 'XMAS PARTY', fit('XMAS PARTY', 60, 340), WHITE, stroke=5)
-s = 'NANIWALA AKO!'; text(d, (540, 1760), s, fit(s, 150, 1010), YEL)
+s = 'LIMA KAMI DATI...'; text(d, (540, 110), s, fit(s, 120, 1010), WHITE, stroke=9)
+s = 'NGAYONG PASKO,'; text(d, (540, 245), s, fit(s, 120, 1000), YEL)
+d.rounded_rectangle([40, 1470, 420, 1550], 20, fill=RED, outline=INK, width=6); text(d, (230, 1512), 'BUO ULIT?', fit('BUO ULIT?', 60, 340), WHITE, stroke=5)
+s = 'DALAWA NA LANG!'; text(d, (540, 1760), s, fit(s, 150, 1010), YEL)
 V.convert('RGB').save('out/thumbnail_vertical.jpg', quality=92)
 # ---- YouTube: hero cropped (no stretching) on the left, dark panel on the right with the kiss inset and the text
 H = Image.new('RGBA', (1280, 720), INK + (255,))
 H.paste(HERO.crop((0, 60, 1080, 1275)).resize((640, 720)), (0, 0))
 H.alpha_composite(circle(CARLA, FACE, 280, RED), (816, 18))
 d = ImageDraw.Draw(H)
-for k, (s_, sz, col, st) in enumerate([('PINATAWAD', 70, WHITE, 6), ('NIYA AKO...', 70, WHITE, 6), ('ANG MALI KO,', 64, YEL, 6), ('NANIWALA AKO!', 80, YEL, 8)]):
+for k, (s_, sz, col, st) in enumerate([('LIMA KAMI', 70, WHITE, 6), ('DATI...', 70, WHITE, 6), ('NGAYONG PASKO,', 64, YEL, 6), ('DALAWA NA LANG!', 80, YEL, 8)]):
     text(d, (960, 380 + k * 84), s_, fit(s_, sz, 600), col, stroke=st)
 H.convert('RGB').save('out/thumbnail_youtube.jpg', quality=92)
 print('out/thumbnail_vertical.jpg out/thumbnail_youtube.jpg')
