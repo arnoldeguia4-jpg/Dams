@@ -696,3 +696,20 @@ const kab2K = (g, o, t, tl) => { g.save(); nbPage(g, o, t, tl, '#120e0c'); const
   g.fillStyle = '#23324f'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.font = HAND(120); g.fillText(s, W / 2, 820); g.fillStyle = '#c8304a'; g.font = HAND(110); g.fillText(s2, W / 2, 1010);
   if (t > 0.65) { g.globalAlpha = ss((t - 0.65) * 4); heart(g, W / 2, 1220, 70, '#e04a6a'); g.fillStyle = '#5a4a6a'; g.font = HAND(46); g.fillText('— Ako at si Verlyn', W / 2, 1420); } g.restore(); };
 Object.assign(KIND, { vtext: vtextK, fbcard: fbcardK, fbnot: fbnotK, type: typeK, reply: replyK, daily: dailyK, vcallV, short: shortK, nb: nbK, shot: shotK, lap: lapK, kab2: kab2K });
+// ===== "Ang Tatlong Magkakaibigan sa Sitio Condring" inserts =====
+// Liam's chat with Nice (top band): three "This message was deleted" bubbles pop in one by one
+const chatDelK = (g, o, t) => { const k = backE(ss(t * 5)) * ss((1 - t) * 8); g.save(); g.translate(W / 2, o.y ?? 360); g.scale(k, k);
+  g.fillStyle = 'rgba(250,250,252,0.97)'; rr(g, -450, -200, 900, 400, 40); g.fill(); g.fillStyle = '#d8283a'; g.beginPath(); g.arc(-370, -130, 36, 0, 7); g.fill(); txt(g, 'N', -370, -128, 40, '#fff', 60, { ow: 0 });
+  plain(g, 'Nice 💋', -320, -140, 36, '#1a1c24', 400, 'left'); plain(g, 'chat kay Liam', -320, -100, 26, '#8a8d93', 400, 'left', '');
+  for (let i = 0; i < 3; i++) { const q = ss((t - 0.12 - i * 0.18) * 6); if (q <= 0) continue; g.save(); g.globalAlpha *= q; g.strokeStyle = '#b8bcc4'; g.lineWidth = 3; g.setLineDash([10, 8]); rr(g, -400 + i * 40, -40 + i * 76, 620, 60, 30); g.stroke(); g.setLineDash([]);
+    plain(g, '🚫 This message was deleted', -370 + i * 40, -10 + i * 76, 28, '#8a8d93', 560, 'left', 'italic'); g.restore(); }
+  g.restore(); };
+// the scholarship letter (full-screen insert): foundation letterhead, FULL SCHOLARSHIP stamp
+const scholK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#14121a'); g.translate(W / 2, Hh / 2); const k = 0.95 + 0.05 * backE(ss(t * 4)); g.scale(k, k); g.rotate(-0.02);
+  g.fillStyle = '#fbf8ee'; rr(g, -400, -560, 800, 1120, 18); g.fill(); g.fillStyle = '#1f3a6a'; g.fillRect(-400, -560, 800, 150); g.fillStyle = '#e8c050'; g.fillRect(-400, -412, 800, 10);
+  txt(g, 'VILLAREAL FOUNDATION', 0, -500, 56, '#ffffff', 700, { ow: 0 }); plain(g, 'Scholarship Program', 0, -444, 30, '#e8d8a8', 600, 'center', '');
+  plain(g, 'Mahal na Bb. Sarah Jean,', -340, -320, 34, '#1a1c24', 680, 'left'); const body = 'Ikinagagalak naming ipaalam na ikaw ay napili para sa isang FULL SCHOLARSHIP hanggang sa iyong pagtatapos. Sagot na ng foundation ang iyong tuition at mga libro.';
+  wrap(g, body, 32, 680, '').forEach((ln, i) => plain(g, ln, -340, -240 + i * 50, 32, '#3a3a44', 680, 'left', ''));
+  const s = ss((t - 0.35) * 5); if (s > 0) { g.save(); g.globalAlpha *= s; g.translate(150, 260); g.rotate(-0.18); g.scale(1.4 - 0.4 * s, 1.4 - 0.4 * s); g.strokeStyle = '#c8283a'; g.lineWidth = 10; rr(g, -230, -70, 460, 140, 20); g.stroke(); txt(g, 'FULL SCHOLARSHIP', 0, 0, 54, '#c8283a', 420, { ow: 0 }); g.restore(); }
+  plain(g, 'Lubos na gumagalang,', -340, 420, 30, '#3a3a44', 600, 'left', ''); plain(g, 'Lupon ng Villareal Foundation', -340, 470, 32, '#1f3a6a', 600, 'left'); g.restore(); };
+Object.assign(KIND, { chatDel: chatDelK, schol: scholK });

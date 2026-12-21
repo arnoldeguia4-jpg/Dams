@@ -1476,3 +1476,71 @@ Object.assign(DEFS, {
   mma: { h: 1.55, headR: 0.155, headS: [0.98, 1.03, 1], eyeK: 0.9, skin: '#b8804e', hair: 'bun', hairC: '#3a2a24', iris: '#2a1a10', torso: 'mmA', sleeve: '#2a9a9a', sleeveLen: 0.35, pants: 'skirt', skirtC: '#2a9a9a', pantsC: '#2a9a9a', shoe: '#c8a080', slipper: true, apron: 'apronM', apronTie: '#c83a3a', earring: true, belly: 1.05 },
   nvy: { h: 1.54, headR: 0.155, headS: [0.98, 1.03, 1], eyeK: 0.88, browK: 1.2, skin: '#c48a5e', hair: 'bob', hairC: '#2a1e1a', iris: '#2a1a10', torso: 'nvA', sleeve: '#6a2a5a', sleeveLen: 0.45, pants: 'skirt', skirtC: '#2a2a34', pantsC: '#2a2a34', shoe: '#5a3a24', glasses: true, earring: true, belly: 1.06 },
 });
+// ===================== "Ang Tatlong Magkakaibigan sa Sitio Condring" =====================
+// SARAH JEAN "Sargen" (braids): kid orange floral dress; college sky-blue blouse + ID lanyard; plaza lavender top + cream cardigan; karinderya coral tee + green apron; toga; bride; ending emerald wrap blouse
+// NICE (long brown hair, pink clips): kid pink dress; college red off-shoulder polka top + denim skirt; party champagne lace gown (Sarah Jean's dress); toga
+// ANGELICA (bob + headband): kid green dress; college mustard striped knit; toga. LIAM: black tee under a denim jacket; toga.
+// HUNTER: heather-grey pocket tee + khaki shorts + tsinelas; navy suit + burgundy tie (stage); wedding barong; ending white polo
+Object.assign(TEX, {
+  sjK: () => plainTex('#f29a4a', (g, w, h) => { flowers(g, w, h, '#fbf2d8', 32); g.fillStyle = '#fbf2d8'; g.beginPath(); g.ellipse(w * 0.5, 0, 46, 22, 0, 0, Math.PI); g.fill(); g.fillStyle = '#d8702a'; g.fillRect(0, h * 0.62, w, 10); }),
+  niK: () => plainTex('#f28ab8', (g, w, h) => { dots(g, w, h, '#fbe8f2', 5, 26); g.fillStyle = '#fbfbf8'; lace(g, w * 0.36, w * 0.64, 10, 7, '#fbfbf8'); g.fillStyle = '#d8608e'; g.fillRect(0, h * 0.6, w, 10); }),
+  anK: () => plainTex('#5aa86a', (g, w, h) => { g.fillStyle = '#fbf6e0'; for (let y = 20; y < h; y += 40) g.fillRect(0, y, w, 8); g.fillStyle = '#3f8a4f'; g.beginPath(); g.ellipse(w * 0.5, 0, 46, 22, 0, 0, Math.PI); g.fill(); }),
+  sjC: () => plainTex('#9ac8ea', (g, w, h) => { g.strokeStyle = 'rgba(255,255,255,0.25)'; g.lineWidth = 2; for (let x = 0; x < w; x += 14) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); } collar(g, w, '#fbfbf8', 40); btns(g, w * 0.5, [60, 100, 140, 180], '#fbfbf8', 5);
+    g.fillStyle = '#7aaed6'; g.fillRect(w * 0.6, 70, 40, 34); g.strokeStyle = '#2a4a8a'; g.lineWidth = 5; g.beginPath(); g.moveTo(w * 0.43, 0); g.lineTo(w * 0.47, 120); g.moveTo(w * 0.57, 0); g.lineTo(w * 0.53, 120); g.stroke(); g.fillStyle = '#fbfbf8'; g.fillRect(w * 0.45, 118, 26, 34); g.fillStyle = '#2a4a8a'; g.fillRect(w * 0.45 + 4, 122, 18, 10); }),
+  sjP: () => plainTex('#efe4cc', (g, w, h) => { knit(g, w, h, 'rgba(160,140,100,0.2)'); g.fillStyle = '#b8a0d8'; g.beginPath(); g.moveTo(w * 0.38, 0); g.lineTo(w * 0.5, 60); g.lineTo(w * 0.62, 0); g.lineTo(w * 0.6, h); g.lineTo(w * 0.4, h); g.fill(); lace(g, w * 0.4, w * 0.6, 62, 4, '#fbf6ff'); btns(g, w * 0.37, [70, 120, 170], '#c8a060', 5); btns(g, w * 0.63, [70, 120, 170], '#c8a060', 5); }),
+  sjW: () => plainTex('#f2806a', (g, w, h) => { g.fillStyle = '#e06a54'; g.beginPath(); g.ellipse(w * 0.5, 0, 46, 20, 0, 0, Math.PI); g.fill(); g.fillStyle = '#fbf2e8'; g.fillRect(0, h - 16, w, 5); }),
+  apronK: () => plainTex('#2a7a5a', (g, w, h) => { g.fillStyle = '#fbf6e0'; for (let x = 0; x < w; x += 40) g.fillRect(x, 0, 6, h); g.fillStyle = '#226a4c'; g.fillRect(w * 0.4, h * 0.45, w * 0.2, 40); }),
+  sjE: () => plainTex('#1f7a6a', (g, w, h) => { g.fillStyle = '#186a5a'; g.beginPath(); g.moveTo(w * 0.34, 0); g.lineTo(w * 0.58, h * 0.7); g.lineTo(w * 0.62, h * 0.7); g.lineTo(w * 0.42, 0); g.fill(); g.fillStyle = '#f6e8c0'; g.beginPath(); g.moveTo(w * 0.4, 0); g.lineTo(w * 0.5, 50); g.lineTo(w * 0.6, 0); g.fill();
+    g.fillStyle = '#e8c050'; g.beginPath(); g.arc(w * 0.64, 70, 9, 0, 7); g.fill(); g.fillStyle = '#c89a30'; g.fillRect(0, h * 0.72, w, 8); }),
+  niC: () => plainTex('#d8283a', (g, w, h) => { dots(g, w, h, '#fbeef0', 4, 24); g.fillStyle = '#d8a67c'; g.fillRect(0, 0, w, 20); g.fillStyle = '#fbfbf8'; lace(g, 0, w, 22, 6, '#fbfbf8'); g.fillStyle = '#a81e2e'; g.fillRect(0, h * 0.7, w, 10); }),
+  niY: () => plainTex('#f2dc9a', (g, w, h) => { g.fillStyle = 'rgba(255,255,255,0.5)'; for (let i = 0; i < 70; i++) { g.beginPath(); g.arc((i * 97) % w, (i * 53) % h, 2.5, 0, 7); g.fill(); } g.fillStyle = '#e8c870'; g.beginPath(); g.ellipse(w * 0.5, 0, 60, 30, 0, 0, Math.PI); g.fill(); lace(g, w * 0.36, w * 0.64, 30, 6, '#fbf6e6');
+    g.fillStyle = '#c8a040'; g.fillRect(0, h * 0.52, w, 12); g.fillStyle = '#fbf6e6'; g.beginPath(); g.arc(w * 0.5, h * 0.52 + 6, 12, 0, 7); g.fill(); }),
+  anC: () => plainTex('#e8b83a', (g, w, h) => { g.fillStyle = '#fbf2d8'; for (let y = 8; y < h; y += 34) g.fillRect(0, y, w, 12); knit(g, w, h, 'rgba(120,80,20,0.15)'); g.fillStyle = '#c8962a'; g.beginPath(); g.ellipse(w * 0.5, 0, 44, 20, 0, 0, Math.PI); g.fill(); }),
+  liC: () => plainTex('#4a6a9a', (g, w, h) => { g.strokeStyle = 'rgba(255,255,255,0.12)'; g.lineWidth = 2; for (let x = 0; x < w; x += 8) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x + 18, h); g.stroke(); }
+    g.fillStyle = '#1e1e24'; g.beginPath(); g.moveTo(w * 0.38, 0); g.lineTo(w * 0.62, 0); g.lineTo(w * 0.58, h); g.lineTo(w * 0.42, h); g.fill(); g.fillStyle = '#e8e4d8'; g.font = 'bold 20px Arial'; g.textAlign = 'center'; g.fillText('♪', w * 0.5, 110);
+    g.fillStyle = '#3f5c88'; for (const s of [0.3, 0.7]) g.fillRect(w * s - 22, 60, 44, 36); btns(g, w * 0.36, [80, 130, 180], '#c8b080', 5); btns(g, w * 0.64, [80, 130, 180], '#c8b080', 5); }),
+  huT: () => plainTex('#9a9ea4', (g, w, h) => { noise2(g, w, h); g.fillStyle = '#8a8e94'; g.beginPath(); g.ellipse(w * 0.5, 0, 44, 20, 0, 0, Math.PI); g.fill(); g.fillStyle = '#8a8e94'; g.fillRect(w * 0.6, 60, 40, 40); g.fillStyle = '#7a7e84'; g.fillRect(w * 0.6, 60, 40, 5); }),
+  huS: () => plainTex('#1f2a4a', (g, w, h) => { g.fillStyle = '#fbfbf8'; g.beginPath(); g.moveTo(w * 0.4, 0); g.lineTo(w * 0.5, 110); g.lineTo(w * 0.6, 0); g.fill(); g.fillStyle = '#7a1a2a'; g.beginPath(); g.moveTo(w * 0.48, 14); g.lineTo(w * 0.52, 14); g.lineTo(w * 0.535, 96); g.lineTo(w * 0.5, 110); g.lineTo(w * 0.465, 96); g.fill();
+    g.fillStyle = '#16203a'; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(w * 0.5 + s * 52, 0); g.lineTo(w * 0.5 + s * 14, 112); g.lineTo(w * 0.5 + s * 30, 112); g.lineTo(w * 0.5 + s * 70, 0); g.fill(); } btns(g, w * 0.5, [140, 180], '#2a2a30', 5);
+    g.fillStyle = '#fbfbf8'; g.fillRect(w * 0.64, 70, 26, 8); g.fillStyle = '#16203a'; g.fillRect(w * 0.62, 78, 40, 3); }),
+  huB: () => plainTex('#f6f0dc', (g, w, h) => barong(g, w, h, '#f6f0dc', 'rgba(180,150,90,0.6)')),
+  huE: () => plainTex('#fbfbf8', (g, w, h) => { collar(g, w, '#1f7a6a', 36); btns(g, w * 0.5, [50, 84], '#1f7a6a', 4); g.fillStyle = '#1f7a6a'; g.fillRect(0, h - 14, w, 6); g.fillStyle = '#1f7a6a'; g.font = 'bold 18px Arial'; g.textAlign = 'center'; g.fillText('SK', w * 0.66, 90); }),
+  nwG: () => plainTex('#f2a0b8', (g, w, h) => { flowers(g, w, h, '#fbfbf8', 28); g.fillStyle = '#d8809a'; g.beginPath(); g.ellipse(w * 0.5, 0, 50, 24, 0, 0, Math.PI); g.fill(); }),
+  emc: () => plainTex('#efe6cc', (g, w, h) => barong(g, w, h, '#efe6cc', 'rgba(120,110,80,0.45)')),
+  kd1: () => plainTex('#3a8ad0', (g, w, h) => { g.fillStyle = '#fbfbf8'; for (let y = 10; y < h; y += 30) g.fillRect(0, y, w, 10); g.fillStyle = '#2a6ab0'; g.beginPath(); g.ellipse(w * 0.5, 0, 44, 20, 0, 0, Math.PI); g.fill(); }),
+  kd2: () => plainTex('#f2c84a', (g, w, h) => { heartsT(g, w, h, '#fbfbf8', 30, 6); g.fillStyle = '#fbfbf8'; lace(g, w * 0.36, w * 0.64, 10, 7, '#fbfbf8'); }),
+});
+const noise2 = (g, w, h) => { g.fillStyle = 'rgba(255,255,255,0.12)'; for (let i = 0; i < 900; i++) g.fillRect((i * 97) % w, (i * 61) % h, 2, 2); };
+const SJB = { h: 1.58, headR: 0.15, headS: [0.97, 1.04, 1], eyeK: 1.06, skin: '#c8926a', hair: 'braids', hairC: '#1e1410', iris: '#3a2416', earring: true, earringC: '#fbf6ee', thin: 0.88 };
+const NIB = { h: 1.6, headR: 0.15, headS: [0.97, 1.04, 1], eyeK: 1.04, browK: 1.2, skin: '#e0b090', hair: 'long', hairC: '#5a321e', iris: '#3a2416', earring: true, earringC: '#f2c94c', thin: 0.86 };
+const ANB = { h: 1.56, headR: 0.15, headS: [0.97, 1.04, 1], eyeK: 1.02, browK: 1.15, skin: '#b8784a', hair: 'bob', hairC: '#1a1210', iris: '#2a1a10', headband: '#e85a8a', thin: 0.9 };
+const LIB = { h: 1.74, headR: 0.15, headS: [0.96, 1.05, 1], eyeK: 0.96, skin: '#c48a5e', hair: 'messy', hairC: '#16100c', iris: '#2a1a10', thin: 0.95 };
+const HUB = { h: 1.76, headR: 0.15, headS: [0.95, 1.06, 1], eyeK: 0.94, skin: '#b07c54', hair: 'neat', hairC: '#120e0c', iris: '#2a1a10', thin: 0.97 };
+const KIDB = { h: 1.1, headR: 0.15, eyeK: 1.14, iris: '#2a1a10', sleeveLen: 0.3, pants: 'skirt', shoe: '#e8584a', slipper: true, thin: 0.95 };
+Object.assign(DEFS, {
+  sjK: { ...KIDB, skin: SJB.skin, hair: 'braids', hairC: SJB.hairC, torso: 'sjK', sleeve: '#f29a4a', skirtC: '#f29a4a', pantsC: '#f29a4a' },
+  niK: { ...KIDB, skin: NIB.skin, hair: 'pony', hairC: NIB.hairC, torso: 'niK', sleeve: '#f28ab8', skirtC: '#f28ab8', pantsC: '#f28ab8', shoe: '#fbfbf8' },
+  anK: { ...KIDB, skin: ANB.skin, hair: 'bob', hairC: ANB.hairC, torso: 'anK', sleeve: '#5aa86a', skirtC: '#5aa86a', pantsC: '#5aa86a', shoe: '#f2c230' },
+  sjC: { ...SJB, torso: 'sjC', sleeve: '#9ac8ea', sleeveLen: 0.35, pants: 'jeans', pantsC: '#3a4a6a', shoe: '#fbfbf8' },
+  sjP: { ...SJB, torso: 'sjP', sleeve: '#efe4cc', sleeveLen: 0.95, pants: 'skirt', skirtC: '#5a4a7a', pantsC: '#5a4a7a', shoe: '#c8a080' },
+  sjW: { ...SJB, torso: 'sjW', sleeve: '#f2806a', sleeveLen: 0.3, pants: 'jeans', pantsC: '#2a3a52', shoe: '#2a6ab0', slipper: true, apron: 'apronK', apronTie: '#1f5a40' },
+  sjH: { ...SJB, torso: 'sjW', sleeve: '#f2806a', sleeveLen: 0.3, pants: 'jeans', pantsC: '#2a3a52', shoe: '#2a6ab0', slipper: true },
+  sjG: { ...SJB, torso: 'toga', sleeve: '#17171d', sleeveLen: 1, pants: 'skirt', skirtC: '#17171d', pantsC: '#17171d', shoe: '#1a1a1e', grad: true },
+  sjBr: { ...SJB, hair: 'veil', torso: 'gown', sleeve: '#fbf8f2', sleeveLen: 0.35, pants: 'skirt', skirtC: '#fbf8f2', pantsC: '#fbf8f2', shoe: '#f2e6d8', gown: true, pearls: true },
+  sjE: { ...SJB, torso: 'sjE', sleeve: '#1f7a6a', sleeveLen: 0.55, pants: 'skirt', skirtC: '#f2e8d0', pantsC: '#f2e8d0', shoe: '#c8a060', earringC: '#e8c050' },
+  niC: { ...NIB, torso: 'niC', sleeve: '#e0b090', sleeveLen: 0.02, pants: 'skirt', skirtC: '#4a6a9a', pantsC: '#4a6a9a', shoe: '#d8283a' },
+  niY: { ...NIB, torso: 'niY', sleeve: '#e0b090', sleeveLen: 0.02, pants: 'skirt', skirtC: '#f2dc9a', pantsC: '#f2dc9a', shoe: '#e8c870', gown: true, pearls: true },
+  niG: { ...NIB, torso: 'toga', sleeve: '#17171d', sleeveLen: 1, pants: 'skirt', skirtC: '#17171d', pantsC: '#17171d', shoe: '#d8283a', grad: true },
+  anC: { ...ANB, torso: 'anC', sleeve: '#e8b83a', sleeveLen: 0.55, pants: 'jeans', pantsC: '#2a3a5a', shoe: '#fbfbf8' },
+  anG: { ...ANB, torso: 'toga', sleeve: '#17171d', sleeveLen: 1, pants: 'skirt', skirtC: '#17171d', pantsC: '#17171d', shoe: '#1a1a1e', grad: true },
+  liC: { ...LIB, torso: 'liC', sleeve: '#4a6a9a', sleeveLen: 0.95, pants: 'jeans', pantsC: '#22283a', shoe: '#fbfbf8', watch: true },
+  liG: { ...LIB, torso: 'toga', sleeve: '#17171d', sleeveLen: 1, pants: 'slacks', pantsC: '#17171d', shoe: '#1a1a1e', grad: true },
+  huT: { ...HUB, torso: 'huT', sleeve: '#9a9ea4', sleeveLen: 0.32, pants: 'shorts', pantsC: '#b8a47a', shoe: '#2a2a30', slipper: true },
+  huS: { ...HUB, torso: 'huS', sleeve: '#1f2a4a', sleeveLen: 1, pants: 'slacks', pantsC: '#1f2a4a', shoe: '#5a3a22', watch: true },
+  huB: { ...HUB, torso: 'huB', sleeve: '#f6f0dc', sleeveLen: 1, pants: 'plain', pantsC: '#16161a', shoe: '#1a1210', watch: true },
+  huE: { ...HUB, torso: 'huE', sleeve: '#fbfbf8', sleeveLen: 0.32, pants: 'slacks', pantsC: '#c8b48a', shoe: '#5a3a22', watch: true },
+  nwG: { h: 1.58, headR: 0.15, headS: [0.97, 1.04, 1], eyeK: 1.04, skin: '#d8a67c', hair: 'pony', hairC: '#3a2216', iris: '#3a2416', torso: 'nwG', sleeve: '#f2a0b8', sleeveLen: 0.3, pants: 'skirt', skirtC: '#fbfbf8', pantsC: '#fbfbf8', shoe: '#f2a0b8', earring: true, thin: 0.88 },
+  emc: { h: 1.68, headR: 0.155, headS: [0.98, 1.04, 1], eyeK: 0.88, skin: '#a8704a', hair: 'neat', hairC: '#2a2428', iris: '#2a1a10', torso: 'emc', sleeve: '#efe6cc', sleeveLen: 1, pants: 'plain', pantsC: '#22242c', shoe: '#1a1210', glasses: true, belly: 1.04 },
+  kd1: { h: 1.02, headR: 0.15, eyeK: 1.16, skin: '#c08a5e', hair: 'neat', hairC: '#16100c', iris: '#2a1a10', torso: 'kd1', sleeve: '#3a8ad0', sleeveLen: 0.3, pants: 'shorts', pantsC: '#c8b48a', shoe: '#fbfbf8', shortLeg: true },
+  kd2: { h: 0.92, headR: 0.15, eyeK: 1.18, skin: '#c8926a', hair: 'braids', hairC: '#1e1410', iris: '#3a2416', torso: 'kd2', sleeve: '#f2c84a', sleeveLen: 0.3, pants: 'skirt', skirtC: '#f2c84a', pantsC: '#f2c84a', shoe: '#f28ab8', thin: 0.95 },
+});
