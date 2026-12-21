@@ -617,3 +617,82 @@ const nweekK = (g, o, t, tl) => { const out = ss((1 - t) * 8); g.save(); g.globa
     const x = ss((t * 7 - i - 0.6) * 3); if (x > 0) { g.strokeStyle = '#e04040'; g.lineWidth = 7; g.beginPath(); g.moveTo(-280, 0); g.lineTo(-280 + 560 * x, 0); g.stroke(); } g.restore(); }
   g.restore(); };
 Object.assign(KIND, { lcall: lcallK, lnote: lnoteK, envs: envsK, lletter: lletterK, nweek: nweekK });
+// ===== "Para sa'yo, Verlyn" inserts (top-band cards never over a face; full-screen inserts have nothing behind them) =====
+const vAv = (g, x, y, r) => faceAv(g, x, y, r, '#ffd0dc', '#d8a47a', '#2a1812', '#f2d24a');
+const aAv = (g, x, y, r) => faceAv(g, x, y, r, '#cfe4f2', '#b07c54', '#16100c', '#2a3a5e');
+const popIn = (t, a = 5, b = 8) => backE(ss(t * a)) * ss((1 - t) * b);
+// lock-screen text notification: "Verlyn ❤  •  ngayon" + the message
+const vtextK = (g, o, t) => { const k = popIn(t); g.save(); g.translate(W / 2, o.y ?? 300); g.scale(k, k);
+  g.fillStyle = 'rgba(22,24,32,0.94)'; rr(g, -470, -150, 940, 300, 50); g.fill(); vAv(g, -370, -45, 62);
+  plain(g, 'Verlyn ❤', -280, -88, 48, '#ffffff', 460, 'left', 'bold'); plain(g, o.time || '11:48 PM', 420, -88, 30, '#9aa0ac', 220, 'right', '');
+  const L = wrap(g, o.text, 40, 680, ''); L.forEach((ln, i) => plain(g, ln, -280, -20 + i * 52, 40, '#e8ecf2', 700, 'left', '')); g.restore(); };
+// her Facebook profile photo card (+ the Add Friend button, pressed at o.press)
+const fbcardK = (g, o, t) => { const k = popIn(t, 5, 9); g.save(); g.translate(W / 2, o.y ?? 420); g.scale(k, k);
+  g.fillStyle = '#ffffff'; rr(g, -430, -300, 860, 600, 40); g.fill(); g.save(); rr(g, -430, -300, 860, 330, 40); g.clip(); const gr = g.createLinearGradient(0, -300, 0, 30); gr.addColorStop(0, '#ffd8a8'); gr.addColorStop(1, '#f2a0b8'); g.fillStyle = gr; g.fillRect(-430, -300, 860, 330);
+  for (let i = 0; i < 9; i++) heart(g, -380 + i * 95, -250 + (i % 3) * 40, 14, 'rgba(255,255,255,0.6)'); g.restore();
+  vAv(g, 0, -90, 120); plain(g, 'Verlyn', 0, 100, 56, '#1a1c24', 700, 'center', 'bold'); plain(g, 'Nakangiti lang palagi 🌸', 0, 152, 32, '#65676b', 700, 'center', '');
+  if (o.press != null) { const p = t > o.press; g.fillStyle = p ? '#e4e6eb' : '#1877f2'; rr(g, -260, 200, 520, 80, 16); g.fill(); plain(g, p ? '✓ Request sent' : '➕ Add Friend', 0, 240, 38, p ? '#1a1c24' : '#ffffff', 480, 'center', 'bold');
+    if (Math.abs(t - o.press) < 0.05) { g.fillStyle = 'rgba(255,255,255,0.5)'; g.beginPath(); g.arc(60, 240, 40 + 400 * Math.abs(t - o.press), 0, 7); g.fill(); } }
+  g.restore(); };
+// Facebook notification: "Verlyn accepted your friend request."
+const fbnotK = (g, o, t) => { const k = popIn(t); g.save(); g.translate(W / 2, o.y ?? 300); g.scale(k, k);
+  g.fillStyle = 'rgba(250,250,252,0.97)'; rr(g, -470, -120, 940, 240, 44); g.fill(); g.fillStyle = '#1877f2'; g.beginPath(); g.arc(-390, -60, 30, 0, 7); g.fill(); plain(g, 'f', -390, -58, 40, '#fff', 60, 'center', 'bold');
+  vAv(g, -330, 30, 58); plain(g, 'Verlyn', -250, 6, 40, '#1a1c24', 300, 'left', 'bold'); plain(g, 'accepted your friend request.', -250, 56, 34, '#3a3c44', 660, 'left', ''); plain(g, '8:02 AM', 420, -70, 28, '#8a8d93', 200, 'right', ''); g.restore(); };
+// the first message: typed, erased, typed again, sent
+const chatHead = (g, name) => { g.fillStyle = 'rgba(250,250,252,0.98)'; rr(g, -470, -230, 940, 460, 44); g.fill(); vAv(g, -390, -165, 40); plain(g, name || 'Verlyn', -330, -170, 38, '#1a1c24', 400, 'left', 'bold'); g.fillStyle = '#e4e6eb'; g.fillRect(-470, -112, 940, 3); };
+const typeK = (g, o, t) => { const k = popIn(t, 6, 10); g.save(); g.translate(W / 2, o.y ?? 330); g.scale(k, k); chatHead(g);
+  const seq = [['Hi.', 0.08, 0.16, 0.24], ['Hello po.', 0.3, 0.4, 0.5], ['Hi, Verlyn, good evening.', 0.56, 0.78, 2]]; let cur = '', sent = t > 0.86;
+  for (const [s, a, b, d] of seq) { if (t >= a && t < d) { const n = t < b ? Math.ceil(s.length * (t - a) / (b - a)) : s.length; cur = s.slice(0, n); if (t > (b + d) / 2 && d < 2) cur = s.slice(0, Math.max(0, Math.round(s.length * (1 - (t - (b + d) / 2) / ((d - b) / 2))))); } }
+  if (sent) { g.fillStyle = '#0084ff'; rr(g, -30, -80, 470, 80, 40); g.fill(); plain(g, 'Hi, Verlyn, good evening.', 205, -38, 32, '#fff', 440, 'center', ''); plain(g, 'Sent', 430, 26, 26, '#8a8d93', 200, 'right', ''); cur = ''; }
+  g.fillStyle = '#f0f2f5'; rr(g, -430, 110, 760, 84, 42); g.fill(); plain(g, (cur || (sent ? 'Aa' : '')) + (!sent && Math.floor(t * 40) % 2 ? '|' : ''), -400, 152, 36, cur ? '#1a1c24' : '#9aa0ac', 680, 'left', '');
+  g.fillStyle = '#0084ff'; g.beginPath(); g.moveTo(370, 130); g.lineTo(420, 152); g.lineTo(370, 174); g.closePath(); g.fill(); g.restore(); };
+// her reply under his message
+const replyK = (g, o, t) => { const k = popIn(t, 6, 10); g.save(); g.translate(W / 2, o.y ?? 330); g.scale(k, k); chatHead(g);
+  g.fillStyle = '#0084ff'; rr(g, -30, -90, 470, 76, 38); g.fill(); plain(g, 'Hi, Verlyn, good evening.', 205, -51, 32, '#fff', 440, 'center', '');
+  if (t > 0.12) { const a = backE(ss((t - 0.12) * 6)); g.save(); g.translate(-200, 60); g.scale(a, a); g.fillStyle = '#e4e6eb'; rr(g, -240, -60, 640, 120, 38); g.fill(); plain(g, 'Good evening din 😂', -210, -22, 32, '#1a1c24', 580, 'left', ''); plain(g, 'Bakit ang formal mo? 🙈', -210, 24, 32, '#1a1c24', 580, 'left', ''); g.restore(); }
+  g.restore(); };
+// everyday messages piling up
+const dailyK = (g, o, t) => { const k = popIn(t, 6, 10); g.save(); g.translate(W / 2, o.y ?? 360); g.scale(k, k); chatHead(g); g.fillStyle = 'rgba(250,250,252,0.98)'; rr(g, -470, 180, 940, 120, 0); g.fill(); rr(g, -470, 200, 940, 130, 44); g.fill();
+  const M = [['Good morning ☀️', 1, 0.3], ['Kumain ka na ba? 🍚', 1, 0.48], ['Opo hehe, ikaw? 😊', 0, 0.58], ['Ingat ka ha ❤️', 1, 0.72], ['Good night 🌙', 0, 0.86]];
+  M.forEach(([s, me, at], i) => { const a = ss((t - at) * 7); if (a <= 0) return; g.globalAlpha = a; const y = -80 + i * 82; g.fillStyle = me ? '#0084ff' : '#e4e6eb'; const x0 = me ? 30 : -430; rr(g, x0, y - 34, 400, 68, 34); g.fill(); plain(g, s, x0 + 200, y, 30, me ? '#fff' : '#1a1c24', 380, 'center', ''); });
+  g.restore(); };
+// a voice call that never ends: name + h:mm:ss counting
+const vcallV = (g, o, t, tl) => { const k = popIn(t, 6, 10); g.save(); g.translate(W / 2, o.y ?? 260); g.scale(k, k);
+  g.fillStyle = 'rgba(20,18,28,0.9)'; rr(g, -430, -84, 860, 168, 84); g.fill(); (o.who === 'ako' ? aAv : vAv)(g, -340, 0, 58); g.fillStyle = '#3ac060'; g.beginPath(); g.arc(-292, -44, 14, 0, 7); g.fill();
+  txt(g, o.name || 'Verlyn ❤', -250, -28, 50, '#fff', 420, { ow: 0, align: 'left' }); const s = Math.floor((o.t0 || 0) + tl), hh = Math.floor(s / 3600), mm = Math.floor(s / 60) % 60, sc = s % 60;
+  plain(g, (o.video ? '📹 video call • ' : '📞 ') + (hh ? hh + ':' + String(mm).padStart(2, '0') : mm) + ':' + String(sc).padStart(2, '0'), -250, 36, 32, '#cfd6e0', 520, 'left', '');
+  g.fillStyle = '#e04040'; g.beginPath(); g.arc(350, 0, 50, 0, 7); g.fill(); g.fillStyle = '#fff'; g.save(); g.translate(350, 0); g.rotate(2.3); rr(g, -25, -9, 50, 18, 8); g.fill(); g.restore(); g.restore(); };
+// a year later: his long messages, her short replies
+const shortK = (g, o, t) => { const k = popIn(t, 6, 10); g.save(); g.translate(W / 2, o.y ?? 360); g.scale(k, k); g.fillStyle = 'rgba(250,250,252,0.98)'; rr(g, -470, -270, 940, 560, 44); g.fill(); vAv(g, -390, -205, 40); plain(g, 'Verlyn ❤', -330, -210, 38, '#1a1c24', 400, 'left', 'bold'); g.fillStyle = '#e4e6eb'; g.fillRect(-470, -152, 940, 3);
+  const M = [['Love, kumain ka na? Ingat ka pauwi ha ❤️ miss na kita 🥺', 1, 0.05], ['k', 0, 0.3], ['Tawag ako mamaya? 🙂', 1, 0.5], ['busy ako', 0, 0.7]];
+  let y = -100; M.forEach(([s, me, at]) => { const a = ss((t - at) * 7); const L = wrap(g, s, 30, 400, ''); const hgt = 30 + L.length * 40; if (a > 0) { g.globalAlpha = a; const x0 = me ? 40 : -430, wd = me ? 400 : Math.max(110, L[0].length * 20 + 50); g.fillStyle = me ? '#0084ff' : '#e4e6eb'; rr(g, x0, y, wd, hgt, 30); g.fill(); L.forEach((ln, i) => plain(g, ln, x0 + 24, y + 34 + i * 40, 30, me ? '#fff' : '#1a1c24', 380, 'left', '')); } y += hgt + 16; });
+  g.globalAlpha = 1; if (t > 0.82) plain(g, 'Seen', 430, 262, 26, '#8a8d93', 200, 'right', ''); g.restore(); };
+// notebook pages (full-screen insert): her handwriting, lines appear one by one
+const nbPage = (g, o, t, tl, bg) => { const al = insertBg(g, o, t, tl, bg || '#130f0c'); const z = 1 + 0.04 * ss(t); g.translate(W / 2, Hh / 2); g.scale(z, z); g.rotate(o.rot ?? -0.015); g.translate(-W / 2, -Hh / 2);
+  g.fillStyle = '#7a1e2a'; rr(g, 70, 230, W - 140, 1480, 18); g.fill(); g.fillStyle = '#fbf6e6'; rr(g, 96, 250, W - 184, 1440, 10); g.fill();
+  g.strokeStyle = 'rgba(120,150,200,0.35)'; g.lineWidth = 3; for (let y = 430; y < 1660; y += 90) { g.beginPath(); g.moveTo(130, y); g.lineTo(W - 120, y); g.stroke(); } g.strokeStyle = 'rgba(220,90,90,0.45)'; g.beginPath(); g.moveTo(200, 270); g.lineTo(200, 1670); g.stroke(); return al; };
+const nbK = (g, o, t, tl) => { g.save(); nbPage(g, o, t, tl);
+  g.fillStyle = '#2a2a6a'; g.font = HAND(60); g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillText(o.head || 'Mga hindi ko masabi:', 230, 380);
+  (o.lines || []).forEach((ln, i) => { const a = ss((t * ((o.lines.length) + 1) - i - 0.4) * 2); if (a <= 0) return; g.globalAlpha = a; g.font = HAND(52); g.fillStyle = i % 2 ? '#6a2a4a' : '#23324f'; const L = handWrap(g, ln, 52, W - 380); L.forEach((l2, j) => g.fillText(l2, 230, 500 + i * 230 + j * 80)); });
+  g.restore(); };
+// the last page: the printed screenshot of his first message, taped, hearts around it
+const shotK = (g, o, t, tl) => { g.save(); nbPage(g, o, t, tl, '#100c0a'); const a = backE(ss((t - 0.05) * 4));
+  g.save(); g.translate(W / 2, 860); g.rotate(-0.04); g.scale(a, a); g.fillStyle = 'rgba(0,0,0,0.2)'; rr(g, -366, -246, 740, 500, 14); g.fill(); g.fillStyle = '#ffffff'; rr(g, -370, -250, 740, 500, 14); g.fill();
+  aAv(g, -290, -170, 44); plain(g, 'AKO', -230, -172, 36, '#1a1c24', 300, 'left', 'bold'); plain(g, '2025', 320, -172, 28, '#8a8d93', 200, 'right', '');
+  g.fillStyle = '#0084ff'; rr(g, -250, -40, 560, 96, 48); g.fill(); plain(g, 'Hi, Verlyn, good evening.', 30, 8, 38, '#fff', 520, 'center', ''); plain(g, 'Sent', 300, 110, 26, '#8a8d93', 200, 'right', '');
+  g.fillStyle = 'rgba(240,230,180,0.75)'; for (const [x, y, r] of [[-330, -250, -0.5], [330, -250, 0.5]]) { g.save(); g.translate(x, y); g.rotate(r); g.fillRect(-70, -22, 140, 44); g.restore(); } g.restore();
+  if (t > 0.3) { g.globalAlpha = ss((t - 0.3) * 4); g.fillStyle = '#c8304a'; g.font = HAND(58); g.textAlign = 'center'; g.fillText('Dito nagsimula ang lahat. ❤', W / 2, 1300); for (const [x, y] of [[220, 1420], [W - 220, 1420], [W / 2, 1480]]) heart(g, x, y, 30, '#e04a6a'); }
+  g.restore(); };
+// the reveal: the frame shrinks into a laptop screen with a video player
+const lapK = (g, o, t, tl, src) => { const k = ss(t * 1.15), sc = 1 - 0.5 * k, cx = W / 2, cy = Hh * (0.5 - 0.06 * k); g.save();
+  g.fillStyle = `rgba(14,10,12,${k})`; g.fillRect(0, 0, W, Hh); const sw = W * sc, shh = Hh * sc;
+  if (k > 0.02) { g.fillStyle = '#1a1a1e'; rr(g, cx - sw / 2 - 26 * k, cy - shh / 2 - 26 * k, sw + 52 * k, shh + 52 * k, 22 * k); g.fill(); g.fillStyle = '#b8bec8'; rr(g, cx - sw / 2 - 90 * k, cy + shh / 2 + 26 * k, sw + 180 * k, 40 * k, 12 * k); g.fill(); }
+  g.drawImage(src, cx - sw / 2, cy - shh / 2, sw, shh);
+  if (k > 0.3) { g.globalAlpha = ss((k - 0.3) * 3); g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(cx - sw / 2, cy + shh / 2 - 90, sw, 90); g.fillStyle = '#ff3a5c'; g.fillRect(cx - sw / 2 + 24, cy + shh / 2 - 36, (sw - 48) * 0.93, 8); g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(cx - sw / 2 + 24 + (sw - 48) * 0.93, cy + shh / 2 - 36, (sw - 48) * 0.07, 8);
+    plain(g, '▶  4:58 / 5:29', cx - sw / 2 + 24, cy + shh / 2 - 62, 24, '#ffffff', 300, 'left', 'bold'); plain(g, "Para sa'yo, Verlyn ❤", cx + sw / 2 - 24, cy + shh / 2 - 62, 24, '#ffffff', 300, 'right', 'bold'); }
+  g.restore(); };
+// the notebook's new page in his handwriting
+const kab2K = (g, o, t, tl) => { g.save(); nbPage(g, o, t, tl, '#120e0c'); const n = Math.round(22 * cl((t - 0.08) / 0.55)); const s = 'Kabanata 2:'.slice(0, Math.min(11, n)), s2 = 'Tayo pa rin.'.slice(0, Math.max(0, n - 11));
+  g.fillStyle = '#23324f'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.font = HAND(120); g.fillText(s, W / 2, 820); g.fillStyle = '#c8304a'; g.font = HAND(110); g.fillText(s2, W / 2, 1010);
+  if (t > 0.65) { g.globalAlpha = ss((t - 0.65) * 4); heart(g, W / 2, 1220, 70, '#e04a6a'); g.fillStyle = '#5a4a6a'; g.font = HAND(46); g.fillText('— Ako at si Verlyn', W / 2, 1420); } g.restore(); };
+Object.assign(KIND, { vtext: vtextK, fbcard: fbcardK, fbnot: fbnotK, type: typeK, reply: replyK, daily: dailyK, vcallV, short: shortK, nb: nbK, shot: shotK, lap: lapK, kab2: kab2K });

@@ -76,6 +76,19 @@ export const mkTape = (parent) => { const p = new THREE.Group(); parent.add(p); 
 const tapeMesh = (parent, x, y, z, ry = 0, rx = -Math.PI / 2, c = '#2a2a30') => { const t = group({ parent, x, y, z, ry }); const b = tbox(0.1, 0.012, 0.064, toon(c), { parent: t });
   plane(0.086, 0.034, toon('#f6eed6'), { parent: t, y: 0.0065, z: -0.008, rx }); tbox(0.086, 0.001, 0.004, toon('#d84a3a'), { parent: t, y: 0.0068, z: -0.022 }); return t; };
 
+// ===== "Para sa'yo, Verlyn" props =====
+// laptop (opens toward +z: the screen faces the sitter behind it); the screen shows the paused video
+export const mkLaptop = (parent) => { const p = new THREE.Group(); parent.add(p); const m = toon('#b8bec8'); const b = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.018, 0.24), m); b.castShadow = true; p.add(b);
+  const kb = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.002, 0.12), toon('#2a2a30')); kb.position.set(0, 0.01, 0.03); p.add(kb);
+  const lid = new THREE.Group(); lid.position.set(0, 0.009, -0.12); lid.rotation.x = -1.85; p.add(lid); const lb = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.012, 0.24), m); lb.position.z = 0.12; lb.castShadow = true; lid.add(lb);
+  const sc = new THREE.Mesh(new THREE.PlaneGeometry(0.31, 0.2), new THREE.MeshBasicMaterial({ map: ctex(310, 200, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#5a2a28'); gr.addColorStop(1, '#2a1418'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#ffc890'; g.beginPath(); g.arc(w * 0.5, h * 0.42, 6, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,0.9)'; g.beginPath(); g.moveTo(w * 0.47, h * 0.3); g.lineTo(w * 0.56, h * 0.42); g.lineTo(w * 0.47, h * 0.54); g.fill();
+    g.fillStyle = '#ff3a5c'; g.fillRect(12, h - 18, (w - 24) * 0.92, 5); g.fillStyle = '#ffffff'; g.font = 'bold 18px Arial'; g.fillText("Para sa'yo, Verlyn", 12, h - 28); }) }));
+  sc.position.set(0, -0.007, 0.12); sc.rotation.x = Math.PI / 2; lid.add(sc); p.userData.lid = lid; p.visible = false; return p; };
+// milk tea cup with a straw and pearls
+export const mkMilkTea = (parent) => { const p = new THREE.Group(); parent.add(p); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.036, 0.16, 16), new THREE.MeshPhongMaterial({ color: '#e8c8a0', transparent: true, opacity: 0.92 })); c.position.y = 0.08; c.castShadow = true; p.add(c);
+  const pr = new THREE.Mesh(new THREE.CylinderGeometry(0.037, 0.035, 0.03, 16), toon('#3a2218')); pr.position.y = 0.02; p.add(pr); const l = new THREE.Mesh(new THREE.CylinderGeometry(0.047, 0.047, 0.01, 16), toon('#f2f2ee')); l.position.y = 0.165; p.add(l);
+  const st = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.12, 8), toon('#f25a8a')); st.position.set(0.012, 0.21, 0); st.rotation.z = -0.15; p.add(st); p.visible = false; return p; };
 export const X = { reg: 2480, room: 0, street: 40, hosp: 80, work: 120, house: 160, hall: 200, roof: 240, resto: 280, office: 320, mall: 360, recep: 400, bakery: 440, school: 480, gate: 520, prin: 560, cls: 600, mkt: 640, yard: 680, dubai: 720, sala: 760, studio: 800, store: 840, muni: 880, shop: 920, brgy: 960, rent: 1000, site: 1040, lorna: 1080, kwarto: 1120, condo: 1160, hk: 1200, talyer: 1240, bundok: 1500, kanto: 1700, pawnI: 1760, garden: 1800, kwarto2: 1840, party: 1880, flash: 1920, church: 1960, port: 2000, cabin: 2040, court: 2080, jhouse: 2120, beach: 2160, gardenR: 2200, apt: 2240, park: 2280, nst: 2320, bahay: 2400, airport: 2440 };
 export const mkNotebook = (parent) => { const p = new THREE.Group(); parent.add(p); const b = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.012, 0.22), toon('#2a5a8a')); b.castShadow = true; p.add(b);
   const pg = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.014, 0.21), toon('#f6f2e4')); pg.position.y = -0.002; p.add(pg); const st = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.013, 0.22), toon('#c8a030')); st.position.set(-0.065, 0.001, 0); p.add(st); p.visible = false; return p; };
@@ -1252,7 +1265,7 @@ export const build = () => {
     { const dk = group({ parent: R, x: 1.5, z: -0.9 }); tbox(0.5, 0.04, 1.0, toon('#ffffff', T.wood()), { parent: dk, y: 0.74 }); for (const [a, b] of [[-0.22, -0.45], [0.22, -0.45], [-0.22, 0.45], [0.22, 0.45]]) tbox(0.04, 0.72, 0.04, toon('#3a2a1e'), { parent: dk, x: a, y: 0.36, z: b });
       for (let k = 0; k < 5; k++) tbox(0.2, 0.03, 0.28, toon(['#c8302a', '#2a6ab0', '#f2c230', '#3a8a5a', '#fbfaf2'][k]), { parent: dk, x: 0.05, y: 0.775 + k * 0.032, z: 0.3, ry: 0.1 * k });
       const lp = group({ parent: dk, x: 0.1, y: 0.76, z: -0.35 }); cyl(0.06, 0.07, 0.02, toon('#2a2a30'), { parent: lp }); cyl(0.01, 0.01, 0.35, toon('#2a2a30'), { parent: lp, y: 0.17 }); cyl(0.05, 0.09, 0.1, toon('#f2e6c8', null, { emissive: new THREE.Color('#5a4a20') }), { parent: lp, y: 0.36 }); }
-    windowAt(R, 0.9, 1.55, -1.6, 0.8, 0.8, winNightP());
+    windowAt(R, 0.9, 1.55, -1.6, 0.8, 0.8, winNightP()); H.kwWinD = windowAt(R, 0.9, 1.55, -1.595, 0.8, 0.8, winDay()); H.kwWinD.visible = false;
     photo(R, -1.2, 1.7, -1.6, family, 0.3, 0.36);
     { const ds = seatC(R, 0.95, -0.9, -Math.PI / 2, '#2a3a5a'); }
     bulb(R, 0, 2.4, -0.2, H, 1.2, '#ffe0b0', 6); }
@@ -1528,7 +1541,7 @@ export const build = () => {
     const bd = group({ parent: R, x: -0.3, z: -1.15 }); tbox(1.9, 0.32, 1.1, toon('#ffffff', T.wood()), { parent: bd, y: 0.16 }); tbox(1.85, 0.14, 1.05, toon('#f2eaf6'), { parent: bd, y: 0.38 }); tbox(1.9, 0.1, 0.05, toon('#9a7ac8'), { parent: bd, y: 0.44, z: 0.53 });
     tbox(0.6, 0.1, 0.32, toon('#fbfbf8'), { parent: bd, x: -0.55, y: 0.5, z: -0.3 }); tbox(1.0, 0.04, 0.9, toon('#b8a0d8'), { parent: bd, x: 0.35, y: 0.47, z: 0.02 }); tbox(1.95, 0.9, 0.06, toon('#ffffff', T.wood()), { parent: bd, y: 0.6, z: -0.55 });
     const tb = group({ parent: R, x: 1.4, z: -1.2 }); tbox(0.8, 0.04, 0.5, toon('#ffffff', T.wood()), { parent: tb, y: 0.74 }); for (const [a, b] of [[-0.35, -0.2], [0.35, -0.2], [-0.35, 0.2], [0.35, 0.2]]) cyl(0.02, 0.02, 0.72, toon('#5a3a2a'), { parent: tb, x: a, z: b, y: 0.37 });
-    tbox(0.5, 0.65, 0.03, toon('#cfe0ea'), { parent: tb, y: 1.15, z: -0.22 }); for (let k = 0; k < 4; k++) { const b = mkBilao(tb); b.visible = true; b.scale.setScalar(0.4); b.position.set(-0.22 + (k % 2) * 0.44, 0.77 + Math.floor(k / 2) * 0.03, 0.05); }
+    tbox(0.5, 0.65, 0.03, toon('#cfe0ea'), { parent: tb, y: 1.15, z: -0.22 }); for (const [x, c, hh] of [[-0.25, '#f2a0c0', 0.12], [-0.14, '#c8a8f0', 0.09], [0.2, '#fbf2e0', 0.05]]) cyl(0.03, 0.03, hh, toon(c), { parent: tb, x, y: 0.76 + hh / 2, z: 0.05 }); tbox(0.18, 0.05, 0.12, toon('#e8869e'), { parent: tb, x: 0.05, y: 0.785, z: 0.08 });
     photo(R, 0.9, 1.6, -1.62, (g, w, h) => { g.fillStyle = '#f0e2c8'; g.fillRect(0, 0, w, h); g.fillStyle = '#b8845a'; g.beginPath(); g.arc(w / 2, 80, 36, 0, 7); g.fill(); g.fillStyle = '#5a4a5a'; g.beginPath(); g.arc(w / 2, 62, 38, Math.PI, 0); g.fill(); g.fillStyle = '#e8b8c8'; g.fillRect(w / 2 - 44, 120, 88, 80); });
     windowAt(R, -1.82, 1.5, -0.2, 0.9, 0.9, winNightP(), Math.PI / 2);
     const fn = group({ parent: R, x: 1.4, z: 0.6 }); cyl(0.14, 0.16, 0.04, toon('#fbfbf8'), { parent: fn, y: 0.02 }); cyl(0.02, 0.02, 1.0, toon('#fbfbf8'), { parent: fn, y: 0.52 }); const cage = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.015, 6, 24), toon('#fbfbf8')); cage.position.y = 1.08; cage.rotation.y = -0.6; fn.add(cage); H.fan2 = group({ parent: fn, y: 1.08 }); H.fan2.rotation.y = -0.6; for (let k = 0; k < 3; k++) { const b = tbox(0.16, 0.06, 0.01, toon('#9ad0e8'), { parent: H.fan2, cast: false }); b.position.set(0.08 * Math.cos(k * 2.09), 0.08 * Math.sin(k * 2.09), 0); b.rotation.z = k * 2.09; }
@@ -2115,6 +2128,7 @@ export const build = () => {
       H.waterArc.visible = !!s.water; if (s.water) { const [x, y, z, dx, dz] = s.water; H.waterArc.children.forEach((c, i) => { const t = (((f * 0.7) + i * 1.3) % 10) / 10; c.position.set(x + dx * 0.55 * t, y - 0.9 * t * t, z + dz * 0.55 * t); }); }
       if (s.broom) { H.broom.visible = true; H.broom.position.set(s.broom[0], 0, s.broom[1]); H.broom.rotation.set(s.broom[3] || 0, (s.broom[2] || 0) * Math.PI / 180, 0.35 * Math.sin(f * 0.25), 'YXZ'); } else H.broom.visible = false; }
     if (H.carY) { const c = w.carY; H.carY.visible = !!c; if (c) { H.carY.position.set(c[0], 0, c[1]); H.carY.rotation.y = (c[2] || 0) * Math.PI / 180; } }
+    if (H.kwWinD) H.kwWinD.visible = !!w.kwDay;
     // ----- Pinatawad Niya Ako -----
     if (H.aptG) { const p = w.pw || {}, f = w.f || 0;
       H.aDoor.rotation.y = (p.door || 0) * 1.5; H.aPan.visible = !!p.pan; H.aSmoke.visible = !!p.smoke; H.aPot.visible = !!p.pot; H.aPlates.visible = !!p.plates; H.aPhoneT.visible = !!p.phoneT; H.aPhoneLit.visible = !!p.phoneLit && Math.floor(f / 8) % 3 !== 0;

@@ -1,6 +1,6 @@
-// "Laging Wala si Lola" frame renderer: 3D characters (char3d.js) + sets (world.js), then 2D phone/app overlays (ov.js) on canvas #o.
+// "Para sa'yo, Verlyn" frame renderer: 3D characters (char3d.js) + sets (world.js), then 2D phone/app overlays (ov.js) on canvas #o.
 import { THREE, camera, applyLight, LIGHTS, look, renderAll, setCam, camFromKeys, kick } from './engine.js';
-import { build, mkPhone, mkPaper, mkBag, mkMic, mkBox, mkEnvelope, mkBill, mkKey, mkPlank, mkFolder, mkSuitcase, mkLetter, mkReceipt, mkMoney, mkTatayBox, mkBilao, mkGiftNice, mkHammer, mkFrame, mkHandset, mkBunny, mkShoebox, mkTape, mkToyJeep, mkBottle, mkCone, mkDoll, mkShopBag, mkDrawing, mkCardF, mkGoldBag, mkMilk, mkBimpo, mkDnaEnv, mkBaby, mkWallet, mkCane, mkFishball, mkUmbrellaY, mkSackP, mkRingS, mkRingBox, mkTicket, mkSupotS, mkCanS, mkCash, mkGBox, mkBouquet, mkFlute, mkDuffel, mkBall, mkHelmet } from './world.js';
+import { build, mkLaptop, mkMilkTea, mkPhone, mkPaper, mkBag, mkMic, mkBox, mkEnvelope, mkBill, mkKey, mkPlank, mkFolder, mkSuitcase, mkLetter, mkReceipt, mkMoney, mkTatayBox, mkBilao, mkGiftNice, mkHammer, mkFrame, mkHandset, mkBunny, mkShoebox, mkTape, mkToyJeep, mkBottle, mkCone, mkDoll, mkShopBag, mkDrawing, mkCardF, mkGoldBag, mkMilk, mkBimpo, mkDnaEnv, mkBaby, mkWallet, mkCane, mkFishball, mkUmbrellaY, mkSackP, mkRingS, mkRingBox, mkTicket, mkSupotS, mkCanS, mkCash, mkGBox, mkBouquet, mkFlute, mkDuffel, mkBall, mkHelmet } from './world.js';
 import { drawOverlays } from './ov.js';
 import { makeChar, setPose } from './char3d.js';
 import * as STORY from './story.js';
@@ -28,7 +28,7 @@ LIGHTS.flash = { az: -50, el: 25, sun: '#ffc890', si: 1.5, sky: '#f0d0a8', gnd: 
 LIGHTS.party = { az: 10, el: 55, sun: '#ffd8a8', si: 0.9, sky: '#8a7090', gnd: '#3a2a2a', hi: 1.0, top: '#0e1028', hor: '#2a2448', fog: [30, 160], card: [1.04, 0.97, 0.92], sat: 1.08, gain: 1.0 };
 const H = build();
 const CH = {}; import { DEFS } from './char3d.js';
-for (const k of ['lpD', 'lpDn', 'lpM', 'lpMn', 'lpC', 'lpP', 'bnK', 'bnT', 'bnTn', 'bnS', 'bnE', 'bnA', 'bnH', 'bnB', 'bnP', 'mcD', 'mcP', 'mcB', 'mcX', 'tmA', 'tmB', 'regR', 'doc', 'jj', 'kB', 'kG', 'tB', 'tG', 'og1', 'og2', 'og3', 'og4', 'og5', 'og6']) CH[k] = makeChar(k);
+for (const k of ['akH', 'akP', 'akC', 'akR', 'vlH', 'vlD', 'vlF', 'vlR', 'mgs', 'mma', 'nvy']) CH[k] = makeChar(k);
 import { scene } from './engine.js';
 const mkCupN = (parent) => { const p = new THREE.Group(); parent.add(p); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.04, 0.1, 16), new THREE.MeshToonMaterial({ color: '#f2f2ee' })); c.position.y = 0.05; p.add(c); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.025, 16), new THREE.MeshToonMaterial({ color: '#d83a2a' })); b.position.y = 0.075; p.add(b); return p; };
 const mkCamP = (parent) => { const p = new THREE.Group(); parent.add(p); const b = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.065, 0.03), new THREE.MeshToonMaterial({ color: '#1a1a1e' })); p.add(b); const l = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.02, 14), new THREE.MeshToonMaterial({ color: '#4a5a6a' })); l.rotation.x = Math.PI / 2; l.position.z = 0.02; p.add(l); p.visible = false; return p; };
@@ -53,6 +53,7 @@ const mkRobotP = (parent) => { const p = new THREE.Group(); parent.add(p); const
   for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.012, 8, 6), new THREE.MeshBasicMaterial({ color: '#3ad8e8' })); e.position.set(s * 0.018, 0.095, 0.031); p.add(e); } const a = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.05, 6), T3('#e04a3a')); a.position.y = 0.14; p.add(a); p.visible = false; return p; };
 const mkPutoP = (parent) => { const p = new THREE.Group(); parent.add(p); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.045, 0.04, 16), T3('#fbfaf2')); p.add(b); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.01, 12), T3('#f2c230')); c.position.y = 0.024; p.add(c); p.visible = false; return p; };
 Object.assign(PR, { robotP: mkRobotP(scene), putoP: mkPutoP(scene), bilaoH: mkBilao(scene), bill2: mkBill(scene), phoneL: mkPhone(scene), paper2: mkPaper(scene) });
+Object.assign(PR, { laptop: mkLaptop(scene), mtea: mkMilkTea(scene) });
 for (const k in PR) PR[k].visible = false;
 const PV = new THREE.Vector3();
 const jointOf = (c, part, side = 1) => { const r = CH[c].rig; if (part === 'head') return r.head; if (part === 'neck') return r.neck; if (part === 'spine') return r.spine; if (part === 'foot') return r.legs.find((l) => l.s === side).ft; if (part === 'sh') return r.arms.find((a) => a.s === side).sh; if (part === 'el') return r.arms.find((a) => a.s === side).el; return r.arms.find((a) => a.s === side).hand; };
@@ -85,7 +86,7 @@ window.renderFrame = (f) => {
   for (const a of acts) if (a.p && PR[a.p]) { const o = PR[a.p]; o.visible = true; o.rotation.set(a.rx || 0, (a.ry || 0) * Math.PI / 180, a.rz || 0); o.scale.setScalar(a.s || 1);
     if (a.on) { jointOf(a.on, a.part, a.side ?? 1).getWorldPosition(PV); const off = a.off || [0, -0.08, 0], cr = CH[a.on].root.rotation.y, c = Math.cos(cr), s_ = Math.sin(cr); o.position.set(PV.x + off[0] * c + off[2] * s_, PV.y + off[1], PV.z - off[0] * s_ + off[2] * c); if (a.follow) o.rotation.y += cr; } else o.position.set(...a.at); }
   if (S.track) { const tr = typeof S.track === 'function' ? S.track(f) : S.track; jointOf(tr.c, tr.part, tr.side ?? 1).getWorldPosition(PV); const L = [PV.x + (tr.lo?.[0] || 0), PV.y + (tr.lo?.[1] || 0), PV.z + (tr.lo?.[2] || 0)];
-    st.look = L; st.pos = [L[0] + tr.off[0], L[1] + tr.off[1], L[2] + tr.off[2]]; if (tr.fov) st.fov = tr.fov * T.fov; }
+    st.look = L; st.pos = [L[0] + tr.off[0], L[1] + tr.off[1], L[2] + tr.off[2]]; if (tr.fov) st.fov = tr.fov * T.fov; if (tr.roll != null) st.roll = tr.roll; }
   setCam(st, sh);
   if (S.track) { camera.updateMatrixWorld(true); TXT.forEach((t) => { if (t !== H.notice && part(t)) t.userData.cut = true; else t.userData.cut = false; }); } else TXT.forEach((t) => { t.userData.cut = false; });
   applyLight(S.light || 'street', S.at || [0, 0, 2], null, 0, S.span || 9);

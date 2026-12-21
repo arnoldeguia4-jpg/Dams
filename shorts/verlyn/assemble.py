@@ -16,7 +16,7 @@ GAIN = {k: round(REF - grms(v), 2) for k, v in SRC.items()}
 print('gains', GAIN)
 PH = 'highpass=f=300,lowpass=f=3400,acompressor=threshold=0.2:ratio=3'   # phone / video call
 TXT = 'highpass=f=160,lowpass=f=7000,aecho=0.8:0.5:45:0.14'   # a text message heard in his head
-FX = {2: TXT, 13: TXT, 15: PH, 18: PH, 21: PH, 23: 'lowpass=f=2600,volume=0.8'}
+FX = {2: TXT, 13: TXT, 15: PH, 21: PH, 23: 'lowpass=f=2600,volume=0.8'}
 gap_after = {1: 0.7, 2: 0.6, 3: 1.0, 6: 0.5, 7: 0.35, 8: 0.5, 11: 0.9, 12: 0.5, 13: 0.5, 15: 0.5, 16: 0.9, 17: 0.4, 18: 0.3, 19: 0.6,
              20: 0.5, 21: 0.6, 22: 0.3, 23: 0.3, 24: 0.9, 26: 0.5, 27: 1.0, 28: 0.5, 29: 0.4, 30: 0.6, 31: 0.5, 32: 0.4, 33: 0.5, 34: 0.5, 35: 1.0,
              36: 0.6, 37: 0.5, 38: 0.9, 39: 0.6, 40: 0.4, 41: 0.4, 42: 0.6, 43: 0.4, 44: 1.1, 45: 0.5, 46: 0.5, 47: 1.4, 48: 0.5, 49: 0.5, 50: 0.7}
