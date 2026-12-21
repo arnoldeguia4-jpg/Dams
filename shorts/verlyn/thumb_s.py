@@ -1,4 +1,4 @@
-# Thumbnails for "Laging Wala si Lola": Ben in tears before the open biscuit tin (hero) + Lola smiling (inset).
+# Thumbnails for "Para sa'yo, Verlyn": Ako in tears at the first-date table (hero) + Verlyn crying (inset).
 # out/thumbnail_vertical.jpg (1080x1920) + out/thumbnail_youtube.jpg (1280x720). Never stretched: crops keep the aspect.
 import os
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance
@@ -29,19 +29,19 @@ os.makedirs('out', exist_ok=True)
 # ---- vertical: hero pushed down 280 px (top band holds the title, never over his head); kiss inset bottom-right below his chin
 V = Image.new('RGBA', (1080, 1920), INK + (255,)); V.paste(HERO.crop((0, 0, 1080, 1640)), (0, 280))
 V = band(V, 0, 470, 255, 0); V = band(V, 1600, 1920, 0, 245)
-V.alpha_composite(circle(CARLA, FACE, 340, RED), (700, 1240))
+V.alpha_composite(circle(CARLA, FACE, 300, PINK), (740, 1395))
 d = ImageDraw.Draw(V)
-s = 'LAGING "WALA" SI LOLA...'; text(d, (540, 110), s, fit(s, 120, 1010), WHITE, stroke=9)
-s = 'PERO SA LUMANG LATA...'; text(d, (540, 245), s, fit(s, 110, 1000), YEL)
-d.rounded_rectangle([40, 1470, 420, 1550], 20, fill=RED, outline=INK, width=6); text(d, (230, 1512), 'MISS NA KITA, LA', fit('MISS NA KITA, LA', 60, 340), WHITE, stroke=5)
-s = '28 SOBRE PARA SA AKIN!'; text(d, (540, 1760), s, fit(s, 150, 1010), YEL)
+s = '"MAG-USAP TAYO BUKAS..."'; text(d, (540, 110), s, fit(s, 120, 1010), WHITE, stroke=9)
+s = 'AKALA KO HIHIWALAYAN NA AKO'; text(d, (540, 245), s, fit(s, 110, 1000), YEL)
+d.rounded_rectangle([40, 1560, 440, 1640], 20, fill=RED, outline=INK, width=6); text(d, (240, 1602), 'ANG NOTEBOOK', fit('ANG NOTEBOOK', 60, 360), WHITE, stroke=5)
+s = 'PERO ITO ANG INILABAS NIYA!'; text(d, (540, 1810), s, fit(s, 130, 1010), YEL)
 V.convert('RGB').save('out/thumbnail_vertical.jpg', quality=92)
 # ---- YouTube: hero cropped (no stretching) on the left, dark panel on the right with the kiss inset and the text
 H = Image.new('RGBA', (1280, 720), INK + (255,))
 H.paste(HERO.crop((0, 60, 1080, 1275)).resize((640, 720)), (0, 0))
-H.alpha_composite(circle(CARLA, FACE, 280, RED), (816, 18))
+H.alpha_composite(circle(CARLA, FACE, 280, PINK), (816, 18))
 d = ImageDraw.Draw(H)
-for k, (s_, sz, col, st) in enumerate([('LAGING "WALA"', 70, WHITE, 6), ('SI LOLA...', 70, WHITE, 6), ('PERO SA LATA:', 64, YEL, 6), ('28 SOBRE!', 80, YEL, 8)]):
+for k, (s_, sz, col, st) in enumerate([('"MAG-USAP', 70, WHITE, 6), ('TAYO BUKAS..."', 70, WHITE, 6), ('AKALA KO', 64, YEL, 6), ('HIHIWALAYAN NA!', 80, YEL, 8)]):
     text(d, (960, 380 + k * 84), s_, fit(s_, sz, 600), col, stroke=st)
 H.convert('RGB').save('out/thumbnail_youtube.jpg', quality=92)
 print('out/thumbnail_vertical.jpg out/thumbnail_youtube.jpg')
