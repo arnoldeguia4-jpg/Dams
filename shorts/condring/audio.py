@@ -1,4 +1,4 @@
-# Synthesized stems for "Para sa'yo, Verlyn": out/music.wav (score per scene) and out/sfx.wav, timed from work/timing.json.
+# Synthesized stems for "Ang Tatlong Magkakaibigan sa Sitio Condring": out/music.wav (score per scene) and out/sfx.wav, timed from work/timing.json.
 import json, numpy as np, wave, os
 SR = 48000
 TM = json.load(open('work/timing.json')); LT = {int(k): v for k, v in TM['LT'].items()}
@@ -117,20 +117,28 @@ def organline(t0, t1, prog, beat=2.4, gain=0.1):
 # Verlyn: hook (night text, drone + sad piano) -> 2025, the FB add + Migs (gentle light groove) -> chats + calls (warm piano + music box)
 #   -> courting, the porch, the yes (brighter groove) -> the families (warm piano) -> the changes + the fight (sad strings, low drone)
 #   -> the text again (cold pad) -> the resto, the notebook twist (heartbeat, swell) -> the ending (warm piano + music box)
+# Condring: hook (graduation, drone + sad piano) -> the river + the sitio (light groove, music box) -> Liam (warm groove)
+#   -> Nice's flirting + the deleted chats (uneasy pad) -> the plaza betrayal (tension, heartbeat, sad piano) -> the party (muffled groove), the rumours (cold pad)
+#   -> leaving (sad piano) -> Hunter, the karinderya, the reviews (warm piano + music box) -> the scholarship (swell)
+#   -> graduation (uneasy pad, then a big warm swell on the reveal) -> karma (tension pad, sad piano) -> the wedding (organ + bells) -> the ending (warm piano + music box)
 pianoline(0.4, A(4) - 0.6, sad, 1.9, 0.1); put(music, drone(NOTE(38), A(4)), 0.2, 0.035)
-groove(A(4) - 0.4, A(12) - 0.4, 90, warm, melW, drums=True, gain=0.08, kit='light'); musicbox(A(10), A(12) - 0.8, lull, 0.5, 0.014)
-pianoline(A(12) - 0.3, A(17) - 0.5, warm, 1.6, 0.1); musicbox(A(14), A(17) - 0.6, mbox, 0.45, 0.014)
-groove(A(17) - 0.4, A(25) - 0.4, 96, win, melV, drums=True, gain=0.09, kit='light')
-pianoline(A(25) - 0.3, A(28) - 0.5, warm, 1.7, 0.1); sustain(A(25), A(28) - 0.5, [41, 48, 53, 57], 0.04, 700)
-pianoline(A(28) - 0.3, A(30) - 0.3, sad, 2.0, 0.09); sustain(A(28), A(30), [33, 40, 45, 48], 0.06, 500)
-sustain(A(30) - 0.2, A(32) - 0.4, [37, 44, 49, 52], 0.08, 520); put(music, drone(NOTE(37), A(32) - A(30)), A(30), 0.035); pianoline(A(31), A(32) - 0.5, sad, 2.3, 0.08)
-pianoline(A(32) - 0.3, A(35) - 0.3, sad, 2.1, 0.08); sustain(A(32), A(35), [36, 43, 48, 51], 0.05, 500)
-sustain(A(35) - 0.2, A(36) - 0.3, [38, 45, 50, 53], 0.07, 450)
-sustain(A(36) - 0.2, A(39) - 0.3, [33, 40, 45, 48], 0.05, 500); pianoline(A(37), A(39) - 0.4, sad, 2.2, 0.08)
-sustain(A(39) - 0.2, A(43) - 0.3, [36, 43, 48, 52, 55], 0.07, 900); pianoline(A(40), A(43) - 0.4, warm, 1.9, 0.09)
-sustain(A(43) - 0.3, A(45) - 0.3, [41, 48, 53, 57, 60], 0.08, 1200); musicbox(A(43), A(45) - 0.4, mbox, 0.45, 0.016)
-pianoline(A(45) - 0.3, A(48) - 0.4, warm, 1.7, 0.1); sustain(A(45), A(48) - 0.4, [41, 48, 53, 57], 0.05, 800)
-pianoline(A(48) - 0.3, TT - 0.8, warm, 1.8, 0.1); musicbox(A(48) + 0.5, TT - 1.2, lull, 0.6, 0.016); sustain(A(50), TT - 0.8, [41, 48, 53, 57], 0.05, 800)
+groove(A(4) - 0.4, A(10) - 0.4, 92, warm, melW, drums=True, gain=0.08, kit='light'); musicbox(A(4) + 1, A(7) - 0.6, lull, 0.45, 0.014)
+groove(A(10) - 0.4, A(13) - 0.4, 88, win, melV, drums=True, gain=0.075, kit='light')
+sustain(A(13) - 0.3, A(15) - 0.4, [38, 45, 50, 53], 0.06, 600); pianoline(A(13), A(15) - 0.5, plot, 2.2, 0.07)
+sustain(A(15) - 0.3, A(21) - 0.3, [37, 44, 49, 52], 0.07, 520); put(music, drone(NOTE(37), A(21) - A(15)), A(15), 0.035); pianoline(A(17), A(21) - 0.4, sad, 2.3, 0.08)
+pianoline(A(21) - 0.2, A(22) - 0.5, sad, 2.0, 0.1); sustain(A(21), A(22) - 0.4, [33, 40, 45, 48], 0.05, 500)
+groove(A(22) - 0.4, A(24) - 0.4, 108, win, melV, drums=True, gain=0.05, kit='light')
+sustain(A(24) - 0.3, A(26) - 0.3, [38, 45, 50, 53], 0.07, 450)
+pianoline(A(26) - 0.3, A(27) - 0.3, sad, 2.1, 0.1); sustain(A(26), A(27), [33, 40, 45, 48], 0.05, 500)
+pianoline(A(27) - 0.2, A(35) - 0.3, warm, 1.8, 0.09); musicbox(A(28) + 1, A(35) - 0.6, mbox, 0.5, 0.013); sustain(A(32), A(35), [41, 48, 53, 57], 0.04, 800)
+sustain(A(35) - 0.2, A(36) - 0.3, [41, 48, 53, 57, 60], 0.08, 1200); musicbox(AT(35, 0.4), A(36) - 0.4, mbox, 0.4, 0.016)
+sustain(A(36) - 0.2, A(40) - 0.3, [38, 45, 50, 53], 0.06, 500); pianoline(A(37), A(40) - 0.3, plot, 2.2, 0.07)
+sustain(A(40), A(41), [36, 43, 48, 52], 0.04, 700)
+sustain(A(41) - 0.1, A(44) - 0.3, [36, 43, 48, 52, 55], 0.08, 1100); pianoline(A(41), A(44) - 0.4, warm, 1.9, 0.09); musicbox(A(42), A(44) - 0.6, mbox, 0.45, 0.014)
+sustain(A(44) - 0.3, A(48) - 0.3, [38, 45, 50, 53], 0.06, 500); pianoline(A(45), A(48) - 0.4, plot, 2.0, 0.07)
+pianoline(A(48) - 0.3, A(50) - 0.6, sad, 2.0, 0.09); sustain(A(49), A(50) - 0.4, [41, 48, 53, 57], 0.05, 800)
+organline(A(50) - 0.5, A(52) - 0.4, warm, 2.4, 0.08)
+pianoline(A(52) - 0.3, TT - 0.8, warm, 1.8, 0.1); musicbox(A(52) + 0.5, TT - 1.2, lull, 0.6, 0.016); sustain(A(52), TT - 0.8, [41, 48, 53, 57], 0.05, 800)
 def whoosh(d=0.45):
     n = int(d * SR); x = rng.standard_normal(n); t = np.arange(n) / n
     lo = filt(x, lo=400, hi=3500); return lo * np.sin(np.pi * t) ** 2
@@ -283,26 +291,31 @@ def cough(at, g=0.03):
     for k in range(3): n = int(0.2 * SR); put(sfx, filt(rng.standard_normal(n), lo=250, hi=2500) * env(n, 0.005, 0.07), at + k * 0.32, g)
 def flat(at, d, g=0.03): put(sfx, fade(np.sin(2 * np.pi * 1000 * t_(d)) * 0.4, 0.02, 0.4), at, g)
 F = lambda f: f / 30
-for i in (4, 10, 13, 17, 25, 28, 30, 32, 36): put(sfx, whoosh(), A(i) - 0.45, 0.03)
-put(sfx, crickets(A(4)), 0, 0.006); put(sfx, buzz(0.6), A(2) - 0.3, 0.035); put(sfx, ding(), A(2) - 0.1, 0.02)          # hook: the text at night
-put(sfx, birds(A(10) - A(4)), A(4), 0.006); put(sfx, pop(), AT(5, 0.55), 0.03); put(sfx, laugh(1.6, 5) * 0.5, A(7) + 0.2, 0.015)
-put(sfx, click(), AT(9, 0.5), 0.05); put(sfx, pop(), AT(9, 0.52), 0.025)                                              # the friend request
-put(sfx, ding(), A(10) + 0.15, 0.03); put(sfx, birds(B(11) - A(10)), A(10), 0.01)                                      # accepted (morning)
-taps(A(12), AT(12, 0.85), 0.03); put(sfx, ding(), A(13) - 0.1, 0.025); put(sfx, pop(), AT(14, 0.2), 0.02)
-put(sfx, crickets(B(16) - A(15) + 0.5), A(15), 0.007); ring(A(15) - 1.6, A(15) - 0.1, 0.04)
-steps(A(17) - 0.3, AT(17, 0.42), 0.42, 0.02); put(sfx, crickets(B(19) - A(17)), A(17), 0.006)                        # the porch
-ring(A(20) - 1.6, A(20) - 0.1, 0.035); put(sfx, crickets(B(21) - A(20)), A(20), 0.006)
-put(sfx, sparkle(1.4), A(22), 0.03); put(sfx, cheer(1.6) * 0.4, A(22) + 0.2, 0.012); put(sfx, sizzle(B(23) - A(23) + 0.5), A(23) - 0.3, 0.012)
-put(sfx, murmur(B(26) - A(25), 0.15), A(25), 0.008); clink(AT(25, 0.4), 0.03); put(sfx, laugh(1.8, 6) * 0.5, AT(26, 0.7), 0.015)
-put(sfx, sizzle(B(27) - A(27)), A(27), 0.006); put(sfx, laugh(1.6, 4) * 0.5, AT(27, 0.5), 0.012)
-tick(A(28), A(29), 0.02); put(sfx, ding(), A(29) + 0.2, 0.02); put(sfx, crickets(A(32) - A(28)), A(28), 0.006)
-put(sfx, door(False), A(30) - 0.3, 0.02)                                                                                # the fight on the porch
-put(sfx, murmur(B(34) - A(32), 0.08), A(32), 0.006); put(sfx, crickets(B(34) - A(32)), A(32), 0.006)                 # the court at dusk
-put(sfx, buzz(0.6), AT(35, 0.38), 0.035); put(sfx, crickets(B(35) - A(35)), A(35), 0.007)
-put(sfx, door(True), A(36) - 0.3, 0.02); steps(A(36) - 0.2, AT(36, 0.8), 0.42, 0.025); put(sfx, murmur(TT, 0.12)[:int((A(48) - A(36)) * SR)], A(36), 0.008)   # the resto
-clink(AT(37, 0.3), 0.02); put(sfx, paper(), AT(40, 0.3), 0.03); put(sfx, paper(), A(43) + 0.1, 0.03); heartbeat(A(39), A(40), 0.85, 0.012)
-put(sfx, laugh(1.4, 3) * 0.5, A(44) + 0.1, 0.012); put(sfx, click(), AT(47, 0.12), 0.04)
-put(sfx, crickets(TT - A(48)), A(48), 0.006); put(sfx, sparkle(1.6), A(50) - 0.1, 0.025)
+for i in (4, 7, 10, 13, 15, 22, 24, 26, 27, 32, 36, 44, 50, 52): put(sfx, whoosh(), A(i) - 0.45, 0.03)
+put(sfx, murmur(A(4) - 0.5, 0.12), 0, 0.008); put(sfx, gasp(8, 0.9) * 0.4, AT(2, 0.6), 0.008)                                    # the hall before the ceremony
+put(sfx, river(A(7) - A(4)), A(4), 0.012); put(sfx, splash(), A(4) + 0.4, 0.03); put(sfx, splash(), AT(4, 0.5), 0.025); put(sfx, laugh(1.8, 3) * 0.6, A(4) + 0.8, 0.015)
+put(sfx, laugh(1.4, 2) * 0.5, A(5) + 0.1, 0.012); put(sfx, splash(), A(6) - 0.2, 0.02); put(sfx, birds(A(10) - A(4)), A(4), 0.006)
+put(sfx, swish(), AT(8, 0.45), 0.02)                                                                                            # the bag changes hands
+put(sfx, birds(A(13) - A(10)), A(10), 0.006); steps(A(10) - 0.2, AT(10, 0.5), 0.45, 0.02)                                      # the college gate
+for k in range(3): put(sfx, pop(), AT(14, 0.3) + 0.6 * k, 0.02)                                                                  # the deleted messages
+put(sfx, crickets(A(22) - A(15)), A(15), 0.007); steps(A(15) - 0.2, AT(15, 0.9), 0.45, 0.02); put(sfx, gasp(6, 0.8) * 0.5, A(16) - 0.1, 0.012)
+heartbeat(A(16), A(17), 0.8, 0.012); heartbeat(A(19), A(21), 0.85, 0.01)
+put(sfx, murmur(A(24) - A(22), 0.2), A(22), 0.01); put(sfx, laugh(1.6, 6) * 0.5, AT(23, 0.6), 0.012); put(sfx, crickets(A(24) - A(22)), A(22), 0.004)
+put(sfx, murmur(A(26) - A(24), 0.1), A(24), 0.008); put(sfx, laugh(1.2, 3) * 0.5, AT(25, 0.7), 0.012); steps(A(24) - 0.2, AT(24, 0.7), 0.45, 0.02)
+steps(A(26) - 0.2, B(26) + 0.2, 0.5, 0.018); put(sfx, crickets(A(27) - A(26)), A(26), 0.006)
+put(sfx, crickets(A(27) - A(26)), A(27) - 0.5, 0.005); put(sfx, sizzle(A(32) - A(27)), AT(27, 0.5), 0.008); put(sfx, murmur(A(32) - A(27), 0.1), AT(27, 0.5), 0.006)
+steps(A(28) - 0.2, AT(28, 0.5), 0.5, 0.02); clink(AT(28, 0.7), 0.025); lid(AT(30, 0.3), 0.04); put(sfx, laugh(1.2, 2) * 0.5, AT(30, 0.8), 0.012)
+put(sfx, crickets(A(35) - A(32)), A(32), 0.007); put(sfx, paper(), AT(32, 0.5), 0.025); put(sfx, paper(), AT(33, 0.4), 0.02)
+put(sfx, paper(), AT(35, 0.38), 0.035); put(sfx, sparkle(1.6), AT(35, 0.45), 0.025); put(sfx, crickets(A(36) - A(35)), A(35), 0.005)
+put(sfx, murmur(A(40) - A(36), 0.15), A(36), 0.008); steps(A(36) - 0.2, AT(36, 0.9), 0.45, 0.02); put(sfx, laugh(1.4, 3) * 0.5, AT(37, 0.7), 0.012); put(sfx, laugh(1.2, 2) * 0.5, AT(38, 0.6), 0.012)
+put(sfx, knock(), A(40) - 0.35, 0.02); steps(AT(40, 0.85), AT(41, 0.45), 0.5, 0.02); put(sfx, gasp(16, 1.1), A(41) + 0.1, 0.02)
+put(sfx, applause(4.0), AT(41, 0.3), 0.02); put(sfx, applause(5.0), B(42) - 0.5, 0.025); put(sfx, cheer(2.0) * 0.5, B(42), 0.012)
+put(sfx, birds(A(50) - A(44)), A(44), 0.006); put(sfx, murmur(A(50) - A(44), 0.12), A(44), 0.007); steps(A(44) - 0.2, AT(44, 0.8), 0.45, 0.02)
+put(sfx, gasp(6, 0.8) * 0.5, AT(44, 0.7), 0.012); put(sfx, gasp(8, 0.8) * 0.5, A(47) + 0.2, 0.01)
+put(sfx, sparkle(1.4), A(50) - 0.1, 0.02)
+for k in range(6): put(sfx, bell(NOTE(84 - (k % 3) * 5), 1.4) * 0.5, A(50) + 0.2 + k * 0.55, 0.02)
+put(sfx, applause(3.5), AT(51, 0.85), 0.02); put(sfx, cheer(1.6) * 0.5, B(51), 0.01)
+put(sfx, murmur(TT - A(52), 0.12), A(52), 0.007); put(sfx, laugh(1.6, 4) * 0.5, A(52) + 0.5, 0.012); clink(AT(52, 0.5), 0.02); put(sfx, sparkle(1.6), B(53) - 0.3, 0.02)
 os.makedirs('out', exist_ok=True)
 for name, x in (('music', music), ('sfx', sfx)):
     x = x / max(1e-9, np.abs(x).max()) * 0.9
