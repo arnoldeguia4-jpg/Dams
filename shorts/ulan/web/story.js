@@ -37,7 +37,7 @@ const CHL = [-1.95, -2.3], CHR = [-0.55, -2.3], SOF = [1.35, -3.5], KST = [-2.4,
 const SB = [-0.3, -1.65], SBS = 0.46, LB = [3.3, -6.1], RF = [-0.05, -0.85], TR = [-4.0, 2.4];
 const DRV = [TR[0] - 0.15, TR[1]], PAS = [TR[0] - 0.4, TR[1] - 0.75];   // driver on the motor seat (0.78), Tessa in the sidecar (0.53)
 // bahay (Nanay's house): the papag edge (seat 0.46, faces -z), the stove, the porch, the gate at z 3.4, the street
-const PB = [1.95, -1.42], PL = [1.3, -1.42], PSH = 0.46, STOVE = [-2.42, -1.5], GT = [0.0, 2.85], TB = [0.4, 4.6];
+const PB = [1.95, -1.42], PL = [1.3, -1.42], PSH = 0.46, STOVE = [-2.42, -1.5], GT = [0.0, 2.85], TB = [0.4, 5.15];
 const PT = [0.45, 2.3], PN = [-0.35, 2.45];
 // gym, resto, rent (Darwin's room), talyer
 const GD = [0.55, 0.1], GT2 = [-0.4, 0.35], RT = [-0.35, 0.85], RDw = [0.45, 0.9], DB = [-0.55, -0.42], TY = [0.4, 0.7];
@@ -163,7 +163,7 @@ export const worldAt = (f) => { const S = shotAt(f), id = S.id, set = S.set; con
   const is = (...k) => k.includes(id), pre = (p) => id.startsWith(p);
   const pw = { tree: false, noX: true }, ub = { flood: set === 'bagyo' }; let lp = null, rain = 0, rainX = X.street, rainZ = 0;
   if (set === 'apt') {
-    pw.bag = is('h2a', 'h2b', 'h3') || (is('h4a') && f < A(4) + 10); pw.door = is('h4a') ? ss(win(f, A(4) + 4, A(4) + 30)) : is('c35') ? 1 : 0;
+    pw.bag = is('h2a', 'h2b', 'h3') || (is('h4a') && f < A(4) + 10); pw.door = is('h4a') ? ss(win(f, A(4) + 4, A(4) + 30)) : is('r8') ? ss(win(f, A(8) + 10, A(8) + 40)) : is('c35') ? 1 : 0;
     pw.mugs = is('r7', 'r8'); pw.dark = S.light === FL;
     ub.umbD = is('h4b', 'd14a', 'd14b') || (is('h4a') && f > at(4, 0.4)); ub.therm = is('r6b', 'r6c') || pre('d14') || is('c32'); ub.wBag = false; }
   if (set === 'bagyo') { rain = 1; rainX = X.bagyo; rainZ = 1.0;
@@ -222,7 +222,7 @@ export const actorsAt = (f) => {
       if (is('h3')) { r.ex = 'warm'; r.armR = 'offer'; prop('foldU', 'raH', 'hand', 1, [0, -0.02, 0.06], { s: 1.0 }); t.ex = 'stern'; }
       return done(); }
     if (pre('h4')) { // she walks out; he stays; the umbrella stays behind the door
-      if (is('h4a')) { const t = walk('teM', A(4) - 4, at(4, 0.62), [A3(TD), A3([0.05, -0.45]), A3([0.05, 0.9]), A3([2.6, 1.1])], { seed: 2, ex: 'stern', armLw: 'swing', armRw: 'relax', stride: 0.9 }); prop('bagT', 'teM', 'hand', 1, [0, -0.12, 0.02], { s: 0.55 }); }
+      if (is('h4a')) { const t = walk('teM', A(4) - 4, at(4, 0.62), [A3(TD), A3([0.2, -0.45]), A3([0.2, 0.9]), A3([2.6, 1.1])], { seed: 2, ex: 'stern', armLw: 'swing', armRw: 'relax', stride: 0.9 }); prop('bagT', 'teM', 'hand', 1, [0, -0.12, 0.02], { s: 0.55 }); }
       const r = stand('raH', A3(RD), face(RD, [0.05, -0.3]), { seed: 4, ex: 'sad', armL: 'relax', armR: 'relax' }); if (is('h4b')) { r.ex = 'sad'; r.head = [0, 12, 0]; }
       return done(); }
     if (pre('r6')) { // night: salabat in the thermos; the zipper on the sofa; the umbrella into the bag
@@ -230,7 +230,7 @@ export const actorsAt = (f) => {
       const r = sit('raH', A3(SOF), 0, SS, { seed: 4, ex: 'warm', armL: 'hold', armR: 'hold' }); prop('bagT', 'raH', 'hand', -1, [0, -0.04, 0.06], { s: 0.55, ry: 90 });
       if (is('r6c')) { prop('foldU', 'raH', 'hand', 1, [0, 0.0, 0.05], { s: 1.0 }); r.ex = 'grin'; } r.head = [0, 16, 0]; return done(); }
     if (is('r7', 'r8')) { // morning: she leaves for work; "text mo ako"
-      const t = is('r8') ? walk('teO', A(8) - 4, at(8, 0.9), [A3(TD), A3([0.05, -0.45]), A3([0.05, 0.9]), A3([2.4, 1.1])], { seed: 2, ex: 'neutral', armLw: 'swing', armRw: 'holdHi', stride: 0.9 })
+      const t = is('r8') ? walk('teO', A(8) - 4, at(8, 0.9), [A3(TD), A3([0.2, -0.45]), A3([0.2, 0.9]), A3([2.4, 1.1])], { seed: 2, ex: 'neutral', armLw: 'swing', armRw: 'holdHi', stride: 0.9 })
         : stand('teO', A3(TD), face(TD, [0.05, 0.4]), { seed: 2, ex: 'neutral', armL: 'relax', armR: 'holdHi' }); prop('phT', 'teO', 'hand', 1, PH, { s: 1.0 });
       if (is('r8') && !t.moving) t.ex = 'sad'; if (is('r8')) { t.ex = 'stern'; }
       const r = stand('raT', A3(RD), face(RD, TD), { seed: 4, ex: 'warm', armL: 'relax', armR: 'wave' }); look(r, RD, TD, 30); return done(); }
@@ -243,7 +243,7 @@ export const actorsAt = (f) => {
       if (!is('b30')) look(r, SOF, tp, 30); return done(); }
     if (is('c32', 'c35')) { // the call: Ramil up from the table, then out the door with the towel and the thermos
       if (is('c32')) { const r = stand('raH', A3(RD), face(RD, [0.6, -0.4]), { seed: 4, ex: 'shock', armL: 'relax', armR: 'holdHi' }); prop('phR', 'raH', 'hand', 1, PH, { s: 1.0 }); return done(); }
-      const r = walk('raH', A(35) - 4, Bn(35) + 10, [A3([-1.3, -1.6]), A3([-0.2, -0.9]), A3([0.05, -0.2]), A3([0.05, 0.9])], { seed: 4, ex: 'stern', armLw: 'hold', armRw: 'hold', run: true, stride: 1.3, lean: 0.12 });
+      const r = walk('raH', A(35) - 4, Bn(35) + 10, [A3([-1.3, -1.6]), A3([0.15, -1.5]), A3([0.3, -0.5]), A3([0.2, 0.9])], { seed: 4, ex: 'stern', armLw: 'hold', armRw: 'hold', run: true, stride: 1.3, lean: 0.12 });
       prop('thermP', 'raH', 'hand', 1, [0, -0.06, 0.04], { s: 0.85 }); prop('towel', 'raH', 'hand', -1, [0, -0.02, 0.04], { s: 1.4 }); return done(); }
     return done(); }
 
@@ -311,7 +311,7 @@ export const actorsAt = (f) => {
     if (pre('u36') || is('u37')) {
       const off = pre('u36') && f < at(36, 0.62);
       if (off) { const tx = is('u36a') ? lerp(-14, 0.6, ss(win(f, A(36) - 8, at(36, 0.5)))) : 0.6; sit('raR', Y3([tx - 0.15, 1.6]), 90, 0.78, { seed: 4, ex: 'stern', armL: 'reach', armR: 'reach', noClip: true }); }
-      else { const r = walk('raR', at(36, 0.62), at(36, 0.95), [Y3([0.9, 0.9]), Y3(RF)], { seed: 4, ex: 'sad', armLw: 'hold', armRw: 'hold', ry: 180, stride: 0.8 }); prop('thermP', 'raR', 'hand', 1, [0, -0.06, 0.04], { s: 0.85 }); prop('towel', 'raR', 'hand', -1, [0, -0.02, 0.04], { s: 1.4 });
+      else { const r = walk('raR', at(36, 0.62), at(36, 0.95), [Y3([1.9, 1.2]), Y3([1.2, 0.1]), Y3(RF)], { seed: 4, ex: 'sad', armLw: 'hold', armRw: 'hold', ry: 180, stride: 0.8 }); prop('thermP', 'raR', 'hand', 1, [0, -0.06, 0.04], { s: 0.85 }); prop('towel', 'raR', 'hand', -1, [0, -0.02, 0.04], { s: 1.4 });
         if (!r.moving) { look(r, RF, SB, 40); r.armR = 'offer'; } }
       t.ex = 'moved'; t.armL = 'counter'; t.armR = 'counter'; look(t, SB, [0.4, 0.5], 40);
       if (is('u37')) { t.armR = 'reach'; t.ex = 'cry'; }
