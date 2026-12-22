@@ -34,7 +34,7 @@ const SH2 = (id, a, b, set, light, p0, l0, v0, p1, l1, v1, o = {}) => { const T 
 // apt: dining chairs (seat 0.47) CHL faces +x, CHR faces -x; the sofa seat 0.45 faces +z; the doorway x -0.5..0.5 at z 0 (inside is z < 0)
 const CHL = [-1.95, -2.3], CHR = [-0.55, -2.3], SOF = [1.35, -3.5], KST = [-2.4, -2.6], TD = [0.2, -1.15], RD = [-0.7, -1.55], CS = 0.47, SS = 0.45;
 // bagyo: the shed bench (seat 0.46) faces +z; the lobby doors at x 3.5; the trike for the ride parked on the road
-const SB = [-0.3, -1.65], SBS = 0.46, LB = [3.3, -6.1], RF = [-0.05, -0.85], TR = [-4.0, 2.4];
+const RF2 = [0.95, -1.15]; const SB = [-0.3, -1.65], SBS = 0.46, LB = [3.3, -6.1], RF = [-0.05, -0.85], TR = [-4.0, 2.4];
 const DRV = [TR[0] - 0.15, TR[1]], PAS = [TR[0] - 0.4, TR[1] - 0.75];   // driver on the motor seat (0.78), Tessa in the sidecar (0.53)
 // bahay (Nanay's house): the papag edge (seat 0.46, faces -z), the stove, the porch, the gate at z 3.4, the street
 const PB = [1.95, -1.42], PL = [1.3, -1.42], PSH = 0.46, STOVE = [-2.42, -1.5], GT = [0.0, 2.85], TB = [0.4, 5.15];
@@ -101,8 +101,8 @@ TKC('c34', A(34) - 4, 'bagyo', ST, 'teO', 0, 1, 0.52, 0.46, { ...N, deg: 24 });
 SH2('c35', A(35) - 4, Bn(35) + 10, 'apt', HM, [2.9, 1.5, 1.7], [0.1, 1.15, -0.6], 50, [2.8, 1.5, 1.6], [1.2, 1.25, 0.9], 50, { ...N });
 // SA ULAN: the trike, the salabat, the ride
 SH2('u36a', A(36) - 8, at(36, 0.55), 'bagyo', ST, [1.4, 1.3, 0.1], [-5.0, 0.9, 1.6], 50, [1.3, 1.28, 0.0], [0.2, 0.9, 1.5], 48, { ...N });
-SH2('u36b', at(36, 0.55), Bn(36) + 4, 'bagyo', ST, [1.3, 1.4, -2.0], [0.2, 1.15, 0.4], 50, [1.25, 1.38, -2.05], [0.0, 1.15, -0.6], 46, { ...N });
-TKC('u37', A(37) - 4, 'bagyo', ST, 'raR', 180, -1, 0.56, 0.5, { ...N, deg: 34 });
+SH2('u36b', at(36, 0.55), Bn(36) + 4, 'bagyo', ST, [3.3, 1.45, 2.4], [0.5, 1.05, 1.4], 50, [3.1, 1.45, 2.3], [0.45, 1.1, 1.5], 46, { ...N });
+TKC('u37', A(37) - 4, 'bagyo', ST, 'raR', face([0.95, -1.15], [-0.3, -1.65]), 1, 0.56, 0.5, { ...N, deg: 30 });
 SH2('u38', A(38) - 8, Bn(38) + 4, 'bagyo', ST, [-1.6, 1.35, 2.15], [-4.2, 1.15, 2.05], 50, [-1.9, 1.32, 2.1], [-4.2, 1.15, 2.05], 46, { ...N });
 TKC('u39', A(39) - 4, 'bagyo', ST, 'teO', 90, -1, 0.5, 0.44, { ...N, deg: 18, dy: 0.05 });
 TKC('u40', A(40) - 4, 'bagyo', ST, 'raR', 90, -1, 0.52, 0.46, { ...N, deg: 22 });
@@ -309,10 +309,10 @@ export const actorsAt = (f) => {
     if (is('c31')) { t.ex = 'cry'; t.armR = 'hold'; t.armL = 'hold'; prop('phT', 'teO', 'hand', 1, PH, { s: 1.0 }); t.head = [0, 18, 0]; }
     if (is('c33', 'c34')) { t.ex = 'cry'; t.armR = 'phone'; prop('phT', 'teO', 'hand', 1, PH, { s: 1.0 }); }
     if (pre('u36') || is('u37')) {
-      const off = pre('u36') && f < at(36, 0.62);
+      const off = pre('u36');
       if (off) { const tx = is('u36a') ? lerp(-14, 0.6, ss(win(f, A(36) - 8, at(36, 0.5)))) : 0.6; sit('raR', Y3([tx - 0.15, 1.6]), 90, 0.78, { seed: 4, ex: 'stern', armL: 'reach', armR: 'reach', noClip: true }); }
-      else { const r = walk('raR', at(36, 0.62), at(36, 0.95), [Y3([1.9, 1.2]), Y3([1.2, 0.1]), Y3(RF)], { seed: 4, ex: 'sad', armLw: 'hold', armRw: 'hold', ry: 180, stride: 0.8 }); prop('thermP', 'raR', 'hand', 1, [0, -0.06, 0.04], { s: 0.85 }); prop('towel', 'raR', 'hand', -1, [0, -0.02, 0.04], { s: 1.4 });
-        if (!r.moving) { look(r, RF, SB, 40); r.armR = 'offer'; } }
+      else { const r = walk('raR', at(36, 0.62), at(36, 0.95), [Y3([1.9, 1.2]), Y3([1.5, 0.0]), Y3(RF2)], { seed: 4, ex: 'sad', armLw: 'hold', armRw: 'hold', ry: face(RF2, SB), stride: 0.8 }); prop('thermP', 'raR', 'hand', 1, [0, -0.06, 0.04], { s: 0.85 }); prop('towel', 'raR', 'hand', -1, [0, -0.02, 0.04], { s: 1.4 });
+        if (!r.moving) { look(r, RF2, SB, 40); r.armR = 'offer'; } }
       t.ex = 'moved'; t.armL = 'counter'; t.armR = 'counter'; look(t, SB, [0.4, 0.5], 40);
       if (is('u37')) { t.armR = 'reach'; t.ex = 'cry'; }
       return done(); }
