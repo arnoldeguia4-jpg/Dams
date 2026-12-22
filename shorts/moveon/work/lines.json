@@ -1,0 +1,320 @@
+[
+{
+"id": 1,
+"spk": "LIANNE",
+"text": "Isang taon. Isang taon kong inayos ang sarili ko. Akala ko okay na ako…",
+"tag": "quiet, trembling, holding back tears"
+},
+{
+"id": 2,
+"spk": "LIANNE",
+"text": "…hanggang nakita ko siyang hawak ang kamay ng iba. Sa mismong upuan kung saan niya ako unang niyayang maging kanya.",
+"tag": "voice rising and breaking, fighting tears"
+},
+{
+"id": 3,
+"spk": "BEA",
+"text": "Li… si Paolo ba 'yan?",
+"tag": "shocked whisper"
+},
+{
+"id": 4,
+"spk": "LIANNE",
+"text": "Si Paolo. Limang taon kami. Siya 'yung lalaking pumipila ng isang oras para lang sa paborito kong ensaymada.",
+"tag": "fond, wistful storytelling"
+},
+{
+"id": 5,
+"spk": "PAOLO",
+"text": "Ikaw ang magiging pinakamagaling na baker sa buong Pilipinas. Ako ang una mong suki, ha?",
+"tag": "happy, sweet, proud"
+},
+{
+"id": 6,
+"spk": "LIANNE",
+"text": "Siya ang unang tumitikim ng bawat cake na ginagawa ko. Kahit sunog. Kahit matigas. Lagi niyang sinasabi, \"Masarap, Li.\"",
+"tag": "warm, smiling storytelling"
+},
+{
+"id": 7,
+"spk": "LIANNE",
+"text": "Pero habang tumatagal, unti-unti kaming nagbago. Siya, abala sa trabaho sa Makati. Ako, abala sa pagdududa sa sarili.",
+"tag": "sad, reflective storytelling"
+},
+{
+"id": 8,
+"spk": "PAOLO",
+"text": "Li, hindi ko na alam kung paano ka pasasayahin. Parang lagi na lang akong kulang.",
+"tag": "tired, frustrated, hurt"
+},
+{
+"id": 9,
+"spk": "LIANNE",
+"text": "Edi huwag mo nang subukan.",
+"tag": "cold, sharp"
+},
+{
+"id": 10,
+"spk": "LIANNE",
+"text": "Hindi ko sinasadya. Pero 'yon ang huling gabing magkasama kami.",
+"tag": "quiet, regretful storytelling"
+},
+{
+"id": 11,
+"spk": "LIANNE",
+"text": "Pagkatapos ng hiwalayan, tumigil ako sa pagbe-bake. Kasi bawat masa ng harina, mukha niya ang nakikita ko.",
+"tag": "heavy, sad storytelling"
+},
+{
+"id": 12,
+"spk": "BEA",
+"text": "Lianne, tatlong buwan ka nang hindi lumalabas ng kwarto. Tama na. Bumangon ka na.",
+"tag": "firm but loving"
+},
+{
+"id": 13,
+"spk": "LIANNE",
+"text": "Si Bea ang humila sa akin palabas. Nag-jogging kami tuwing umaga. Bumalik ako sa trabaho sa opisina. Natuto ulit akong tumawa.",
+"tag": "lighter, healing storytelling"
+},
+{
+"id": 14,
+"spk": "CELINE",
+"text": "Anak, ang ganda ng boses mo ngayon. Parang bumalik na ang dati kong Lianne.",
+"tag": "warm, motherly, happy, like on the phone"
+},
+{
+"id": 15,
+"spk": "LIANNE",
+"text": "Akala ko rin. Binura ko na ang mga litrato namin. Na-unfollow ko na siya. Hindi ko na siya hinahanap sa mga kwento ng iba.",
+"tag": "calm, proud storytelling"
+},
+{
+"id": 16,
+"spk": "LIANNE",
+"text": "Akala ko… naka-move on na ako.",
+"tag": "soft, a little uncertain"
+},
+{
+"id": 17,
+"spk": "LIANNE",
+"text": "Kaya noong araw na 'yon, wala akong kaba nang pumasok kami ni Bea sa Café Alon. Doon ako lagi bumibili ng kape bago pumasok sa opisina.",
+"tag": "light, carefree storytelling"
+},
+{
+"id": 18,
+"spk": "BEA",
+"text": "Li, umalis na tayo. Hindi mo kailangang makita 'to.",
+"tag": "worried whisper"
+},
+{
+"id": 19,
+"spk": "LIANNE",
+"text": "Pero hindi gumalaw ang paa ko. Nakita ko siyang tumawa. 'Yung tawang dati, ako lang ang nakakarinig.",
+"tag": "slow, stunned storytelling"
+},
+{
+"id": 20,
+"spk": "CELINE",
+"text": "Love, tikman mo 'to. Ang sarap ng ensaymada nila, o.",
+"tag": "sweet, playful, affectionate"
+},
+{
+"id": 21,
+"spk": "LIANNE",
+"text": "Ensaymada. Inabot niya, kinagat, at ngumiti.",
+"tag": "flat, numb storytelling"
+},
+{
+"id": 22,
+"spk": "PAOLO",
+"text": "Masarap, Cel.",
+"tag": "happy, relaxed"
+},
+{
+"id": 23,
+"spk": "LIANNE",
+"text": "\"Masarap.\" Ganoon din ang sinasabi niya sa akin noon.",
+"tag": "almost a whisper, hurt"
+},
+{
+"id": 24,
+"spk": "LIANNE",
+"text": "Biglang bumalik lahat. Ang mga gabi sa bubong ng apartment habang nagbibilang kami ng eroplano. Ang unang cake na sinunog ko at kinain pa rin niya. Ang huling gabi… at ang mga salitang hindi ko na nabawi.",
+"tag": "memories flooding back, emotional storytelling"
+},
+{
+"id": 25,
+"spk": "LIANNE",
+"text": "Lumabas ako ng café bago pa niya ako makita. Sa gilid ng parking, doon ako humagulgol.",
+"tag": "breaking down storytelling"
+},
+{
+"id": 26,
+"spk": "LIANNE",
+"text": "Bea, bakit ganito? Isang taon na. Bakit ang sakit pa rin?",
+"tag": "sobbing"
+},
+{
+"id": 27,
+"spk": "BEA",
+"text": "Kasi minahal mo siya nang totoo. At ang totoong pagmamahal, hindi nawawala sa isang taon lang.",
+"tag": "gentle, comforting"
+},
+{
+"id": 28,
+"spk": "LIANNE",
+"text": "Paano ako makaka-move on, Bea? Kung ang taong minsan naging masaya sa akin… masaya na ngayon sa iba?",
+"tag": "bitter, crying, asking"
+},
+{
+"id": 29,
+"spk": "BEA",
+"text": "Hindi mo kailangang kalimutan siya para makalaya ka. Ang kailangan mo lang… tanggapin na tapos na ang kwento niyo. At may sarili kang kwentong hindi pa tapos.",
+"tag": "gentle, wise, loving"
+},
+{
+"id": 30,
+"spk": "LIANNE",
+"text": "Pagbalik namin sa kotse, may tumawag sa pangalan ko.",
+"tag": "tense storytelling"
+},
+{
+"id": 31,
+"spk": "PAOLO",
+"text": "Li?",
+"tag": "surprised, soft"
+},
+{
+"id": 32,
+"spk": "LIANNE",
+"text": "Nakatayo siya sa likod ko. Mag-isa. Hawak pa ang susi ng kotse niya.",
+"tag": "nervous, quiet storytelling"
+},
+{
+"id": 33,
+"spk": "PAOLO",
+"text": "Nakita kita kanina sa loob. Okay ka lang ba?",
+"tag": "hesitant, concerned"
+},
+{
+"id": 34,
+"spk": "LIANNE",
+"text": "Oo naman. Okay na okay.",
+"tag": "forced cheerful smile"
+},
+{
+"id": 35,
+"spk": "LIANNE",
+"text": "Pero alam niyang hindi. Limang taon niya akong kilala.",
+"tag": "quiet, honest storytelling"
+},
+{
+"id": 36,
+"spk": "PAOLO",
+"text": "Li… gusto ko lang sabihin, hindi ka naging kulang. Ako ang hindi marunong makinig noon. Pasensya na.",
+"tag": "sincere, gentle, apologetic"
+},
+{
+"id": 37,
+"spk": "LIANNE",
+"text": "Matagal kong hinintay ang salitang 'yon. Pero pagdating niya, hindi na pala 'yon ang kailangan ko.",
+"tag": "calm, realizing storytelling"
+},
+{
+"id": 38,
+"spk": "LIANNE",
+"text": "Salamat, Pao. Pasensya na rin sa mga nasabi ko. Mukhang masaya ka. Alagaan mo siya, ha.",
+"tag": "calm, kind, at peace"
+},
+{
+"id": 39,
+"spk": "PAOLO",
+"text": "Ikaw rin. Ituloy mo 'yung pagbe-bake. Sayang ang mga kamay mo.",
+"tag": "kind, a little sad smile"
+},
+{
+"id": 40,
+"spk": "LIANNE",
+"text": "Tumalikod siya at bumalik kay Celine. At sa unang pagkakataon, hindi ko na siya hinabol ng tingin.",
+"tag": "quietly proud, free storytelling"
+},
+{
+"id": 41,
+"spk": "LIANNE",
+"text": "Noong gabing 'yon, binuksan ko ulit ang lumang oven sa kusina namin. Isang taon na itong walang init.",
+"tag": "quiet, hopeful storytelling"
+},
+{
+"id": 42,
+"spk": "LIANNE",
+"text": "Gumawa ako ng ensaymada. Hindi para sa kanya. Para sa akin.",
+"tag": "determined, warm storytelling"
+},
+{
+"id": 43,
+"spk": "LIANNE",
+"text": "Unang kagat. Medyo matigas. Medyo sunog sa gilid.",
+"tag": "small laugh in the voice, storytelling"
+},
+{
+"id": 44,
+"spk": "LIANNE",
+"text": "Pero masarap. At sa unang pagkakataon, ako na ang nagsabi niyan.",
+"tag": "laughing through tears"
+},
+{
+"id": 45,
+"spk": "BEA",
+"text": "Uy! Ang bango! Ako ang una mong suki, ha?",
+"tag": "cheerful, teasing"
+},
+{
+"id": 46,
+"spk": "LIANNE",
+"text": "Oo, Bea. Ikaw na.",
+"tag": "laughing, happy"
+},
+{
+"id": 47,
+"spk": "LIANNE",
+"text": "Pagkalipas ng isang taon, may maliit na akong pwesto sa tabi ng palengke. \"Li's Bakeshop.\" Walang aircon. Isang oven lang. Pero amin.",
+"tag": "proud, warm storytelling"
+},
+{
+"id": 48,
+"spk": "CELINE",
+"text": "Miss, dalawang ensaymada nga po. Sabi nila ito raw ang pinakamasarap sa bayan.",
+"tag": "friendly, cheerful customer"
+},
+{
+"id": 49,
+"spk": "LIANNE",
+"text": "Minsan, nakikita ko pa rin sa Facebook ang mga litrato nila ni Celine. Kasal na pala sila.",
+"tag": "calm, wistful storytelling"
+},
+{
+"id": 50,
+"spk": "LIANNE",
+"text": "At alam mo? Masaya ako para sa kanila. Hindi na ako nasasaktan. Nakakaalala pa rin ako… pero hindi na ako bumabalik.",
+"tag": "light, peaceful storytelling"
+},
+{
+"id": 51,
+"spk": "LIANNE",
+"text": "Kasi natutunan ko: ang pag-move on, hindi pala pagkalimot. Ito 'yung araw na naaalala mo siya… pero nakangiti ka na.",
+"tag": "calm, wise, warm"
+},
+{
+"id": 52,
+"spk": "LIANNE",
+"text": "May mga taong dumarating para turuan tayong magmahal. Pero ang pinakamahalagang aral nila… ay kung paano mahalin ang sarili mo kapag wala na sila.",
+"tag": "gentle, hopeful, to the viewer"
+},
+{
+"id": 53,
+"spk": "LIANNE",
+"text": "At ako? Ako na ngayon ang una kong suki.",
+"tag": "smiling, warm, final line"
+}
+]
