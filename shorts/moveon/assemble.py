@@ -1,4 +1,4 @@
-# Build the dialogue track for "Ang Payong sa Bag Ko" from the per-voice ElevenLabs files (work/cuts.json), never re-timed;
+# Build the dialogue track for "Masaya Na Siya sa Iba" from the per-voice ElevenLabs files (work/cuts.json), never re-timed;
 # levels matched per voice. Writes work/voice.wav, work/timing.json, web/timing.js, web/mouth.js.
 import json, subprocess, numpy as np, wave, os
 SR = 48000; FPS = 30
@@ -14,15 +14,12 @@ def grms(x):
 REF = -21.0   # common speech level; a limiter below keeps peaks under -1 dBFS
 GAIN = {k: round(REF - grms(v), 2) for k, v in SRC.items()}
 print('gains', GAIN)
-PHONE = 'highpass=f=320,lowpass=f=3400,acompressor=threshold=0.1:ratio=3'   # the far end of a phone call
-LETTER = 'highpass=f=120,lowpass=f=7000,aecho=0.8:0.4:40:0.12'                  # the note in the bag, heard in her head
-FX = {21: PHONE, 32: PHONE, 35: PHONE, 26: LETTER, 51: LETTER}
-gap_after = {1: 0.5, 2: 0.4, 3: 0.3, 4: 1.0, 5: 0.35, 6: 0.4, 7: 0.4, 8: 0.4, 9: 0.6, 10: 1.0, 11: 0.4, 12: 0.5, 13: 0.4, 14: 0.5, 15: 0.4, 16: 1.1,
-             17: 0.5, 18: 0.4, 19: 0.5, 20: 0.4, 21: 0.6, 22: 0.5, 23: 0.4, 24: 0.4, 25: 0.4, 26: 0.8, 27: 0.6, 28: 0.4, 29: 0.3, 30: 0.6,
-             31: 0.4, 32: 0.5, 33: 0.4, 34: 0.4, 35: 1.1, 36: 0.4, 37: 0.5, 38: 0.4, 39: 0.5, 40: 0.6, 41: 0.9, 42: 0.4, 43: 0.5, 44: 0.6,
-             45: 0.5, 46: 1.1, 47: 0.4, 48: 0.6, 49: 1.1, 50: 0.4, 51: 0.6, 52: 0.7}
-DEF_GAP = 0.3
-ANCHOR = {5: 669, 8: 1359, 44: 8217}   # Ramil's lines were re-cut (2026-12-22); these lines keep their frames
+PHONE = 'highpass=f=320,lowpass=f=3400,acompressor=threshold=0.1:ratio=3'   # Mama on the phone
+FX = {14: PHONE}
+# 0.85 s before a new scene, longer breaths after the big lines
+gap_after = {1: 0.4, 2: 0.5, 3: 1.0, 10: 1.0, 16: 1.1, 24: 0.6, 23: 0.5, 25: 0.6, 26: 0.5, 28: 0.7, 29: 1.0, 31: 0.5, 36: 0.6, 37: 0.4,
+             39: 0.6, 40: 1.0, 43: 0.4, 44: 0.5, 46: 1.0, 50: 0.5, 51: 0.6, 52: 0.6}
+DEF_GAP = 0.32
 def clip(a, b, v):
     x = SRC[v][int(a * SR):int(b * SR)].copy() * 10 ** (GAIN[v] / 20); n = int(0.012 * SR)
     x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n); return x
@@ -36,7 +33,6 @@ for l in lines:
     LT[i] = [round(t * FPS), round((t + len(x) / SR) * FPS)]
     out.append(x); t += len(x) / SR
     g = gap_after.get(i, DEF_GAP)
-    if i + 1 in ANCHOR: g = max(DEF_GAP, ANCHOR[i + 1] / FPS - t); assert g < 6, (i, g)   # keep the next line on its old frame so the rest of the film stays as rendered
     out.append(np.zeros(int(g * SR), np.float32)); t += g
 out.append(np.zeros(int(2.6 * SR), np.float32)); t += 2.6
 y = ff(np.concatenate(out), 'alimiter=limit=0.89:level=false:attack=3:release=80'); total = int(np.ceil(len(y) / SR * FPS))
