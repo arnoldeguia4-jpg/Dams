@@ -741,3 +741,24 @@ const uMsgK = (g, o, t) => { const k = popIn(t, 5, 9); g.save(); g.translate(W /
   faceAv(g, 190, 40, 86, 'rgba(0,0,0,0)', '#a8704a', '#16100c', '#2a5a9a'); g.restore();
   g.fillStyle = '#e4e6eb'; rr(g, -400, 170, 800, 110, 30); g.fill(); plain(g, o.text || 'Okay na ako dito 🙂', -370, 225, 34, '#1a1c24', 740, 'left', ''); g.restore(); };
 Object.assign(KIND, { uNote: uNoteK, uPost: uPostK, uBatt: uBattK, uMsg: uMsgK });
+// ===== "Masaya Na Siya sa Iba" inserts =====
+// her gallery: the couple photo, "Delete photo?", then the trash sweep (top band)
+const mvDelK = (g, o, t) => { const k = popIn(t, 5, 9); g.save(); g.translate(W / 2, o.y ?? 400); g.scale(k, k);
+  g.fillStyle = 'rgba(24,24,30,0.96)'; rr(g, -420, -320, 840, 640, 40); g.fill(); plain(g, 'Gallery', -360, -262, 34, '#ffffff', 400, 'left', 'bold'); plain(g, '1 / 248', 360, -262, 26, '#9a9ca4', 300, 'right', '');
+  const gone = ss((t - 0.62) * 6); g.save(); g.globalAlpha *= 1 - gone; g.translate(0, -20 + gone * 120); g.scale(1 - gone * 0.6, 1 - gone * 0.6);
+  rr(g, -340, -210, 680, 380, 22); g.save(); g.clip(); const gr = g.createLinearGradient(0, -210, 0, 170); gr.addColorStop(0, '#f8c8a0'); gr.addColorStop(1, '#e88aa8'); g.fillStyle = gr; g.fillRect(-340, -210, 680, 380);
+  faceAv(g, -80, 20, 120, 'rgba(0,0,0,0)', '#d8a47a', '#221410', '#f2a8c0'); faceAv(g, 120, 10, 130, 'rgba(0,0,0,0)', '#c4885a', '#1a120e', '#26355a'); g.restore(); g.restore();
+  const q = ss((t - 0.28) * 6) * (1 - ss((t - 0.6) * 8)); if (q > 0) { g.save(); g.globalAlpha *= q; g.fillStyle = '#ffffff'; rr(g, -300, 40, 600, 220, 26); g.fill();
+    plain(g, 'Burahin ang litrato?', 0, 100, 36, '#1a1c24', 540, 'center', 'bold'); g.fillStyle = '#e8eaee'; rr(g, -270, 150, 250, 76, 38); g.fill(); g.fillStyle = '#e04a4a'; rr(g, 20, 150, 250, 76, 38); g.fill();
+    plain(g, 'Hindi', -145, 190, 30, '#3a3c44', 200, 'center', ''); plain(g, 'Burahin', 145, 190, 30, '#ffffff', 200, 'center', 'bold'); g.restore(); }
+  if (gone > 0.5) plain(g, '🗑  Nabura na', 0, 230, 34, '#9a9ca4', 500, 'center', '');
+  g.restore(); };
+// Paolo and Celine's wedding post on Facebook (top band)
+const mvWedK = (g, o, t) => { const k = popIn(t, 5, 9); g.save(); g.translate(W / 2, o.y ?? 400); g.scale(k, k);
+  g.fillStyle = '#ffffff'; rr(g, -440, -310, 880, 620, 34); g.fill(); faceAv(g, -370, -248, 38, '#fbfbf8', '#e8bc94', '#7a4a2a', '#fbfbf8'); plain(g, 'Celine Reyes', -316, -262, 36, '#1a1c24', 500, 'left', 'bold'); plain(g, '3 araw · 🌐', -316, -222, 26, '#65676b', 400, 'left', '');
+  plain(g, 'Mr. & Mrs. 💍🤍', -400, -160, 40, '#1a1c24', 760, 'left', '');
+  g.save(); rr(g, -400, -120, 800, 320, 20); g.clip(); const gr = g.createLinearGradient(0, -120, 0, 200); gr.addColorStop(0, '#f2ead8'); gr.addColorStop(1, '#d8c8e8'); g.fillStyle = gr; g.fillRect(-400, -120, 800, 320);
+  g.fillStyle = 'rgba(255,255,255,0.7)'; for (let i = 0; i < 14; i++) { g.beginPath(); g.arc(-380 + i * 60, -100 + (i % 3) * 20, 8, 0, 7); g.fill(); }
+  faceAv(g, -90, 70, 115, 'rgba(0,0,0,0)', '#e8bc94', '#7a4a2a', '#fbfbf8'); faceAv(g, 110, 60, 125, 'rgba(0,0,0,0)', '#c4885a', '#1a120e', '#1e2230'); g.restore();
+  const n = Math.floor(80 + 420 * ss(t * 1.4)); plain(g, '👍❤️ ' + n, -400, 248, 32, '#65676b', 400, 'left', ''); plain(g, Math.floor(n / 5) + ' comments', 400, 248, 30, '#65676b', 400, 'right', ''); g.restore(); };
+Object.assign(KIND, { mvDel: mvDelK, mvWed: mvWedK });

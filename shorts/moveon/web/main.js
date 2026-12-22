@@ -29,7 +29,7 @@ LIGHTS.party = { az: 10, el: 55, sun: '#ffd8a8', si: 0.9, sky: '#8a7090', gnd: '
 const H = build();
 const CH = {}; import { DEFS } from './char3d.js';
 Object.assign(DEFS, { gM2: { ...DEFS.gM, skin: '#c48a5e', hair: 'messy' }, gF2: { ...DEFS.gF, hair: 'bob', skin: '#b8784a' }, gM3: { ...DEFS.gM, skin: '#d8a67c', torso: 'toga', h: 1.7 }, gF3: { ...DEFS.gF, hair: 'bun', skin: '#c8926a', torso: 'toga' } });
-for (const k of ['teH', 'teO', 'teD', 'teM', 'raT', 'raH', 'raR', 'raS', 'daG', 'daN', 'naD', 'coW']) CH[k] = makeChar(k);
+for (const k of ['lnC', 'lnF', 'lnN', 'lnJ', 'lnB', 'paC', 'paF', 'paW', 'beC', 'beH', 'beJ', 'ceC', 'cuC']) CH[k] = makeChar(k);
 import { scene } from './engine.js';
 const mkCupN = (parent) => { const p = new THREE.Group(); parent.add(p); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.04, 0.1, 16), new THREE.MeshToonMaterial({ color: '#f2f2ee' })); c.position.y = 0.05; p.add(c); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.025, 16), new THREE.MeshToonMaterial({ color: '#d83a2a' })); b.position.y = 0.075; p.add(b); return p; };
 const mkCamP = (parent) => { const p = new THREE.Group(); parent.add(p); const b = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.065, 0.03), new THREE.MeshToonMaterial({ color: '#1a1a1e' })); p.add(b); const l = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.02, 14), new THREE.MeshToonMaterial({ color: '#4a5a6a' })); l.rotation.x = Math.PI / 2; l.position.z = 0.02; p.add(l); p.visible = false; return p; };

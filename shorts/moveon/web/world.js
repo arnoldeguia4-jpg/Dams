@@ -89,7 +89,7 @@ export const mkLaptop = (parent) => { const p = new THREE.Group(); parent.add(p)
 export const mkMilkTea = (parent) => { const p = new THREE.Group(); parent.add(p); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.036, 0.16, 16), new THREE.MeshPhongMaterial({ color: '#e8c8a0', transparent: true, opacity: 0.92 })); c.position.y = 0.08; c.castShadow = true; p.add(c);
   const pr = new THREE.Mesh(new THREE.CylinderGeometry(0.037, 0.035, 0.03, 16), toon('#3a2218')); pr.position.y = 0.02; p.add(pr); const l = new THREE.Mesh(new THREE.CylinderGeometry(0.047, 0.047, 0.01, 16), toon('#f2f2ee')); l.position.y = 0.165; p.add(l);
   const st = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.12, 8), toon('#f25a8a')); st.position.set(0.012, 0.21, 0); st.rotation.z = -0.15; p.add(st); p.visible = false; return p; };
-export const X = { reg: 2480, room: 0, street: 40, hosp: 80, work: 120, house: 160, hall: 200, roof: 240, resto: 280, office: 320, mall: 360, recep: 400, bakery: 440, school: 480, gate: 520, prin: 560, cls: 600, mkt: 640, yard: 680, dubai: 720, sala: 760, studio: 800, store: 840, muni: 880, shop: 920, brgy: 960, rent: 1000, site: 1040, lorna: 1080, kwarto: 1120, condo: 1160, hk: 1200, talyer: 1240, bundok: 1500, kanto: 1700, pawnI: 1760, garden: 1800, kwarto2: 1840, party: 1880, flash: 1920, church: 1960, port: 2000, cabin: 2040, court: 2080, jhouse: 2120, beach: 2160, gardenR: 2200, apt: 2240, park: 2280, nst: 2320, bahay: 2400, airport: 2440, plaza: 2520, karin: 2560, gym: 2600, bagyo: 2680 };
+export const X = { reg: 2480, room: 0, street: 40, hosp: 80, work: 120, house: 160, hall: 200, roof: 240, resto: 280, office: 320, mall: 360, recep: 400, bakery: 440, school: 480, gate: 520, prin: 560, cls: 600, mkt: 640, yard: 680, dubai: 720, sala: 760, studio: 800, store: 840, muni: 880, shop: 920, brgy: 960, rent: 1000, site: 1040, lorna: 1080, kwarto: 1120, condo: 1160, hk: 1200, talyer: 1240, bundok: 1500, kanto: 1700, pawnI: 1760, garden: 1800, kwarto2: 1840, party: 1880, flash: 1920, church: 1960, port: 2000, cabin: 2040, court: 2080, jhouse: 2120, beach: 2160, gardenR: 2200, apt: 2240, park: 2280, nst: 2320, bahay: 2400, airport: 2440, plaza: 2520, karin: 2560, gym: 2600, bagyo: 2680, cafe: 2760 };
 export const mkNotebook = (parent) => { const p = new THREE.Group(); parent.add(p); const b = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.012, 0.22), toon('#2a5a8a')); b.castShadow = true; p.add(b);
   const pg = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.014, 0.21), toon('#f6f2e4')); pg.position.y = -0.002; p.add(pg); const st = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.013, 0.22), toon('#c8a030')); st.position.set(-0.065, 0.001, 0); p.add(st); p.visible = false; return p; };
 export const mkList = (parent) => { const p = new THREE.Group(); parent.add(p); const c = document.createElement('canvas'); c.width = 128; c.height = 384; const g = c.getContext('2d'); g.fillStyle = '#fbf8f0'; g.fillRect(0, 0, 128, 384); g.fillStyle = '#5a5a6a'; for (let y = 20; y < 370; y += 22) { g.fillRect(10, y, 60 + (y * 7) % 40, 5); g.fillRect(96, y, 22, 5); }
@@ -711,7 +711,7 @@ export const build = () => {
     const ct = group({ parent: R, z: -0.6 }); tbox(3.2, 0.9, 0.6, toon('#b0784a'), { parent: ct, y: 0.45 }); const gl = tbox(3.2, 0.45, 0.58, new THREE.MeshPhongMaterial({ color: '#dff2f8', transparent: true, opacity: 0.35, shininess: 90 }), { parent: ct, y: 1.13 }); gl.userData.noND = true; gl.castShadow = false;
     for (let i = 0; i < 4; i++) { const tr = mkBread(ct); tr.visible = true; tr.position.set(-1.2 + i * 0.8, 0.95, 0); }
     for (const y of [1.0, 1.5, 2.0]) { tbox(4.2, 0.04, 0.4, toon('#8a5a32'), { parent: R, y, z: -1.75 }); for (let i = 0; i < 5; i++) { const tr = mkBread(R); tr.visible = true; tr.position.set(-1.7 + i * 0.85, y + 0.03, -1.75); tr.scale.setScalar(0.8); } }
-    const sg = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 0.6), new THREE.MeshBasicMaterial({ map: sign('PANADERYA NI RINA', null, 3.0, 0.6, '#c84a2a', '#fff4dc') })); sg.position.set(0, 2.55, -1.95); R.add(sg); H.texts.push(sg);
+    const sg = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 0.6), new THREE.MeshBasicMaterial({ map: sign('PANADERYA NI RINA', null, 3.0, 0.6, '#c84a2a', '#fff4dc') })); sg.position.set(0, 2.55, -1.95); R.add(sg); H.texts.push(sg); H.bkOld = sg; H.bakeR = R;
     const ov = group({ parent: R, x: 2.4, z: -1.4 }); tbox(1.0, 1.6, 0.8, toon('#8a8e96'), { parent: ov, y: 0.8 }); tbox(0.6, 0.4, 0.05, toon('#2a2a30'), { parent: ov, y: 1.0, z: 0.41 }); const gw = plane(0.5, 0.3, unlit('#ff9a40'), { parent: ov, y: 1.0, z: 0.44 }); gw.userData.noND = true;
     bulb(R, -1, 2.8, 0, H, 2.4, '#fff0d0', 8); bulb(R, 1.2, 2.8, 0, H, 2.4, '#fff0d0', 8);
   }
@@ -2142,6 +2142,65 @@ export const build = () => {
   { const P = H.pk, G = P.door.parent; H.ub.trikeB = mkTrike(G); H.ub.trikeB.name = 'trikeB'; H.ub.trikeBL = new THREE.PointLight('#fff2c8', 0, 10, 1.2); H.ub.trikeB.add(H.ub.trikeBL); H.ub.trikeBL.position.set(0.75, 1.5, 1.8); (H.movers ||= []).push(H.ub.trikeB);
     H.ub.thermB = mkThermos(G); H.ub.thermB.scale.setScalar(0.85); H.ub.mugB = group({ parent: G }); cyl(0.045, 0.04, 0.09, toon('#f2c230'), { parent: H.ub.mugB, y: 0.045 }); cyl(0.04, 0.04, 0.005, toon('#a8743a'), { parent: H.ub.mugB, y: 0.088 });
     H.ub.water2 = plane(40, 6.2, new THREE.MeshPhongMaterial({ color: '#3a4a58', transparent: true, opacity: 0.6, shininess: 110, specular: '#c8d8f0' }), { parent: G, rx: -Math.PI / 2, y: 0.03, z: 6.8 }); H.ub.water2.userData.noND = true; }
+
+  // ===================== "Masaya Na Siya sa Iba" =====================
+  H.mv = {};
+  // CAFÉ ALON (day): inside z -5.5..0 (x -4..4), counter along the back (z -4.6), the window table for two at (2.3, -1.0) with chairs at x 1.7 (faces +x) and 2.9 (faces -x), seat 0.46;
+  // a second table (-0.4, -2.6); the glass front at z 0 with the door gap x -2.6..-1.6; outside: sidewalk z 0..1.8 (top 0.1), parking z 1.8..9 (two cars), a bench at the parking edge (x -5.6, z 3.3, faces +x), the street z 9..14
+  { const G = group({ parent: root, x: X.cafe }); H.mv.cafe = G; const M = H.mv;
+    const fl = ctex(256, 256, (g, w, h) => { for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { g.fillStyle = (x + y) % 2 ? '#e8dcc4' : '#c8b08a'; g.fillRect(x * 32, y * 32, 32, 32); } }, true); fl.repeat.set(4, 3);
+    plane(8, 5.5, toon('#ffffff', fl), { parent: G, rx: -Math.PI / 2, y: 0.003, z: -2.75 });
+    const wl = toon('#ffffff', T.wall('#f2e6d0')), wd = toon('#ffffff', T.wood());
+    tbox(8.2, 3.0, 0.2, wl, { parent: G, y: 1.5, z: -5.6, tm: 2 }); for (const s of [-1, 1]) tbox(0.2, 3.0, 5.6, wl, { parent: G, x: s * 4.1, y: 1.5, z: -2.8, tm: 2 });
+    tbox(8.4, 0.15, 5.8, toon('#e8dcc8'), { parent: G, y: 3.05, z: -2.8, cast: false }); tbox(8.2, 1.2, 0.04, wd, { parent: G, y: 0.6, z: -5.48 });
+    // glass front (door gap x -2.6..-1.6), facade + sign + awning
+    const gl = new THREE.MeshPhongMaterial({ color: '#cfe6ee', transparent: true, opacity: 0.22, shininess: 100, specular: '#ffffff' });
+    for (const [x0, x1] of [[-4.1, -2.6], [-1.6, 4.1]]) { const p = plane(x1 - x0, 2.5, gl, { parent: G, x: (x0 + x1) / 2, y: 1.25, z: 0.02 }); p.userData.noND = true; p.castShadow = false; }
+    for (const x of [-4.0, -2.6, -1.6, 0.4, 2.3, 4.0]) tbox(0.08, 2.55, 0.1, toon('#3a2a20'), { parent: G, x, y: 1.27, z: 0.02 }); tbox(8.2, 0.1, 0.12, toon('#3a2a20'), { parent: G, y: 2.55, z: 0.02 }); tbox(8.2, 0.12, 0.12, toon('#3a2a20'), { parent: G, y: 0.06, z: 0.02 });
+    tbox(8.4, 1.3, 0.25, toon('#ffffff', T.wall('#2a5a6a')), { parent: G, y: 3.25, z: 0.05, tm: 2 });
+    M.sign = plane(3.6, 0.8, new THREE.MeshBasicMaterial({ map: sign('CAFÉ ALON', 'KAPE • ENSAYMADA', 3.6, 0.8, '#2a5a6a', '#fbf2dc') }), { parent: G, x: 0.4, y: 3.25, z: 0.19 }); H.texts.push(M.sign);
+    { const aw = ctex(256, 64, (g, w, h) => { for (let x = 0; x < w; x += 32) { g.fillStyle = (x / 32) % 2 ? '#fbf2dc' : '#2a8a8a'; g.fillRect(x, 0, 32, h); } }, true); aw.repeat.set(4, 1); tbox(8.2, 0.05, 1.0, toon('#ffffff', aw), { parent: G, y: 2.62, z: 0.55, rx: 0.25, cast: false }); }
+    // counter, display case with ensaymada, espresso machine, menu board
+    { const ct = group({ parent: G, z: -4.6 }); tbox(4.6, 1.0, 0.7, toon('#ffffff', T.wood()), { parent: ct, y: 0.5 }); tbox(4.7, 0.05, 0.78, toon('#3a2a20'), { parent: ct, y: 1.02 });
+      const cs = tbox(1.6, 0.4, 0.6, new THREE.MeshPhongMaterial({ color: '#e8f4f8', transparent: true, opacity: 0.3, shininess: 90 }), { parent: ct, x: -1.2, y: 1.25 }); cs.userData.noND = true; cs.castShadow = false;
+      for (let i = 0; i < 6; i++) { const e = group({ parent: ct, x: -1.75 + (i % 3) * 0.5, y: 1.08 + Math.floor(i / 3) * 0.17, z: -0.1 + Math.floor(i / 3) * 0.12 }); cyl(0.09, 0.1, 0.07, toon('#e8b860'), { parent: e, y: 0.035 }); cyl(0.07, 0.08, 0.02, toon('#fbf4e0'), { parent: e, y: 0.075 }); }
+      const em = group({ parent: ct, x: 1.2, y: 1.04 }); tbox(0.5, 0.45, 0.4, toon('#c8ccd0'), { parent: em, y: 0.23 }); tbox(0.4, 0.1, 0.3, toon('#2a2a30'), { parent: em, y: 0.5 }); for (const x of [-0.1, 0.1]) cyl(0.02, 0.02, 0.1, toon('#2a2a30'), { parent: em, x, y: 0.12, z: 0.22 });
+      for (let i = 0; i < 3; i++) { const c = mkCup(ct); c.position.set(0.3 + i * 0.22, 1.04, 0.1); } }
+    M.menu = plane(2.4, 1.0, new THREE.MeshBasicMaterial({ map: ctex(512, 220, (g, w, h) => { g.fillStyle = '#1e2a26'; g.fillRect(0, 0, w, h); g.strokeStyle = '#c8a060'; g.lineWidth = 6; g.strokeRect(8, 8, w - 16, h - 16); g.fillStyle = '#fbf2dc'; g.font = 'bold 34px Arial'; g.textAlign = 'center'; g.fillText('MENU', w / 2, 52);
+      g.font = '24px Arial'; g.textAlign = 'left'; [['Kape', '₱95'], ['Latte', '₱130'], ['Ensaymada', '₱65'], ['Ube Cheese', '₱75']].forEach(([a, b], i) => { g.fillText(a, 50, 96 + i * 32); g.textAlign = 'right'; g.fillText(b, w - 50, 96 + i * 32); g.textAlign = 'left'; }); }) }), { parent: G, x: 0.6, y: 2.25, z: -5.48 }); H.texts.push(M.menu);
+    // tables and chairs (seat 0.46)
+    const chair = (x, z, ry) => { const c = group({ parent: G, x, z, ry: ry * Math.PI / 180 }); const m = toon('#5a3a24'); tbox(0.42, 0.05, 0.42, m, { parent: c, y: 0.44 }); for (const [a, b] of [[-0.18, -0.18], [0.18, -0.18], [-0.18, 0.18], [0.18, 0.18]]) tbox(0.035, 0.44, 0.035, m, { parent: c, x: a, y: 0.22, z: b }); tbox(0.42, 0.42, 0.04, m, { parent: c, y: 0.67, z: -0.2 }); return c; };
+    const table = (x, z) => { const t = group({ parent: G, x, z }); cyl(0.42, 0.42, 0.04, toon('#f2ead8'), { parent: t, y: 0.74 }); cyl(0.04, 0.04, 0.72, toon('#2a2a30'), { parent: t, y: 0.37 }); cyl(0.22, 0.25, 0.03, toon('#2a2a30'), { parent: t, y: 0.015 }); return t; };
+    M.t1 = table(2.3, -1.0); chair(1.7, -1.0, 90); chair(2.9, -1.0, -90);
+    M.t1cups = group({ parent: G }); for (const x of [2.1, 2.5]) { const c = mkCup(M.t1cups); c.position.set(x, 0.76, -1.15); } M.t1ens = group({ parent: G, x: 2.3, y: 0.76, z: -0.85 }); cyl(0.12, 0.1, 0.015, toon('#fbfbf8'), { parent: M.t1ens }); cyl(0.08, 0.09, 0.06, toon('#e8b860'), { parent: M.t1ens, y: 0.035 }); cyl(0.065, 0.075, 0.02, toon('#fbf4e0'), { parent: M.t1ens, y: 0.07 });
+    table(-0.4, -2.6); chair(-1.0, -2.6, 90); chair(0.2, -2.6, -90); table(2.4, -3.3); chair(1.8, -3.3, 90); chair(3.0, -3.3, -90);
+    for (const x of [-3.5, 3.6]) { const pl = group({ parent: G, x, z: -5.1 }); cyl(0.2, 0.16, 0.42, toon('#e8e2d6'), { parent: pl, y: 0.21 }); for (let k = 0; k < 6; k++) sph(0.17, toon('#3f8a3a'), { parent: pl, x: 0.12 * Math.cos(k), y: 0.58 + (k % 2) * 0.18, z: 0.12 * Math.sin(k) }); }
+    for (const [x, c] of [[-2.4, '#e8a040'], [0.4, '#e8a040'], [2.6, '#e8a040']]) { const pd = group({ parent: G, x, y: 2.6, z: -2.4 }); cyl(0.004, 0.004, 0.4, toon('#1a1a1a'), { parent: pd, y: 0.2 }); const sh = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.2, 16, 1, true), toon(c, null, { side: THREE.DoubleSide })); pd.add(sh); }
+    bulb(G, -1.6, 2.8, -2.6, H, 1.8, '#ffe8c0', 8); bulb(G, 1.8, 2.8, -2.2, H, 1.8, '#ffe8c0', 8);
+    // outside: sidewalk, parking (lines, two cars), the bench at the edge, a low hedge wall, the street and buildings across
+    const as = T.asphalt(); as.repeat.set(8, 6); plane(40, 26, toon('#ffffff', as), { parent: G, rx: -Math.PI / 2, y: 0.002, z: 11 });
+    tbox(40, 0.02, 1.8, toon('#b8b4ac'), { parent: G, y: 0.01, z: 0.9, cast: false }); tbox(40, 0.03, 0.12, toon('#e8e4dc'), { parent: G, y: 0.015, z: 1.8, cast: false });
+    for (let x = -7; x <= 7; x += 2.6) plane(0.08, 3.2, unlit('#e8e8e0'), { parent: G, x, y: 0.006, z: 4.4, rx: -Math.PI / 2 }).userData.noND = true;
+    M.carL = mkCar(G, '#c8ccd2'); M.carL.position.set(-0.5, 0, 4.4); M.carL.rotation.y = Math.PI / 2; M.carL.name = 'kotseL';
+    M.carP = mkCar(G, '#b8323a'); M.carP.position.set(4.7, 0, 4.4); M.carP.rotation.y = Math.PI / 2; M.carP.name = 'kotseP';
+    { const b = group({ parent: G, x: -5.6, z: 3.3, ry: Math.PI / 2 }); const m = toon('#6a4a2e'); tbox(1.6, 0.06, 0.42, m, { parent: b, y: 0.44 }); for (const x of [-0.7, 0.7]) tbox(0.06, 0.44, 0.4, toon('#3a3a40'), { parent: b, x, y: 0.22 }); tbox(1.6, 0.4, 0.05, m, { parent: b, y: 0.72, z: -0.22 }); }
+    tbox(0.4, 0.8, 7.2, toon('#ffffff', T.leaf()), { parent: G, x: -6.6, y: 0.4, z: 5.4 });
+    for (const x of [-9.6, 9.6]) { const lp = group({ parent: G, x, z: 1.4 }); cyl(0.05, 0.07, 3.6, toon('#2a2e36'), { parent: lp, y: 1.8 }); sph(0.14, unlit('#fff6dc'), { parent: lp, y: 3.65 }); }
+    for (let k = 0; k < 6; k++) { const b = group({ parent: G, x: -15 + k * 6, z: 17, ry: Math.PI }); tbox(5.6, 4 + (k % 3) * 1.2, 0.3, toon('#ffffff', T.wall(['#e8c890', '#c8d8e0', '#e0b0a0', '#d8e0c0', '#e8d8c8', '#c8c0d8'][k])), { parent: b, y: 2 + (k % 3) * 0.6, tm: 2 });
+      for (let r = 0; r < 2; r++) for (let c = 0; c < 2; c++) windowAt(b, -1.2 + c * 2.4, 1.6 + r * 1.6, 0.16, 0.9, 0.8, winDay()); }
+    for (const x of [-12, 12]) { const tr = group({ parent: G, x, z: 0.9 }); cyl(0.1, 0.13, 2.2, toon('#6a4a2e'), { parent: tr, y: 1.1 }); for (let k = 0; k < 5; k++) sph(0.55, toon(k % 2 ? '#4f9a44' : '#3f8a3a'), { parent: tr, x: 0.4 * Math.cos(k * 1.3), y: 2.5 + (k % 2) * 0.3, z: 0.4 * Math.sin(k * 1.3) }); }
+    (H.movers ||= []).push(M.carL, M.carP); }
+  // the home (apt): a countertop oven on the kitchen counter (glow when on), a mixing bowl with dough, a tray of ensaymada; the old wedding photo of the Payong story is hidden
+  { const M = H.mv, G = H.aptG; M.oven = group({ parent: G, x: -3.12, y: 0.92, z: -1.6 }); tbox(0.5, 0.36, 0.56, toon('#2a2a30'), { parent: M.oven, y: 0.18 }); tbox(0.04, 0.22, 0.36, toon('#1a1a1e'), { parent: M.oven, x: 0.25, y: 0.18, z: -0.04 });
+    M.ovenGlow = plane(0.3, 0.18, unlit('#ff9a40'), { parent: M.oven, x: 0.272, y: 0.18, z: -0.04, ry: Math.PI / 2 }); M.ovenGlow.userData.noND = true; for (const z of [0.2, 0.12]) cyl(0.02, 0.02, 0.02, toon('#c8ccd0'), { parent: M.oven, x: 0.26, y: 0.28, z, rz: Math.PI / 2 });
+    M.ovenL = new THREE.PointLight('#ffa050', 0, 1.8, 2); M.ovenL.position.set(0.6, 0.2, 0); M.oven.add(M.ovenL);
+    M.bowl = group({ parent: G, x: -1.45, y: 0.77, z: -2.4 }); cyl(0.16, 0.1, 0.12, toon('#e8eef2'), { parent: M.bowl, y: 0.06 }); sph(0.11, toon('#f6ead0'), { parent: M.bowl, y: 0.1 }).scale.y = 0.6;
+    M.tray = group({ parent: G, x: -0.95, y: 0.77, z: -2.25 }); tbox(0.4, 0.02, 0.3, toon('#b8bec4'), { parent: M.tray }); for (let i = 0; i < 4; i++) { const e = group({ parent: M.tray, x: -0.1 + (i % 2) * 0.2, z: -0.07 + Math.floor(i / 2) * 0.14 }); cyl(0.07, 0.08, 0.05, toon(i === 3 ? '#8a5a2a' : '#e8b860'), { parent: e, y: 0.035 }); cyl(0.055, 0.065, 0.015, toon('#fbf4e0'), { parent: e, y: 0.065 }); }
+    M.flour = group({ parent: G, x: -1.7, y: 0.77, z: -2.15 }); tbox(0.14, 0.2, 0.1, toon('#f2ead8'), { parent: M.flour, y: 0.1 });
+    M.laptop = group({ parent: G, x: -1.5, y: 0.77, z: -2.3, ry: -Math.PI / 2 }); tbox(0.34, 0.015, 0.24, toon('#2a2a30'), { parent: M.laptop }); const sc = tbox(0.34, 0.22, 0.012, toon('#2a2a30'), { parent: M.laptop, y: 0.11, z: -0.12, rx: -0.2 }); const sl = plane(0.3, 0.18, unlit('#9ac8f0'), { parent: M.laptop, y: 0.11, z: -0.11, rx: -0.2, ry: 0 }); sl.userData.noND = true;
+    M.pillow = group({ parent: G, x: 1.0, y: 0.55, z: -3.5 }); tbox(0.36, 0.14, 0.3, toon('#c8a0d8'), { parent: M.pillow }); }
+  // the bakeshop: "LI'S BAKESHOP" over the old sign
+  { const M = H.mv; M.bkSign = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 0.6), new THREE.MeshBasicMaterial({ map: sign("LI'S BAKESHOP", 'ENSAYMADA • TINAPAY', 3.0, 0.6, '#c8323a', '#fff4dc') })); M.bkSign.position.set(0, 2.55, -1.93); H.bakeR.add(M.bkSign); H.texts.push(M.bkSign); }
   H.update = (w) => {
     H.rainAt(w.f || 0, w.rain || 0, w.rainX ?? X.street, w.rainZ ?? 0);
     if (H.winHD) { H.winHD.visible = !!w.houseDay; H.winHN.visible = !w.houseDay; }
@@ -2252,6 +2311,11 @@ export const build = () => {
         P.puffs.forEach((c, i) => { const t = ((f * 0.5 + i * 9) % 54) / 54; c.position.set(0.05 * Math.sin(i * 2 + f * 0.05), 0.4 + t * 0.7, 0.04 * Math.cos(i)); c.scale.setScalar(0.6 + t * 1.6); c.material.opacity = (p.steamOn ? 0.45 : 0) * (1 - t); });
         if (p.robotPos) P.robot.position.set(...p.robotPos); else P.robot.position.set(2.25, 0.47, -1.05); }
       else { P.stallSign.userData.gate = false; P.candle.visible = true; } }
+    // ----- Masaya Na Siya sa Iba -----
+    { const m = w.mv || {}, M = H.mv; H.ub.wedding.visible = false;
+      M.oven.visible = true; M.ovenGlow.visible = !!m.ovenOn; M.ovenL.intensity = 0; M.bowl.visible = !!m.bowl; M.tray.visible = !!m.tray; M.flour.visible = !!m.bowl; M.laptop.visible = !!m.laptop; M.pillow.visible = m.pillow !== false;
+      M.t1cups.visible = m.t1cups !== false; M.t1ens.visible = !!m.t1ens;
+      const bk = m.bake !== false; M.bkSign.userData.gate = bk; H.bkOld.userData.gate = !bk; }
     // ----- Ang Payong sa Bag Ko -----
     { const u = w.ub || {}, U = H.ub, f = w.f || 0;
       U.umbD.visible = !!u.umbD; U.therm.visible = !!u.therm; U.mugT.visible = !!u.therm; U.wBag.visible = !!u.wBag; U.wedding.visible = true;
