@@ -98,7 +98,7 @@ TKS('c31', A(31) - 8, 'bagyo', ST, 'teO', -15, 0.5, 0.42, { ...N, part: 'hand', 
 TKC('c32', A(32) - 4, 'apt', HM, 'raH', face(RD, [0.6, -0.4]), 1, 0.56, 0.5, { ...N, deg: 28 });
 TKS('c33', A(33) - 4, 'bagyo', ST, 'teO', 0, 0.5, 0.44, { ...N, fov: 33 });
 TKC('c34', A(34) - 4, 'bagyo', ST, 'teO', 0, 1, 0.52, 0.46, { ...N, deg: 24 });
-SH2('c35', A(35) - 4, Bn(35) + 10, 'apt', HM, [0.35, 1.5, 1.9], [-0.6, 1.15, -1.4], 50, [0.3, 1.5, 1.7], [-0.2, 1.15, -0.8], 46, { ...N });
+SH2('c35', A(35) - 4, Bn(35) + 10, 'apt', HM, [2.9, 1.5, 1.7], [0.1, 1.15, -0.6], 50, [2.8, 1.5, 1.6], [1.2, 1.25, 0.9], 50, { ...N });
 // SA ULAN: the trike, the salabat, the ride
 SH2('u36a', A(36) - 8, at(36, 0.55), 'bagyo', ST, [1.4, 1.3, 0.1], [-5.0, 0.9, 1.6], 50, [1.3, 1.28, 0.0], [0.2, 0.9, 1.5], 48, { ...N });
 SH2('u36b', at(36, 0.55), Bn(36) + 4, 'bagyo', ST, [1.3, 1.4, -2.0], [0.2, 1.15, 0.4], 50, [1.25, 1.38, -2.05], [0.0, 1.15, -0.6], 46, { ...N });
@@ -243,7 +243,7 @@ export const actorsAt = (f) => {
       if (!is('b30')) look(r, SOF, tp, 30); return done(); }
     if (is('c32', 'c35')) { // the call: Ramil up from the table, then out the door with the towel and the thermos
       if (is('c32')) { const r = stand('raH', A3(RD), face(RD, [0.6, -0.4]), { seed: 4, ex: 'shock', armL: 'relax', armR: 'holdHi' }); prop('phR', 'raH', 'hand', 1, PH, { s: 1.0 }); return done(); }
-      const r = walk('raH', A(35) - 4, Bn(35) + 10, [A3([-1.3, -1.6]), A3([0.15, -1.5]), A3([0.3, -0.5]), A3([0.2, 0.9])], { seed: 4, ex: 'stern', armLw: 'hold', armRw: 'hold', run: true, stride: 1.3, lean: 0.12 });
+      const r = walk('raH', A(35) - 4, Bn(35) + 10, [A3([1.0, -1.95]), A3([0.45, -1.0]), A3([0.25, 0.2]), A3([0.7, 0.85]), A3([1.4, 1.05])], { seed: 4, ex: 'stern', armLw: 'hold', armRw: 'hold', run: true, stride: 1.3, lean: 0.12 });
       prop('thermP', 'raH', 'hand', 1, [0, -0.06, 0.04], { s: 0.85 }); prop('towel', 'raH', 'hand', -1, [0, -0.02, 0.04], { s: 1.4 }); return done(); }
     return done(); }
 
