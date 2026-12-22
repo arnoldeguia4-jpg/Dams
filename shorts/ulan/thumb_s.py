@@ -31,17 +31,17 @@ V = Image.new('RGBA', (1080, 1920), INK + (255,)); V.paste(HERO.crop((0, 0, 1080
 V = band(V, 0, 470, 255, 0); V = band(V, 1600, 1920, 0, 245)
 V.alpha_composite(circle(CARLA, FACE, 300, YEL), (740, 1395))
 d = ImageDraw.Draw(V)
-s = '"WALA KANG MARARATING!"'; text(d, (540, 110), s, fit(s, 120, 1010), WHITE, stroke=9)
-s = 'PINAGTAWANAN NILA AKO'; text(d, (540, 245), s, fit(s, 110, 1000), YEL)
-d.rounded_rectangle([40, 1560, 440, 1640], 20, fill=RED, outline=INK, width=6); text(d, (240, 1602), 'GRADUATION', fit('GRADUATION', 60, 360), WHITE, stroke=5)
-s = 'SIYA PALA ANG CHAIRMAN!'; text(d, (540, 1810), s, fit(s, 130, 1010), YEL)
+s = '"MAG-BOOK KA NA LANG."'; text(d, (540, 110), s, fit(s, 120, 1010), WHITE, stroke=9)
+s = 'AYAW AKONG SUNDUIN SA BAGYO'; text(d, (540, 245), s, fit(s, 110, 1000), YEL)
+d.rounded_rectangle([40, 1560, 440, 1640], 20, fill=RED, outline=INK, width=6); text(d, (240, 1602), 'SIGNAL NO. 2', fit('SIGNAL NO. 2', 60, 360), WHITE, stroke=5)
+s = 'ANG DUMATING: ANG ASAWANG INIWAN KO'; text(d, (540, 1810), s, fit(s, 130, 1010), YEL)
 V.convert('RGB').save('out/thumbnail_vertical.jpg', quality=92)
 # ---- YouTube: hero cropped (no stretching) on the left, dark panel on the right with the kiss inset and the text
 H = Image.new('RGBA', (1280, 720), INK + (255,))
 H.paste(HERO.crop((0, 60, 1080, 1275)).resize((640, 720)), (0, 0))
 H.alpha_composite(circle(CARLA, FACE, 280, YEL), (816, 18))
 d = ImageDraw.Draw(H)
-for k, (s_, sz, col, st) in enumerate([('PINAGTAWANAN', 70, WHITE, 6), ('NILA AKO...', 70, WHITE, 6), ('SIYA PALA ANG', 64, YEL, 6), ('CHAIRMAN!', 80, YEL, 8)]):
+for k, (s_, sz, col, st) in enumerate([('INIWAN KO SIYA...', 70, WHITE, 6), ('PERO SA BAGYO,', 70, WHITE, 6), ('SIYA ANG', 64, YEL, 6), ('DUMATING!', 80, YEL, 8)]):
     text(d, (960, 380 + k * 84), s_, fit(s_, sz, 600), col, stroke=st)
 H.convert('RGB').save('out/thumbnail_youtube.jpg', quality=92)
 print('out/thumbnail_vertical.jpg out/thumbnail_youtube.jpg')
