@@ -231,7 +231,7 @@ export const actorsAt = (f) => {
       const lArr = at(30, 0.7); const turn = A(31) + 8;
       const l = is('g30') && f < lArr ? walk('lnC', A(30) - 6, lArr, [C3(BL), C3([-4.0, 3.3]), C3(LP)], { seed: 2, ex: 'sad', armLw: 'swing', armRw: 'swing', ry: 90, stride: 0.9 })
         : stand('lnC', C3(LP), is('g30') ? 90 : face(LP, PP), { seed: 2, ex: 'neutral', armL: 'relax', armR: 'relax' });
-      if (is('g30')) walk('beC', A(30) - 6, at(30, 0.95), [C3(BB), C3([-3.4, 2.0]), C3([0.9, 2.0]), C3(BP)], { seed: 3, ex: 'sad', armLw: 'swing', armRw: 'swing', ry: -90, stride: 0.95 });
+      if (is('g30')) walk('beC', A(30) + 16, Bn(30) + 4, [C3(BB), C3([-5.0, 2.2]), C3([0.9, 2.0]), C3(BP)], { seed: 3, ex: 'sad', armLw: 'swing', armRw: 'swing', ry: -90, stride: 0.95 });
       else { const b = stand('beC', C3(BP), face(BP, LP), { seed: 3, ex: 'sad', armL: 'relax', armR: 'chest' }); look(b, BP, LP, 30); }
       const p = is('g30') ? walk('paC', at(30, 0.4), Bn(30) + 6, [C3(DOOR), C3([-2.6, 1.5]), C3(PP)], { seed: 4, ex: 'neutral', armLw: 'swing', armRw: 'swing', ry: face(PP, LP), stride: 0.9 })
         : is('g40') ? walk('paC', at(40, 0.15), Bn(40) + 8, [C3(PP), C3([-2.7, 1.5]), C3(DOOR), C3([-2.1, -1.2])], { seed: 4, ex: 'warm', armLw: 'swing', armRw: 'relax', stride: 0.9 })
