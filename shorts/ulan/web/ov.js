@@ -713,3 +713,31 @@ const scholK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#14121a'); g.
   const s = ss((t - 0.35) * 5); if (s > 0) { g.save(); g.globalAlpha *= s; g.translate(150, 260); g.rotate(-0.18); g.scale(1.4 - 0.4 * s, 1.4 - 0.4 * s); g.strokeStyle = '#c8283a'; g.lineWidth = 10; rr(g, -230, -70, 460, 140, 20); g.stroke(); txt(g, 'FULL SCHOLARSHIP', 0, 0, 54, '#c8283a', 420, { ow: 0 }); g.restore(); }
   plain(g, 'Lubos na gumagalang,', -340, 420, 30, '#3a3a44', 600, 'left', ''); plain(g, 'Lupon ng Villareal Foundation', -340, 470, 32, '#1f3a6a', 600, 'left'); g.restore(); };
 Object.assign(KIND, { chatDel: chatDelK, schol: scholK });
+// ===== "Ang Payong sa Bag Ko" inserts =====
+// Ramil's folded note from the plastic in the bag (top band)
+const uNoteK = (g, o, t) => { const k = backE(ss(t * 5)) * ss((1 - t) * 8); g.save(); g.translate(W / 2, o.y ?? 360); g.scale(k, k); g.rotate(-0.025);
+  g.fillStyle = 'rgba(0,0,0,0.28)'; rr(g, -414, -196, 840, 400, 18); g.fill(); g.fillStyle = '#fbf6e4'; rr(g, -420, -206, 840, 400, 18); g.fill();
+  g.strokeStyle = 'rgba(80,120,200,0.25)'; g.lineWidth = 3; for (let y = -120; y < 180; y += 60) { g.beginPath(); g.moveTo(-380, y); g.lineTo(380, y); g.stroke(); }
+  g.fillStyle = '#1f2a6a'; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; const L = o.lines;
+  L.forEach((ln, i) => { const kk = ss((t * 3.2 - i * 0.45) * 2); if (kk <= 0) return; g.globalAlpha = kk; g.font = HAND(46); let s = 46; while (g.measureText(ln).width > 740 && s > 20) { s -= 2; g.font = HAND(s); } g.fillText(ln, -370, -136 + i * 60); });
+  g.globalAlpha = ss((t - 0.55) * 5); g.font = HAND(44); g.textAlign = 'right'; g.fillText('— R', 370, 176); g.restore(); };
+// Darwin's post: the selfie card with "My queen 👑" and the likes climbing
+const uPostK = (g, o, t) => { const k = popIn(t, 5, 9); g.save(); g.translate(W / 2, o.y ?? 400); g.scale(k, k);
+  g.fillStyle = '#ffffff'; rr(g, -440, -300, 880, 600, 34); g.fill(); faceAv(g, -370, -238, 38, '#1e1e24', '#c48a5e', '#2a1a12', '#f2f0ea'); plain(g, 'Darwin Cruz 💪', -316, -252, 36, '#1a1c24', 500, 'left', 'bold'); plain(g, 'Ngayon lang · 🌐', -316, -212, 26, '#65676b', 400, 'left', '');
+  plain(g, 'My queen 👑❤️', -400, -150, 40, '#1a1c24', 760, 'left', '');
+  g.save(); rr(g, -400, -110, 800, 300, 20); g.clip(); const gr = g.createLinearGradient(0, -110, 0, 190); gr.addColorStop(0, '#f6b88a'); gr.addColorStop(1, '#d86a7a'); g.fillStyle = gr; g.fillRect(-400, -110, 800, 300);
+  faceAv(g, -90, 60, 110, 'rgba(0,0,0,0)', '#d4a078', '#3a2216', '#c8283a'); faceAv(g, 110, 50, 120, 'rgba(0,0,0,0)', '#c48a5e', '#2a1a12', '#f2f0ea'); g.restore();
+  const n = Math.floor(12 + 240 * ss(t * 1.6)); plain(g, '👍❤️ ' + n, -400, 236, 32, '#65676b', 400, 'left', ''); plain(g, Math.floor(n / 6) + ' comments', 400, 236, 30, '#65676b', 400, 'right', ''); g.restore(); };
+// a small battery chip (5 %)
+const uBattK = (g, o, t) => { const k = popIn(t); g.save(); g.translate(W / 2, o.y ?? 260); g.scale(k, k); g.fillStyle = 'rgba(20,18,28,0.88)'; rr(g, -230, -60, 460, 120, 60); g.fill();
+  g.strokeStyle = '#ffffff'; g.lineWidth = 6; rr(g, -170, -26, 120, 52, 10); g.stroke(); g.fillStyle = '#fff'; g.fillRect(-48, -10, 10, 20); g.fillStyle = Math.floor(t * 12) % 2 ? '#e04040' : '#ff6a6a'; g.fillRect(-162, -18, 10, 36);
+  plain(g, '5% baterya', 10, 0, 44, '#ffffff', 220, 'left', 'bold'); g.restore(); };
+// the message from Saudi: a photo of the workshop + his text
+const uMsgK = (g, o, t) => { const k = popIn(t, 5, 9); g.save(); g.translate(W / 2, o.y ?? 420); g.scale(k, k);
+  g.fillStyle = 'rgba(250,250,252,0.98)'; rr(g, -450, -310, 900, 620, 40); g.fill(); faceAv(g, -380, -250, 38, '#cfe4f2', '#a8704a', '#16100c', '#2a5a9a'); plain(g, 'Ramil', -326, -262, 38, '#1a1c24', 400, 'left', 'bold'); plain(g, 'Riyadh • 6:12 PM', -326, -222, 26, '#65676b', 400, 'left', '');
+  g.save(); rr(g, -400, -180, 800, 330, 24); g.clip(); const gr = g.createLinearGradient(0, -180, 0, 150); gr.addColorStop(0, '#f2d8a0'); gr.addColorStop(1, '#d8a868'); g.fillStyle = gr; g.fillRect(-400, -180, 800, 330);
+  g.fillStyle = '#e8dcc0'; g.fillRect(-400, -60, 800, 210); g.fillStyle = '#1f6a4a'; g.fillRect(-240, -150, 480, 60); plain(g, 'AL-NOOR AUTO WORKSHOP', 0, -120, 34, '#f6ead0', 440, 'center', 'bold');
+  g.fillStyle = '#3a3a40'; g.fillRect(-300, 30, 260, 90); g.fillStyle = '#1a1a1e'; for (const x of [-260, -80]) { g.beginPath(); g.arc(x, 120, 32, 0, 7); g.fill(); }
+  faceAv(g, 190, 40, 86, 'rgba(0,0,0,0)', '#a8704a', '#16100c', '#2a5a9a'); g.restore();
+  g.fillStyle = '#e4e6eb'; rr(g, -400, 170, 800, 110, 30); g.fill(); plain(g, o.text || 'Okay na ako dito 🙂', -370, 225, 34, '#1a1c24', 740, 'left', ''); g.restore(); };
+Object.assign(KIND, { uNote: uNoteK, uPost: uPostK, uBatt: uBattK, uMsg: uMsgK });
