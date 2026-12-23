@@ -52,8 +52,8 @@ const N = { night: true }, FB = { fx: { warm: 0.42, vig: 0.55, bloom: 0.34 } };
 SH2('h1a', 0, at(1, 0.55), 'bahay', HM, [1.0, 1.25, -4.4], [1.4, 0.8, -3.0], 52, [1.05, 1.2, -4.3], [1.4, 0.8, -3.0], 46, { ...N, lampK: 0.8 });
 TKC('h1b', at(1, 0.55), 'bahay', HM, 'jk', 180, 1, 0.48, 0.44, { ...N, deg: 30, lampK: 0.8 });
 TKC('h2', A(2) - 4, 'bahay', HM, 'na', face(NA, K1), 1, 0.52, 0.46, { ...N, deg: 28, lampK: 0.8 });
-TKC('h3', A(3) - 4, 'bahay', HM, 'jk', face(K1, NA), -1, 0.44, 0.4, { ...N, deg: 30, lampK: 0.8 });
-TKC('h4a', A(4) - 6, 'bahay', HM, 'rk', face(RH, K1), -1, 0.5, 0.46, { ...N, deg: 40, lampK: 0.8 });
+TKC('h3', A(3) - 4, 'bahay', HM, 'jk', face(K1, NA), 1, 0.44, 0.4, { ...N, deg: 30, lampK: 0.8 });
+TKC('h4a', A(4) - 6, 'bahay', HM, 'rk', face([1.95, -2.6], K1), -1, 0.5, 0.46, { ...N, deg: 34, lampK: 0.8 });
 SH2('h4b', at(4, 0.5), Bn(4) + 10, 'bahay', HM, [1.0, 1.45, -4.35], [1.4, 1.15, -2.6], 46, [1.05, 1.42, -4.25], [1.4, 1.15, -2.6], 40, { ...N, lampK: 0.8 });
 // ANG PABORITO: the labandera, the new things for Kuya, the weekends
 SH2('p5', A(5) - 8, Bn(5) + 4, 'bahay', DY, [1.05, 1.3, 2.05], [1.65, 0.6, 0.85], 52, [1.1, 1.25, 1.95], [1.65, 0.6, 0.9], 46);
@@ -68,18 +68,18 @@ SH2('w11', A(11) - 8, Bn(11) + 4, 'bahay', DW, [-0.7, 1.2, -0.25], [-0.95, 0.85,
 TKC('w12', A(12) - 4, 'bahay', DY, 'naD', face(ND, KD), -1, 0.52, 0.46, { deg: 30 });
 TKC('w13', A(13) - 4, 'bahay', DY, 'jkB', face(KD, ND), 1, 0.44, 0.4, { deg: 30 });
 TKC('w14', A(14) - 4, 'bahay', DY, 'naD', face(ND, KD), -1, 0.48, 0.44, { deg: 30 });
-SH2('w15a', A(15) - 6, at(15, 0.5), 'bahay', DY, [1.1, 1.2, -0.2], [1.4, 0.7, -1.0], 58, [1.1, 1.18, -0.25], [1.4, 0.7, -1.0], 54);
-SH2('w15b', at(15, 0.5), Bn(15) + 4, 'bahay', DY, [1.7, 1.35, -0.2], [1.75, 0.5, -1.25], 50, [1.7, 1.25, -0.35], [1.75, 0.5, -1.25], 44);
+SH2('w15a', A(15) - 6, at(15, 0.5), 'bahay', DY, [0.4, 1.25, -0.3], [1.65, 0.75, -1.0], 50, [0.45, 1.23, -0.32], [1.65, 0.75, -1.0], 46);
+SH2('w15b', at(15, 0.5), Bn(15) + 4, 'bahay', DY, [0.3, 1.3, -0.6], [1.95, 0.55, -1.25], 50, [0.4, 1.25, -0.65], [1.95, 0.55, -1.25], 44);
 TKC('w16', A(16) - 4, 'bahay', DY, 'lo', 90, -1, 0.52, 0.46, { deg: 30 });
 SH2('w17', A(17) - 6, Bn(17) + 4, 'bahay', HM, [1.0, 1.5, -2.6], [-0.1, 1.0, -0.4], 54, [0.95, 1.48, -2.5], [-0.1, 1.0, -0.6], 50, { ...N, lampK: 0.75 });
 SH2('w18a', A(18) - 4, at(18, 0.5), 'bahay', HM, [-0.75, 1.25, -2.05], [-1.25, 0.8, -2.72], 44, [-0.8, 1.15, -2.15], [-1.25, 0.8, -2.72], 36, { ...N, lampK: 0.8 });
 TKC('w18b', at(18, 0.5), 'bahay', HM, 'naD', 0, -1, 0.52, 0.46, { ...N, deg: 30, lampK: 0.8, dy: -0.1 });
-SH2('w19', A(19) - 4, Bn(19) + 4, 'bahay', HM, [1.75, 1.3, -0.2], [1.75, 0.55, -1.25], 50, [1.7, 1.25, -0.3], [1.75, 0.55, -1.25], 46, { ...N, lampK: 0.75 });
+SH2('w19', A(19) - 4, Bn(19) + 4, 'bahay', HM, [0.3, 1.3, -0.6], [1.95, 0.55, -1.25], 50, [0.4, 1.25, -0.65], [1.95, 0.55, -1.25], 44, { ...N, lampK: 0.75 });
 TKC('w20', A(20) - 6, 'bahay', HM, 'naD', 0, -1, 0.5, 0.46, { ...N, deg: 34, lampK: 0.8, dy: -0.1 });
 TKC('w21', A(21) - 4, 'bahay', HM, 'jk', 90, -1, 0.44, 0.4, { ...N, deg: 30, lampK: 0.8, dy: -0.1 });
 TKC('w22', A(22) - 4, 'bahay', HM, 'naD', 0, -1, 0.48, 0.44, { ...N, deg: 30, lampK: 0.8, dy: -0.1 });
 // ANG KAARAWAN
-SH2('k23', A(23) - 8, Bn(23) + 4, 'bahay', DY, [0.2, 1.3, 2.4], [1.2, 0.8, 0.95], 52, [0.25, 1.28, 2.3], [1.2, 0.8, 0.95], 46);
+SH2('k23', A(23) - 8, Bn(23) + 4, 'bahay', DY, [2.4, 1.3, 2.0], [1.2, 0.8, 0.9], 52, [2.35, 1.28, 1.95], [1.2, 0.8, 0.9], 46);
 TKC('k24', A(24) - 4, 'bahay', DY, 'jkT', face(KB5, PB), -1, 0.44, 0.4, { deg: 34 });
 TKC('k25', A(25) - 4, 'bahay', DY, 'na', face(PB, KB5) , 1, 0.5, 0.46, { deg: 30, dy: -0.06 });
 SH2('k26', A(26) - 6, Bn(26) + 4, 'cls', DY, [0.0, 1.35, -2.2], [0.0, 0.85, 1.0], 54, [0.0, 1.3, -2.0], [0.0, 0.85, 1.0], 48);
@@ -88,21 +88,20 @@ SH2('k27b', at(27, 0.5), Bn(27) + 4, 'bahay', NI, [1.2, 1.45, 1.05], [2.1, 1.5, 
 TKC('k28', A(28) - 4, 'bahay', HM, 'jkT', face(K28, NT), -1, 0.44, 0.4, { ...N, deg: 30, lampK: 0.8 });
 TKC('k29', A(29) - 4, 'bahay', HM, 'na', -90, 1, 0.5, 0.46, { ...N, deg: 34, lampK: 0.8 });
 TKC('k30a', A(30) - 4, 'bahay', HM, 'jkT', face(K28, NT), -1, 0.42, 0.38, { ...N, deg: 30, lampK: 0.8 });
-TKC('k30b', at(30, 0.72), 'bahay', HM, 'na', -90, 1, 0.5, 0.46, { ...N, deg: 30, lampK: 0.8 });
-SH2('k31', A(31) - 8, Bn(31) + 4, 'bahay', HM, [1.85, 1.3, -0.15], [1.85, 0.6, -1.2], 52, [1.85, 1.22, -0.3], [1.85, 0.6, -1.2], 46, { ...N, lampK: 0.6 });
-SH2('k32', A(32) - 4, Bn(32) + 4, 'bahay', HM, [1.95, 1.2, -0.25], [1.35, 0.85, -1.05], 44, [1.9, 1.18, -0.28], [1.35, 0.85, -1.05], 40, { ...N, lampK: 0.6 });
-SH2('k33a', A(33) - 8, at(33, 0.55), 'bahay', DW, [-0.8, 1.45, -2.1], [-1.2, 0.8, -2.75], 38, [-0.85, 1.4, -2.2], [-1.2, 0.8, -2.75], 32);
+SH2('k31', A(31) - 8, Bn(31) + 4, 'bahay', HM, [0.3, 1.3, -0.55], [1.95, 0.6, -1.2], 52, [0.4, 1.25, -0.6], [1.95, 0.6, -1.2], 46, { ...N, lampK: 0.6 });
+SH2('k32', A(32) - 4, Bn(32) + 4, 'bahay', HM, [1.55, 1.2, -0.2], [2.2, 0.95, -0.95], 46, [1.58, 1.18, -0.22], [2.2, 0.95, -0.95], 42, { ...N, lampK: 0.6 });
+SH2('k33a', A(33) - 8, at(33, 0.55), 'bahay', DW, [-0.75, 1.35, -2.25], [-1.15, 0.78, -2.7], 36, [-0.78, 1.32, -2.28], [-1.15, 0.78, -2.7], 30);
 TKC('k33b', at(33, 0.55), 'bahay', DW, 'jkT', 124, 1, 0.52, 0.48, { deg: 30, dy: -0.1 });
 TKC('k34', A(34) - 4, 'bahay', DW, 'jkT', 90, 1, 0.54, 0.5, { deg: 30, dy: -0.1 });
 // ANG HULING TASA NG SALABAT
-SH2('s35a', A(35) - 8, at(35, 0.5), 'bahay', DY, [0.6, 1.4, 1.75], [-1.0, 1.0, 0.45], 50, [0.5, 1.38, 1.65], [-1.0, 1.0, 0.45], 46);
-SH2('s35b', at(35, 0.5), Bn(35) + 4, 'bahay', DY, [1.5, 1.55, 1.9], [0.0, 1.2, 4.0], 52, [1.4, 1.52, 1.8], [-0.4, 1.2, 2.2], 52);
+SH2('s35a', A(35) - 8, at(35, 0.5), 'bahay', DY, [-2.0, 1.5, 1.6], [-0.9, 1.25, 0.5], 50, [-1.95, 1.48, 1.55], [-0.9, 1.25, 0.5], 46);
+SH2('s35b', at(35, 0.5), Bn(35) + 4, 'bahay', DY, [-0.3, 1.5, 0.9], [0.2, 1.2, 3.8], 52, [-0.3, 1.48, 0.8], [-0.2, 1.2, 2.0], 52);
 SH2('s36', A(36) - 6, Bn(36) + 4, 'bahay', DK, [-1.9, 1.3, 3.1], [-1.9, 0.9, 0.5], 50, [-1.9, 1.25, 2.7], [-1.9, 0.9, 0.5], 46);
 TKC('s37', A(37) - 4, 'bahay', DK, 'naO', 0, 1, 0.48, 0.44, { deg: 34, dy: -0.1 });
 TKC('s38', A(38) - 4, 'bahay', DK, 'jo', 0, -1, 0.52, 0.46, { deg: 34, dy: -0.1 });
 TKC('s39', A(39) - 4, 'bahay', DK, 'naO', 0, 1, 0.46, 0.42, { deg: 26, dy: -0.12 });
 TKC('s40', A(40) - 4, 'bahay', DK, 'naO', 0, 1, 0.44, 0.4, { deg: 30, dy: -0.1 });
-SH2('s41', A(41) - 4, Bn(41) + 4, 'bahay', DK, [-1.0, 1.45, 3.0], [-1.8, 1.05, 0.7], 50, [-1.05, 1.42, 2.85], [-1.8, 1.05, 0.7], 46);
+SH2('s41', A(41) - 4, Bn(41) + 4, 'bahay', DK, [-2.9, 1.5, 2.4], [-1.6, 1.15, 0.8], 52, [-2.85, 1.48, 2.3], [-1.6, 1.15, 0.8], 48);
 TKC('s42', A(42) - 4, 'bahay', DK, 'naO', 0, 1, 0.48, 0.44, { deg: 34, dy: -0.1 });
 TKS('s43a', A(43) - 6, 'bahay', DK, 'jo', 140, 0.6, 0.55, { fov: 34, dy: -0.15 });
 SH2('s43b', at(43, 0.45), Bn(43) + 8, 'bahay', DK, [-3.6, 1.7, 6.2], [-2.0, 1.25, 0.9], 40, [-3.4, 1.65, 5.6], [-2.0, 1.25, 0.9], 34);
@@ -110,7 +109,7 @@ TKC('c44', A(44) - 8, 'apt', NI, 'joH', -90, 1, 0.5, 0.44, { ...N, deg: 30 });
 TKC('c45', A(45) - 4, 'bahay', DW, 'ra', 0, 1, 0.5, 0.44, { deg: 26, lampK: 0.6 });
 // ANG LAMAY (the third night)
 SH2('l46a', A(46) - 8, at(46, 0.55), 'bahay', NI, [0.9, 1.6, -3.3], [0.0, 1.05, -0.7], 54, [0.85, 1.55, -3.1], [0.0, 1.05, -0.9], 50, { ...N, lampK: 0.75 });
-SH2('l46b', at(46, 0.55), Bn(46) + 4, 'bahay', NI, [1.3, 1.45, -1.15], [0.15, 1.2, -1.6], 44, [1.25, 1.42, -1.2], [0.15, 1.2, -1.6], 38, { ...N, lampK: 0.75 });
+SH2('l46b', at(46, 0.55), Bn(46) + 4, 'bahay', NI, [-0.35, 1.8, -0.45], [0.05, 1.45, -1.75], 42, [-0.32, 1.78, -0.5], [0.05, 1.45, -1.75], 38, { ...N, lampK: 0.75 });
 TKC('l47', A(47) - 4, 'bahay', NI, 'raW', face(RW, JW), 1, 0.52, 0.46, { ...N, deg: 34, lampK: 0.75 });
 TKC('l48', A(48) - 4, 'bahay', NI, 'joW', face(JW, SW), -1, 0.52, 0.46, { ...N, deg: 30, lampK: 0.75 });
 TKC('l49a', A(49) - 4, 'bahay', NI, 'si', face(SW, JW), 1, 0.5, 0.44, { ...N, deg: 30, lampK: 0.75 });
@@ -118,19 +117,19 @@ SH2('l49b', at(49, 0.5), Bn(49) + 4, 'work', DY, [0.25, 1.5, -1.0], [-1.05, 1.15
 TKC('l50a', A(50) - 4, 'bahay', NI, 'si', face(SW, JW), 1, 0.46, 0.42, { ...N, deg: 30, lampK: 0.75 });
 SH2('l50b', at(50, 0.4), Bn(50) + 4, 'recep', NI, [3.6, 1.6, 4.2], [1.0, 1.0, -0.8], 52, [3.0, 1.55, 3.6], [0.6, 1.0, -0.8], 48, { ...N, ...FB });
 SH2('l51a', A(51) - 6, at(51, 0.5), 'recep', NI, [0.9, 1.5, -3.5], [0.0, 1.0, -0.4], 46, [0.85, 1.48, -3.3], [0.0, 1.0, -0.4], 42, { ...N, ...FB, lampK: 0.6 });
-SH2('l51b', at(51, 0.5), Bn(51) + 4, 'bahay', HM, [1.75, 1.3, -0.2], [1.75, 0.55, -1.25], 46, [1.7, 1.25, -0.3], [1.75, 0.55, -1.25], 42, { ...N, ...FB, lampK: 0.7 });
+SH2('l51b', at(51, 0.5), Bn(51) + 4, 'bahay', HM, [0.3, 1.3, -0.6], [1.95, 0.55, -1.25], 48, [0.4, 1.25, -0.65], [1.95, 0.55, -1.25], 42, { ...N, ...FB, lampK: 0.7 });
 TKC('l52', A(52) - 4, 'bahay', NI, 'joW', face(JW, RW), 1, 0.48, 0.42, { ...N, deg: 30, lampK: 0.75 });
 TKC('l53', A(53) - 4, 'bahay', NI, 'raW', face(RW, JW), 1, 0.5, 0.44, { ...N, deg: 34, lampK: 0.75 });
 TKC('l54a', A(54) - 4, 'bahay', NI, 'raW', face(RW, JW), 1, 0.46, 0.42, { ...N, deg: 34, lampK: 0.75 });
-SH2('l54b', at(54, 0.45), Bn(54) + 4, 'bahay', DY, [0.3, 1.05, -0.25], [0.45, 0.6, -1.55], 54, [0.32, 1.0, -0.3], [0.45, 0.55, -1.55], 50, { ...FB });
+SH2('l54b', at(54, 0.45), Bn(54) + 4, 'bahay', DY, [0.3, 1.1, -0.2], [0.45, 0.72, -1.55], 58, [0.32, 1.08, -0.25], [0.45, 0.7, -1.55], 54, { ...FB });
 TKC('l55a', A(55) - 4, 'bahay', NI, 'si', face(SW, JW), 1, 0.48, 0.44, { ...N, deg: 30, lampK: 0.75 });
 SH2('l55b', at(55, 0.45), Bn(55) + 4, 'work', NI, [0.7, 1.45, -1.3], [-0.45, 1.1, 0.0], 50, [0.65, 1.43, -1.25], [-0.45, 1.1, 0.0], 46, { ...N, ...FB });
 SH2('l56a', A(56) - 6, at(56, 0.55), 'bahay', HM, [-0.6, 1.35, -1.75], [-1.15, 1.0, -3.3], 48, [-0.65, 1.3, -1.9], [-1.15, 1.0, -3.3], 42, { ...N, ...FB, lampK: 0.55 });
 TKC('l56b', at(56, 0.55), 'bahay', NI, 'joW', face(JW, RW), -1, 0.44, 0.4, { ...N, deg: 26, lampK: 0.75 });
 TKC('l57a', A(57) - 8, 'bahay', NI, 'joW', 180, -1, 0.5, 0.44, { ...N, deg: 36, lampK: 0.75, dy: -0.1 });
-SH2('l57b', at(57, 0.6), Bn(57) + 6, 'bahay', NI, [1.0, 1.5, -1.9], [-0.45, 1.1, -3.4], 48, [0.95, 1.48, -2.0], [-0.45, 1.1, -3.4], 44, { ...N, lampK: 0.75 });
+TKC('l57b', at(57, 0.6), 'bahay', NI, 'joW', 180, 1, 0.56, 0.5, { ...N, deg: 40, lampK: 0.75, dy: -0.1 });
 // PAALAM: every Sunday, a plate for Nanay
-SH2('e58', A(58) - 8, TT, 'bahay', DY, [0.35, 1.4, -1.3], [0.2, 1.0, -3.1], 46, [0.0, 1.75, -0.3], [-0.5, 0.95, -3.0], 56);
+SH2('e58', A(58) - 8, TT, 'bahay', DY, [0.3, 1.4, -1.3], [0.1, 1.0, -3.2], 46, [0.2, 1.75, -0.3], [-0.3, 0.95, -3.0], 56);
 
 export const SHOTS = SHOTS_;
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
@@ -148,7 +147,7 @@ export const OVERLAYS = [
   { a: at(16, 0.2), b: Bn(16) + 4, k: 'name', name: 'LOLA PINING', sub: 'ang lola ko', col: '#6a8a5a', y: 1640 },
   { a: A(23) - 6, b: at(23, 0.9), k: 'chip', text: 'IKA-10 KONG KAARAWAN', col: '#ffd88a', y: 300 },
   { a: at(33, 0.62), b: at(33, 0.99), k: 'lnote', lines: ['Maligayang kaarawan,', 'bunso ko.', 'Mahal ka ni Nanay.'], sig: '— Nanay', y: 330 },
-  { a: A(35) - 6, b: at(35, 0.4), k: 'chip', text: 'LUMIPAS ANG MGA TAON', col: '#ffd88a', y: 300 },
+  { a: A(35) - 6, b: at(35, 0.4), k: 'chip', text: 'LUMIPAS ANG MGA TAON', col: '#ffd88a', y: 1700 },
   { a: A(44) - 6, b: Bn(44), k: 'chip', text: 'LINGGO • 4:00 NG MADALING-ARAW', col: '#ffd88a', y: 300 },
   { a: A(46) - 6, b: at(46, 0.4), k: 'chip', text: 'IKATLONG GABI NG LAMAY', col: '#ffd88a', y: 300 },
   { a: at(47, 0.45), b: Bn(47) + 4, k: 'name', name: 'ALING SION', sub: 'may-ari ng bulwagan sa bayan', col: '#7a4a8a', y: 1640 },
@@ -169,7 +168,7 @@ export const worldAt = (f) => { const S = shotAt(f), id = S.id, set = S.set; con
     if (is('h1a')) ps.sackPolo = f > at(1, 0.4);
     if (is('h1b')) ps.sackPolo = true;
     if (is('p5', 'k23', 'k24', 'k25')) ps.batya = true;
-    if (is('p7')) pk.door = 1; if (is('w17')) pk.door = clamp((f - A(17)) / 20, 0, 1) * 0.9;
+    if (is('p7')) { pk.door = 1; pk.gate = 1; } if (is('w17')) pk.door = clamp((f - A(17)) / 20, 0, 1) * 0.9;
     if (pre('w18') || is('w20', 'w21', 'w22', 'l56a')) ps.feed = true;
     if (is('k27a', 'k27b')) ps.polo = true;
     if (pre('k33') || is('k34')) ps.bday = true;
@@ -225,16 +224,16 @@ export const actorsAt = (f) => {
       if (is('h2')) { prop('poloH', 'na', 'hand', 1, [0.1, 0.12, 0.08], { s: 1.0 }); n.ex = 'sad'; k.ex = 'sad'; }
       if (is('h3')) { k.ex = 'cry'; k.armL = 'chest'; k.armR = 'open'; prop('poloH', 'na', 'hand', 1, [0.1, 0.12, 0.08], { s: 1.0 }); n.ex = 'moved'; }
       if (pre('h4')) { n.armL = 'chest'; n.armR = 'chest'; n.ex = 'moved'; const r = stand('rk', B3(RH), face(RH, K1), { seed: 3, ex: 'warm', armL: 'hold', armR: 'hold' }); look(r, RH, K1, 30); k.ry = face(K1, RH);
-        if (is('h4a')) prop('poloF', 'rk', 'hand', 1, [0, -0.02, 0.06], { s: 1.0 });
+        if (is('h4a')) { r.x = X.bahay + 1.95; r.z = -2.6; r.ry = face([1.95, -2.6], K1); look(r, [1.95, -2.6], K1, 30); k.ry = face(K1, [1.95, -2.6]); prop('poloF', 'rk', 'hand', 1, [0, -0.02, 0.06], { s: 1.0 }); }
         else { r.armL = 'wrapLo'; r.armR = 'wrapLo'; k.armL = 'wrap'; k.armR = 'wrap'; r.hugs = 'jk'; k.hugs = 'rk'; k.ex = 'cry'; r.ex = 'moved'; r.head = [0, 18, 0]; k.head = [0, -14, 0]; add({ p: 'poloF', at: [X.bahay + 1.4, 0.8, -3.5], ry: 20, s: 1.0 }); } }
       return done(); }
     if (is('p5')) { const n = sit('na', B3(PB), 0, 0.28, { seed: 5, ex: 'neutral', armL: 'wipe', armR: 'wipe' }); if (f % 40 < 20) { n.armL = 'offer'; } else n.armR = 'offer'; n.head = [0, 18, 0]; return done(); }
     if (pre('p6')) { const n = stand('na', B3(N6), 90, { seed: 5, ex: 'warm', armL: 'relax', armR: 'offer' }); const r = stand('rk', B3(R6), -90, { seed: 3, ex: 'grin', armL: 'relax', armR: 'reach' }); prop('bag', 'na', 'hand', 1, [0, -0.1, 0], { s: 0.9 });
-      const k = sit('jk', B3([1.35, -0.95]), -90, 0.43, { seed: 2, ex: 'sad', armL: 'counter', armR: 'counter' }); look(k, [1.35, -0.95], R6, 40); look(n, N6, R6, 30); look(r, R6, N6, 30);
+      const k = sit('jk', B3([1.65, -0.95]), -90, 0.43, { seed: 2, ex: 'sad', armL: 'counter', armR: 'counter' }); look(k, [1.65, -0.95], R6, 40); look(n, N6, R6, 30); look(r, R6, N6, 30);
       if (f > at(6, 0.7)) { add({ p: 'bag', at: [X.bahay + 1.0, 0.45, -1.3], ry: 80, s: 0.75 }); } return done(); }
     if (is('p7')) { const t0 = A(7) - 6, t1 = Bn(7) + 6;
-      walk('naD', t0, t1, [B3([0.25, -1.8]), B3([0.1, -0.5]), B3([0.1, 1.4]), B3([0.1, 3.0]), B3([0.3, 4.4])], { seed: 5, ex: 'smile', armLw: 'swing', armRw: 'swing', stride: 0.9 });
-      walk('rkU', t0 + 14, t1 + 14, [B3([0.6, -1.6]), B3([0.5, -0.5]), B3([0.6, 1.4]), B3([0.6, 3.0]), B3([0.9, 4.2])], { seed: 3, ex: 'grin', armLw: 'swing', armRw: 'swing', stride: 0.9 });
+      walk('naD', t0, t1, [B3([0.2, -1.45]), B3([-0.1, -0.5]), B3([-0.15, 1.4]), B3([-0.4, 3.0]), B3([-0.45, 4.4])], { seed: 5, ex: 'smile', armLw: 'swing', armRw: 'swing', stride: 0.9 });
+      walk('rkU', t0 + 48, t1 + 48, [B3([0.45, -2.0]), B3([0.15, -0.5]), B3([0.15, 1.4]), B3([-0.35, 3.0]), B3([-0.4, 3.85])], { seed: 3, ex: 'grin', armLw: 'swing', armRw: 'swing', stride: 0.9 });
       return done(); }
     if (is('p8', 'p9') || pre('w1') && (is('w12', 'w13', 'w14'))) { const kid = is('p8', 'p9') ? 'jk' : 'jkB';
       const k = stand(kid, B3(KD), face(KD, ND), { seed: 2, ex: 'neutral', armL: 'relax', armR: 'relax' }); const n = stand('naD', B3(ND), face(ND, KD), { seed: 5, ex: 'warm', armL: 'relax', armR: 'relax' }); const r = stand('rkU', B3(RD), face(RD, KD), { seed: 3, ex: 'neutral', armL: 'relax', armR: 'pocket' });
@@ -247,12 +246,12 @@ export const actorsAt = (f) => {
     if (is('p10')) { walk('naD', A(10) - 6, Bn(10) + 10, [B3([2.0, 4.8]), B3([-6.0, 5.2])], { seed: 5, ex: 'smile', armLw: 'swing', armRw: 'swing', stride: 0.9 });
       walk('rkU', A(10) - 6, Bn(10) + 10, [B3([2.75, 5.5]), B3([-5.25, 5.9])], { seed: 3, ex: 'grin', armLw: 'swing', armRw: 'swing', stride: 0.9 }); return done(); }
     if (is('w11')) { const k = stand('jkB', B3(KD), 10, { seed: 2, ex: 'grin', armL: 'hips', armR: 'hips' }); if (f > at(11, 0.6)) { k.ex = 'proud'; k.armR = 'chest'; } return done(); }
-    if (pre('w15')) { if (is('w15a')) { const k = sit('jkB', B3([1.35, -0.95]), 0, 0.43, { seed: 2, ex: 'sad', armL: 'offer', armR: 'offer' }); k.head = [0, 22, 0]; add({ p: 'liteR1', at: [X.bahay + 1.15, 0.02, -0.55], ry: 10, s: 0.0001 }); }
-      else lie('jk', B3([2.35, -1.25], 0.47), -90, { seed: 2, ex: 'sad' }); return done(); }
-    if (is('w16')) { const l = stand('lo', B3([0.45, -1.25]), 90, { seed: 7, ex: 'warm', armL: 'relax', armR: 'wave' }); const k = sit('jk', B3([1.4, -0.95]), -90, 0.43, { seed: 2, ex: 'sad', armL: 'counter', armR: 'counter' }); look(k, [1.4, -0.95], [0.45, -1.25], 40); look(l, [0.45, -1.25], [1.4, -0.95], 30); return done(); }
-    if (is('w17')) { const k = sit('jk', B3([1.4, -0.95]), -90, 0.43, { seed: 2, ex: f > A(17) + 20 ? 'grin' : 'sleep', armL: 'counter', armR: 'counter' }); look(k, [1.4, -0.95], [0, 0.2], 50);
-      walk('naD', A(17) + 6, Bn(17) + 4, [B3([0.0, 1.6]), B3([0.0, -0.4]), B3([-0.4, -1.4])], { seed: 5, ex: 'warm', armLw: 'swing', armRw: 'hold', stride: 0.9, ry: 180 }); prop('balot', 'naD', 'hand', 1, [0, -0.04, 0.06], { s: 1.0 });
-      walk('rkU', A(17) + 26, Bn(17) + 14, [B3([0.3, 1.8]), B3([0.3, 0.6]), B3([0.5, -0.4])], { seed: 3, ex: 'drowsy', armLw: 'swing', armRw: 'swing', stride: 0.8 }); return done(); }
+    if (pre('w15')) { if (is('w15a')) { const k = sit('jkB', B3([1.65, -0.95]), 0, 0.43, { seed: 2, ex: 'sad', armL: 'offer', armR: 'offer' }); k.head = [0, 22, 0]; add({ p: 'liteR1', at: [X.bahay + 1.15, 0.02, -0.55], ry: 10, s: 0.0001 }); }
+      else lie('jk', B3([1.19, -1.25], 0.47), -90, { seed: 2, ex: 'sad' }); return done(); }
+    if (is('w16')) { const l = stand('lo', B3([0.45, -1.25]), 90, { seed: 7, ex: 'warm', armL: 'relax', armR: 'wave' }); const k = sit('jk', B3([1.65, -0.95]), -90, 0.43, { seed: 2, ex: 'sad', armL: 'counter', armR: 'counter' }); look(k, [1.65, -0.95], [0.45, -1.25], 40); look(l, [0.45, -1.25], [1.4, -0.95], 30); return done(); }
+    if (is('w17')) { const k = sit('jk', B3([1.65, -0.95]), -90, 0.43, { seed: 2, ex: f > A(17) + 20 ? 'grin' : 'sleep', armL: 'counter', armR: 'counter' }); look(k, [1.65, -0.95], [0, 0.2], 50);
+      walk('naD', A(17) + 6, Bn(17) + 4, [B3([0.05, 1.6]), B3([0.1, -0.4]), B3([0.0, -1.6])], { seed: 5, ex: 'warm', armLw: 'swing', armRw: 'hold', stride: 0.9, ry: 180 }); prop('balot', 'naD', 'hand', 1, [0, -0.04, 0.06], { s: 1.0 });
+      walk('rkU', A(17) + 46, Bn(17) + 30, [B3([0.3, 2.6]), B3([0.2, 0.6]), B3([0.25, -0.15])], { seed: 3, ex: 'drowsy', armLw: 'swing', armRw: 'swing', stride: 0.8 }); return done(); }
     if (pre('w18') || is('w20', 'w21', 'w22')) { // the pasalubong at the table
       const n = sit('naD', B3(NF), 0, 0.46, { seed: 5, ex: 'warm', armL: 'counter', armR: 'counter' }); const k = sit('jk', B3(KH), 90, 0.46, { seed: 2, ex: 'grin', armL: 'counter', armR: 'mouth' }); look(n, NF, KH, 40); look(k, KH, [-1.25, -2.7], 30);
       prop('spoon', 'jk', 'hand', 1, [0, 0, 0.04], { s: 1.0 });
@@ -261,7 +260,7 @@ export const actorsAt = (f) => {
       if (is('w21')) { k.ex = 'laugh'; k.armL = 'chest'; look(k, KH, NF, 30); }
       if (is('w22')) { n.ex = 'warm'; if (f > at(22, 0.55)) { n.armR = 'mouth'; prop('spoon', 'naD', 'hand', 1, [0, 0, 0.04], { s: 1.0 }); n.ex = 'smile'; L.splice(L.findIndex((o) => o.p === 'spoon' && o.on === 'jk'), 1); k.armR = 'counter'; k.ex = 'sleep'; k.head = [0, 18, 0]; } }
       return done(); }
-    if (is('w19') || is('l51b')) { lie('rkU', B3([2.55, -1.25], 0.47), -90, { seed: 3, ex: 'sleep' }); return done(); }
+    if (is('w19') || is('l51b')) { lie('rkU', B3([1.0, -1.25], 0.47), -90, { seed: 3, ex: 'sleep' }); return done(); }
     if (pre('k23') || is('k24', 'k25')) { const n = sit('na', B3(PB), 0, 0.28, { seed: 5, ex: 'warm', armL: 'wipe', armR: 'offer' }); const k = stand('jkT', B3(KB5), face(KB5, PB), { seed: 2, ex: 'grin', armL: 'relax', armR: 'relax' });
       look(n, PB, KB5, 50); look(k, KB5, PB, 30); if (f % 50 < 25) n.armL = 'offer';
       if (is('k24')) { k.armR = f % 70 < 35 ? 'open' : 'chest'; k.ex = 'smile'; } if (is('k25')) { n.ex = 'sad'; k.ex = 'laugh'; } return done(); }
@@ -271,7 +270,7 @@ export const actorsAt = (f) => {
       if (is('k29')) { n.ex = 'sad'; n.head[1] += 6; }
       if (pre('k30')) { k.ex = 'angry'; k.armL = 'chest'; k.armR = 'point'; n.ex = 'shock'; r.ex = 'sad'; if (is('k30b')) { k.ex = 'cry'; } }
       return done(); }
-    if (is('k31', 'k32')) { lie('jkT', B3([2.45, -1.3], 0.47), -90, { seed: 2, ex: 'sad' }); const n = sit('na', B3([1.25, -0.9]), 20, 0.43, { seed: 5, ex: 'sad', armL: 'counter', armR: 'reach' }); look(n, [1.25, -0.9], [1.3, -1.3], 50); n.head[1] += 12;
+    if (is('k31', 'k32')) { lie('jkT', B3([1.15, -1.3], 0.47), -90, { seed: 2, ex: 'sad' }); const n = sit('na', B3([2.25, -0.9]), -20, 0.43, { seed: 5, ex: 'sad', armL: 'counter', armR: 'reach' }); look(n, [2.25, -0.9], [2.3, -1.3], 50); n.head[1] += 12;
       if (is('k32')) { n.ex = 'cry'; } return done(); }
     if (pre('k33') || is('k34')) { if (is('k33a')) return done();
       const k = is('k34') ? sit('jkT', B3(KH), 90, 0.46, { seed: 2, ex: 'sad', armL: 'counter', armR: 'counter' }) : stand('jkT', B3([-2.0, -2.15]), 135, { seed: 2, ex: 'moved', armL: 'relax', armR: 'relax' }); look(k, is('k34') ? KH : [-2.0, -2.15], [-1.2, -2.7], 40);
@@ -295,11 +294,11 @@ export const actorsAt = (f) => {
       if (j.armR === 'watch') j.armR = 'relax';
       return done(); }
     if (pre('s43')) { if (is('s43a')) { const j = stand('jo', B3([-4.4, 6.0]), 150, { seed: 2, ex: 'warm', armL: 'relax', armR: f % 36 < 18 ? 'wave' : 'holdHi' }); look(j, [-4.4, 6.0], [-2.0, 0.95], 30); return done(); }
-      const n = stand('naO', B3([-2.0, 0.95]), face([-2.0, 0.95], [-4.4, 6.0]), { seed: 5, ex: 'warm', armL: 'relax', armR: f % 36 < 18 ? 'wave' : 'holdHi' }); return done(); }
+      const n = stand('naO', B3([-2.0, 1.25]), face([-2.0, 1.25], [-4.4, 6.0]), { seed: 5, ex: 'warm', armL: 'relax', armR: f % 36 < 18 ? 'wave' : 'holdHi' }); return done(); }
     if (is('c45')) { const r = stand('ra', B3([0.3, -1.4]), 0, { seed: 3, ex: 'cry', armL: 'chest', armR: 'phone' }); prop('phR2', 'ra', 'hand', 1, PH, { s: 1.0 }); r.head = [0, 10, 0]; return done(); }
     if (pre('l')) { // the wake: mourners; Aling Sion arrives; the talk; the casket
       sit('m1', B3([-2.6, -2.35]), 180, 0.45, { seed: 21, ex: 'sad' }); sit('m2', B3([2.35, -1.45]), 180, 0.45, { seed: 22, ex: 'sad', armR: 'face' }); sit('m3', B3([1.8, -2.35]), 180, 0.45, { seed: 23, ex: 'sad' });
-      if (is('l51b')) { L.length = 0; lie('rkU', B3([2.55, -1.25], 0.47), -90, { seed: 3, ex: 'sleep' }); return done(); }
+      if (is('l51b')) { L.length = 0; lie('rkU', B3([1.0, -1.25], 0.47), -90, { seed: 3, ex: 'sleep' }); return done(); }
       if (is('l54b')) { L.length = 0; const k = stand('jkS', B3([0.45, -1.55]), 20, { seed: 2, ex: 'laugh', armL: 'open', armR: 'open', bounce: 0.04 * Math.abs(Math.sin(f * 0.25)) });
         const on = f % 12 < 6; prop(on ? 'liteR1' : 'liteB1', 'jkS', 'foot', 1, [0, -0.04, 0.03], { s: 1.0 }); prop(on ? 'liteB2' : 'liteR2', 'jkS', 'foot', -1, [0, -0.04, 0.03], { s: 1.0 });
         const r = stand('rkU', B3([1.25, -2.15]), face([1.25, -2.15], [0.45, -1.55]), { seed: 3, ex: 'drowsy', armL: 'relax', armR: 'relax' }); r.ex = 'smile'; look(r, [1.25, -2.15], [0.45, -1.55], 40); return done(); }
@@ -326,8 +325,8 @@ export const actorsAt = (f) => {
       if (pre('l56')) { j.ex = 'cry'; j.armL = 'face'; j.armR = 'chest'; j.head = [0, 18, 0]; }
       return done(); }
     if (is('e58')) { // Sunday: the pansit, the plate for Nanay
-      sit('ra', B3(KH), 90, 0.46, { seed: 3, ex: 'warm', armL: 'counter', armR: 'counter' }); const d = sit('dt', B3([-0.35, -3.45]), 0, 0.46, { seed: 8, ex: 'grin', armL: 'counter', armR: 'counter' }); look(d, [-0.35, -3.45], [0.6, -3.6], 40);
-      const j = stand('joS', B3([0.6, -3.6]), 0, { seed: 2, ex: 'warm', armL: 'relax', armR: 'reach' }); j.head = [0, 14, 0]; if (f > at(58, 0.7)) { j.armR = 'chest'; j.ex = 'moved'; j.head = [0, 4, 0]; }
+      sit('ra', B3(KH), 90, 0.46, { seed: 3, ex: 'warm', armL: 'counter', armR: 'counter' }); const d = sit('dt', B3([-0.35, -3.45]), 0, 0.46, { seed: 8, ex: 'grin', armL: 'counter', armR: 'counter' }); look(d, [-0.35, -3.45], [0.35, -3.68], 40);
+      const j = stand('joS', B3([0.35, -3.68]), 0, { seed: 2, ex: 'warm', armL: 'relax', armR: 'reach' }); j.head = [0, 14, 0]; if (f > at(58, 0.7)) { j.armR = 'chest'; j.ex = 'moved'; j.head = [0, 4, 0]; }
       return done(); }
     return done(); }
 
@@ -351,7 +350,7 @@ export const actorsAt = (f) => {
   if (set === 'recep') { const R3 = at_(X.recep);
     const seat = (c, t, k, o = {}) => { const [x, z] = [[-3.2, -1.6], [0, -1.4], [3.2, -1.6], [-3.4, 1.4], [0, 1.8], [3.4, 1.4]][t], a = k * Math.PI / 3 + Math.PI / 6; return sit(c, R3([x + 0.98 * Math.sin(a), z + 0.98 * Math.cos(a)]), a * 180 / Math.PI + 180, 0.46, { seed: 40 + t * 6 + k, ex: 'laugh', armL: 'counter', armR: 'counter', mute: true, ...o }); };
     if (is('l50b')) { seat('g1', 1, 0); seat('g2', 1, 1, { armR: 'mouth' }); seat('g3', 1, 5); seat('g4', 2, 5, { ex: 'grin' }); seat('m2', 2, 0);
-      const r = walk('rkU', at(50, 0.4) - 6, Bn(50) + 4, [R3([0.4, -0.3]), R3([1.6, 0.1]), R3([2.0, 0.4])], { seed: 3, ex: 'neutral', armLw: 'holdHi', armRw: 'holdHi', stride: 0.8, ry: -60, armL: 'holdHi', armR: 'holdHi' }); prop('trayR', 'rkU', 'hand', 1, [-0.1, 0.02, 0.1], { s: 1.0 }); return done(); }
+      const r = walk('rkU', at(50, 0.4) - 6, Bn(50) + 4, [R3([3.6, 0.0]), R3([1.6, -0.05]), R3([1.6, 0.0])], { seed: 3, ex: 'neutral', armLw: 'holdHi', armRw: 'holdHi', stride: 0.8, ry: -60, armL: 'holdHi', armR: 'holdHi' }); prop('trayR', 'rkU', 'hand', 1, [-0.1, 0.02, 0.1], { s: 1.0 }); return done(); }
     // after the party: the empty hall, Ramil wiping a table
     const r = stand('rkU', R3([0.0, -0.4]), 180, { seed: 3, ex: 'drowsy', armL: 'counter', armR: 'wipe' }); if (f % 30 < 15) r.armR = 'counter'; r.head = [0, 18, 0]; return done(); }
   return done();
