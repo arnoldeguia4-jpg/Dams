@@ -2270,6 +2270,42 @@ export const build = () => {
     { const pl = cyl(0.12, 0.1, 0.02, toon('#fbfbf8'), { parent: M.inumB, x: 0.2, z: 0.18 }); for (let k = 0; k < 6; k++) sph(0.025, toon('#c8862a'), { parent: M.inumB, x: 0.2 + 0.05 * Math.cos(k), y: 0.025, z: 0.18 + 0.05 * Math.sin(k) }); }
     M.brgyB = group({ parent: root, x: X.kanto - 8.6, z: -2.6 }); tbox(1.4, 0.06, 0.42, toon('#ffffff', T.wood()), { parent: M.brgyB, y: 0.44 }); for (const sx of [-0.6, 0.6]) tbox(0.06, 0.44, 0.38, toon('#3a3a3a'), { parent: M.brgyB, x: sx, y: 0.22 });
     M.siteB = group({ parent: root, x: X.site + 0.8, z: 0.9 }); for (const sx of [-0.6, 0.6]) tbox(0.4, 0.4, 0.2, toon('#9a9a94'), { parent: M.siteB, x: sx, y: 0.2, ry: Math.PI / 2 }); tbox(1.7, 0.05, 0.3, toon('#ffffff', T.wood()), { parent: M.siteB, y: 0.425 }); }
+
+  // ===================== "Pasalubong ni Nanay" (dressing of the bahay set + the reception hall) =====================
+  // rice sack in the back-left corner (-2.85, -4.35); the porch bench (x -1.9, z 0.42, seat 0.44; sitters at x -2.5 / -1.3 facing +z); the sampayan (posts x 0.9 / 3.3, z 2.25);
+  // the batya + stool on the porch (basin (1.6, 1.35), stool (1.6, 0.8)); T1 dressings: the opened pasalubong, the birthday plate + note, the Sunday pansit + Nanay's plate.
+  { const P = H.pk, G = P.door.parent; H.ps = {}; const S = H.ps;
+    const pansit = (parent, r = 0.11) => { const g = group({ parent }); const m = sph(r, toon('#d8a850'), { parent: g, y: 0.0, cast: false }); m.scale.set(1, 0.35, 1);
+      for (let k = 0; k < 10; k++) { const a = k * 2.2, rr2 = r * (0.2 + (k % 3) * 0.25); sph(r * 0.12, toon(['#e8702a', '#4a9a3a', '#8a4a2a'][k % 3]), { parent: g, x: rr2 * Math.cos(a), y: r * 0.3, z: rr2 * Math.sin(a), cast: false }); }
+      for (let k = 0; k < 6; k++) { const c = cyl(0.004, 0.004, r * 1.4, toon('#e8c070'), { parent: g, y: r * 0.25, cast: false }); c.rotation.z = Math.PI / 2; c.rotation.y = k * 0.5; } return g; };
+    S.pansit = pansit;
+    S.sack = group({ parent: G, x: 1.4, z: -3.5 }); { const m = toon('#e8dcc0'); const b = cyl(0.26, 0.24, 0.62, m, { parent: S.sack, y: 0.31 }); cyl(0.12, 0.2, 0.12, m, { parent: S.sack, y: 0.68 }); tbox(0.4, 0.12, 0.02, toon('#c83a2a'), { parent: S.sack, y: 0.36, z: 0.25 }); tbox(0.3, 0.05, 0.02, toon('#2a5aa0'), { parent: S.sack, y: 0.48, z: 0.25 });
+      S.sackPolo = group({ parent: S.sack, y: 0.74 }); tbox(0.18, 0.08, 0.12, toon('#fbfbf8'), { parent: S.sackPolo, rz: 0.4 }); tbox(0.08, 0.03, 0.1, toon('#ececE6'), { parent: S.sackPolo, x: 0.05, y: 0.05, rz: 0.4 }); }
+    S.bench = group({ parent: G, x: -1.9, z: 0.42 }); { const wd = toon('#ffffff', T.wood()); tbox(1.7, 0.05, 0.4, wd, { parent: S.bench, y: 0.44 }); for (const sx of [-0.75, 0.75]) tbox(0.06, 0.44, 0.36, toon('#5a3a1e'), { parent: S.bench, x: sx, y: 0.22 }); tbox(1.7, 0.3, 0.04, wd, { parent: S.bench, y: 0.72, z: -0.19 }); }
+    S.line = group({ parent: G, z: 2.25 }); { for (const x of [0.9, 3.3]) cyl(0.03, 0.035, 1.9, toon('#6a4a2a'), { parent: S.line, x, y: 0.95 }); const ln = cyl(0.005, 0.005, 2.4, toon('#e8e4d8'), { parent: S.line, x: 2.1, y: 1.82, cast: false }); ln.rotation.z = Math.PI / 2;
+      for (const [x, c, w2, h2] of [[1.2, '#e87a4a', 0.32, 0.4], [1.55, '#3a6aa8', 0.28, 0.5], [2.7, '#f2c84a', 0.3, 0.36], [3.05, '#7a9a5a', 0.26, 0.42]]) { const k = tbox(w2, h2, 0.01, toon(c), { parent: S.line, x, y: 1.82 - h2 / 2, cast: false }); k.userData.noND = true; }
+      S.polo = group({ parent: S.line, x: 2.1, y: 1.82 }); { const wm = toon('#fbfbf8'); tbox(0.42, 0.56, 0.012, wm, { parent: S.polo, y: -0.3 }); for (const sx of [-1, 1]) tbox(0.16, 0.2, 0.012, wm, { parent: S.polo, x: sx * 0.27, y: -0.12, rz: sx * 0.5 }); tbox(0.16, 0.05, 0.014, toon('#ececE6'), { parent: S.polo, y: -0.04 }); for (const y of [-0.14, -0.26, -0.38]) sph(0.008, toon('#c8c8c2'), { parent: S.polo, y, z: 0.008, cast: false });
+        for (const sx of [-0.12, 0.12]) tbox(0.02, 0.04, 0.02, toon('#6a8ac8'), { parent: S.polo, x: sx, y: 0.0 }); } }
+    S.batya = group({ parent: G, x: 1.6, z: 1.35 }); { cyl(0.36, 0.3, 0.22, toon('#3a8ad0'), { parent: S.batya, y: 0.11 }); cyl(0.33, 0.33, 0.01, new THREE.MeshPhongMaterial({ color: '#d8eef4', transparent: true, opacity: 0.75 }), { parent: S.batya, y: 0.2, cast: false });
+      for (const [x, z, c] of [[-0.1, 0.05, '#fbfbf6'], [0.12, -0.08, '#e87a9a'], [0.02, 0.15, '#f2c84a']]) sph(0.09, toon(c), { parent: S.batya, x, y: 0.2, z, cast: false }).scale.set(1.3, 0.4, 1);
+      S.stool = group({ parent: G, x: 1.6, z: 0.78 }); tbox(0.34, 0.04, 0.3, toon('#c8302a'), { parent: S.stool, y: 0.26 }); for (const [a, b] of [[-0.14, -0.12], [0.14, -0.12], [-0.14, 0.12], [0.14, 0.12]]) cyl(0.015, 0.015, 0.26, toon('#a82020'), { parent: S.stool, x: a, z: b, y: 0.13, cast: false }); }
+    // T1 dressings (top y 0.76)
+    S.feed = group({ parent: G, x: -1.25, y: 0.77, z: -2.7 }); { const lf = tbox(0.36, 0.006, 0.3, toon('#4a9a3a'), { parent: S.feed, cast: false }); const p = pansit(S.feed, 0.09); p.position.set(-0.05, 0.02, 0.03);
+      tbox(0.08, 0.04, 0.07, toon('#f2c84a'), { parent: S.feed, x: 0.1, y: 0.024, z: -0.06 }); tbox(0.082, 0.012, 0.072, toon('#8a4a1a'), { parent: S.feed, x: 0.1, y: 0.05, z: -0.06 });
+      const pl = tbox(0.3, 0.004, 0.24, new THREE.MeshPhongMaterial({ color: '#e8f4f8', transparent: true, opacity: 0.4 }), { parent: S.feed, x: 0.25, y: 0.005, z: 0.05, cast: false }); pl.userData.noND = true; cyl(0.006, 0.006, 0.14, toon('#d8d8d2'), { parent: S.feed, x: -0.12, y: 0.01, z: -0.1, rz: Math.PI / 2 }); }
+    S.bday = group({ parent: G, x: -1.2, y: 0.77, z: -2.7 }); { cyl(0.11, 0.08, 0.02, toon('#f4f4f0'), { parent: S.bday }); const rice = sph(0.07, toon('#fbfbf4'), { parent: S.bday, y: 0.02 }); rice.scale.set(1, 0.6, 1);
+      for (const sx of [-1, 1]) { const e = sph(0.03, toon('#c8302a'), { parent: S.bday, x: sx * 0.06, y: 0.03, z: 0.05 }); e.scale.set(1, 0.8, 1.25); sph(0.018, toon('#f2a030'), { parent: S.bday, x: sx * 0.06, y: 0.045, z: 0.05, cast: false }); }
+      cyl(0.008, 0.008, 0.09, toon('#f8e8f0'), { parent: S.bday, y: 0.1 }); S.bdayFlame = sph(0.012, unlit('#ffcf5a'), { parent: S.bday, y: 0.155, cast: false }); S.bdayFlame.userData.noND = true; S.bdayFlame.scale.set(1, 1.6, 1);
+      const note = tbox(0.16, 0.003, 0.11, toon('#fbf3d6'), { parent: S.bday, x: 0.28, y: 0.003, z: 0.12, ry: -0.3 }); for (let k = 0; k < 3; k++) tbox(0.12, 0.002, 0.006, toon('#5a5aa0'), { parent: S.bday, x: 0.28, y: 0.006, z: 0.09 + k * 0.025, ry: -0.3 }); }
+    S.sun = group({ parent: G, y: 0.77 }); { const b = group({ parent: S.sun, x: -0.4, z: -2.7 }); cyl(0.26, 0.24, 0.05, toon('#c8a060'), { parent: b, y: 0.025 }); tbox(0.4, 0.006, 0.4, toon('#4a9a3a'), { parent: b, y: 0.052, ry: 0.78, cast: false }); const p = pansit(b, 0.19); p.position.y = 0.07;
+      for (const [x, z] of [[-1.15, -3.08], [-0.35, -3.08], [-1.5, -2.7]]) cyl(0.1, 0.075, 0.02, toon('#f4f4f0'), { parent: S.sun, x, z, y: 0.01 });
+      S.nanayPlate = group({ parent: S.sun, x: 0.45, z: -2.62 }); cyl(0.1, 0.075, 0.02, toon('#f4f4f0'), { parent: S.nanayPlate, y: 0.01 }); const p2 = pansit(S.nanayPlate, 0.07); p2.position.y = 0.03; cyl(0.005, 0.005, 0.15, toon('#c8ccd2'), { parent: S.nanayPlate, x: 0.1, y: 0.02, rx: Math.PI / 2 });
+      cyl(0.035, 0.035, 0.09, new THREE.MeshPhongMaterial({ color: '#d8eef4', transparent: true, opacity: 0.6 }), { parent: S.nanayPlate, x: -0.13, y: 0.045, z: -0.08 }).userData.noND = true;
+      photo(S.sun, 0.45, 0.13, -2.92, (g, w, h) => { g.fillStyle = '#d8c8a8'; g.fillRect(0, 0, w, h); g.fillStyle = '#5a7ab0'; g.fillRect(40, 130, 80, 70); g.fillStyle = '#b07a52'; g.beginPath(); g.arc(80, 95, 36, 0, 7); g.fill(); g.fillStyle = '#9a9496'; g.beginPath(); g.arc(80, 82, 37, Math.PI, 0); g.fill(); g.fillStyle = '#2a1a14'; for (const dx of [-12, 12]) { g.beginPath(); g.arc(80 + dx, 98, 4, 0, 7); g.fill(); } g.strokeStyle = '#2a1a14'; g.lineWidth = 3; g.beginPath(); g.arc(80, 106, 12, 0.3, Math.PI - 0.3); g.stroke(); g.strokeStyle = '#6a4a2a'; g.lineWidth = 12; g.strokeRect(0, 0, w, h); }, 0.16, 0.2); }
+    for (const k of ['sackPolo', 'feed', 'bday', 'sun', 'polo', 'batya', 'stool', 'line', 'bench']) S[k].visible = false;
+    // the reception hall during a client's wedding: the banner for the couple (replaces the old one while ps.hall)
+    S.hallBan = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 0.75), new THREE.MeshBasicMaterial({ map: sign('MALIGAYANG KASAL!', null, 3.6, 0.75, '#fbf6ec', '#b0805a'), fog: false })); S.hallBan.position.set(X.recep, 4.0, -6.29); root.add(S.hallBan); H.texts.push(S.hallBan); S.hallBan.userData.gate = false;
+  }
   H.update = (w) => {
     H.rainAt(w.f || 0, w.rain || 0, w.rainX ?? X.street, w.rainZ ?? 0);
     if (H.winHD) { H.winHD.visible = !!w.houseDay; H.winHN.visible = !w.houseDay; }
@@ -2404,6 +2440,11 @@ export const build = () => {
       M.ripples.forEach((q, i) => { const t = ((f * 0.9 + i * 7) % 24) / 24; q.scale.setScalar(1 + t * 5); q.material.opacity = 0.5 * (1 - t); }); M.floaters.forEach((q, i) => { q.position.y = 0.34 + 0.015 * Math.sin(f * 0.15 + i); q.rotation.y = 0.3 * Math.sin(f * 0.02 + i); });
       if (r.home) { P.tree.visible = false; P.treeL.userData.base = 0; P.parol.visible = false; P.parolL.userData.base = 0; P.xl.forEach((b) => (b.visible = false)); P.wreath.visible = false; P.gifts.forEach((g) => (g.visible = false)); P.fam5.visible = false; P.tatPic.visible = false; P.box.visible = false; P.plates5.forEach((pl) => (pl.visible = !!r.plates)); }
       if (H.aWreath) H.aWreath.visible = !r.aptNoX; }
+    // ----- Pasalubong ni Nanay -----
+    { const p = w.ps || {}, S = H.ps, f = w.f || 0;
+      for (const k of ['sackPolo', 'feed', 'bday', 'sun', 'polo', 'batya', 'line', 'bench']) S[k].visible = !!p[k]; S.stool.visible = !!p.batya; if (p.line === undefined) S.line.visible = true;
+      S.bdayFlame.scale.set(1, 1.5 + 0.3 * Math.sin(f * 0.6), 1);
+      S.hallBan.userData.gate = !!p.hall; if (p.hall) H.recBan.userData.gate = false; }
   };
   return H;
 };

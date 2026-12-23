@@ -594,7 +594,7 @@ const lnoteK = (g, o, t, tl) => { const k = backE(ss(t * 5)) * ss((1 - t) * 8); 
   g.strokeStyle = 'rgba(160,120,60,0.3)'; g.lineWidth = 3; for (let y = -70; y < 140; y += 62) { g.beginPath(); g.moveTo(-370, y); g.lineTo(370, y); g.stroke(); }
   g.fillStyle = '#2a2a6a'; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; const L = o.lines || ['Huwag mong sasabihin', 'sa Tita Mercy mo.'];
   L.forEach((ln, i) => { const kk = ss((t * 3 - i * 0.5) * 2); if (kk <= 0) return; g.globalAlpha = kk; g.font = HAND(56); g.fillText(ln, -360, -84 + i * 64); });
-  g.globalAlpha = ss((t - 0.5) * 5); g.font = HAND(50); g.textAlign = 'right'; g.fillText('— Lola', 360, 120); heart(g, 330, -110, 20, '#d84a5a'); g.restore(); };
+  g.globalAlpha = ss((t - 0.5) * 5); g.font = HAND(50); g.textAlign = 'right'; g.fillText(o.sig || '— Lola', 360, 120); heart(g, 330, -110, 20, '#d84a5a'); g.restore(); };
 // the envelopes from the biscuit tin, each with Lola's handwriting (full-screen insert, nothing behind it)
 const envL = (g, x, y, w, h, lab, rot, k) => { g.save(); g.translate(x, y); g.rotate(rot); g.globalAlpha *= k; g.fillStyle = 'rgba(0,0,0,0.3)'; rr(g, -w / 2 + 8, -h / 2 + 10, w, h, 10); g.fill();
   g.fillStyle = '#efe0b8'; rr(g, -w / 2, -h / 2, w, h, 10); g.fill(); g.strokeStyle = '#c8b07a'; g.lineWidth = 4; g.beginPath(); g.moveTo(-w / 2, -h / 2); g.lineTo(0, 0); g.lineTo(w / 2, -h / 2); g.stroke();
