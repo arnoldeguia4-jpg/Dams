@@ -114,7 +114,7 @@ SH2('r36a', A(36) - 8, at(36, 0.5), 'karin', ST, [0.5, 1.5, 3.8], [0.0, 1.0, 0.0
 TKC('r36b', at(36, 0.5), 'karin', ST, 'noR', 0, 1, 0.52, 0.46, { ...N, deg: 24, lampK: 0.4 });
 TKC('r37', A(37) - 6, 'karin', GL, 'noR', 0, 1, 0.5, 0.44, { deg: 24, dy: -0.1 });
 TKC('r38', A(38) - 4, 'karin', GL, 'anC', face(RA, RB), -1, 0.52, 0.46, { deg: 28 });
-SH2('r39', A(39) - 6, Bn(39) + 4, 'karin', DY, [-0.3, 1.6, -1.95], [0.2, 1.0, 1.6], 56, [-0.3, 1.58, -1.85], [0.2, 1.0, 1.6], 52);
+SH2('r39', A(39) - 6, Bn(39) + 4, 'karin', DY, [0.6, 1.55, 3.9], [-0.3, 1.1, -0.2], 54, [0.5, 1.52, 3.5], [-0.3, 1.1, -0.2], 50);
 TKC('r40', A(40) - 4, 'karin', DY, 'noR', 0, 1, 0.56, 0.5, { deg: 26 });
 // ANG GRAND OPENING (ten years later)
 SH2('o41a', A(41) - 10, at(41, 0.55), 'open', DY, [-0.2, 1.5, 0.9], [-0.7, 1.2, -2.4], 48, [-0.25, 1.48, 0.6], [-0.7, 1.2, -2.4], 44);
@@ -353,10 +353,10 @@ export const actorsAt = (f) => {
     if (pre('r36')) { const n = stand('noR', R3(RF), 0, { seed: 2, ex: 'shock', armL: 'chest', armR: 'chest' }); if (is('r36b')) { n.ex = 'cry'; n.armL = 'face'; } return done(); }
     if (is('r37', 'r38')) { const n = sit('noR', R3(RB), 0, 0.45, { seed: 2, ex: 'cry', armL: 'face', armR: 'counter' }); const a = stand('anC', R3(RA), face(RA, RB), { seed: 7, ex: 'sad', armL: 'relax', armR: 'reach' }); look(a, RA, RB, 30);
       if (is('r38')) { a.ex = 'warm'; a.armR = f % 60 < 30 ? 'reach' : 'point'; n.ex = 'sad'; n.armL = 'counter'; look(n, RB, RA, 40); } return done(); }
-    if (is('r39')) { const n = stand('noR', R3([-1.6, 1.75]), 160, { seed: 2, ex: 'grin', armL: 'relax', armR: 'hold' }); prop('broomP', 'noR', 'hand', 1, [0, 0, 0.05], { s: 1.0 });
-      walk('gr1', A(39) - 6, at(39, 0.6), [R3([1.6, 3.2]), R3([0.6, 1.4]), R3([1.1, -0.7])], { seed: 16, ex: 'grin', armLw: 'carry', armRw: 'carry', ry: 180, stride: 0.8 }); prop('potA', 'gr1', 'hand', 1, [0.1, -0.02, 0.12], { s: 0.9 });
+    if (is('r39')) { const n = stand('noR', R3([-1.6, 1.75]), 30, { seed: 2, ex: 'grin', armL: 'relax', armR: 'hold' }); prop('broomP', 'noR', 'hand', 1, [0, 0, 0.05], { s: 1.0 });
+      walk('gr1', A(39) - 6, at(39, 0.6), [R3([0.6, 3.2]), R3([0.0, 1.8]), R3([0.0, 0.0]), R3([0.5, -0.75])], { seed: 16, ex: 'grin', armLw: 'carry', armRw: 'carry', ry: 180, stride: 0.8 }); prop('potA', 'gr1', 'hand', 1, [0.1, -0.02, 0.12], { s: 0.9 });
       const g2 = stand('gr2', R3([2.25, 1.45]), -90, { seed: 17, ex: 'neutral', armL: 'relax', armR: 'hold' }); prop('hammer', 'gr2', 'hand', 1, [0, -0.02, 0.05], { s: 1.0 }); if (f % 30 < 15) g2.armR = 'holdHi';
-      const a = stand('anC', R3([0.15, -0.3]), 200, { seed: 7, ex: 'grin', armL: 'relax', armR: 'wipe' }); const s = stand('sf1', R3(RS), 0, { seed: 19, ex: 'smile', armL: 'counter', armR: 'wipe' });
+      const a = stand('anC', R3([-0.9, -0.6]), 20, { seed: 7, ex: 'grin', armL: 'relax', armR: 'wipe' }); const s = stand('sf1', R3(RS), 0, { seed: 19, ex: 'smile', armL: 'counter', armR: 'wipe' });
       return done(); }
     if (is('r40')) { const n = stand('noR', R3(RN), 0, { seed: 2, ex: 'moved', armL: 'counter', armR: 'holdHi' }); prop('phN', 'noR', 'hand', 1, PH, { s: 1.0 }); n.head = [0, 14, 0]; if (f > at(40, 0.5)) n.ex = 'cry';
       sit('q2', R3([-1.55, 0.2]), 0, 0.45, { seed: 20, ex: 'smile' }); sit('q4', R3([1.5, 0.2]), 0, 0.45, { seed: 23, ex: 'grin' }); return done(); }
