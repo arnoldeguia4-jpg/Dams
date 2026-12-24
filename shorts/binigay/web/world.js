@@ -2531,7 +2531,7 @@ export const build = () => {
       B.sign.userData.gate = true; B.jarT.visible = b.jar !== false; B.plateT.visible = !!b.plate;
       B.smoke.children.forEach((c, i) => { const t = ((f * 0.55 + i * 6.1) % 60) / 60; c.position.set(0.35 + 0.22 * Math.sin(i * 2.1) + 0.35 * t + 0.08 * Math.sin(f * 0.03 + i), 0.95 + t * 1.3, 0.05 * Math.cos(i * 1.7) - 0.35 * t); c.scale.setScalar(0.45 + 1.5 * t); c.material.opacity = 0.32 * (1 - t) * Math.min(1, t * 6); });
       B.kitSteam.children.forEach((c, i) => { const t = ((f * 0.5 + i * 7.3) % 50) / 50; c.position.y = t * 1.0; c.scale.setScalar(0.6 + 1.6 * t); c.material.opacity = 0.35 * (1 - t); }); B.kitJar.visible = !!b.kitJar;
-      const oath = !!b.oath; B.oathBan.userData.gate = oath; if (oath) H.gradBan.userData.gate = false;
+      B.kitS.userData.gate = b.kitSign !== false; const oath = !!b.oath; B.oathBan.userData.gate = oath; if (oath) H.gradBan.userData.gate = false;
       const gd = !!b.gard; B.gardS.userData.gate = gd; if (gd) { H.recOutS.userData.gate = false; if (H.sgS) H.sgS.userData.gate = false; }
       const rs = !!b.resto; B.restoS.userData.gate = rs; B.rGrill.visible = rs; B.rJar.visible = rs; B.rFrame.visible = rs; if (rs) { H.mr.openS.userData.gate = false; }
       B.rCoals.forEach((c, i) => c.scale.setScalar(0.85 + 0.25 * Math.abs(Math.sin(f * 0.23 + i)))); B.rSmoke.visible = rs && b.smoke !== false;
