@@ -762,3 +762,38 @@ const mvWedK = (g, o, t) => { const k = popIn(t, 5, 9); g.save(); g.translate(W 
   faceAv(g, -90, 70, 115, 'rgba(0,0,0,0)', '#e8bc94', '#7a4a2a', '#fbfbf8'); faceAv(g, 110, 60, 125, 'rgba(0,0,0,0)', '#c4885a', '#1a120e', '#1e2230'); g.restore();
   const n = Math.floor(80 + 420 * ss(t * 1.4)); plain(g, '👍❤️ ' + n, -400, 248, 32, '#65676b', 400, 'left', ''); plain(g, Math.floor(n / 5) + ' comments', 400, 248, 30, '#65676b', 400, 'right', ''); g.restore(); };
 Object.assign(KIND, { mvDel: mvDelK, mvWed: mvWedK });
+// ===== "Binigay Ko ang Lahat" inserts (top-band cards never over a face; the letter is a full-screen insert with nothing behind it) =====
+const pop2 = (t, a = 5, b = 8) => backE(ss(t * a)) * ss((1 - t) * b);
+// the hotel's acceptance letter (full screen): the header, the lines one by one, the "TANGGAP" stamp
+const bgLetterK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#14110c'); const z = 1 + 0.04 * ss(t); g.translate(W / 2, Hh / 2); g.scale(z, z); g.rotate(-0.012); g.translate(-W / 2, -Hh / 2);
+  g.fillStyle = '#fbf8ee'; rr(g, 90, 230, W - 180, 1420, 10); g.fill(); g.fillStyle = '#24345c'; g.fillRect(90, 230, W - 180, 170); plain(g, 'GRAND BAYVIEW HOTEL', W / 2, 300, 56, '#f2d270', W - 260, 'center', 'bold'); plain(g, 'CULINARY SCHOLARSHIP PROGRAM', W / 2, 360, 34, '#fbf8ee', W - 260, 'center', 'bold');
+  plain(g, 'Mahal na G. Leo,', 160, 500, 50, '#1a1c24', 800, 'left', 'bold');
+  const L = o.lines || []; L.forEach((ln, i) => { const k = ss((t * (L.length + 1.2) - i - 0.3) * 2.2); if (k <= 0) return; g.save(); g.globalAlpha *= k; plain(g, ln, 160, 600 + i * 84, 44, '#2a2c34', W - 320, 'left', ''); g.restore(); });
+  const ks = ss((t - 0.62) * 5); if (ks > 0) { g.save(); g.translate(W - 300, 1420); g.rotate(-0.22); g.scale(1.6 - 0.6 * ks, 1.6 - 0.6 * ks); g.globalAlpha *= ks; g.strokeStyle = '#2a8a4a'; g.lineWidth = 12; rr(g, -210, -80, 420, 160, 20); g.stroke(); plain(g, 'TANGGAP!', 0, 0, 84, '#2a8a4a', 400, 'center', 'bold'); g.restore(); }
+  g.restore(); };
+// bank app card (top band): account name, the balance counting from v0 to v1, a note
+const bgBankK = (g, o, t) => { const k = pop2(t); g.save(); g.translate(W / 2, o.y ?? 330); g.scale(k, k);
+  g.fillStyle = 'rgba(250,250,252,0.97)'; rr(g, -460, -190, 920, 380, 44); g.fill(); g.fillStyle = o.col || '#1f6a4a'; rr(g, -460, -190, 920, 96, 44); g.fill(); g.fillRect(-460, -130, 920, 36);
+  plain(g, '🏦 e-Bangko', -400, -142, 38, '#ffffff', 500, 'left', 'bold'); plain(g, o.who || 'Joint account', 400, -142, 30, 'rgba(255,255,255,0.85)', 380, 'right', '');
+  plain(g, o.name, -400, -40, 48, '#1a1c24', 820, 'left', 'bold');
+  const v = o.v0 + (o.v1 - o.v0) * ss((t - 0.15) / 0.55); const s = '₱' + Math.round(v).toLocaleString('en-US') + '.00'; plain(g, s, -400, 60, 86, o.zero && t > 0.6 ? '#d8302a' : '#1a1c24', 820, 'left', 'bold');
+  plain(g, o.note || '', -400, 140, 32, o.zero && t > 0.6 ? '#d8302a' : '#5a5e66', 820, 'left', o.zero ? 'bold' : ''); g.restore(); };
+// LET results (top band)
+const bgPassK = (g, o, t) => { const k = pop2(t); g.save(); g.translate(W / 2, o.y ?? 320); g.scale(k, k);
+  g.fillStyle = 'rgba(250,250,252,0.97)'; rr(g, -450, -170, 900, 340, 40); g.fill(); g.fillStyle = '#1f3a6a'; rr(g, -450, -170, 900, 90, 40); g.fill(); g.fillRect(-450, -120, 900, 40);
+  plain(g, 'LET RESULTS • ELEMENTARY', 0, -124, 36, '#ffffff', 820, 'center', 'bold'); plain(g, o.name || 'BIANCA', 0, -10, 56, '#1a1c24', 820, 'center', 'bold');
+  const p = ss((t - 0.3) * 5); g.save(); g.globalAlpha *= p; g.fillStyle = '#2a8a4a'; rr(g, -190, 50, 380, 90, 45); g.fill(); plain(g, '✓ PASSED', 0, 96, 50, '#ffffff', 360, 'center', 'bold'); g.restore(); g.restore(); };
+// voice message bubble (top band): sender, play button, the waveform filling up, the time
+const bgVmK = (g, o, t) => { const k = pop2(t, 5, 10); g.save(); g.translate(W / 2, o.y ?? 300); g.scale(k, k); const out = !!o.out;
+  g.fillStyle = 'rgba(22,24,32,0.93)'; rr(g, -470, -150, 940, 300, 50); g.fill();
+  if (!out) faceAv(g, -370, -40, 58, '#ffd0dc', '#d8a47a', '#2a1812', '#f2a0b8'); else faceAv(g, -370, -40, 58, '#cfe8d8', '#a8703e', '#16100c', '#fbfbf8');
+  plain(g, out ? 'Ikaw → Bianca' : 'Bianca', -290, -92, 42, '#ffffff', 460, 'left', 'bold'); plain(g, o.time || '11:42 PM', 430, -92, 30, '#9aa0ac', 220, 'right', '');
+  g.fillStyle = out ? '#2a8a4a' : '#0084ff'; g.beginPath(); g.arc(-270, 40, 40, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(-282, 18); g.lineTo(-282, 62); g.lineTo(-250, 40); g.fill();
+  const pr = cl(t / 0.92); for (let i = 0; i < 30; i++) { const hh = 10 + 46 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.6)); g.fillStyle = i / 30 < pr ? (out ? '#7ae0a0' : '#7ac0ff') : 'rgba(255,255,255,0.35)'; rr(g, -200 + i * 20, 40 - hh / 2, 10, hh, 5); g.fill(); }
+  const s = Math.floor((o.dur || 11) * pr); plain(g, '0:' + String(s).padStart(2, '0'), 430, 40, 32, '#cfd6e0', 200, 'right', ''); g.restore(); };
+// the checklist of what Leo paid for (top band)
+const bgListK = (g, o, t) => { const k = pop2(t, 5, 9); g.save(); g.translate(W / 2, o.y ?? 330); g.scale(k, k); const L = o.items || []; const hh = 70 + L.length * 74;
+  g.fillStyle = '#fbf3d6'; rr(g, -430, -hh / 2, 860, hh, 24); g.fill(); g.strokeStyle = 'rgba(160,120,60,0.3)'; g.lineWidth = 3; for (let i = 0; i < L.length; i++) { const y = -hh / 2 + 70 + i * 74; g.beginPath(); g.moveTo(-390, y + 24); g.lineTo(390, y + 24); g.stroke(); }
+  L.forEach((ln, i) => { const kk = ss((t * (L.length + 0.8) - i * 0.9) * 2.5); if (kk <= 0) return; g.save(); g.globalAlpha *= kk; const y = -hh / 2 + 62 + i * 74; g.fillStyle = '#23324f'; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.font = HAND(50); g.fillText(ln, -380, y);
+    g.strokeStyle = '#2a8a4a'; g.lineWidth = 9; g.beginPath(); g.moveTo(300, y - 18); g.lineTo(322, y + 2); g.lineTo(362, y - 40); g.stroke(); g.restore(); }); g.restore(); };
+Object.assign(KIND, { bgLetter: bgLetterK, bgBank: bgBankK, bgPass: bgPassK, bgVm: bgVmK, bgList: bgListK });
