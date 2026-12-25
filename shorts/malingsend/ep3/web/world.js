@@ -2101,7 +2101,7 @@ export const build = () => {
   // no Christmas in this story: hide the door wreath and the apartment parol
   { H.aDoor.children.forEach((o) => { if (o.isGroup && Math.abs(o.position.y - 1.62) < 0.01) o.visible = false; }); H.aptG.children.forEach((o) => { if (Math.abs(o.position.x + 1.25) < 0.01 && Math.abs(o.position.y - 2.4) < 0.01) o.visible = false; }); }
   // the talyer sign for this story, and a second sign for the Saudi workshop
-  { const G = H.talyerG; H.ub.tSign = plane(2.4, 0.5, new THREE.MeshBasicMaterial({ map: sign('D MOTORS', 'AUTO REPAIR • MOTOR • KOTSE', 2.4, 0.5, '#fff6d8', '#2a5aa8') }), { parent: G, x: 0.6, y: 2.45, z: -2.42 }); H.texts.push(H.ub.tSign);
+  { const G = H.talyerG; H.ub.tSign = plane(2.4, 0.5, new THREE.MeshBasicMaterial({ map: sign('D MOTORS 2', 'BAGONG BUKAS • AUTO REPAIR', 2.4, 0.5, '#fff6d8', '#2a5aa8') }), { parent: G, x: 0.6, y: 2.45, z: -2.42 }); H.texts.push(H.ub.tSign);
     H.ub.tOut = plane(3.6, 0.42, new THREE.MeshBasicMaterial({ map: sign('D MOTORS', null, 3.6, 0.42, '#2a5aa8', '#fff6d8') }), { parent: G, y: 2.8, z: 2.59 }); H.texts.push(H.ub.tOut);
     H.ub.sSign = plane(2.4, 0.5, new THREE.MeshBasicMaterial({ map: sign('AL-NOOR AUTO WORKSHOP', 'RIYADH', 2.4, 0.5, '#f6ead0', '#1f6a4a') }), { parent: G, x: 0.6, y: 2.45, z: -2.41 }); H.texts.push(H.ub.sSign); }
   // GYM (day): rubber floor, mirror wall at z -3.2 with the dumbbell rack before it (z -2.75), a bench at x 2.2, a treadmill at x -2.4 (faces +z), windows on the left wall

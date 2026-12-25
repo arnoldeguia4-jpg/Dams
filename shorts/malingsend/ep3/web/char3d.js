@@ -1897,3 +1897,17 @@ Object.assign(DEFS, {
   msLia: { h: 1.6, headR: 0.15, headS: [0.97, 1.04, 1], eyeK: 1.02, browK: 1.05, skin: '#c98a5e', hair: 'bob', hairC: '#1a1210', iris: '#2a1a10', thin: 0.9, glasses: true, earring: true, earringC: '#e8c84a', torso: 'msLia', sleeve: '#2a6a52', sleeveLen: 0.95, pants: 'slacks', pantsC: '#1e2a26', shoe: '#2a1a14', watch: true },
   msJun: { h: 1.64, headR: 0.155, eyeK: 0.88, skin: '#9a6440', hair: 'cap', hairC: '#1a1210', iris: '#2a1a10', torso: 'msJun', sleeve: '#e8a030', sleeveLen: 0.3, pants: 'jeans', pantsC: '#2e3a5a', shoe: '#2a2a30', slipper: true, belly: 1.12 },
 });
+// Maling Send EP 2: wedding outfits (Daniel's barong with the D, Bea's gown + veil, Marco's dark suit, Lia's green dress)
+Object.assign(TEX, {
+  msDanW: () => plainTex('#f6f0e0', (g, w, h) => { g.strokeStyle = 'rgba(180,160,110,0.45)'; g.lineWidth = 2; for (let x = 20; x < w; x += 22) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
+    for (let y = 30; y < h; y += 46) for (let x = 30; x < w; x += 60) { g.beginPath(); g.arc(x, y, 7, 0, 7); g.stroke(); } collar(g, w, '#e8dcc0', 36); btns(g, w * 0.5, [50, 76, 102, 128], '#c8a040', 4); dLogo(g, w * 0.72, 100, 26, '#2a5aa8', '#fbfbf8'); }),
+  msMarW: () => plainTex('#1e2230', (g, w, h) => { g.fillStyle = '#f6f6f2'; g.beginPath(); g.moveTo(w * 0.4, 0); g.lineTo(w * 0.5, h * 0.48); g.lineTo(w * 0.6, 0); g.fill(); g.fillStyle = '#7a1e32'; g.beginPath(); g.moveTo(w * 0.47, 10); g.lineTo(w * 0.53, 10); g.lineTo(w * 0.52, h * 0.4); g.lineTo(w * 0.5, h * 0.46); g.lineTo(w * 0.48, h * 0.4); g.fill();
+    g.strokeStyle = '#2e3446'; g.lineWidth = 8; g.beginPath(); g.moveTo(w * 0.38, 0); g.lineTo(w * 0.47, h * 0.55); g.moveTo(w * 0.62, 0); g.lineTo(w * 0.53, h * 0.55); g.stroke(); g.fillStyle = '#fbfbf8'; g.beginPath(); g.arc(w * 0.68, 70, 9, 0, 7); g.fill(); }),
+  msLiaD: () => plainTex('#2a7a5a', (g, w, h) => { g.fillStyle = '#1e5a42'; g.beginPath(); g.ellipse(w * 0.5, 0, 50, 26, 0, 0, Math.PI); g.fill(); g.fillStyle = '#e8c84a'; g.beginPath(); g.arc(w * 0.5, 34, 6, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,0.18)'; for (let y = 60; y < h; y += 40) g.fillRect(0, y, w, 4); }),
+});
+Object.assign(DEFS, {
+  msDanW: { ...MSD, torso: 'msDanW', sleeve: '#f6f0e0', sleeveLen: 0.95, pants: 'slacks', pantsC: '#1e1e26', shoe: '#1a1414', watch: true },
+  msBeaW: { ...MSB, hair: 'veil', torso: 'gown', sleeve: '#fbf8f2', sleeveLen: 0.35, pants: 'skirt', skirtC: '#fbf8f2', pantsC: '#fbf8f2', shoe: '#f2e6d8', gown: true, pearls: true },
+  msMarW: { ...DEFS.msMar, torso: 'msMarW', sleeve: '#1e2230', sleeveLen: 0.95 },
+  msLiaD: { ...DEFS.msLia, torso: 'msLiaD', sleeve: '#2a7a5a', sleeveLen: 0.25, pants: 'skirt', skirtC: '#2a7a5a', pantsC: '#2a7a5a', shoe: '#e8c84a' },
+});
