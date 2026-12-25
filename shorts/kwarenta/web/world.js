@@ -2453,9 +2453,9 @@ export const build = () => {
       tbox(0.95, 0.24, 0.03, toon('#2a6ab0'), { parent: sc, y: 0.64, z: 0.37 }); tbox(0.95, 0.24, 0.03, toon('#2a6ab0'), { parent: sc, y: 0.64, z: -0.37 }); tbox(0.03, 0.24, 0.75, toon('#2a6ab0'), { parent: sc, x: 0.47, y: 0.64 });
       bar([0, 0.4, 0.0], [0.5, 0.5, 0.0], 0.02, ch); bar([0, 0.8, 0.0], [0.5, 0.55, 0.0], 0.02, ch);
       K.bikeTub = tub(sc, '#3a8ad0', '#c8dce4', 14, '#a8b4bc'); K.bikeTub.position.y = 0.53; K.bikeTub.scale.setScalar(0.95);
-      B.traverse((o) => { o.userData.dyn = true; }); (H.movers ||= []).push(B); }
+      (H.movers ||= []).push(B); }
     // a loose banyera (on the house floor / at the stall)
-    K.tubFree = group({ parent: root }); tub(K.tubFree, '#3a8ad0', '#c8dce4', 14, '#a8b4bc'); K.tubFree.traverse((o) => { o.userData.dyn = true; });
+    K.tubFree = group({ parent: root }); tub(K.tubFree, '#3a8ad0', '#c8dce4', 14, '#a8b4bc'); 
     // ---- the house (bahay) for Kwarenta: one cup + a plate of pandesal on T1, the open empty baunan, the basket, the bag on the chair ----
     { const P = H.pk, G2 = P.door.parent; K.cup = group({ parent: G2, x: 0.45, y: 0.79, z: -2.42 }); cyl(0.045, 0.036, 0.1, toon('#f2f2ee'), { parent: K.cup, y: 0.05 }); cyl(0.04, 0.04, 0.005, toon('#5a3a1e'), { parent: K.cup, y: 0.095, cast: false }); const hd = new THREE.Mesh(new THREE.TorusGeometry(0.025, 0.007, 6, 12), toon('#f2f2ee')); hd.position.set(0.05, 0.05, 0); K.cup.add(hd);
       K.pan = group({ parent: G2, x: -0.35, y: 0.79, z: -2.45 }); cyl(0.12, 0.09, 0.02, toon('#fbfaf6'), { parent: K.pan, y: 0.01 }); for (const [x, z] of [[-0.04, -0.02], [0.05, -0.03], [0.0, 0.05]]) { const b = sph(0.045, toon('#c8863a'), { parent: K.pan, x, y: 0.04, z, cast: false }); b.scale.set(1.2, 0.8, 1); }

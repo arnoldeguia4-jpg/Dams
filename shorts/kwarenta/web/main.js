@@ -174,6 +174,7 @@ window.clipReport = (f) => { window.renderFrame(f); const acts = actorsAt(f, H, 
     for (const s of SOL) if (seen(s.o) && s.b.intersectsBox(mb) && s.b.max.y > mb.min.y + 0.15) out.push(`${m.name || 'mover'} through ${s.wall ? 'WALL' : 'furniture'} ${s.name}`);
     for (const a of acts) if (!a.noClip && circBox(a.x, a.z, CR, mb, 0.3, 1.5)) out.push(`${m.name || 'mover'} through ${a.c}`); }
   return [...new Set(out)]; };
+window.solNear = (x0, x1, z0, z1) => SOL.filter((s) => s.b.max.x > x0 && s.b.min.x < x1 && s.b.max.z > z0 && s.b.min.z < z1 && s.b.max.y > 0.2).map((s) => [s.wall ? 'W' : 'F', s.b.min.x.toFixed(2), s.b.min.z.toFixed(2), s.b.max.x.toFixed(2), s.b.max.z.toFixed(2), s.b.min.y.toFixed(2), s.b.max.y.toFixed(2)].join(' '));
 window.TOTAL = TOTAL;
 window.hideReport = () => STORY.SHOTS.map((S) => S.id + ":" + [...hideFor(S)].join(",") + " " + hideFor(S).frac.map((v, k) => v > 0 ? k + "=" + v : "").filter(Boolean).join(" "));
 window.CH = CH; window.CAM = camera;

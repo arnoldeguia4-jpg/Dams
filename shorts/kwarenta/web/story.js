@@ -32,7 +32,7 @@ const SH2 = (id, a, b, set, light, p0, l0, v0, p1, l1, v1, o = {}) => { const T 
 
 // ===== places (local [x, z] in each set) =====
 // bahay: Jen's chair (near side of T1, faces -z), Tatay standing at the table's near corner, the head chair, the standing pair (giving / hugs), the door, the bike in the yard
-const JN = [-0.35, -1.95], TA = [0.42, -1.62], KH = [-1.95, -2.7], JS = [1.38, -1.9], TS = [2.12, -1.9], BIKE = [1.7, 1.5];
+const JN = [-0.35, -1.95], TA = [0.42, -1.62], KH = [-1.95, -2.7], JS = [1.38, -1.9], TS = [2.12, -1.9], BIKE = [2.0, 4.95];
 // lako: the post, the rice sacks, the shrimp tub, the mango bench (seat 0.44), Bebang's counter spot, the diners
 const POST = [-7.2, -0.35], SACK = [-4.75, -2.3], TUB = [5.0, -1.9], BEN = [2.3, -1.55], BEN2 = [2.95, -1.55], BEB = [-1.6, -3.3], BEB2 = [1.5, -0.95];
 // cls: Jen's desk seat (faces -z, seat 0.38)
@@ -48,7 +48,7 @@ const fTJ = face(TA, JN), fJT = face(JN, TA);
 SH2('h1a', 0, at(1, 0.55), 'bahay', HM, [-1.5, 1.38, -4.05], [0.05, 0.95, -1.75], 44, [-1.25, 1.34, -3.75], [0.05, 0.95, -1.75], 38, { ...N, lampK: 0.8 });
 TKC('h1b', at(1, 0.55), 'bahay', HM, 'jenS', 180, -1, 0.44, 0.38, { ...N, deg: 28, lampK: 0.8, dy: -0.1 });
 // ANG KWARENTA
-SH2('k2', A(2) - 8, Bn(2) + 4, 'bahay', DW, [-0.6, 1.5, 3.1], [2.5, 0.9, 1.3], 50, [-0.3, 1.45, 2.8], [2.5, 0.9, 1.3], 46);
+SH2('k2', A(2) - 8, Bn(2) + 4, 'bahay', DW, [-1.2, 1.5, 7.3], [2.1, 0.85, 4.5], 48, [-0.8, 1.45, 7.0], [2.1, 0.85, 4.5], 44);
 SH2('k3a', A(3) - 6, at(3, 0.45), 'bahay', HM, [-1.5, 1.38, -4.05], [0.05, 0.95, -1.75], 42, [-1.35, 1.36, -3.85], [0.05, 0.95, -1.75], 40, { ...N, lampK: 0.8 });
 TKC('k3b', at(3, 0.45), 'bahay', HM, 'rubK', fTJ, -1, 0.46, 0.42, { ...N, deg: 30, lampK: 0.8 });
 TKC('k4', A(4) - 4, 'bahay', HM, 'jenS', 180, -1, 0.44, 0.4, { ...N, deg: 30, lampK: 0.8, dy: -0.1 });
@@ -57,7 +57,7 @@ SH2('k6a', A(6) - 4, at(6, 0.55), 'bahay', HM, [0.95, 1.5, -3.75], [0.0, 0.8, -2
 TKC('k6b', at(6, 0.55), 'bahay', HM, 'jenS', 180, 1, 0.44, 0.4, { ...N, deg: 26, lampK: 0.8, dy: -0.1 });
 TKC('k7', A(7) - 4, 'bahay', HM, 'jenS', 180, -1, 0.44, 0.4, { ...N, deg: 30, lampK: 0.8, dy: -0.1 });
 TKC('k8', A(8) - 4, 'bahay', HM, 'rubK', fTJ, -1, 0.46, 0.42, { ...N, deg: 30, lampK: 0.8 });
-SH2('k9', A(9) - 6, Bn(9) + 6, 'bahay', DW, [0.2, 1.45, 3.25], [0.4, 1.0, 0.6], 56, [0.25, 1.42, 3.15], [0.6, 1.0, 1.0], 56);
+SH2('k9', A(9) - 6, Bn(9) + 6, 'bahay', DW, [-0.6, 1.35, 7.2], [1.0, 1.0, 4.4], 52, [-0.4, 1.35, 7.1], [4.6, 1.0, 5.3], 52);
 // MGA PALATANDAAN
 SH2('p10a', A(10) - 12, at(10, 0.5), 'bahay', HM, [-1.6, 1.45, -4.15], [-0.4, 1.1, -0.9], 46, [-1.45, 1.42, -3.95], [-0.8, 1.05, -1.4], 44, N);
 TKC('p10b', at(10, 0.5), 'bahay', HM, 'rubH', 90, 1, 0.48, 0.4, { ...N, deg: 30, dy: -0.12 });
@@ -67,7 +67,7 @@ SH2('p13a', A(13) - 4, at(13, 0.5), 'bahay', HM, [-0.75, 1.3, -1.85], [-1.2, 0.8
 TKC('p13b', at(13, 0.5), 'bahay', HM, 'jenH', 180, 1, 0.44, 0.38, { ...N, deg: 30, dy: -0.1 });
 // ANG PAGSUNOD (lako, Saturday)
 SH2('s14a', A(14) - 12, at(14, 0.34), 'lako', DY, [-8.7, 1.15, 2.2], [-7.1, 0.85, -0.4], 42, [-8.5, 1.12, 2.0], [-7.0, 0.85, -0.4], 38);
-SH2('s14b', at(14, 0.34), at(14, 0.67), 'lako', DY, [-6.3, 1.05, 1.2], [-5.0, 0.75, -2.1], 44, [-6.1, 1.02, 1.0], [-4.9, 0.75, -2.1], 40);
+SH2('s14b', at(14, 0.34), at(14, 0.67), 'lako', DY, [-7.2, 1.05, 1.0], [-5.5, 0.8, -2.1], 44, [-7.0, 1.02, 0.85], [-5.45, 0.8, -2.1], 40);
 SH2('s14c', at(14, 0.67), Bn(14) + 4, 'lako', DY, [4.1, 0.78, 0.6], [4.85, 0.6, -2.1], 46, [4.2, 0.76, 0.4], [4.9, 0.6, -2.1], 42);
 TKC('s15', A(15) - 4, 'lako', DY, 'rub', 0, 1, 0.5, 0.44, { deg: 30 });
 SH2('s16a', A(16) - 6, at(16, 0.38), 'lako', DY, [-0.2, 1.7, 4.4], [-1.2, 1.0, -1.9], 50, [-0.4, 1.65, 3.8], [-1.2, 1.0, -1.9], 46);
@@ -126,11 +126,10 @@ export const worldAt = (f) => { const S = shotAt(f), id = S.id, set = S.set; con
   const B = X.bahay, Lk = X.lako;
   if (set === 'bahay') {
     const morn = pre('h1') || /^k[3-8]/.test(id); if (morn) { kw.cup = !is('k5'); kw.pan = true; }
-    kw.bike = [B + BIKE[0], BIKE[1], 0];
+    if (is('k2')) kw.bike = [B + BIKE[0], BIKE[1], 90];
     if (is('k9')) { const p = bikePath(f); kw.bike = [B + p.bx, p.bz, p.bry]; kw.spin = p.s * 3; }
-    if (pre('p1')) { kw.baunO = true; kw.bike = [B + BIKE[0], BIKE[1], 0]; if (is('p10a')) pk.door = Math.min(1, Math.max(0, 1 - Math.abs(f - (A(10) + 20)) / 50)); }
+    if (pre('p1')) { kw.baunO = true; if (is('p10a')) pk.door = Math.min(1, Math.max(0, 1 - Math.abs(f - (A(10) + 20)) / 50)); }
     if (pre('n27')) { kw.basket = true; kw.lunchN = is('n27b') && f > at(27, 0.62); kw.cup = true; }
-    if (is('n28')) pk.door = Math.min(1, Math.max(0, 1 - Math.abs(f - (A(28) + 20)) / 50));
     if (pre('n') && !pre('n27')) kw.bike = null;
   }
   if (set === 'lako') {
@@ -149,10 +148,10 @@ export const worldAt = (f) => { const S = shotAt(f), id = S.id, set = S.set; con
     lampK: S.lampK ?? (nt ? 1.1 : 0.75) }; };
 
 // Tatay pushes the bike: he walks on the bike's left (bike-local [-0.42, 0.22]); returns the bike pose from his path
-const PUSH = [-0.42, 0.22];
+const PUSH = [-0.56, 0.25];
 const bikeFrom = (w) => { const r = w.ry / D, c = Math.cos(r), s = Math.sin(r); return { bx: w.x - (PUSH[0] * c + PUSH[1] * s), bz: w.z - (-PUSH[0] * s + PUSH[1] * c), bry: w.ry, s: w.s }; };
 // line 9: out of the yard to the road, then away to the right
-const P9 = [[BIKE[0] - 0.42, 0, BIKE[1] + 0.22], [BIKE[0] - 0.42, 0, 3.0]];
+const P9 = [[BIKE[0] + 0.25, 0, BIKE[1] + 0.56], [BIKE[0] + 6.0, 0, BIKE[1] + 0.56]];
 const bikePath = (f) => bikeFrom(path(f, A(9) + 10, Bn(9), P9, 1.0));
 // lako: the walking stretches (Tatay's path in local coords, along the road edge z 0.9, heading +x)
 const LW = { s14a: [A(14) - 12, at(14, 0.34), -5.8, -2.6], s14b: [at(14, 0.34), at(14, 0.67), -2.4, 0.6], s14c: [at(14, 0.67), Bn(14) + 4, 6.4, 8.0] };
@@ -201,9 +200,9 @@ export const actorsAt = (f) => {
       if (is('k8')) { t.ex = 'grin'; t.armR = 'point'; t.armL = 'hips'; j.ex = 'laugh'; }
       return done(); }
     // the yard at dawn: Tatay loads the banyera; later he pushes the bike out
-    if (is('k2')) { const t = stand('rub', H3([BIKE[0] + 1.75, BIKE[1]]), -90, { seed: 2, ex: 'warm', armL: 'reach', armR: 'reach' }); t.head = [0, -16, 0]; return done(); }
+    if (is('k2')) { const t = stand('rub', H3([BIKE[0] + 1.25, BIKE[1] - 0.95]), -90, { seed: 2, ex: 'warm', armL: 'reach', armR: 'reach' }); t.head = [0, -16, 0]; return done(); }
     if (is('k9')) { const p = path(f, A(9) + 10, Bn(9), P9, 1.0); const t = add({ c: 'rub', x: X.bahay + p.x, y: 0, z: p.z, ry: p.ry, mode: p.moving ? 'walk' : 'stand', phase: p.phase, seed: 2, ex: 'smile', armL: 'counter', armR: 'counter', head: [0, 0, 0] });
-      const j = stand('jenS', H3([-0.05, 0.45]), 25, { seed: 3, ex: 'laugh', armL: 'relax', armR: f % 30 < 15 ? 'wave' : 'offer' }); if (f > at(9, 0.55)) { j.ex = 'sad'; j.armR = 'relax'; } look(j, [-0.05, 0.45], [p.x, p.z], 50); return done(); }
+      const j = stand('jenS', H3([-0.05, 2.95]), 25, { seed: 3, ex: 'laugh', armL: 'relax', armR: f % 30 < 15 ? 'wave' : 'offer' }); if (f > at(9, 0.55)) { j.ex = 'sad'; j.armR = 'relax'; } look(j, [-0.05, 2.95], [p.x, p.z], 50); return done(); }
     // night: Tatay comes home tired, sits at the head chair; Jen on her chair; the baunan on the table
     if (pre('p1')) { const j = sit('jenH', H3(JN), 180, 0.46, { seed: 3, ex: 'neutral', armL: 'counter', armR: 'counter' });
       if (is('p10a')) { const w = walk('rubH', A(10) - 4, at(10, 0.42), [H3([0.1, 0.6]), H3([0.05, -0.9]), H3([-1.35, -1.55])], { seed: 2, ex: 'drowsy', armLw: 'relax', armRw: 'relax', ry: -120, stride: 0.85 }); w.lean = 0.12; look(j, JN, [-0.9, -1.2], 50); return done(); }
@@ -215,7 +214,7 @@ export const actorsAt = (f) => {
       return done(); }
     // the next morning: the kwarenta again, the hug, the pocket
     if (is('b20') || pre('b21') || is('b22')) { const j = stand('jenS', H3(JS), 90, { seed: 3, ex: 'smile', armL: 'relax', armR: 'relax' }); const t = stand('rubK', H3(TS), -90, { seed: 2, ex: 'warm', armL: 'relax', armR: 'relax' });
-      if (is('b20')) { t.armR = 'hold'; prop('bills40', 'rubK', 'hand', 1, [0, 0.0, 0.05], { s: 1.0 }); j.armR = f > at(20, 0.55) ? 'reach' : 'relax'; j.head = [0, -6, 0]; t.head = [0, -18, 0]; }
+      if (is('b20')) { t.armR = 'relax'; prop('bills40', 'rubK', 'hand', 1, [0, 0.0, 0.05], { s: 1.0 }); j.armR = f > at(20, 0.55) ? 'reach' : 'relax'; j.head = [0, -6, 0]; t.head = [0, -18, 0]; }
       if (is('b21a')) { j.x += 0.37; t.x -= 0.08; j.armL = 'wrap'; j.armR = 'wrap'; t.armL = 'wrapLo'; t.armR = 'wrapLo'; j.hugs = 'rubK'; t.hugs = 'jenS'; j.ex = 'warm'; t.ex = 'laugh'; j.head = [0, 18, 0]; t.head = [0, -20, 0]; if (f > at(21, 0.55)) { j.armR = 'pocket'; j.ex = 'grin'; if (f < at(21, 0.85)) prop('bills40', 'jenS', 'hand', 1, [0, 0.0, 0.05], { s: 1.0 }); } }
       if (is('b21b')) { j.x += 0.2; t.x -= 0.08; j.armL = 'wrap'; j.armR = 'pocket'; t.armL = 'wrapLo'; t.armR = 'wrapLo'; j.hugs = 'rubK'; t.hugs = 'jenS'; j.ex = 'grin'; t.ex = 'laugh';
         if (f < at(21, 0.85)) prop('bills40', 'jenS', 'hand', 1, [0, 0.0, 0.05], { s: 1.0 }); }
@@ -225,7 +224,7 @@ export const actorsAt = (f) => {
     if (pre('n27')) { const j = stand('jenN', H3([0.35, -1.85]), 180, { seed: 3, ex: 'smile', armL: 'relax', armR: 'reach' }); j.head = [0, -20, 0];
       if (f < at(27, 0.62)) prop('lunchBag', 'jenN', 'hand', 1, [0, 0.0, 0.04], { s: 1.0 }); else { j.armR = 'relax'; j.ex = 'grin'; j.head = [0, 8, 0]; }
       if (is('n27a')) { j.head = [0, 30, 0]; j.ex = 'grin'; } return done(); }
-    if (is('n28')) { const w = walk('jenN', A(28) - 6, Bn(28), [H3([0.1, 0.6]), H3([0.05, -0.9]), H3([-0.2, -1.45])], { seed: 3, ex: 'drowsy', armLw: 'hold', armRw: 'relax', ry: 180, armL: 'hold', stride: 0.8 }); prop('bag', 'jenN', 'hand', -1, [0, -0.05, 0.03], { s: 0.9 }); return done(); }
+    if (is('n28')) { const w = walk('jenN', A(28) - 6, Bn(28), [H3([0.15, -0.75]), H3([0.05, -1.0]), H3([-0.2, -1.45])], { seed: 3, ex: 'drowsy', armLw: 'hold', armRw: 'relax', ry: 180, armL: 'hold', stride: 0.8 }); prop('bag', 'jenN', 'hand', -1, [0, -0.05, 0.03], { s: 0.9 }); return done(); }
     if (is('n29')) { const j = sit('jenN', H3(JN), 180, 0.46, { seed: 3, ex: 'shock', armL: 'hold', armR: 'hold' }); prop('bills40', 'jenN', 'hand', 1, [0, 0.0, 0.06], { s: 1.0 }); prop('noteK', 'jenN', 'hand', -1, [0, 0.0, 0.06], { s: 1.0 }); j.head = [0, -18, 0]; if (f > at(29, 0.3)) j.ex = 'moved'; if (f > at(29, 0.7)) j.ex = 'laugh'; return done(); }
     if (is('n30')) { const j = sit('jenN', H3(JN), 180, 0.46, { seed: 3, ex: 'moved', armL: 'hold', armR: 'hold' }); const t = stand('rubO', H3(TA), fTJ, { seed: 2, ex: 'warm', armL: 'relax', armR: 'chest' }); look(t, TA, JN, 36); look(j, JN, TA, 40); return done(); }
     if (is('n31')) { const j = stand('jenN', H3([1.65, -1.9]), 90, { seed: 3, ex: 'moved', armL: 'wrap', armR: 'wrap', hugs: 'rubO' }); const t = stand('rubO', H3([2.08, -1.9]), -90, { seed: 2, ex: 'warm', armL: 'wrapLo', armR: 'wrapLo', hugs: 'jenN' }); j.head = [0, 10, 0]; t.head = [0, -10, 0]; return done(); }
@@ -237,8 +236,8 @@ export const actorsAt = (f) => {
       sit('kv3', K([-1.2, -0.95]), 180, 0.44, { seed: 13, ex: 'smile', armL: 'counter', armR: f % 50 < 25 ? 'mouth' : 'counter' }); };
     const bebC = () => stand('bebK', K(BEB), 0, { seed: 5, ex: 'smile', armL: 'counter', armR: 'counter' });
     const w = lakoWalk(f, id); const tatW = () => add({ c: 'rub', x: X.lako + w.x, y: 0, z: w.z, ry: w.ry, mode: w.moving ? 'walk' : 'stand', phase: w.phase, seed: 2, ex: 'warm', armL: 'counter', armR: 'counter', head: [0, 0, 0] });
-    if (is('s14a')) { tatW(); const j = stand('jenH', K([POST[0] - 0.12, POST[1] - 0.28]), 90, { seed: 3, ex: 'stern', armL: 'chest', armR: 'reach' }); j.head = [0, 0, 10]; look(j, POST, [w.x, w.z], 40); bebC(); return done(); }
-    if (is('s14b')) { tatW(); const j = stand('jenH', K([SACK[0] - 0.75, SACK[1] + 0.1]), 90, { seed: 3, ex: 'shock', armL: 'reach', armR: 'reach' }); look(j, SACK, [w.x, w.z], 50); diners(); bebC(); return done(); }
+    if (is('s14a')) { tatW(); const j = stand('jenH', K([POST[0] - 0.25, POST[1] - 0.42]), 90, { seed: 3, ex: 'stern', armL: 'chest', armR: 'reach' }); j.head = [0, 0, 10]; look(j, POST, [w.x, w.z], 40); bebC(); return done(); }
+    if (is('s14b')) { tatW(); const j = stand('jenH', K([SACK[0] - 1.0, SACK[1] + 0.2]), 90, { seed: 3, ex: 'shock', armL: 'reach', armR: 'reach' }); look(j, SACK, [w.x, w.z], 50); diners(); bebC(); return done(); }
     if (is('s14c')) { tatW(); const j = sit('jenH', K([TUB[0] - 0.15, TUB[1] - 0.5]), 90, 0.3, { seed: 3, ex: 'grin', armL: 'counter', armR: 'counter' }); look(j, TUB, [w.x, w.z], 50); return done(); }
     if (is('s15')) { const t = stand('rub', K([8.0, 1.05]), 0, { seed: 2, ex: 'grin', armL: 'relax', armR: 'mouth' }); t.armL = f % 60 < 30 ? 'wave' : 'relax'; t.head = [0, 6, 0]; stand('kv3', K([9.4, 1.6]), -110, { seed: 13, ex: 'smile' }); return done(); }
     if (is('s16a')) { diners(); const b = bebC(); b.armR = f % 40 < 20 ? 'offer' : 'counter'; sit('rub', K(BEN), 0, 0.44, { seed: 2, ex: 'drowsy', armL: 'counter', armR: 'counter' }); return done(); }

@@ -142,21 +142,20 @@ def organline(t0, t1, prog, beat=2.4, gain=0.1):
 #   -> the signs (uneasy pad) -> the oath-taking (hopeful swell, dead stop on the discovery, heartbeat, low drone) -> zero (hit)
 #   -> nothing left (lonely piano) -> Nanay + the garapon (warm piano + music box) -> getting up (light groove) -> the comeback (bright groove)
 #   -> the message (cold pad, then calm warm piano) -> the lesson (warm piano finale + music box)
-sustain(0.3, A(5) - 0.6, [45, 52, 57, 60, 64], 0.045, 900); pianoline(0.6, A(5) - 0.6, sad, 2.2, 0.06); put(music, drone(NOTE(45), A(5)), 0.1, 0.02)
-groove(A(5) - 0.4, A(9) - 0.3, 90, warm, melW, drums=True, gain=0.03, kit='light')
-pianoline(A(9) - 0.3, A(11) - 0.3, warm, 2.0, 0.07); musicbox(A(9) + 0.3, A(11) - 0.5, lull, 0.5, 0.01)
-sustain(A(11) - 0.3, A(13) - 0.3, [48, 55, 60, 64, 67], 0.045, 1200); pianoline(A(11), A(13) - 0.3, win, 1.8, 0.05)
-sustain(A(13) - 0.2, A(18) - 0.4, [45, 52, 57, 60], 0.04, 700); pianoline(A(13), A(18) - 0.4, sad, 2.4, 0.065)
-groove(A(18) - 0.4, A(28) - 0.4, 86, warm, melW, drums=True, gain=0.026, kit='light'); pianoline(A(22), A(25), sad, 2.4, 0.035)
-sustain(A(28) - 0.3, A(33) - 0.3, [38, 45, 50, 53], 0.045, 500); pianoline(A(28), A(33) - 0.3, sad, 2.6, 0.045)
-sustain(A(33) - 0.3, A(35) - 0.2, [48, 55, 60, 64, 67], 0.05, 1300); pianoline(A(33), A(35) - 0.2, win, 1.8, 0.06)
-put(music, drone(NOTE(38), A(40) - A(35)), A(35) - 0.1, 0.04); sustain(A(37), A(40) - 0.3, [38, 45, 50], 0.035, 400)
-sustain(A(40) - 0.2, A(41) - 0.3, [36, 43, 48], 0.045, 400)
-pianoline(A(41) - 0.3, A(42) - 0.2, sad, 2.6, 0.06); sustain(A(41), A(46) - 0.4, [41, 48, 53, 57], 0.035, 800); pianoline(A(42), A(46) - 0.4, warm, 2.2, 0.065); musicbox(A(45) + 0.5, A(46) - 0.6, mbox, 0.55, 0.01)
-groove(A(46) - 0.4, A(51) - 0.4, 94, win, melV, drums=True, gain=0.03, kit='light')
-groove(A(51) - 0.4, A(53) - 0.3, 100, win, melV, drums=True, gain=0.035, kit='full')
-sustain(A(53) - 0.3, A(55) - 0.2, [45, 52, 57, 60], 0.04, 600); pianoline(A(55) - 0.2, A(57) - 0.4, warm, 2.2, 0.06)
-pianoline(A(57) - 0.4, TT - 0.8, warm, 1.9, 0.085); sustain(A(57), TT - 0.8, [48, 55, 60, 64, 67], 0.05, 1000); musicbox(A(58) + 0.5, TT - 1.2, mbox, 0.55, 0.012)
+# Kwarenta: hook (tender sad piano + soft drone) -> dawn kitchen (gentle warm piano + music box) -> the joke (light groove)
+#   -> the signs at night (low pad, sad piano) -> following him (light suspense pulse, palengke groove) -> the mango tree + "nasa eskwela" (sad piano swelling)
+#   -> the hug + pocket (warm music box, playful) -> the baunan + note (warm swell) -> under the mango (warm groove) -> 15 years later (warm piano) -> ending (warm piano + music box)
+sustain(0.3, A(2) - 0.5, [45, 52, 57, 60, 64], 0.04, 900); pianoline(0.6, A(2) - 0.5, sad, 2.2, 0.055); put(music, drone(NOTE(45), A(2)), 0.1, 0.015)
+pianoline(A(2) - 0.4, A(7) - 0.3, warm, 2.0, 0.06); musicbox(A(2) + 0.3, A(7) - 0.5, lull, 0.5, 0.009)
+groove(A(7) - 0.3, A(10) - 0.4, 92, warm, melW, drums=True, gain=0.026, kit='light')
+sustain(A(10) - 0.3, A(14) - 0.4, [45, 52, 57, 60], 0.04, 700); pianoline(A(10), A(14) - 0.4, sad, 2.4, 0.055)
+groove(A(14) - 0.4, A(16) - 0.3, 104, win, melV, drums=True, gain=0.024, kit='light')
+sustain(A(16) - 0.3, A(18) - 0.3, [48, 55, 60, 64], 0.035, 900); pianoline(A(16), A(18) - 0.3, warm, 2.2, 0.045)
+sustain(A(18) - 0.3, A(20) - 0.4, [45, 52, 57, 60], 0.045, 700); pianoline(A(18) - 0.2, A(20) - 0.4, sad, 2.6, 0.07)
+pianoline(A(20) - 0.3, A(23) - 0.3, warm, 2.0, 0.06); musicbox(A(21), A(23) - 0.4, mbox, 0.45, 0.011)
+sustain(A(23) - 0.3, A(26) - 0.4, [48, 55, 60, 64, 67], 0.05, 1200); pianoline(A(23), A(26) - 0.4, win, 1.9, 0.06)
+pianoline(A(26) - 0.4, A(28) - 0.3, warm, 2.0, 0.06); sustain(A(26), A(28) - 0.3, [41, 48, 53, 57], 0.035, 900)
+sustain(A(28) - 0.3, TT - 0.8, [48, 55, 60, 64, 67], 0.05, 1000); pianoline(A(28) - 0.2, TT - 0.8, warm, 1.9, 0.08); musicbox(A(29) + 0.5, TT - 1.2, mbox, 0.55, 0.012)
 def whoosh(d=0.45):
     n = int(d * SR); x = rng.standard_normal(n); t = np.arange(n) / n
     lo = filt(x, lo=400, hi=3500); return lo * np.sin(np.pi * t) ** 2
@@ -309,7 +308,7 @@ def cough(at, g=0.03):
     for k in range(3): n = int(0.2 * SR); put(sfx, filt(rng.standard_normal(n), lo=250, hi=2500) * env(n, 0.005, 0.07), at + k * 0.32, g)
 def flat(at, d, g=0.03): put(sfx, fade(np.sin(2 * np.pi * 1000 * t_(d)) * 0.4, 0.02, 0.4), at, g)
 F = lambda f: f / 30
-for i in (5, 12, 13, 15, 18, 28, 33, 40, 41, 46, 48, 51, 53, 57): put(sfx, whoosh(), A(i) - 0.45, 0.025)
+for i in (2, 10, 14, 20, 23, 25, 26, 27, 28): put(sfx, whoosh(), A(i) - 0.45, 0.02)
 def schoolbell(at, d=2.0, g=0.03):
     n = int(d * SR); tt = np.arange(n) / SR; put(sfx, (np.sin(2 * np.pi * 1250 * tt) + 0.5 * np.sin(2 * np.pi * 2500 * tt)) * (np.sin(2 * np.pi * 18 * tt) > 0) * env(n, 0.01, 0.1) * 0.4, at, g)
 def creak(at, g=0.03):
@@ -318,25 +317,17 @@ def creak(at, g=0.03):
 def scrub(t0, t1, g=0.02):
     t = t0
     while t < t1: n = int(0.35 * SR); put(sfx, filt(rng.standard_normal(n), lo=500, hi=3000) * np.sin(np.pi * np.arange(n) / n) * 0.4, t, g); t += 0.66
-put(sfx, murmur(A(3) - 0.2, 0.2), 0, 0.006); put(sfx, applause(4.0), AT(2, 0.5), 0.01)                                   # the hall
-put(sfx, crickets(A(5) - A(3)), A(3), 0.004)
-for (a, b) in ((5, 12), (13, 15), (17, 22), (25, 33), (46, 48)): put(sfx, sizzle(A(b) - A(a)), A(a), 0.006)                 # the grill
-put(sfx, murmur(A(9) - A(5), 0.15), A(5), 0.004); steps(A(8), AT(8, 0.42), 0.5, 0.012)
-put(sfx, rain(B(10) - A(10) + 1.0), A(10) - 0.5, 0.012); put(sfx, laugh(1.5, 4), AT(10, 0.5), 0.006)
-put(sfx, paper(), AT(11, 0.1), 0.02); put(sfx, murmur(B(12) - A(12), 0.2), A(12), 0.004)
-for k in range(4): clink(A(12) + 1 + k * 1.4, 0.006)
-put(sfx, paper(), AT(17, 0.28), 0.03); put(sfx, paper(), AT(17, 0.3), 0.025)
-coins(AT(19, 0.3), 6, 0.01); put(sfx, motor(3.0, False), AT(22, 0.6), 0.012); taps(AT(25, 0.2), AT(25, 0.4), 0.02); put(sfx, ding(), AT(25, 0.45), 0.02)
-steps(AT(27, 0.45), B(27), 0.5, 0.012); put(sfx, crickets(A(33) - A(28)), A(28), 0.004); ring(AT(30, 0.4), B(30), 0.025)
-put(sfx, ding(), A(33) + 0.2, 0.025); put(sfx, gasp(2, 0.8), AT(33, 0.3), 0.006)
-put(sfx, crickets(A(40) - A(35)), A(35), 0.004); heartbeat(A(35), B(36), 0.85, 0.05); put(sfx, impact(), A(35) - 0.1, 0.02)
-put(sfx, impact(), AT(40, 0.55), 0.03); put(sfx, crickets(A(46) - A(41)), A(41), 0.004)
-put(sfx, birds(A(48) - A(46)), A(46), 0.004); coins(AT(46, 0.55), 5, 0.012); taps(AT(47, 0.2), AT(47, 0.4), 0.02); put(sfx, ding(), AT(47, 0.45), 0.02)
-put(sfx, murmur(B(50) - A(48), 0.2), A(48), 0.004)
-for k in range(3): put(sfx, knock(), A(48) + 3.0 + k * 0.3, 0.02)
-put(sfx, murmur(A(53) - A(51), 0.45), A(51), 0.009); put(sfx, sizzle(A(53) - A(51)), A(51), 0.005); put(sfx, birds(A(53) - A(51)), A(51), 0.003)
-put(sfx, crickets(A(57) - A(53)), A(53), 0.004); put(sfx, buzz(), AT(53, 0.7), 0.02); put(sfx, click(), A(54) - 0.2, 0.03); put(sfx, click(), A(56) - 0.2, 0.03); put(sfx, ding(), B(56) + 0.3, 0.02)
-put(sfx, sizzle(A(58) - A(57)), A(57), 0.006); put(sfx, murmur(A(58) - A(57), 0.3), A(57), 0.006); put(sfx, crickets(TT - A(58)), A(58), 0.004)
+rooster(0.8, 0.012); put(sfx, crickets(A(2)), 0, 0.003); rooster(A(2) + 1.0, 0.01); coins(AT(3, 0.5), 4, 0.01)
+put(sfx, birds(A(10) - A(2)), A(2), 0.003); clink(AT(5, 0.3), 0.01); sorbetes(AT(9, 0.2), 3, 0.012)
+put(sfx, crickets(A(14) - A(10)), A(10), 0.004); put(sfx, door(True), A(10) + 0.4, 0.02); steps(A(10) + 0.6, AT(10, 0.42), 0.6, 0.01); lid(AT(13, 0.05), 0.015)
+put(sfx, murmur(A(20) - A(14), 0.35), A(14), 0.008); put(sfx, birds(A(20) - A(14)), A(14), 0.003)
+for t0 in (A(14), AT(14, 0.34), AT(14, 0.67)): sorbetes(t0 + 0.6, 2, 0.01)
+steps(A(14), B(14), 0.5, 0.008); put(sfx, sizzle(B(17) - A(16)), A(16), 0.005); for_k = [clink(A(16) + 1 + k * 1.6, 0.005) for k in range(5)]
+put(sfx, crickets(A(23) - A(20)), A(20), 0.002); coins(AT(20, 0.3), 3, 0.01); put(sfx, paper(), AT(21, 0.7), 0.015)
+schoolbell(A(23) - 0.8, 1.5, 0.012); put(sfx, murmur(A(25) - A(23), 0.3), A(23), 0.006); lid(AT(23, 0.45), 0.015); put(sfx, paper(), A(24), 0.02)
+put(sfx, murmur(A(26) - A(25), 0.3), A(25), 0.006); put(sfx, birds(A(26) - A(25)), A(25), 0.003)
+put(sfx, murmur(A(27) - A(26), 0.4), A(26), 0.008); put(sfx, birds(A(28) - A(27)), A(27), 0.003); rooster(A(27) + 0.5, 0.008)
+put(sfx, crickets(TT - A(28)), A(28), 0.004); put(sfx, door(True), A(28) + 0.3, 0.02); put(sfx, paper(), AT(29, 0.3), 0.02)
 os.makedirs('out', exist_ok=True)
 for name, x in (('music', music), ('sfx', sfx)):
     x = x / max(1e-9, np.abs(x).max()) * 0.9
