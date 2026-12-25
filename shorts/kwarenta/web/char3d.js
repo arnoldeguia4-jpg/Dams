@@ -1826,3 +1826,44 @@ Object.assign(DEFS, {
   bgw3: { h: 1.57, headR: 0.15, eyeK: 1.0, skin: '#d8a47a', hair: 'bob', hairC: '#2a1812', iris: '#2a1a10', torso: 'bgW2', sleeve: '#fbfbf8', sleeveLen: 0.32, pants: 'skirt', skirtC: '#fbfbf8', pantsC: '#fbfbf8', shoe: '#e8d8c0' },
   bgw4: { h: 1.72, headR: 0.15, eyeK: 0.92, skin: '#a87048', hair: 'messy', hairC: '#16100c', iris: '#2a1a10', torso: 'bgW1', sleeve: '#fbfbf8', sleeveLen: 0.32, pants: 'slacks', pantsC: '#2a2a32', shoe: '#1a1a1e', glasses: true },
 });
+
+// ===================== "Kwarenta" =====================
+// Tatay Ruben (fish vendor: teal work polo + blue rubber apron with a fish / home shirt / 15 years later, grey, his own stall), Jen (Grade 5 uniform / home shirt / nurse), Aling Bebang (karinderya)
+Object.assign(TEX, {
+  kwRub: () => plainTex('#3a8a8a', (g, w, h) => { g.strokeStyle = 'rgba(255,255,255,0.28)'; g.lineWidth = 6; for (let y = 20; y < h; y += 26) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+    collar(g, w, '#2a6a6a', 40); btns(g, w * 0.5, [50, 76], '#f2f2ea', 4); g.fillStyle = '#2f7676'; g.fillRect(w * 0.62, 66, 40, 34); g.strokeStyle = '#1f5a5a'; g.lineWidth = 2; g.strokeRect(w * 0.62, 66, 40, 34);
+    g.fillStyle = '#f2c230'; g.fillRect(w * 0.64, 60, 6, 18); g.fillStyle = 'rgba(40,40,30,0.18)'; for (let k = 0; k < 6; k++) { g.beginPath(); g.arc(60 + k * 70, 170 + (k % 2) * 30, 10, 0, 7); g.fill(); } }),
+  kwApR: () => plainTex('#2a4a7a', (g, w, h) => { g.fillStyle = '#1f3a62'; g.fillRect(0, 0, w, 10); g.fillStyle = 'rgba(255,255,255,0.12)'; for (let x = 0; x < w; x += 22) g.fillRect(x, 0, 3, h);
+    g.fillStyle = '#e8eef2'; g.beginPath(); g.ellipse(w * 0.5, h * 0.42, 44, 18, 0, 0, 7); g.fill(); g.beginPath(); g.moveTo(w * 0.5 + 40, h * 0.42); g.lineTo(w * 0.5 + 66, h * 0.42 - 16); g.lineTo(w * 0.5 + 66, h * 0.42 + 16); g.fill();
+    g.fillStyle = '#1f3a62'; g.beginPath(); g.arc(w * 0.5 - 26, h * 0.42 - 4, 5, 0, 7); g.fill(); g.fillStyle = '#163052'; g.fillRect(w * 0.3, h * 0.66, w * 0.4, 34); g.strokeStyle = '#4a6a9a'; g.lineWidth = 2; g.strokeRect(w * 0.3, h * 0.66, w * 0.4, 34); }),
+  kwRubH: () => plainTex('#c8b890', (g, w, h) => { g.fillStyle = '#b8a880'; g.beginPath(); g.ellipse(w * 0.5, 0, 46, 22, 0, 0, Math.PI); g.fill(); g.fillStyle = '#8a3a2a'; g.fillRect(0, h - 16, w, 6);
+    g.fillStyle = '#e8dcc0'; g.font = 'bold 30px Arial'; g.textAlign = 'center'; g.fillText('DAGAT', w * 0.5, h * 0.5); g.fillStyle = 'rgba(80,60,30,0.2)'; for (let k = 0; k < 5; k++) { g.beginPath(); g.arc(80 + k * 80, 200, 12, 0, 7); g.fill(); } }),
+  kwRubO: () => plainTex('#e8dcc0', (g, w, h) => { collar(g, w, '#d8c8a8', 40); btns(g, w * 0.5, [50, 76, 102], '#8a6a3a', 4); g.fillStyle = '#2a6a8a'; g.fillRect(0, h - 14, w, 8);
+    g.fillStyle = '#2a6a8a'; g.font = 'bold 15px Arial'; g.textAlign = 'center'; g.fillText('MANG RUBEN', w * 0.66, 84); g.fillStyle = '#2a6a8a'; g.beginPath(); g.ellipse(w * 0.66, 100, 16, 6, 0, 0, 7); g.fill(); }),
+  kwJenS: () => plainTex('#fbfbf8', (g, w, h) => { collar(g, w, '#ececE6', 34); g.fillStyle = '#2a4a9a'; g.beginPath(); g.moveTo(w * 0.44, 26); g.lineTo(w * 0.5, 36); g.lineTo(w * 0.56, 26); g.lineTo(w * 0.58, 52); g.lineTo(w * 0.5, 40); g.lineTo(w * 0.42, 52); g.fill();
+    g.fillStyle = '#2a4a9a'; g.fillRect(w * 0.62, 70, 44, 18); g.fillStyle = '#fbfbf8'; g.font = 'bold 14px Arial'; g.textAlign = 'center'; g.fillText('JEN', w * 0.62 + 22, 84); g.fillStyle = '#e8e8e2'; g.fillRect(w * 0.3, 96, 36, 30); }),
+  kwJenH: () => plainTex('#f2c84a', (g, w, h) => { dots(g, w, h, 'rgba(255,255,255,0.55)', 4, 26); g.fillStyle = '#e8584a'; g.beginPath(); const x = w * 0.5, y = 96; g.moveTo(x, y + 18); g.bezierCurveTo(x - 30, y - 4, x - 14, y - 24, x, y - 8); g.bezierCurveTo(x + 14, y - 24, x + 30, y - 4, x, y + 18); g.fill();
+    g.fillStyle = '#e0a830'; g.beginPath(); g.ellipse(w * 0.5, 0, 40, 18, 0, 0, Math.PI); g.fill(); }),
+  kwJenN: () => plainTex('#f8f8f6', (g, w, h) => { g.fillStyle = '#3aa0a0'; g.fillRect(0, 0, w, 10); g.beginPath(); g.moveTo(w * 0.4, 0); g.lineTo(w * 0.5, 30); g.lineTo(w * 0.6, 0); g.fill(); g.fillStyle = '#f8f8f6'; g.beginPath(); g.moveTo(w * 0.43, 0); g.lineTo(w * 0.5, 22); g.lineTo(w * 0.57, 0); g.fill();
+    g.fillStyle = '#f2f2f2'; g.fillRect(w * 0.6, h * 0.28, 60, 22); g.strokeStyle = '#3aa0a0'; g.lineWidth = 2; g.strokeRect(w * 0.6, h * 0.28, 60, 22); g.fillStyle = '#1f5a6a'; g.font = 'bold 15px Arial'; g.textAlign = 'center'; g.fillText('JEN, RN', w * 0.6 + 30, h * 0.28 + 16);
+    g.fillStyle = '#e04a5a'; g.fillRect(w * 0.32, h * 0.3, 18, 6); g.fillRect(w * 0.32 + 6, h * 0.3 - 6, 6, 18); g.fillStyle = '#3a6ab0'; g.fillRect(w * 0.31, h * 0.42, 4, 26); }),
+  kwApB: () => plainTex('#f6f2e8', (g, w, h) => { g.fillStyle = '#d8287a'; for (let x = 0; x < w; x += 32) for (let y = 0; y < h; y += 32) if (((x + y) / 32) % 2 === 0) g.fillRect(x, y, 16, 16); g.fillStyle = '#f6f2e8'; g.fillRect(w * 0.3, h * 0.45, w * 0.4, h * 0.3); g.strokeStyle = '#d8287a'; g.lineWidth = 3; g.strokeRect(w * 0.3, h * 0.45, w * 0.4, h * 0.3); }),
+  kwV1: () => plainTex('#e8742a', (g, w, h) => { collar(g, w, '#c85a1a', 38); btns(g, w * 0.5, [52, 80], '#fbe8d8', 4); }),
+  kwV2: () => plainTex('#6a8a3a', (g, w, h) => { g.fillStyle = 'rgba(255,255,220,0.3)'; for (let x = 0; x < w; x += 30) g.fillRect(x, 0, 10, h); g.fillStyle = '#5a7a2a'; g.beginPath(); g.ellipse(w * 0.5, 0, 46, 22, 0, 0, Math.PI); g.fill(); }),
+  kwV3: () => plainTex('#9a5ab0', (g, w, h) => { flowers(g, w, h, 'rgba(255,240,250,0.65)', 28); }),
+});
+const KWR = { h: 1.66, headR: 0.152, headS: [0.97, 1.05, 1], eyeK: 0.88, browK: 1.1, skin: '#a8683e', hair: 'neat', hairC: '#1a1412', iris: '#2a1a10', thin: 0.86, belly: 0.94 };
+const KWJ = { h: 1.14, headR: 0.15, eyeK: 1.14, browK: 1.05, skin: '#c98a5e', hair: 'pony', hairC: '#1e1410', iris: '#2a1a10', thin: 0.95, earring: true, earringC: '#f2d24a' };
+Object.assign(DEFS, {
+  rub: { ...KWR, hair: 'capW', torso: 'kwRub', sleeve: '#3a8a8a', sleeveLen: 0.32, pants: 'shorts', pantsC: '#4a4a40', shoe: '#2a6ab0', slipper: true, apron: 'kwApR', apronTie: '#1f3a62', watch: true },
+  rubK: { ...KWR, torso: 'kwRub', sleeve: '#3a8a8a', sleeveLen: 0.32, pants: 'shorts', pantsC: '#4a4a40', shoe: '#2a6ab0', slipper: true, apron: 'kwApR', apronTie: '#1f3a62', watch: true },
+  rubH: { ...KWR, torso: 'kwRubH', sleeve: '#c8b890', sleeveLen: 0.28, pants: 'shorts', pantsC: '#4a4a40', shoe: '#2a6ab0', slipper: true },
+  rubO: { ...KWR, hairC: '#a8a4a0', thin: 0.92, belly: 1.0, torso: 'kwRubO', sleeve: '#e8dcc0', sleeveLen: 0.34, pants: 'slacks', pantsC: '#3a4a5a', shoe: '#3a2a1e', slipper: true, apron: 'kwApR', apronTie: '#1f3a62', watch: true, glasses: true },
+  jenS: { ...KWJ, torso: 'kwJenS', sleeve: '#fbfbf8', sleeveLen: 0.3, pants: 'skirt', skirtC: '#2a3a6a', pantsC: '#2a3a6a', shoe: '#1a1a1e' },
+  jenH: { ...KWJ, torso: 'kwJenH', sleeve: '#f2c84a', sleeveLen: 0.3, pants: 'shorts', pantsC: '#3a6ab0', shoe: '#e8584a', slipper: true },
+  jenN: { h: 1.56, headR: 0.15, headS: [0.97, 1.04, 1], eyeK: 1.02, browK: 1.05, skin: '#c98a5e', hair: 'bun', hairC: '#1e1410', iris: '#2a1a10', thin: 0.9, earring: true, earringC: '#f2d24a', torso: 'kwJenN', sleeve: '#f8f8f6', sleeveLen: 0.32, pants: 'slacks', pantsC: '#f2f2f0', shoe: '#f2f2f2', watch: true },
+  bebK: { ...DEFS.bebang, apron: 'kwApB', apronTie: '#d8287a' },
+  kv1: { h: 1.64, headR: 0.15, eyeK: 0.9, skin: '#b07a52', hair: 'cap', hairC: '#1a1210', iris: '#2a1a10', torso: 'kwV1', sleeve: '#e8742a', sleeveLen: 0.3, pants: 'shorts', pantsC: '#3a3a44', shoe: '#2a2a30', slipper: true, belly: 1.1 },
+  kv2: { h: 1.62, headR: 0.15, eyeK: 0.88, skin: '#9a6440', hair: 'messy', hairC: '#1a1210', iris: '#2a1a10', torso: 'kwV2', sleeve: '#6a8a3a', sleeveLen: 0.3, pants: 'jeans', pantsC: '#2e3a5a', shoe: '#3a2a1e', slipper: true },
+  kv3: { h: 1.5, headR: 0.152, eyeK: 0.9, skin: '#c48a5e', hair: 'bun', hairC: '#2a1a14', iris: '#2a1a10', torso: 'kwV3', sleeve: '#9a5ab0', sleeveLen: 0.3, pants: 'skirt', skirtC: '#3a2a4a', pantsC: '#3a2a4a', shoe: '#c8a07a', slipper: true, earring: true },
+});

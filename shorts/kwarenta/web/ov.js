@@ -797,3 +797,14 @@ const bgListK = (g, o, t) => { const k = pop2(t, 5, 9); g.save(); g.translate(W 
   L.forEach((ln, i) => { const kk = ss((t * (L.length + 0.8) - i * 0.9) * 2.5); if (kk <= 0) return; g.save(); g.globalAlpha *= kk; const y = -hh / 2 + 62 + i * 74; g.fillStyle = '#23324f'; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.font = HAND(50); g.fillText(ln, -380, y);
     g.strokeStyle = '#2a8a4a'; g.lineWidth = 9; g.beginPath(); g.moveTo(300, y - 18); g.lineTo(322, y + 2); g.lineTo(362, y - 40); g.stroke(); g.restore(); }); g.restore(); };
 Object.assign(KIND, { bgLetter: bgLetterK, bgBank: bgBankK, bgPass: bgPassK, bgVm: bgVmK, bgList: bgListK });
+// "Kwarenta": Tatay's note on lined paper, two ₱20 bills clipped on top; the lines write on one by one; signed "— Tatay"
+const kwNoteK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#18140e'); const z = 1 + 0.03 * ss(t); g.translate(W / 2, Hh / 2); g.scale(z, z); g.rotate(-0.018); g.translate(-W / 2, -Hh / 2);
+  const x0 = 120, y0 = 470, pw = W - 240, ph = 980; g.fillStyle = 'rgba(0,0,0,0.35)'; rr(g, x0 + 14, y0 + 18, pw, ph, 8); g.fill(); g.fillStyle = '#fbf6e2'; rr(g, x0, y0, pw, ph, 8); g.fill();
+  g.strokeStyle = 'rgba(80,110,200,0.35)'; g.lineWidth = 3; for (let y = y0 + 190; y < y0 + ph - 40; y += 92) { g.beginPath(); g.moveTo(x0 + 30, y); g.lineTo(x0 + pw - 30, y); g.stroke(); }
+  g.strokeStyle = 'rgba(220,80,80,0.5)'; g.beginPath(); g.moveTo(x0 + 110, y0 + 20); g.lineTo(x0 + 110, y0 + ph - 20); g.stroke();
+  if (o.bills !== false) for (let k = 0; k < 2; k++) { g.save(); g.translate(W / 2 + 40 + k * 26, y0 - 40 + k * 18); g.rotate(0.08 - k * 0.12); g.fillStyle = k ? '#e8884a' : '#f2a060'; rr(g, -230, -95, 460, 190, 10); g.fill(); g.strokeStyle = '#b8602a'; g.lineWidth = 5; rr(g, -215, -80, 430, 160, 8); g.stroke();
+    plain(g, '20', -160, -40, 58, '#8a3a12', 120, 'center', 'bold'); plain(g, '20', 160, 45, 58, '#8a3a12', 120, 'center', 'bold'); g.fillStyle = '#c86a2a'; g.beginPath(); g.arc(40, 0, 52, 0, 7); g.fill(); plain(g, 'PISO', -40, 50, 34, '#8a3a12', 160, 'center', 'bold'); g.restore(); }
+  const L = o.lines || []; L.forEach((ln, i) => { const k = ss((t * (L.length + 1.4) - i - 0.3) * 2.2); if (k <= 0) return; g.save(); g.globalAlpha *= k; plain(g, ln, x0 + 140, y0 + 170 + i * 92, 50, '#24306a', pw - 190, 'left', 'italic bold'); g.restore(); });
+  const ks = ss((t - 0.7) * 5); if (ks > 0 && o.sign) { g.save(); g.globalAlpha *= ks; plain(g, o.sign, x0 + pw - 70, y0 + ph - 90, 58, '#24306a', 420, 'right', 'italic bold'); g.restore(); }
+  g.restore(); };
+Object.assign(KIND, { kwNote: kwNoteK });
