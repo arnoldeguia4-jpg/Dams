@@ -32,7 +32,7 @@ const SH2 = (id, a, b, set, light, p0, l0, v0, p1, l1, v1, o = {}) => { const T 
 
 // ===== places (local [x, z] in each set) =====
 // bahay: Jen's chair (near side of T1, faces -z), Tatay standing at the table's near corner, the head chair, the standing pair (giving / hugs), the door, the bike in the yard
-const JN = [-0.35, -1.95], TA = [0.42, -1.62], KH = [-1.95, -2.7], JS = [1.38, -1.9], TS = [2.12, -1.9], BIKE = [2.0, 4.95];
+const JN = [-0.35, -1.95], TA = [0.42, -1.62], KH = [-1.95, -2.7], JS = [1.38, -1.9], TS = [2.12, -1.9], BIKE = [2.0, 6.1];
 // lako: the post, the rice sacks, the shrimp tub, the mango bench (seat 0.44), Bebang's counter spot, the diners
 const POST = [-7.2, -0.35], SACK = [-4.75, -2.3], TUB = [5.0, -1.9], BEN = [2.3, -1.55], BEN2 = [2.95, -1.55], BEB = [-1.6, -3.3], BEB2 = [1.5, -0.95];
 // cls: Jen's desk seat (faces -z, seat 0.38)
@@ -48,7 +48,7 @@ const fTJ = face(TA, JN), fJT = face(JN, TA);
 SH2('h1a', 0, at(1, 0.55), 'bahay', HM, [-1.5, 1.38, -4.05], [0.05, 0.95, -1.75], 44, [-1.25, 1.34, -3.75], [0.05, 0.95, -1.75], 38, { ...N, lampK: 0.8 });
 TKC('h1b', at(1, 0.55), 'bahay', HM, 'jenS', 180, -1, 0.44, 0.38, { ...N, deg: 28, lampK: 0.8, dy: -0.1 });
 // ANG KWARENTA
-SH2('k2', A(2) - 8, Bn(2) + 4, 'bahay', DW, [-1.2, 1.5, 7.3], [2.1, 0.85, 4.5], 48, [-0.8, 1.45, 7.0], [2.1, 0.85, 4.5], 44);
+SH2('k2', A(2) - 8, Bn(2) + 4, 'bahay', DW, [1.2, 1.85, 2.3], [2.9, 0.95, 5.6], 48, [1.4, 1.82, 2.5], [2.9, 0.95, 5.6], 44);
 SH2('k3a', A(3) - 6, at(3, 0.45), 'bahay', HM, [-1.5, 1.38, -4.05], [0.05, 0.95, -1.75], 42, [-1.35, 1.36, -3.85], [0.05, 0.95, -1.75], 40, { ...N, lampK: 0.8 });
 TKC('k3b', at(3, 0.45), 'bahay', HM, 'rubK', fTJ, -1, 0.46, 0.42, { ...N, deg: 30, lampK: 0.8 });
 TKC('k4', A(4) - 4, 'bahay', HM, 'jenS', 180, -1, 0.44, 0.4, { ...N, deg: 30, lampK: 0.8, dy: -0.1 });
@@ -57,7 +57,7 @@ SH2('k6a', A(6) - 4, at(6, 0.55), 'bahay', HM, [0.95, 1.5, -3.75], [0.0, 0.8, -2
 TKC('k6b', at(6, 0.55), 'bahay', HM, 'jenS', 180, 1, 0.44, 0.4, { ...N, deg: 26, lampK: 0.8, dy: -0.1 });
 TKC('k7', A(7) - 4, 'bahay', HM, 'jenS', 180, -1, 0.44, 0.4, { ...N, deg: 30, lampK: 0.8, dy: -0.1 });
 TKC('k8', A(8) - 4, 'bahay', HM, 'rubK', fTJ, -1, 0.46, 0.42, { ...N, deg: 30, lampK: 0.8 });
-SH2('k9', A(9) - 6, Bn(9) + 6, 'bahay', DW, [-0.6, 1.35, 7.2], [1.0, 1.0, 4.4], 52, [-0.4, 1.35, 7.1], [4.6, 1.0, 5.3], 52);
+SH2('k9', A(9) - 6, Bn(9) + 6, 'bahay', DW, [0.3, 1.85, 2.6], [2.8, 0.95, 6.0], 52, [0.5, 1.85, 2.7], [6.5, 1.0, 6.4], 52);
 // MGA PALATANDAAN
 SH2('p10a', A(10) - 12, at(10, 0.5), 'bahay', HM, [-1.6, 1.45, -4.15], [-0.4, 1.1, -0.9], 46, [-1.45, 1.42, -3.95], [-0.8, 1.05, -1.4], 44, N);
 TKC('p10b', at(10, 0.5), 'bahay', HM, 'rubH', 90, 1, 0.48, 0.4, { ...N, deg: 30, dy: -0.12 });
