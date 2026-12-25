@@ -145,20 +145,16 @@ def organline(t0, t1, prog, beat=2.4, gain=0.1):
 # Kwarenta: hook (tender sad piano + soft drone) -> dawn kitchen (gentle warm piano + music box) -> the joke (light groove)
 #   -> the signs at night (low pad, sad piano) -> following him (light suspense pulse, palengke groove) -> the mango tree + "nasa eskwela" (sad piano swelling)
 #   -> the hug + pocket (warm music box, playful) -> the baunan + note (warm swell) -> under the mango (warm groove) -> 15 years later (warm piano) -> ending (warm piano + music box)
-# Maling Send EP 1: hook at midnight (cold drone + sad piano) -> D Motors by day (light warm groove) -> Bea + the wedding budget (warm piano + music box)
-#   -> the voice message (dead stop, cold pad, heartbeat) -> the sleepless night + Lia (low pad, sad piano, then a warm turn on Lia's promise)
-#   -> the café (uneasy pad + slow heartbeat) -> the paper (warm-but-false piano, then cold pad and a low hit on "sa araw ng kasal")
-sustain(0.3, A(2) - 0.5, [45, 52, 57, 60, 64], 0.04, 800); pianoline(0.6, A(2) - 0.5, sad, 2.4, 0.05); put(music, drone(NOTE(40), A(2)), 0.1, 0.015)
-groove(A(2) - 0.4, A(5) - 0.3, 98, warm, melW, drums=True, gain=0.024, kit='light')
-pianoline(A(5) - 0.3, A(10) - 0.5, warm, 2.0, 0.06); musicbox(A(5) + 0.4, A(10) - 0.6, lull, 0.5, 0.009)
-sustain(A(10) - 0.3, A(11) + 0.2, [45, 52, 57], 0.03, 600)
-sustain(B(11) + 0.1, A(14) - 0.4, [40, 47, 52, 55], 0.045, 600); put(music, drone(NOTE(40), A(14) - B(11)), B(11), 0.02)
-sustain(A(14) - 0.3, A(21) - 0.3, [45, 52, 57, 60], 0.04, 700); pianoline(A(14), A(21) - 0.3, sad, 2.6, 0.055)
-sustain(A(21) - 0.3, A(22) - 0.5, [48, 55, 60, 64], 0.04, 1000); pianoline(A(21) - 0.2, A(22) - 0.5, warm, 2.0, 0.05)
-sustain(A(22) - 0.3, A(28) - 0.5, [41, 48, 53, 56], 0.04, 700); put(music, drone(NOTE(41), A(28) - A(22)), A(22), 0.014)
-pianoline(A(28) - 0.3, A(29) + 1.0, warm, 2.0, 0.05)
-sustain(A(29) + 1.0, A(32) - 0.2, [40, 47, 52, 55], 0.045, 600); pianoline(A(30), A(32) - 0.2, sad, 2.6, 0.045)
-sustain(A(32) - 0.2, TT - 0.8, [45, 52, 57, 60, 64], 0.05, 900); put(music, drone(NOTE(33), TT - A(32)), A(32), 0.02)
+# Maling Send EP 2: hook (low drone + sad piano) -> the papers + the bank (suspense pulse, light) -> Marco's secret (cold pad, heartbeat)
+#   -> the best man (warm-but-false piano) -> the phone scare (heartbeat, dead stop, then relief piano) -> the wedding (organ + bells, then a dead stop on "Ako po, Father", low hit)
+sustain(0.3, A(2) - 0.5, [40, 47, 52, 55], 0.04, 700); pianoline(0.6, A(2) - 0.5, sad, 2.4, 0.05); put(music, drone(NOTE(40), A(2)), 0.1, 0.015)
+sustain(A(2) - 0.3, A(10) - 0.4, [45, 52, 57, 60], 0.035, 900); groove(A(2) - 0.2, A(10) - 0.4, 88, sad, None, drums=True, gain=0.016, kit='light')
+sustain(A(10) - 0.3, A(15) - 0.5, [41, 48, 53, 56], 0.045, 600); put(music, drone(NOTE(41), A(15) - A(10)), A(10), 0.016)
+pianoline(A(15) - 0.3, A(19) - 0.5, warm, 2.0, 0.055); musicbox(A(15) + 0.4, A(19) - 0.6, lull, 0.5, 0.008)
+sustain(A(19) - 0.3, A(21) + 0.5, [40, 47, 52, 55], 0.045, 600)
+pianoline(A(22), A(25) - 0.5, warm, 2.2, 0.05)
+organline(A(25) - 0.4, A(28) + 0.2, warm, 2.4, 0.06); sustain(A(28) + 0.2, A(29) - 0.1, [45, 52, 57], 0.03, 500)
+sustain(A(29) + 0.3, TT - 0.8, [40, 47, 52, 55, 59], 0.05, 600); put(music, drone(NOTE(28), TT - A(29)), A(29), 0.025)
 
 def whoosh(d=0.45):
     n = int(d * SR); x = rng.standard_normal(n); t = np.arange(n) / n
@@ -312,7 +308,7 @@ def cough(at, g=0.03):
     for k in range(3): n = int(0.2 * SR); put(sfx, filt(rng.standard_normal(n), lo=250, hi=2500) * env(n, 0.005, 0.07), at + k * 0.32, g)
 def flat(at, d, g=0.03): put(sfx, fade(np.sin(2 * np.pi * 1000 * t_(d)) * 0.4, 0.02, 0.4), at, g)
 F = lambda f: f / 30
-for i in (2, 5, 10, 14, 22, 28): put(sfx, whoosh(), A(i) - 0.45, 0.02)
+for i in (2, 15, 19, 25): put(sfx, whoosh(), A(i) - 0.45, 0.02)
 def schoolbell(at, d=2.0, g=0.03):
     n = int(d * SR); tt = np.arange(n) / SR; put(sfx, (np.sin(2 * np.pi * 1250 * tt) + 0.5 * np.sin(2 * np.pi * 2500 * tt)) * (np.sin(2 * np.pi * 18 * tt) > 0) * env(n, 0.01, 0.1) * 0.4, at, g)
 def creak(at, g=0.03):
@@ -321,15 +317,14 @@ def creak(at, g=0.03):
 def scrub(t0, t1, g=0.02):
     t = t0
     while t < t1: n = int(0.35 * SR); put(sfx, filt(rng.standard_normal(n), lo=500, hi=3000) * np.sin(np.pi * np.arange(n) / n) * 0.4, t, g); t += 0.66
-put(sfx, crickets(A(2)), 0, 0.004); put(sfx, buzz(), AT(1, 0.15), 0.02)
-put(sfx, motor(A(5) - A(2), idle=True), A(2), 0.006); put(sfx, knock(), AT(2, 0.3), 0.015); put(sfx, knock(), AT(2, 0.62), 0.015); put(sfx, laugh(1.6, 4), AT(4, 0.2), 0.008)
-put(sfx, paper(), A(9), 0.015); put(sfx, ding(), AT(9, 0.85), 0.02)
-put(sfx, crickets(A(14) - A(10)), A(10), 0.004); put(sfx, buzz(), A(10) + 0.5, 0.03); put(sfx, ding(), A(11) - 0.1, 0.02)
-heartbeat(B(11) + 0.2, A(14) - 0.6, 0.85, 0.02); put(sfx, pop(), A(13) + 0.2, 0.012)
-put(sfx, crickets(A(15) - A(14)), A(14), 0.003); steps(A(15) - 1.0, A(15) + 0.7, 0.5, 0.012); rooster(A(19), 0.006)
-put(sfx, murmur(A(28) - A(22), 0.35), A(22), 0.008); clink(AT(22, 0.5), 0.008); clink(AT(25, 0.4), 0.008); put(sfx, laugh(1.5, 3), AT(24, 0.3), 0.006)
-heartbeat(A(27), B(27), 0.9, 0.012); put(sfx, shutter(), AT(27, 0.6), 0.015)
-put(sfx, birds(TT - A(28)), A(28), 0.002); put(sfx, paper(), AT(28, 0.6), 0.02); put(sfx, paper(), A(29), 0.015); put(sfx, impact(), A(32) + 0.1, 0.012)
+put(sfx, crickets(A(2)), 0, 0.004)
+put(sfx, motor(A(15) - A(2), idle=True), A(2), 0.004); steps(A(2) - 0.3, AT(2, 0.75), 0.55, 0.012); put(sfx, paper(), A(3) + 0.3, 0.02); put(sfx, paper(), AT(3, 0.3), 0.015)
+for k in range(6): put(sfx, click(), AT(9, 0.2) + k * 0.18, 0.01)
+put(sfx, ding(), AT(9, 0.7), 0.02); heartbeat(A(11), B(14), 0.9, 0.012)
+put(sfx, birds(A(19) - A(15)), A(15), 0.002); put(sfx, crickets(A(25) - A(19)), A(19), 0.004); put(sfx, door(True), A(19) + 0.6, 0.02); steps(A(19) + 0.8, AT(19, 0.75), 0.55, 0.012)
+heartbeat(A(20), B(21), 0.75, 0.018)
+put(sfx, murmur(A(27) - A(25), 0.3), A(25), 0.006); for_b = [put(sfx, bell(NOTE(76 + 3 * (k % 2)), 2.0), A(25) + 0.2 + k * 0.9, 0.006) for k in range(4)]
+put(sfx, gasp(18, 1.2), A(29) + 0.9, 0.03); put(sfx, impact(), A(29) + 0.05, 0.02); put(sfx, murmur(TT - A(30), 0.5), A(30), 0.01)
 os.makedirs('out', exist_ok=True)
 for name, x in (('music', music), ('sfx', sfx)):
     x = x / max(1e-9, np.abs(x).max()) * 0.9

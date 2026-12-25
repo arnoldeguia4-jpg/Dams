@@ -846,3 +846,27 @@ const msDocK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#14110e'); g.
 const msNextK = (g, o, t, tl) => { const k = ss(tl * 2.2) * ss((Math.max(1, o.b - o.a) / 30 - tl) * 4); g.save(); g.globalAlpha = k; shade(g, 0, 720, 0.72, 0);
   plain(g, o.text || 'ABANGAN', W / 2, 250, 40, '#f2d27a', 900, 'center', 'bold'); txt(g, o.title || 'EP 2', W / 2, 340, 92, '#ffffff', 960); if (o.sub) plain(g, o.sub, W / 2, 440, 44, '#ffe8f0', 900, 'center', 'bold'); g.restore(); };
 Object.assign(KIND, { msLock: msLockK, msBudget: msBudgetK, msDoc: msDocK, msNext: msNextK });
+// EP 2: the business permit (D MOTORS, owner Daniel, 2019), the bank transfer, Bea's view of the chat list
+const msPermitK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#14110e'); g.translate(W / 2, Hh / 2); g.rotate(0.012); g.scale(1 + 0.03 * ss(t), 1 + 0.03 * ss(t)); g.translate(-W / 2, -Hh / 2);
+  const x0 = 110, y0 = 330, pw = W - 220, ph = 1180; g.fillStyle = '#f4f0dc'; rr(g, x0, y0, pw, ph, 10); g.fill(); g.strokeStyle = '#2a6a52'; g.lineWidth = 10; rr(g, x0 + 26, y0 + 26, pw - 52, ph - 52, 8); g.stroke();
+  plain(g, 'REPUBLIKA NG PILIPINAS', W / 2, y0 + 110, 34, '#2a4a3a', pw - 120, 'center', 'bold'); plain(g, 'BUSINESS PERMIT', W / 2, y0 + 190, 66, '#1e3a2e', pw - 120, 'center', 'bold');
+  const R = [['Pangalan ng negosyo', 'D MOTORS'], ['May-ari', 'DANIEL'], ['Petsa', 'Marso 2019']];
+  R.forEach(([a, b], i) => { const k = ss((t * 5 - i - 0.3) * 2.2); if (k <= 0) return; g.save(); g.globalAlpha *= k; const y = y0 + 380 + i * 170; plain(g, a, x0 + 80, y, 36, '#6a6450', pw - 160, 'left', 'bold'); plain(g, b, x0 + 80, y + 62, 62, '#1a1a22', pw - 160, 'left', 'bold'); g.restore(); });
+  const ks = ss((t - 0.65) * 6); if (ks > 0) { g.save(); g.globalAlpha *= ks; g.translate(x0 + pw - 230, y0 + ph - 200); g.rotate(-0.2); g.scale(1 + 0.5 * (1 - ks), 1 + 0.5 * (1 - ks)); g.strokeStyle = '#c8283a'; g.lineWidth = 8; g.beginPath(); g.arc(0, 0, 130, 0, 7); g.stroke();
+    plain(g, 'BAGO PA', 0, -26, 40, '#c8283a', 220, 'center', 'bold'); plain(g, 'SI BEA', 0, 30, 46, '#c8283a', 220, 'center', 'bold'); g.restore(); }
+  g.restore(); };
+const msBankK = (g, o, t, tl) => { const k = popIn(t, 5, 9); g.save(); if (o.dim) { g.fillStyle = `rgba(10,10,16,${0.72 * ss(tl * 5) * ss((Math.max(1, o.b - o.a) / 30 - tl) * 5)})`; g.fillRect(0, 0, W, Hh); } g.translate(W / 2, o.y ?? 420); g.scale(k, k);
+  g.fillStyle = 'rgba(250,250,252,0.97)'; rr(g, -440, -250, 880, 500, 46); g.fill(); g.fillStyle = '#1e4a9a'; rr(g, -440, -250, 880, 110, 46); g.fill(); g.fillRect(-440, -180, 880, 40);
+  plain(g, 'Fund Transfer', 0, -190, 44, '#ffffff', 800, 'center', 'bold');
+  plain(g, 'Mula: Joint (Daniel & Bea)', -380, -80, 34, '#4a4a56', 760, 'left', 'bold'); plain(g, 'Papunta: Daniel — bagong account', -380, -20, 34, '#4a4a56', 760, 'left', 'bold');
+  const p = cl(t * 1.6); plain(g, '₱' + Math.round(1200000 * p).toLocaleString('en-US'), 0, 80, 84, '#1a1a22', 800, 'center', 'bold');
+  if (t > 0.6) { const kk = ss((t - 0.6) * 6); g.globalAlpha = kk; g.fillStyle = '#2a9a4a'; rr(g, -200, 150, 400, 70, 35); g.fill(); plain(g, '✓ Matagumpay', 0, 186, 36, '#ffffff', 360, 'center', 'bold'); }
+  g.restore(); };
+const msChatsK = (g, o, t, tl) => { const k = popIn(t, 5, 9); g.save(); if (o.dim) { g.fillStyle = `rgba(10,10,16,${0.72 * ss(tl * 5) * ss((Math.max(1, o.b - o.a) / 30 - tl) * 5)})`; g.fillRect(0, 0, W, Hh); } g.translate(W / 2, o.y ?? 420); g.scale(k, k);
+  g.fillStyle = 'rgba(250,250,252,0.97)'; rr(g, -440, -300, 880, 600, 46); g.fill(); plain(g, 'Chats', -380, -238, 48, '#1a1a22', 400, 'left', 'bold');
+  const R = [['Lia', 'Plano 🔒  bukas, 9AM', '#2a6a52', true], ['Pareng Jun', 'Boss, salamat ulit!', '#c88020'], ['Bea ♥', 'Goodnight love', '#e86a9a']];
+  R.forEach(([n, m, c, hi], i) => { const y = -120 + i * 150; if (hi) { const pul = 0.5 + 0.5 * Math.sin(t * 18); g.fillStyle = `rgba(216,40,58,${0.08 + 0.1 * pul})`; rr(g, -420, y - 66, 840, 132, 24); g.fill(); }
+    g.fillStyle = c; g.beginPath(); g.arc(-340, y, 50, 0, 7); g.fill(); plain(g, n[0], -340, y + 3, 46, '#ffffff', 80, 'center', 'bold');
+    plain(g, n, -260, y - 22, 40, '#1a1a22', 600, 'left', 'bold'); plain(g, m, -260, y + 28, 32, hi ? '#c8283a' : '#7a7a86', 640, 'left', hi ? 'bold' : ''); });
+  g.restore(); };
+Object.assign(KIND, { msPermit: msPermitK, msBank: msBankK, msChats: msChatsK });

@@ -1,5 +1,5 @@
-// "Maling Send" EP 1: shots, cameras, actors and overlays keyed to timing.js (30 fps). DANIEL narrates.
-// Sets: kwarto (Daniel's room at night), talyer (D MOTORS), sala (the couple's living room), cafe (Café Alon).
+// "Maling Send" EP 2: shots, cameras, actors and overlays keyed to timing.js (30 fps). DANIEL narrates.
+// Sets: talyer (D MOTORS, day), sala (day and night), church (the wedding).
 // Close-up cameras sit on the face side of whoever talks; nothing stands between the camera and the speaker.
 import { ss, win, clamp, lerp } from './engine.js';
 import { LT, TOTAL as TT } from './timing.js';
@@ -31,90 +31,78 @@ const at3 = (x0) => (p) => [x0 + p[0], p[1], p[2]];
 const SH2 = (id, a, b, set, light, p0, l0, v0, p1, l1, v1, o = {}) => { const T = at3(X[set]); SH(id, a, set, light, [C(a, T(p0), T(l0), v0), C(b, T(p1 || p0), T(l1 || l0), v1 || v0)], o); };
 
 // ===== places (local [x, z] in each set) =====
-// kwarto: Daniel on the bed edge (bed top 0.46, faces +z)
-const DB = [-0.45, -0.68];
-// talyer: Daniel by the motorbike, Pareng Jun at the front; at night Daniel on the crate (seat 0.4) and Lia before him
-const DM = [0.85, -0.45], JU = [0.35, 0.95], DC = [-2.15, -0.35], LI = [-1.3, 0.05];
-// sala: the teal sofa (seat 0.45, faces +z): Bea on the left seat, Daniel on the right
-const BS = [-1.42, -1.32], DS = [-0.48, -1.32];
-// cafe: Bea and Marco at table 1 (chairs face each other along x), Daniel and Lia at the back table
-const BC = [1.7, -1.0], MC = [2.9, -1.0], DCf = [-1.0, -2.6], LCf = [0.2, -2.6];
+// talyer: Daniel by the motorbike, Lia comes in from the street with the folder
+const DM = [0.85, -0.45], LI = [-0.15, 0.55];
+// sala: the teal sofa (seat 0.45, faces +z); at night Daniel stands right of the coffee table
+const BS = [-1.42, -1.32], DS = [-0.48, -1.32], DN = [0.2, -0.75];
+// church: Daniel and Bea before the altar step, Marco (best man) beside Daniel, the priest on the platform, Lia in the front pew, Cora at the back
+const DW = [-0.45, -4.2], BW = [0.45, -4.2], MW = [-1.3, -4.05], PR_ = [0, -5.35], LW = [-1.6, -3.22], CW = [1.0, 5.7];
+const GUESTS = [['gst1', 1.6, -3.2], ['gst2', 2.5, -3.2], ['gst3', -3.2, -2.2], ['gst4', 1.9, -2.2], ['gst5', 3.0, -2.2], ['gst6', -1.9, -1.2], ['gst7', 2.3, -1.2], ['gst8', -2.4, 0.8], ['gsB1', 1.7, 0.8], ['gsB2', 2.9, 0.8], ['gsB3', -1.8, 1.8], ['gsB4', -3.0, 1.8], ['gsB5', 2.2, 1.8], ['gsB6', -2.4, 2.8], ['gsB7', 1.6, 2.8], ['gsB8', 3.0, 3.8], ['gsB9', -1.7, 3.8]];
 
 // ===== shots =====
-const DY = 'day', NI = 'night', HM = 'home';
+const DY = 'day', NI = 'night', HM = 'home', HL = 'hall';
 const N = { night: true };
-const fJD = face(JU, DM), fDJ = face(DM, JU), fLD = face(LI, DC), fDL = face(DC, LI);
-// HOOK: Daniel awake on his bed at night, the phone in his hand
-SH2('h1a', 0, at(1, 0.5), 'kwarto', NI, [1.2, 1.3, 1.5], [-0.45, 0.8, -0.7], 46, [0.95, 1.25, 1.2], [-0.45, 0.8, -0.7], 40, { ...N, lampK: 0.7 });
-TKC('h1b', at(1, 0.5), 'kwarto', NI, 'msDanH', 0, 1, 0.46, 0.4, { ...N, deg: 26, lampK: 0.7, dy: -0.1 });
-// ANG BUHAY NI DANIEL: D MOTORS by day
-SH2('t2a', A(2) - 10, at(2, 0.45), 'talyer', DY, [0.4, 1.7, 7.6], [0.4, 1.7, 0.0], 44, [0.4, 1.6, 6.2], [0.4, 1.5, 0.0], 44);
-TKC('t2b', at(2, 0.45), 'talyer', DY, 'msDan', 20, -1, 0.5, 0.44, { deg: 30 });
-TKC('t3', A(3) - 4, 'talyer', DY, 'msJun', fJD, 1, 0.5, 0.44, { deg: 30 });
-TKC('t4', A(4) - 4, 'talyer', DY, 'msDan', fDJ, -1, 0.48, 0.42, { deg: 30 });
-// Bea at the sala
-SH2('s5a', A(5) - 10, at(5, 0.55), 'sala', HM, [0.9, 1.45, 1.6], [-0.95, 0.85, -1.3], 46, [0.7, 1.4, 1.3], [-0.95, 0.85, -1.3], 42);
-TKC('s5b', at(5, 0.55), 'sala', HM, 'msBea', 30, 1, 0.48, 0.42, { deg: 34 });
-TKC('s6', A(6) - 4, 'sala', HM, 'msBea', 30, 1, 0.46, 0.42, { deg: 36 });
-TKC('s7', A(7) - 4, 'sala', HM, 'msDan', -30, -1, 0.46, 0.42, { deg: 36 });
-TKC('s8', A(8) - 4, 'sala', HM, 'msBea', 30, 1, 0.44, 0.4, { deg: 36 });
-SH2('s9', A(9) - 4, Bn(9) + 8, 'sala', HM, [-0.95, 1.2, 1.0], [-0.95, 0.85, -1.3], 44, [-0.95, 1.15, 0.7], [-0.95, 0.85, -1.3], 40);
-// ANG MALING SEND: midnight in his room
-SH2('k10', A(10) - 14, Bn(10) + 4, 'kwarto', NI, [1.2, 1.3, 1.5], [-0.45, 0.8, -0.7], 44, [1.0, 1.25, 1.25], [-0.45, 0.8, -0.7], 40, { ...N, lampK: 0.7 });
-TKC('k11', A(11) - 4, 'kwarto', NI, 'msDanH', 0, -1, 0.46, 0.4, { ...N, deg: 24, lampK: 0.7, dy: -0.1 });
-TKC('k12', A(12) - 4, 'kwarto', NI, 'msDanH', 0, 1, 0.42, 0.36, { ...N, deg: 22, lampK: 0.7, dy: -0.1 });
-TKC('k13', A(13) - 4, 'kwarto', NI, 'msDanH', 0, -1, 0.46, 0.42, { ...N, deg: 26, lampK: 0.7, dy: -0.1 });
-// ANG GABING WALANG TULOG: the talyer at night, then Lia comes in at dawn
-SH2('n14a', A(14) - 14, at(14, 0.5), 'talyer', NI, [0.8, 1.4, 2.3], [-1.6, 0.8, -0.6], 46, [0.5, 1.35, 1.9], [-1.8, 0.75, -0.5], 42, N);
-TKC('n14b', at(14, 0.5), 'talyer', NI, 'msDan', 90, 1, 0.48, 0.42, { ...N, deg: 34, dy: -0.06 });
-SH2('n15', A(15) - 30, A(15) + 24, 'talyer', NI, [-0.3, 1.55, -1.75], [-0.8, 1.05, 1.6], 52, [-0.35, 1.52, -1.7], [-1.1, 1.05, 0.6], 48, N);
-TKC('n15b', A(15) + 25, 'talyer', NI, 'msLia', fLD, -1, 0.48, 0.42, { ...N, deg: 32 });
-TKC('n16', A(16) - 4, 'talyer', NI, 'msDan', fDL, 1, 0.46, 0.4, { ...N, deg: 34, dy: -0.04 });
-TKC('n17', A(17) - 4, 'talyer', NI, 'msLia', fLD, -1, 0.46, 0.42, { ...N, deg: 32 });
-SH2('n18', A(18) - 4, Bn(18) + 4, 'talyer', NI, [-1.75, 1.3, 1.7], [-1.75, 0.9, -0.15], 44, [-1.75, 1.28, 1.45], [-1.75, 0.9, -0.15], 40, N);
-TKC('n19', A(19) - 4, 'talyer', NI, 'msLia', fLD, -1, 0.48, 0.42, { ...N, deg: 32 });
-TKC('n20', A(20) - 4, 'talyer', NI, 'msDan', fDL, 1, 0.44, 0.4, { ...N, deg: 34, dy: -0.04 });
-TKC('n21', A(21) - 4, 'talyer', NI, 'msLia', fLD, -1, 0.46, 0.42, { ...N, deg: 32 });
-// ANG CAFÉ
-SH2('c22a', A(22) - 14, at(22, 0.5), 'cafe', DY, [1.2, 1.7, 7.8], [1.0, 1.4, -1.0], 46, [1.3, 1.6, 6.2], [1.6, 1.1, -1.0], 44);
-SH2('c22b', at(22, 0.5), Bn(22) + 4, 'cafe', DY, [-1.6, 1.25, -2.0], [2.3, 0.9, -1.0], 44, [-1.5, 1.22, -2.2], [2.3, 0.9, -1.0], 38);
-TKC('c23', A(23) - 4, 'cafe', DY, 'msMar', -90, 1, 0.48, 0.42, { deg: 32 });
-TKC('c24', A(24) - 4, 'cafe', DY, 'msBeaC', 90, -1, 0.48, 0.42, { deg: 32 });
-TKC('c25', A(25) - 4, 'cafe', DY, 'msMar', -90, 1, 0.46, 0.42, { deg: 32 });
-TKC('c26', A(26) - 4, 'cafe', DY, 'msBeaC', 90, -1, 0.46, 0.42, { deg: 32 });
-TKC('c27', A(27) - 4, 'cafe', DY, 'msDan', 90, -1, 0.48, 0.42, { deg: 30 });
-// ANG PAPEL: back at the sala
-SH2('p28a', A(28) - 14, at(28, 0.4), 'sala', HM, [0.9, 1.45, 1.6], [-0.95, 0.85, -1.3], 46, [0.7, 1.4, 1.3], [-0.95, 0.85, -1.3], 42);
-TKC('p28b', at(28, 0.4), 'sala', HM, 'msBea', 30, 1, 0.46, 0.42, { deg: 36 });
-SH2('p29', A(29) - 4, Bn(29) + 6, 'sala', HM, [-0.95, 1.2, 1.0], [-0.95, 0.85, -1.3], 44, [-0.95, 1.15, 0.7], [-0.95, 0.85, -1.3], 40);
-TKC('p30', A(30) - 4, 'sala', HM, 'msDan', -30, -1, 0.46, 0.42, { deg: 36 });
-TKC('p31', A(31) - 4, 'sala', HM, 'msBea', 30, 1, 0.44, 0.4, { deg: 36 });
-TKC('p32a', A(32) - 4, 'sala', HM, 'msDan', -30, -1, 0.44, 0.38, { deg: 32 });
-SH2('p32b', at(32, 0.55), TT, 'sala', HM, [0.7, 1.35, 1.3], [-0.95, 0.85, -1.3], 40, [1.2, 1.6, 2.2], [-0.95, 0.85, -1.3], 50);
+const fLD = face(LI, DM), fDL = face(DM, LI), fBD = face(BS, DN), fDB = face(DN, BS);
+// HOOK: Daniel alone in the talyer at night, the folder on the bench
+SH2('h1a', 0, at(1, 0.5), 'talyer', NI, [0.6, 1.45, 2.3], [-1.6, 0.85, -0.5], 46, [0.4, 1.4, 1.9], [-1.8, 0.8, -0.4], 42, N);
+TKC('h1b', at(1, 0.5), 'talyer', NI, 'msDan', 90, 1, 0.48, 0.4, { ...N, deg: 34, dy: -0.06 });
+// ANG MGA PAPELES (day)
+SH2('t2', A(2) - 12, Bn(2) + 4, 'talyer', DY, [-1.3, 1.6, -1.5], [0.2, 1.1, 2.2], 48, [-1.2, 1.55, -1.3], [0.1, 1.1, 1.2], 44);
+TKC('t3', A(3) - 4, 'talyer', DY, 'msLia', fLD, -1, 0.48, 0.42, { deg: 32 });
+TKC('t4', A(4) - 2, 'talyer', DY, 'msLia', fLD, -1, 0.42, 0.38, { deg: 28 });
+TKC('t5', A(5) - 4, 'talyer', DY, 'msDan', fDL, 1, 0.46, 0.42, { deg: 32 });
+TKC('t6', A(6) - 4, 'talyer', DY, 'msLia', fLD, -1, 0.46, 0.42, { deg: 32 });
+TKC('t7', A(7) - 4, 'talyer', DY, 'msDan', fDL, 1, 0.44, 0.4, { deg: 32 });
+TKC('t8', A(8) - 4, 'talyer', DY, 'msLia', fLD, -1, 0.44, 0.4, { deg: 30 });
+SH2('t9', A(9) - 4, Bn(9) + 8, 'talyer', DY, [1.8, 1.45, 1.5], [0.35, 1.2, 0.05], 44, [1.6, 1.42, 1.3], [0.35, 1.2, 0.05], 40);
+// ANG LIHIM NI MARCO
+TKC('t10', A(10) - 4, 'talyer', DY, 'msLia', fLD, -1, 0.48, 0.42, { deg: 30 });
+TKC('t11', A(11) - 4, 'talyer', DY, 'msLia', fLD, -1, 0.42, 0.36, { deg: 26 });
+TKC('t12', A(12) - 4, 'talyer', DY, 'msDan', fDL, 1, 0.44, 0.38, { deg: 30 });
+TKC('t13', A(13) - 4, 'talyer', DY, 'msLia', fLD, -1, 0.46, 0.42, { deg: 32 });
+TKC('t14', A(14) - 4, 'talyer', DY, 'msDan', fDL, 1, 0.42, 0.34, { deg: 20 });
+// ANG BEST MAN (sala, day)
+SH2('s15a', A(15) - 12, at(15, 0.35), 'sala', HM, [0.9, 1.45, 1.6], [-0.95, 0.85, -1.3], 46, [0.7, 1.4, 1.3], [-0.95, 0.85, -1.3], 42);
+TKC('s15b', at(15, 0.35), 'sala', HM, 'msBeaC', 30, 1, 0.48, 0.42, { deg: 36 });
+TKC('s16', A(16) - 4, 'sala', HM, 'msDanH', -30, -1, 0.46, 0.42, { deg: 36 });
+TKC('s17', A(17) - 4, 'sala', HM, 'msBeaC', 30, 1, 0.44, 0.4, { deg: 36 });
+TKC('s18', A(18) - 4, 'sala', HM, 'msDanH', -30, -1, 0.42, 0.34, { deg: 24 });
+// MUNTIK NANG MABISTO (sala, night)
+SH2('n19', A(19) - 14, Bn(19) + 4, 'sala', NI, [1.5, 1.5, 1.7], [-1.4, 1.0, -1.2], 54, [1.3, 1.45, 1.4], [-0.6, 0.95, -1.0], 46, N);
+TKC('n20', A(20) - 4, 'sala', NI, 'msBeaC', fBD, 1, 0.46, 0.42, { ...N, deg: 34 });
+TKC('n21', A(21) - 4, 'sala', NI, 'msDanH', fDB, -1, 0.4, 0.32, { ...N, deg: 22 });
+TKC('n22', A(22) - 4, 'sala', NI, 'msDanH', fDB, -1, 0.46, 0.42, { ...N, deg: 32 });
+TKC('n23', A(23) - 4, 'sala', NI, 'msBeaC', fBD, 1, 0.46, 0.42, { ...N, deg: 34 });
+SH2('n24', A(24) - 4, Bn(24) + 8, 'sala', NI, [-0.95, 1.2, 1.0], [-0.95, 0.85, -1.3], 44, [-0.95, 1.15, 0.7], [-0.95, 0.85, -1.3], 40, N);
+// ANG KASAL
+SH2('c25a', A(25) - 14, at(25, 0.5), 'church', HL, [0, 2.4, -3.7], [0, 1.2, 5.0], 46, [0, 2.0, -3.3], [0, 1.15, 1.5], 42);
+TKC('c25b', at(25, 0.5), 'church', HL, 'msDanW', 0, 1, 0.5, 0.44, { deg: 30 });
+TKC('c26a', A(26) - 4, 'church', HL, 'msLiaD', 180, -1, 0.46, 0.42, { deg: 30 });
+SH2('c26b', at(26, 0.55), Bn(26) + 6, 'church', HL, [0.55, 1.65, 3.2], [1.0, 1.45, 5.7], 36, [0.55, 1.62, 3.5], [1.0, 1.45, 5.7], 32);
+TKC('c27', A(27) - 4, 'church', HL, 'pari', 0, -1, 0.5, 0.44, { deg: 28 });
+TKC('c28', A(28) - 4, 'church', HL, 'msBeaW', 180, 1, 0.48, 0.42, { deg: 12 });
+TKC('c29', A(29) - 6, 'church', HL, 'msDanW', 180, 1, 0.44, 0.34, { deg: 26 });
+TKC('c30', A(30) - 4, 'church', HL, 'msBeaW', 180, 1, 0.42, 0.36, { deg: 10 });
+SH2('c31', A(31) - 4, TT, 'church', HL, [0, 2.6, -5.9], [0, 1.0, 0.5], 48, [0, 3.0, -6.6], [0, 1.0, 1.5], 54);
 
 export const SHOTS = SHOTS_;
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
 SHOTS.forEach((s, i) => { s.b = i + 1 < SHOTS.length ? SHOTS[i + 1].a - 1 : TOTAL; });
 
-export const TRANSITIONS = [[A(2) - 12, 'iris'], [A(5) - 12, 'whip'], [A(10) - 16, 'iris'], [A(14) - 16, 'iris'], [A(22) - 16, 'iris'], [at(22, 0.5) - 4, 'whip'], [A(28) - 16, 'iris']];
-export const lookAt = (f) => ({ flash: 0, fade: f > TT - 30 ? (f - (TT - 30)) / 30 : 0 });
+export const TRANSITIONS = [[A(2) - 14, 'iris'], [A(15) - 14, 'iris'], [A(19) - 16, 'iris'], [A(25) - 16, 'iris']];
+export const lookAt = (f) => ({ flash: f >= A(29) && f < A(29) + 6 ? 1 - (f - A(29)) / 6 : 0, fade: f > TT - 30 ? (f - (TT - 30)) / 30 : 0 });
 
 // ===== overlays (no text in the first or last seconds; one card at a time, never over a face) =====
 export const OVERLAYS = [
-  { a: at(2, 0.48), b: Bn(2) + 2, k: 'name', name: 'DANIEL', sub: 'mekaniko • may-ari ng D Motors', col: '#2a5aa8', y: 1640 },
-  { a: A(3), b: Bn(3), k: 'name', name: 'PARENG JUN', sub: 'suki ng talyer', col: '#c88020', y: 1640 },
-  { a: at(5, 0.6), b: Bn(5) + 4, k: 'name', name: 'BEA', sub: 'ang fiancée', col: '#e86a9a', y: 1640 },
-  { a: A(9) - 2, b: Bn(9) + 6, k: 'msBudget' },
-  { a: A(11) - 2, b: Bn(11) + 8, k: 'msLock', phase: 0, play: true, time: '12:04' },
-  { a: A(13), b: at(13, 0.5), k: 'msLock', phase: 1, time: '12:05' },
-  { a: at(13, 0.5) + 1, b: Bn(13) + 6, k: 'msLock', phase: 2, time: '12:05' },
-  { a: A(14) - 6, b: at(14, 0.3), k: 'chip', text: 'ALAS-KWATRO NG MADALING-ARAW', col: '#ffd88a', y: 300 },
-  { a: at(15, 0.5), b: Bn(15) + 4, k: 'name', name: 'LIA', sub: 'abogada • matalik na kaibigan', col: '#2a6a52', y: 1640 },
-  { a: A(22) - 6, b: at(22, 0.35), k: 'chip', text: 'KINABUKASAN', col: '#ffd88a', y: 300 },
-  { a: A(23), b: Bn(23), k: 'name', name: 'MARCO', sub: '"pinsan" daw ni Bea', col: '#7a1e32', y: 1640 },
-  { a: A(27), b: Bn(27) + 6, k: 'rec' },
-  { a: at(29, 0.12), b: Bn(29) + 6, k: 'msDoc' },
-  { a: at(32, 0.6), b: Bn(32) + 4, k: 'msNext', text: 'ABANGAN', title: 'EP 2: ANG PLANO', sub: 'Sa araw ng kasal, may regalo si Daniel…' },
+  { a: A(1) + 40, b: at(1, 0.7), k: 'chip', text: 'EP 2: ANG PLANO', col: '#ffd88a', y: 300 },
+  { a: at(3, 0.25), b: Bn(4) + 4, k: 'msPermit' },
+  { a: at(9, 0.15), b: Bn(9) + 6, k: 'msBank', dim: true, y: 960 },
+  { a: A(11) + 4, b: Bn(11), k: 'chip', text: 'MAY ASAWA SI MARCO', col: '#ff9a9a', y: 300 },
+  { a: A(15) + 6, b: at(15, 0.33), k: 'chip', text: 'ISANG ARAW BAGO ANG KASAL', col: '#ffd88a', y: 300 },
+  { a: at(20, 0.1), b: Bn(20) + 6, k: 'msChats', dim: true, y: 960 },
+  { a: A(25) + 4, b: at(25, 0.3), k: 'chip', text: 'ARAW NG KASAL', col: '#ffd88a', y: 300 },
+  { a: at(26, 0.6), b: Bn(26) + 4, k: 'name', name: 'ALING CORA', sub: 'ang tunay na asawa ni Marco', col: '#c8186a', y: 1640 },
+  { a: at(31, 0.35), b: Bn(31) + 4, k: 'msNext', text: 'ABANGAN', title: 'EP 3: ANG REGALO', sub: 'Ang huling bahagi' },
 ];
 
 // ===== world state =====
@@ -129,7 +117,7 @@ export const worldAt = (f) => { const S = shotAt(f), id = S.id, set = S.set; con
     trike: null, houseDay: !nt, motor: [900, 0, 0, 0], anak: { car: null, carDoor: [0, 0], door: 0, court: false, fday: false }, bench: 1, jeep: null, cake: false, phoneStand: null,
     sopas: false, envs: false, money: false, coinsH: false, tinShelf: false, tinTable: false, fish: true, tarps: false, nbStall: false, medalWall: false, sick: false,
     party: false, banner2: false, noBanner: true, banner3: false, bday: false, kakanin: false, school: true, trikeY: null, motorY: null, chairY: false, clothT: 0,
-    night: nt, salaDoor: 0, cases: false, chairSala: false, papers: false, broken: false, chairStudio: false, sacks: false,
+    night: nt, salaDoor: id === 'n19' ? 1 : 0, cases: false, chairSala: false, papers: false, broken: false, chairStudio: false, sacks: false,
     stairOpen: 0, boxIn: false, boxT: null, dining: null, toyBox: false, rec: false, tvOn: false, nbFloor: false, deedCT: false, sigCT: false, carY: null,
     rcptB: false, boxB: false, rcptT: false, wb: null, alas: { handUp: false, plugged: true, mday: false, noFront: false } , kal: {}, sg: { stall: false, banP: false, kakTag: false }, ks: {},
     pw, pk, lp: null, ub, mv, mr, ps, bg,
@@ -137,9 +125,8 @@ export const worldAt = (f) => { const S = shotAt(f), id = S.id, set = S.set; con
 
 
 // ===== actors =====
-// lip-sync: dialogue only; Daniel's narration has no mouth. 11 is the voice message (no mouth on screen).
-const SPK = { 3: 'jun', 4: 'dan', 6: 'bea', 7: 'dan', 8: 'bea', 12: 'dan', 15: 'lia', 16: 'dan', 17: 'lia', 19: 'lia', 20: 'dan', 21: 'lia', 23: 'mar', 24: 'bea', 25: 'mar', 26: 'bea', 28: 'bea', 30: 'dan', 31: 'bea' };
-const base = (c) => (c.startsWith('msDan') ? 'dan' : c.startsWith('msBea') ? 'bea' : c === 'msLia' ? 'lia' : c === 'msMar' ? 'mar' : c === 'msJun' ? 'jun' : c);
+const SPK = { 3: 'lia', 4: 'lia', 5: 'dan', 6: 'lia', 7: 'dan', 8: 'lia', 10: 'lia', 11: 'lia', 12: 'dan', 13: 'lia', 15: 'bea', 16: 'dan', 17: 'bea', 20: 'bea', 22: 'dan', 23: 'bea', 26: 'lia', 27: 'pari', 29: 'dan', 30: 'bea' };
+const base = (c) => (c.startsWith('msDan') ? 'dan' : c.startsWith('msBea') ? 'bea' : c.startsWith('msLia') ? 'lia' : c.startsWith('msMar') ? 'mar' : c);
 const talking = (c, f) => { const b = base(c); for (const id in SPK) if (SPK[id] === b && f >= A(+id) && f <= Bn(+id)) return true; return false; };
 
 export const actorsAt = (f) => {
@@ -161,62 +148,65 @@ export const actorsAt = (f) => {
   const is = (...k) => k.includes(id), pre = (p) => id.startsWith(p);
   const at_ = (x0) => (p, y = 0) => [x0 + p[0], y, p[1]];
 
-  // ---------------- DANIEL'S ROOM (night) ----------------
-  if (set === 'kwarto') { const R = at_(X.kwarto);
-    const d = sit('msDanH', R(DB), 0, 0.46, { seed: 2, ex: 'sad', armL: 'counter', armR: 'hold' }); prop('phone', 'msDanH', 'hand', 1, [0, 0.0, 0.05], { s: 1.0, glow: true }); d.head = [0, -18, 0];
-    if (pre('h1')) d.ex = f > at(1, 0.6) ? 'stern' : 'sad';
-    if (is('k10')) { d.ex = f < A(10) + 40 ? 'sleep' : 'neutral'; d.head = f < A(10) + 40 ? [0, -26, 6] : [0, -18, 0]; }
-    if (is('k11')) { d.ex = f > at(11, 0.5) ? 'shock' : 'neutral'; d.armL = 'hold'; }
-    if (is('k12')) { d.ex = 'shock'; d.armL = 'chest'; d.head = [0, -8, 4]; }
-    if (is('k13')) { d.ex = f > at(13, 0.55) ? 'stern' : 'cry'; d.armL = 'hold'; }
-    return done(); }
-
   // ---------------- D MOTORS ----------------
   if (set === 'talyer') { const T = at_(X.talyer);
-    if (pre('t')) { const d = stand('msDan', T(DM), 20, { seed: 2, ex: 'smile', armL: 'relax', armR: 'hold' }); prop('hammer', 'msDan', 'hand', 1, [0, -0.02, 0.04], { s: 0.9 });
-      if (is('t2a')) { d.armR = f % 50 < 25 ? 'reach' : 'hold'; d.ry = 70; d.head = [0, -14, 0]; }
-      if (!is('t2a')) { const j = stand('msJun', T(JU), fJD, { seed: 7, ex: 'laugh', armL: 'relax', armR: 'wave' }); look(j, JU, DM, 36); d.ry = fDJ; look(d, DM, JU, 36);
-        if (is('t3')) { j.armR = f % 40 < 20 ? 'wave' : 'open'; j.armL = 'point'; d.ex = 'grin'; }
-        if (is('t4')) { d.ex = 'laugh'; d.armL = 'open'; j.ex = 'laugh'; j.armL = 'hips'; } }
-      return done(); }
-    // night: Daniel on the crate facing the bike; Lia comes in from the street
-    const d = sit('msDan', T(DC), 90, 0.4, { seed: 2, ex: 'sad', armL: 'counter', armR: 'counter' }); d.head = [0, -14, 0];
-    if (pre('n14')) { d.ex = f > at(14, 0.6) ? 'angry' : 'sad'; if (f > at(14, 0.6)) { d.armL = 'chest'; d.armR = 'open'; } return done(); }
+    if (pre('h1')) { const d = sit('msDan', T([-2.15, -0.35]), 90, 0.4, { seed: 2, ex: 'stern', armL: 'counter', armR: 'counter' }); d.head = [0, -12, 0]; return done(); }
+    const d = stand('msDan', T(DM), fDL, { seed: 2, ex: 'neutral', armL: 'relax', armR: 'hold' }); prop('hammer', 'msDan', 'hand', 1, [0, -0.02, 0.04], { s: 0.9 });
     let l;
-    if (is('n15', 'n15b')) { l = walk('msLia', A(15) - 30, A(15) + 20, [T([-0.6, 2.2]), T([-0.9, 1.0]), T(LI)], { seed: 5, ex: 'shock', armLw: 'swing', armRw: 'swing', ry: fLD, stride: 0.9 }); d.ex = 'sad'; look(d, DC, [l.x - X.talyer, l.z], 40); return done(); }
-    l = stand('msLia', T(LI), fLD, { seed: 5, ex: 'shock', armL: 'relax', armR: 'relax' }); look(l, LI, DC, 36); look(d, DC, LI, 36);
-    if (is('n16')) { d.ex = 'cry'; d.armR = 'hold'; prop('phone', 'msDan', 'hand', 1, [0, 0.0, 0.05], { s: 1.0 }); }
-    if (is('n17')) { l.ex = 'shock'; l.armL = 'chest'; }
-    if (is('n18')) { d.ex = 'cry'; d.armR = 'offer'; prop('phone', 'msDan', 'hand', 1, [0, 0.0, 0.05], { s: 1.0 }); l.ex = f > at(18, 0.5) ? 'angry' : 'shock'; l.armL = 'chest'; l.head = [0, -16, 0]; }
-    if (is('n19')) { l.ex = 'stern'; l.armR = f % 50 < 25 ? 'open' : 'point'; l.armL = 'hips'; d.ex = 'sad'; }
-    if (is('n20')) { d.ex = 'cry'; d.armL = 'chest'; d.armR = 'reach'; }
-    if (is('n21')) { l.ex = 'warm'; l.armR = 'reach'; l.armL = 'chest'; d.ex = 'moved'; }
+    if (is('t2')) { l = walk('msLia', A(2) - 12, at(2, 0.75), [T([-0.5, 3.2]), T([-0.3, 1.6]), T(LI)], { seed: 5, ex: 'stern', armLw: 'swing', armRw: 'hold', armR: 'hold', ry: fLD, stride: 0.9 }); d.ry = f < at(2, 0.5) ? 60 : fDL; d.armR = f < at(2, 0.5) && f % 50 < 25 ? 'reach' : 'hold'; look(d, DM, [l.x - X.talyer, l.z], 40); }
+    else { l = stand('msLia', T(LI), fLD, { seed: 5, ex: 'stern', armL: 'relax', armR: 'hold' }); look(l, LI, DM, 34); look(d, DM, LI, 34); }
+    prop('folder', 'msLia', 'hand', 1, [0, -0.02, 0.06], { s: 1.0 });
+    if (is('t3')) { l.armL = f % 50 < 25 ? 'open' : 'point'; }
+    if (is('t4')) { l.ex = 'stern'; l.armL = 'point'; d.ex = 'shock'; }
+    if (is('t5')) { d.ex = 'shock'; d.armL = 'chest'; }
+    if (is('t6')) { l.ex = 'neutral'; l.armL = 'open'; }
+    if (is('t7')) { d.ex = 'sad'; d.head = [0, -12, 0]; }
+    if (is('t8')) { l.ex = 'angry'; l.armL = 'point'; }
+    if (is('t9')) { d.armR = 'hold'; d.armL = 'hold'; L.splice(L.findIndex((o) => o.p === 'hammer'), 1); prop('phone', 'msDan', 'hand', 1, [0, 0.0, 0.05], { s: 1.0 }); d.ex = 'stern'; d.head = [0, -18, 0]; l.ex = 'smile'; }
+    if (is('t10')) { l.ex = 'stern'; l.armL = 'chest'; }
+    if (is('t11')) { l.ex = 'sad'; l.armL = 'open'; d.ex = 'shock'; }
+    if (is('t12')) { d.ex = 'shock'; d.armL = 'open'; }
+    if (is('t13')) { l.ex = 'stern'; l.armL = f % 60 < 30 ? 'open' : 'chest'; }
+    if (is('t14')) { d.ex = 'stern'; d.armL = 'hips'; }
     return done(); }
 
   // ---------------- THE SALA ----------------
   if (set === 'sala') { const R = at_(X.sala);
-    const b = sit('msBea', R(BS), 30, 0.45, { seed: 4, ex: 'smile', armL: 'counter', armR: 'counter' }); const d = sit('msDan', R(DS), -30, 0.45, { seed: 2, ex: 'warm', armL: 'counter', armR: 'counter' }); look(b, BS, DS, 40); look(d, DS, BS, 40);
-    if (pre('s5')) { d.ex = 'warm'; b.ex = 'laugh'; b.armR = 'hold'; prop('phone', 'msBea', 'hand', 1, [0, 0.0, 0.05], { s: 1.0 }); }
-    if (is('s6')) { b.ex = 'grin'; b.armR = 'offer'; prop('phone', 'msBea', 'hand', 1, [0, 0.0, 0.05], { s: 1.0 }); b.armL = f % 40 < 20 ? 'chest' : 'open'; }
-    if (is('s7')) { d.ex = 'smile'; d.armL = 'open'; b.armR = 'hold'; prop('phone', 'msBea', 'hand', 1, [0, 0.0, 0.05], { s: 1.0 }); }
-    if (is('s8', 's9')) { b.ex = 'laugh'; b.armL = 'wrap'; b.armR = 'chest'; b.head = [0, 24, 6]; d.ex = 'warm'; }
-    if (pre('p28')) { b.ex = 'smile'; b.armR = 'offer'; prop('paper', 'msBea', 'hand', 1, [0, 0.0, 0.06], { s: 1.0 }); }
-    if (is('p29')) { d.armR = 'hold'; d.armL = 'hold'; prop('paper', 'msDan', 'hand', 1, [0, 0.0, 0.06], { s: 1.0 }); d.ex = 'stern'; d.head = [0, -20, 0]; b.ex = 'smile'; }
-    if (is('p30')) { d.ex = 'smile'; d.armR = 'hold'; prop('paper', 'msDan', 'hand', 1, [0, 0.0, 0.06], { s: 1.0 }); d.armL = 'open'; }
-    if (is('p31')) { b.ex = 'laugh'; b.armL = 'chest'; b.armR = 'chest'; d.armR = 'hold'; prop('paper', 'msDan', 'hand', 1, [0, 0.0, 0.06], { s: 1.0 }); }
-    if (pre('p32')) { b.ex = 'laugh'; b.armL = 'wrap'; b.head = [0, 24, 6]; d.ex = f > at(32, 0.3) ? 'stern' : 'smile'; d.armR = 'hold'; prop('paper', 'msDan', 'hand', 1, [0, 0.0, 0.06], { s: 1.0 }); }
+    if (pre('s') || is('n24')) { const b = sit('msBeaC', R(BS), 30, 0.45, { seed: 4, ex: 'smile', armL: 'counter', armR: 'counter' }); const d = sit('msDanH', R(DS), -30, 0.45, { seed: 2, ex: 'warm', armL: 'counter', armR: 'counter' }); look(b, BS, DS, 40); look(d, DS, BS, 40);
+      if (pre('s15')) { b.ex = 'grin'; b.armR = 'chest'; b.armL = f % 50 < 25 ? 'open' : 'chest'; }
+      if (is('s16')) { d.ex = 'smile'; d.armL = 'open'; }
+      if (is('s17')) { b.ex = 'laugh'; b.armL = 'wrap'; b.armR = 'chest'; b.head = [0, 24, 6]; }
+      if (is('s18')) { d.ex = 'stern'; d.head = [0, -6, 0]; b.ex = 'laugh'; b.armL = 'wrap'; b.head = [0, 24, 6]; }
+      if (is('n24')) { b.ex = 'smile'; b.armL = 'wrap'; b.armR = 'chest'; b.head = [0, 24, 6]; d.ex = 'stern'; }
+      return done(); }
+    const b = sit('msBeaC', R(BS), fBD, 0.45, { seed: 4, ex: 'stern', armL: 'hold', armR: 'hold' }); prop('phone', 'msBeaC', 'hand', 1, [0, 0.0, 0.05], { s: 1.0 });
+    let d;
+    if (is('n19')) { d = walk('msDanH', A(19) + 20, at(19, 0.75), [R([-2.55, -1.95]), R([-2.2, -0.55]), R([-0.6, 0.05]), R(DN)], { seed: 2, ex: 'neutral', armLw: 'swing', armRw: 'swing', ry: fDB, stride: 0.95 });
+      b.head = [0, -20, 0]; if (f > at(19, 0.8)) { d.ex = 'shock'; look(b, BS, DN, 40); } }
+    else { d = stand('msDanH', R(DN), fDB, { seed: 2, ex: 'neutral' }); look(d, DN, BS, 34); look(b, BS, DN, 36); }
+    if (is('n20')) { b.ex = 'stern'; b.armR = 'offer'; }
+    if (is('n21')) { d.ex = 'shock'; d.armL = 'chest'; }
+    if (is('n22')) { d.ex = 'grin'; d.armL = 'open'; d.armR = f % 50 < 25 ? 'point' : 'open'; }
+    if (is('n23')) { b.ex = 'laugh'; b.armL = 'chest'; }
     return done(); }
 
-  // ---------------- CAFÉ ALON ----------------
-  if (set === 'cafe') { const C3 = at_(X.cafe);
-    const b = sit('msBeaC', C3(BC), 90, 0.46, { seed: 4, ex: 'laugh', armL: 'counter', armR: 'reach' }); const m = sit('msMar', C3(MC), -90, 0.46, { seed: 6, ex: 'grin', armL: 'counter', armR: 'reach' }); look(b, BC, MC, 30); look(m, MC, BC, 30);
-    const d = sit('msDan', C3(DCf), 90, 0.46, { seed: 2, ex: 'stern', armL: 'counter', armR: 'hold' }); prop('cupK', 'msDan', 'hand', -1, [0, -0.02, 0.05], { s: 1.0 }); d.armL = 'hold'; prop('phone', 'msDan', 'hand', 1, [0, 0.0, 0.05], { s: 1.0 });
-    const l = sit('msLia', C3(LCf), -90, 0.46, { seed: 5, ex: 'stern', armL: 'counter', armR: 'counter' }); l.head = [0, 0, 0];
-    if (is('c23')) { m.ex = 'grin'; m.armL = 'open'; }
-    if (is('c24')) { b.ex = 'laugh'; b.armL = f % 40 < 20 ? 'open' : 'chest'; }
-    if (is('c25')) { m.ex = 'laugh'; m.armL = 'point'; }
-    if (is('c26')) { b.ex = 'grin'; b.armL = 'chest'; }
-    if (is('c27')) { d.ex = 'stern'; d.head = [0, 0, 0]; }
+  // ---------------- THE CHURCH ----------------
+  if (set === 'church') { const C3 = at_(X.church);
+    const p = stand('pari', C3(PR_, 0.3), 0, { seed: 9, ex: 'warm', armL: 'hold', armR: 'hold' }); prop('books', 'pari', 'hand', -1, [0, 0, 0.06], { s: 1.2 });
+    const d = stand('msDanW', C3(DW), 180, { seed: 2, ex: 'warm' }), m = stand('msMarW', C3(MW), 170, { seed: 6, ex: 'grin', armL: 'relax', armR: 'relax' });
+    const l = sit('msLiaD', C3(LW), 180, 0.45, { seed: 5, ex: 'stern' });
+    for (const [c, x, z] of GUESTS) { const g = sit(c, C3([x, z - 0.02]), 180, 0.45, { seed: x * 7 + z, ex: 'smile' }); if (f > A(29)) g.ex = 'shock'; }
+    let b;
+    if (pre('c25')) { b = walk('msBeaW', A(25) - 14, at(25, 0.85), [C3([0.0, 6.0]), C3([0.1, -1.5]), C3(BW)], { seed: 4, ex: 'smile', armLw: 'hold', armRw: 'hold', armL: 'hold', armR: 'hold', ry: 180, stride: 0.75 }); d.ry = face(DW, [b.x - X.church, b.z]); d.ex = 'warm'; m.ry = d.ry; }
+    else b = stand('msBeaW', C3(BW), 190, { seed: 4, ex: 'smile', armL: 'hold', armR: 'hold' });
+    prop('bouquet', 'msBeaW', 'hand', 1, [0, -0.02, 0.08], { s: 1.0 });
+    if (!pre('c25')) { d.ry = 175; look(d, DW, BW, 24); look(b, BW, DW, 24); }
+    if (is('c26a')) { l.ex = 'stern'; l.head = [0, 18, 4]; l.armR = 'chest'; }
+    if (f >= at(26, 0.5)) stand('coraP', C3(CW), 180, { seed: 8, ex: 'angry', armL: 'hips', armR: 'chest' });
+    if (is('c27')) { p.ex = 'neutral'; p.armR = 'open'; }
+    if (is('c28')) { b.ex = 'smile'; look(b, BW, DW, 30); }
+    if (is('c29')) { d.ex = 'stern'; d.ry = 180; d.head = [0, 0, 0]; d.armR = 'chest'; }
+    if (is('c30', 'c31')) { b.ex = 'shock'; b.armL = 'chest'; look(b, BW, DW, 34); d.ex = 'stern'; m.ex = 'shock'; p.ex = 'shock'; }
     return done(); }
   return done();
 };
