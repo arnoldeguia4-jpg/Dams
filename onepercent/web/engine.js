@@ -1,7 +1,7 @@
 // Toon engine: 2 flat tones + ink lines (id/normal edges in a post pass), hard sun shadow, impact frames, speed lines.
 import * as T from './three.module.js';
 export { T };
-export const W = 1920, H = 1080, PX = Number(new URLSearchParams(location.search).get('s') || 1);
+const Q_ = new URLSearchParams(location.search); export const VERT = Q_.get('v') === '1', W = VERT ? 1080 : 1920, H = VERT ? 1920 : 1080, PX = Number(Q_.get('s') || 1);
 export const V = (x, y, z) => new T.Vector3(x, y, z);
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const mix = (a, b, t) => a + (b - a) * t;
@@ -162,7 +162,7 @@ void main(){ vec2 q=v; vec3 c;
  if(uBlur>.001||abs(uWhip)>.001){c=vec3(0);for(int i=0;i<10;i++){float k=(float(i)/9.-.5);vec2 p=q+(q-uCen)*k*uBlur+vec2(k*uWhip,0.);c+=texture(uA,clamp(p,.001,.999)).rgb;}c/=10.;}
  else {c=texture(uA,q).rgb; c=mix(c,vec3(.075,.055,.10),edge(q));}
  vec2 asp=vec2(uR.x/uR.y,1.);
- if(uImpact>.5){float L=dot(c,vec3(.3,.6,.1)); float e=edge(q); vec4 b=texture(uB,q); vec2 r=(q-uCen)*asp; float a=atan(r.y,r.x),d=length(r);
+ if(uImpact>.5){float L=dot(c,vec3(.3,.6,.1)); float e=edge(q); vec4 b=texture(uB,q); vec2 r=(q-uCen)*asp; if(uR.y>uR.x) r*=1.75; float a=atan(r.y,r.x),d=length(r);
   float ln=0.; for(int k=0;k<2;k++){float n=k==0?90.:47.;float s=floor((a/6.2832+.5)*n);float w=h1(s+float(k)*50.);float f=abs(fract((a/6.2832+.5)*n)-.5);ln=max(ln,step(f,.5*w*smoothstep(.12+.5*h1(s+9.),1.3,d)));}
   float ob=step(.5,smoothstep(.0,.02,b.a)); vec3 A,B; if(uImpact<1.5){A=vec3(.93,.12,.16);B=vec3(.10,.02,.08);}else{A=vec3(.94,.90,.82);B=vec3(.09,.09,.18);}
   float dark=max(ob,ln); c=mix(A,B,dark); c=mix(c,A,e*ob*.9*(1.-.0)); c=mix(c,A,step(d,.035+.03*h1(floor(a*7.))));  }

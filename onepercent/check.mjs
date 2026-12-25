@@ -6,6 +6,6 @@ const srv = http.createServer((q, r) => { const p = path.join(root, decodeURICom
 const F = [];
 const br = await pw.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), pg = await br.newPage({ viewport: { width: 960, height: 540 } });
 pg.on('console', (m) => { if (m.type() !== 'log' && !/GPU stall|willReadFrequently/.test(m.text())) console.log('[page]', m.text().slice(0, 1500)); }); pg.on('pageerror', (e) => console.log('[err]', e.stack.slice(0, 600)));
-await pg.goto(`http://localhost:${srv.address().port}/index.html?s=${sc}`); await pg.waitForFunction(() => window.ready === true, null, { timeout: 120000 }); const t0 = Date.now(); let n = 0;
+await pg.goto(`http://localhost:${srv.address().port}/index.html?s=${sc}&v=${process.env.VERT || 0}`); await pg.waitForFunction(() => window.ready === true, null, { timeout: 120000 }); const t0 = Date.now(); let n = 0;
 console.log(JSON.stringify(await pg.evaluate(() => window.check()), null, 0));
 await br.close(); srv.close();
