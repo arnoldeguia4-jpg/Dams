@@ -1,0 +1,194 @@
+[
+{
+"id": 1,
+"spk": "dan",
+"text": "Tatlong araw bago ang kasal ko, ang fiancée ko mismo ang nagbigay sa akin ng ebidensya. Hindi sinasadya. Isang maling send lang.",
+"tagged": "[mabigat, mahina] Tatlong araw bago ang kasal ko, ang fiancée ko mismo ang nagbigay sa akin ng ebidensya. Hindi sinasadya. Isang maling send lang."
+},
+{
+"id": 2,
+"spk": "dan",
+"text": "Ako si Daniel. Mekaniko. Limang taon akong naghigpit ng turnilyo at nag-ipon ng sentimo, hanggang sa nabuksan ko ang sarili kong talyer. D Motors.",
+"tagged": "Ako si Daniel. Mekaniko. Limang taon akong naghigpit ng turnilyo at nag-ipon ng sentimo, hanggang sa nabuksan ko ang sarili kong talyer. D Motors."
+},
+{
+"id": 3,
+"spk": "ext",
+"text": "Boss Daniel! Umaandar na ulit ang jeep ko! Ikaw talaga ang the best!",
+"tagged": "[masigla] Boss Daniel! Umaandar na ulit ang jeep ko! Ikaw talaga ang the best!"
+},
+{
+"id": 4,
+"spk": "dan",
+"text": "Basta, Pareng Jun, 'wag mo nang kargahan ng sampung sako ng bigas, ha?",
+"tagged": "[nakangiti] Basta, Pareng Jun, 'wag mo nang kargahan ng sampung sako ng bigas, ha?"
+},
+{
+"id": 5,
+"spk": "dan",
+"text": "At sa lahat ng iyon, kasama ko si Bea. Tatlong taon. Siya ang dahilan kung bakit ako gumigising nang maaga.",
+"tagged": "[tagapagsalaysay] At sa lahat ng iyon, kasama ko si Bea. Tatlong taon. Siya ang dahilan kung bakit ako gumigising nang maaga."
+},
+{
+"id": 6,
+"spk": "bea",
+"text": "Love! Tingnan mo 'tong gown! Bagay ba sa 'kin? Medyo mahal lang nang konti.",
+"tagged": "[malambing] Love! Tingnan mo 'tong gown! Bagay ba sa 'kin? Medyo mahal lang nang konti."
+},
+{
+"id": 7,
+"spk": "dan",
+"text": "Kahit ano, basta ikaw ang masaya.",
+"tagged": "[malambing] Kahit ano, basta ikaw ang masaya."
+},
+{
+"id": 8,
+"spk": "bea",
+"text": "Kaya nga mahal na mahal kita, eh.",
+"tagged": "[kinikilig] Kaya nga mahal na mahal kita, eh."
+},
+{
+"id": 9,
+"spk": "dan",
+"text": "Isang milyon at kalahati. Venue, gown, bulaklak, handa. Lahat galing sa ipon ko. Hindi ako nagreklamo kahit minsan.",
+"tagged": "[tagapagsalaysay] Isang milyon at kalahati. Venue, gown, bulaklak, handa. Lahat galing sa ipon ko. Hindi ako nagreklamo kahit minsan."
+},
+{
+"id": 10,
+"spk": "dan",
+"text": "Hatinggabi noon. Tumunog ang cellphone ko. Voice message. Galing kay Bea.",
+"tagged": "Hatinggabi noon. Tumunog ang cellphone ko. Voice message. Galing kay Bea."
+},
+{
+"id": 11,
+"spk": "bea",
+"text": "Babe, konting tiis na lang. Pagkasal na kami, kalahati na ng talyer niya, akin na. Tapos… tayo na ulit. Miss na kita, Marco.",
+"tagged": "[pabulong, malambing, iba ang tono] Babe, konting tiis na lang. Pagkasal na kami, kalahati na ng talyer niya, akin na. Tapos… tayo na ulit. Miss na kita, Marco."
+},
+{
+"id": 12,
+"spk": "dan",
+"text": "Marco. Ang pinsan daw niya.",
+"tagged": "[nanginginig] Marco. Ang pinsan daw niya."
+},
+{
+"id": 13,
+"spk": "dan",
+"text": "Pagkalipas ng isang minuto: \"Bea unsent a message.\" Huli na. Narinig ko na. At nai-record ko na rin.",
+"tagged": "[tagapagsalaysay] Pagkalipas ng isang minuto: \"Bea unsent a message.\" Huli na. Narinig ko na. At nai-record ko na rin."
+},
+{
+"id": 14,
+"spk": "dan",
+"text": "Hindi ako natulog. Nakaupo lang ako sa talyer, kaharap ang makinang inayos ko para sa kotse niya. Gusto kong sumigaw. Gusto kong basagin ang lahat.",
+"tagged": "Hindi ako natulog. Nakaupo lang ako sa talyer, kaharap ang makinang inayos ko para sa kotse niya. Gusto kong sumigaw. Gusto kong basagin ang lahat."
+},
+{
+"id": 15,
+"spk": "lia",
+"text": "Dan? Alas-kwatro pa lang ng umaga, ah. Anong nangyari sa 'yo?",
+"tagged": "[nagulat] Dan? Alas-kwatro pa lang ng umaga, ah. Anong nangyari sa 'yo?"
+},
+{
+"id": 16,
+"spk": "dan",
+"text": "Lia… niloloko ako ni Bea.",
+"tagged": "[basag ang boses] Lia… niloloko ako ni Bea."
+},
+{
+"id": 17,
+"spk": "lia",
+"text": "Ano?",
+"tagged": "[natigilan] Ano?"
+},
+{
+"id": 18,
+"spk": "dan",
+"text": "Pinarinig ko sa kanya. Isang beses lang. Pero nakita kong nagdilim ang mukha niya.",
+"tagged": "[tagapagsalaysay] Pinarinig ko sa kanya. Isang beses lang. Pero nakita kong nagdilim ang mukha niya."
+},
+{
+"id": 19,
+"spk": "lia",
+"text": "Okay. Makinig ka. 'Wag kang padalos-dalos. Kapag nagwala ka, ikaw ang lalabas na masama. Ebidensya, Dan. Kalmado.",
+"tagged": "[kalmado pero matatag] Okay. Makinig ka. 'Wag kang padalos-dalos. Kapag nagwala ka, ikaw ang lalabas na masama. Ebidensya, Dan. Kalmado."
+},
+{
+"id": 20,
+"spk": "dan",
+"text": "Tulungan mo ako.",
+"tagged": "[mahina] Tulungan mo ako."
+},
+{
+"id": 21,
+"spk": "lia",
+"text": "Nandito ako. Abogada ako, 'di ba? Ngayon, kaibigan mo muna.",
+"tagged": "[mahinahon] Nandito ako. Abogada ako, 'di ba? Ngayon, kaibigan mo muna."
+},
+{
+"id": 22,
+"spk": "dan",
+"text": "Kinabukasan, sinundan namin sila. Sa isang café sa bayan. Magkahawak-kamay. Hindi ganyan ang magpinsan.",
+"tagged": "Kinabukasan, sinundan namin sila. Sa isang café sa bayan. Magkahawak-kamay. Hindi ganyan ang magpinsan."
+},
+{
+"id": 23,
+"spk": "mar",
+"text": "Sigurado ka bang pipirmahan 'yan ni Daniel?",
+"tagged": "[mayabang, pabulong] Sigurado ka bang pipirmahan 'yan ni Daniel?"
+},
+{
+"id": 24,
+"spk": "bea",
+"text": "Syempre. Sasabihin kong regalo sa kasal. Co-owner kami ng talyer. Uto-uto 'yon. Mahal na mahal ako, eh.",
+"tagged": "[natatawa] Syempre. Sasabihin kong regalo sa kasal. Co-owner kami ng talyer. Uto-uto 'yon. Mahal na mahal ako, eh."
+},
+{
+"id": 25,
+"spk": "mar",
+"text": "Tapos pag nakuha na natin, iwan mo na.",
+"tagged": "[natatawa] Tapos pag nakuha na natin, iwan mo na."
+},
+{
+"id": 26,
+"spk": "bea",
+"text": "Ikaw talaga. Basta, ako'ng bahala.",
+"tagged": "[mapang-akit] Ikaw talaga. Basta, ako'ng bahala."
+},
+{
+"id": 27,
+"spk": "dan",
+"text": "Nasa likod lang nila ako. May hawak na kape. At cellphone na nagre-record.",
+"tagged": "[tagapagsalaysay, malamig] Nasa likod lang nila ako. May hawak na kape. At cellphone na nagre-record."
+},
+{
+"id": 28,
+"spk": "bea",
+"text": "Love, may maliit lang akong request. Pirmahan mo 'to, ha? Para pareho na tayong may-ari ng D Motors. Para tayo na talaga.",
+"tagged": "[malambing] Love, may maliit lang akong request. Pirmahan mo 'to, ha? Para pareho na tayong may-ari ng D Motors. Para tayo na talaga."
+},
+{
+"id": 29,
+"spk": "dan",
+"text": "Binasa ko ang unang linya. \"Kasunduan ng co-ownership.\" Tumingin ako sa kanya. Nakangiti siya.",
+"tagged": "[tagapagsalaysay] Binasa ko ang unang linya. \"Kasunduan ng co-ownership.\" Tumingin ako sa kanya. Nakangiti siya."
+},
+{
+"id": 30,
+"spk": "dan",
+"text": "Bakit hindi natin gawing espesyal? Pipirmahan ko sa mismong araw ng kasal. Sa harap ng lahat.",
+"tagged": "[malambing, may tinatago] Bakit hindi natin gawing espesyal? Pipirmahan ko sa mismong araw ng kasal. Sa harap ng lahat."
+},
+{
+"id": 31,
+"spk": "bea",
+"text": "Talaga? Ang sweet mo!",
+"tagged": "[kinikilig] Talaga? Ang sweet mo!"
+},
+{
+"id": 32,
+"spk": "dan",
+"text": "Ngumiti siya. Ngumiti rin ako. Pero magkaiba ang dahilan namin. Abangan ang susunod.",
+"tagged": "[tagapagsalaysay, mabigat] Ngumiti siya. Ngumiti rin ako. Pero magkaiba ang dahilan namin. Abangan ang susunod."
+}
+]
