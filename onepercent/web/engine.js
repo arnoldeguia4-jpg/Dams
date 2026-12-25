@@ -110,7 +110,7 @@ void main(){
  l+= (vn(vL.xy*7.+vL.z*5.)-.5)*.75;
 #endif
 #ifdef X_GROUND
- l=.8; float n=vn(vW.xz*.09)*.6+vn(vW.xz*.3)*.4; float n2=mix(vn(vW.xz*vec2(.9,1.6)),.5,smoothstep(12.,45.,length(vW-cameraPosition))); 
+ l=.8; float n=vn(vW.xz*.09)*.6+mix(vn(vW.xz*.3),.5,smoothstep(40.,130.,length(vW-cameraPosition)))*.4; float n2=mix(vn(vW.xz*vec2(.9,1.6)),.5,smoothstep(12.,45.,length(vW-cameraPosition))); 
  c=mix(vec3(.45,.76,.26),vec3(.60,.86,.33),smoothstep(.42,.52,n+.10*n2)); c=mix(c,vec3(.36,.68,.25),smoothstep(.62,.70,vn(vW.xz*.13+40.)+.12*n2));
  sh=c*vec3(.55,.68,.62);
 #endif
