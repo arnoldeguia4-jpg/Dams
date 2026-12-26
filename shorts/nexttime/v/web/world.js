@@ -747,7 +747,7 @@ export const build = () => {
       for (let k = 0; k < 24; k++) cyl(0.02, 0.02, 1.3, toon('#2a3a5a'), { parent: G, x: s * (2.95 + k * 0.25), y: 1.35, z: -1, cast: false }); tbox(6, 0.05, 0.05, toon('#2a3a5a'), { parent: G, x: s * 5.75, y: 1.95, z: -1 });
       for (let k = 0; k < 9; k++) cyl(0.018, 0.018, 1.9, toon('#3a4a6a'), { parent: G, x: s * (3.0 + k * 0.22), y: 0.95, z: -1.35, cast: false }); }
     tbox(5.5, 0.5, 0.3, toon('#1f3f7a'), { parent: G, y: 3.45, z: -1 });
-    const sg = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 0.44), new THREE.MeshBasicMaterial({ map: sign('SAN ISIDRO COLLEGE', null, 4.6, 0.44, '#1f3f7a', '#f2d24a') })); sg.position.set(0, 3.45, -0.78); G.add(sg); H.texts.push(sg); H.gateOldSign = sg;
+    const sg = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 0.44), new THREE.MeshBasicMaterial({ map: sign('SAN ISIDRO HIGH SCHOOL', null, 4.6, 0.44, '#1f3f7a', '#f2d24a') })); sg.position.set(0, 3.45, -0.78); G.add(sg); H.texts.push(sg); H.gateOldSign = sg;
     // school building behind
     const fac = ctex(512, 256, (g, w, h) => { g.fillStyle = '#f2ead6'; g.fillRect(0, 0, w, h); g.fillStyle = '#c8b89a'; g.fillRect(0, h * 0.48, w, 8); for (let r = 0; r < 2; r++) for (let c = 0; c < 9; c++) { g.fillStyle = '#7ab0d0'; g.fillRect(14 + c * 56, 22 + r * 128, 40, 64); g.fillStyle = '#ffffff'; g.fillRect(32 + c * 56, 22 + r * 128, 4, 64); } g.fillStyle = '#4f8a6a'; g.fillRect(0, h - 14, w, 14); });
     tbox(16, 6, 1.0, [toon('#e8e0cc'), toon('#e8e0cc'), toon('#c8584a'), toon('#e8e0cc'), toon('#ffffff', fac), toon('#e8e0cc')], { parent: G, y: 3, z: -8.5 });
@@ -2158,7 +2158,7 @@ export const build = () => {
     for (const [x0, x1] of [[-4.1, -2.6], [-1.6, 4.1]]) { const p = plane(x1 - x0, 2.5, gl, { parent: G, x: (x0 + x1) / 2, y: 1.25, z: 0.02 }); p.userData.noND = true; p.castShadow = false; }
     for (const x of [-4.0, -2.6, -1.6, 0.4, 2.3, 4.0]) tbox(0.08, 2.55, 0.1, toon('#3a2a20'), { parent: G, x, y: 1.27, z: 0.02 }); tbox(8.2, 0.1, 0.12, toon('#3a2a20'), { parent: G, y: 2.55, z: 0.02 }); tbox(8.2, 0.12, 0.12, toon('#3a2a20'), { parent: G, y: 0.06, z: 0.02 });
     tbox(8.4, 1.3, 0.25, toon('#ffffff', T.wall('#2a5a6a')), { parent: G, y: 3.25, z: 0.05, tm: 2 });
-    M.sign = plane(3.6, 0.8, new THREE.MeshBasicMaterial({ map: sign('CAFÉ ALON', 'KAPE • ENSAYMADA', 3.6, 0.8, '#2a5a6a', '#fbf2dc') }), { parent: G, x: 0.4, y: 3.25, z: 0.19 }); H.texts.push(M.sign);
+    M.sign = plane(3.6, 0.8, new THREE.MeshBasicMaterial({ map: sign('ALON RESTO', 'KAINAN • KAPE', 3.6, 0.8, '#2a5a6a', '#fbf2dc') }), { parent: G, x: 0.4, y: 3.25, z: 0.19 }); H.texts.push(M.sign);
     { const aw = ctex(256, 64, (g, w, h) => { for (let x = 0; x < w; x += 32) { g.fillStyle = (x / 32) % 2 ? '#fbf2dc' : '#2a8a8a'; g.fillRect(x, 0, 32, h); } }, true); aw.repeat.set(4, 1); tbox(8.2, 0.05, 1.0, toon('#ffffff', aw), { parent: G, y: 2.62, z: 0.55, rx: 0.25, cast: false }); }
     // counter, display case with ensaymada, espresso machine, menu board
     { const ct = group({ parent: G, z: -4.6 }); tbox(4.6, 1.0, 0.7, toon('#ffffff', T.wood()), { parent: ct, y: 0.5 }); tbox(4.7, 0.05, 0.78, toon('#3a2a20'), { parent: ct, y: 1.02 });

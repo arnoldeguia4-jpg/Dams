@@ -889,3 +889,22 @@ const msDoc2K = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#14110e'); g
   const ka = ss((t - 0.5) * 5); if (ka > 0) { g.save(); g.globalAlpha *= ka; plain(g, 'Halagang ibabalik:', x0 + 80, y0 + 860, 40, '#2a2418', 600, 'left', 'bold'); plain(g, '₱1,500,000', x0 + 80, y0 + 950, 90, '#b8202e', 700, 'left', 'bold'); g.restore(); }
   plain(g, 'Lagda: Bea R. ✍', x0 + pw - 80, y0 + 1180, 40, '#24306a', 600, 'right', 'italic bold'); g.restore(); g.restore(); };
 Object.assign(KIND, { msVid: msVidK, msDoc2: msDoc2K });
+// "Next Time": the chat on Ivan's account (the friend's message, his own reply in blue), Mika's my day with the single heart
+const ntDim = (g, o, tl) => { if (!o.dim) return; g.fillStyle = `rgba(10,10,16,${0.72 * ss(tl * 5) * ss((Math.max(1, o.b - o.a) / 30 - tl) * 5)})`; g.fillRect(0, 0, W, Hh); };
+const ntMsgK = (g, o, t, tl) => { const k = popIn(t, 5, 9); g.save(); ntDim(g, o, tl); g.translate(W / 2, o.y ?? 470); g.scale(k, k);
+  const hh = o.mine && o.text ? 640 : 480; g.fillStyle = 'rgba(250,250,252,0.98)'; rr(g, -450, -hh / 2, 900, hh, 46); g.fill(); g.fillStyle = '#2a6ad8'; rr(g, -450, -hh / 2, 900, 120, 46); g.fill(); g.fillRect(-450, -hh / 2 + 70, 900, 50);
+  g.fillStyle = '#fbfbf8'; g.beginPath(); g.arc(-370, -hh / 2 + 60, 38, 0, 7); g.fill(); plain(g, o.from[0], -370, -hh / 2 + 64, 40, '#2a6ad8', 70, 'center', 'bold'); plain(g, o.from, -310, -hh / 2 + 62, 42, '#ffffff', 600, 'left', 'bold');
+  if (o.time) plain(g, o.time, 400, -hh / 2 + 62, 30, '#dce8ff', 200, 'right', 'bold');
+  let y = -hh / 2 + 200;
+  const bub = (s, mine) => { g.font = 'bold 38px Arial'; const words = s.split(' '), lines = []; let cur = ''; for (const w_ of words) { const tt = cur ? cur + ' ' + w_ : w_; if (g.measureText(tt).width > 600) { lines.push(cur); cur = w_; } else cur = tt; } lines.push(cur);
+    const bw = Math.min(680, Math.max(...lines.map((l) => g.measureText(l).width)) + 70), bh = lines.length * 52 + 40, x0 = mine ? 410 - bw : -410;
+    g.fillStyle = mine ? '#2a6ad8' : '#e8e8ee'; rr(g, x0, y, bw, bh, 34); g.fill(); lines.forEach((l, i) => plain(g, l, x0 + 35, y + 48 + i * 52, 38, mine ? '#ffffff' : '#1a1a22', 640, 'left', 'bold')); y += bh + 34; };
+  if (o.text) bub(o.text, false); if (o.mine) { const km = o.text ? ss((t - 0.25) * 5) : 1; if (km > 0) { g.globalAlpha = km; bub(o.mine, true); g.globalAlpha = 1; } }
+  g.restore(); };
+const ntDayK = (g, o, t, tl) => { const k = popIn(t, 5, 9); g.save(); ntDim(g, o, tl); g.translate(W / 2, o.y ?? 560); g.scale(k, k);
+  g.fillStyle = '#16161c'; rr(g, -330, -470, 660, 940, 40); g.fill(); const gr = g.createLinearGradient(0, -440, 0, 440); gr.addColorStop(0, '#f6a8c0'); gr.addColorStop(1, '#8a5ad8'); g.fillStyle = gr; rr(g, -310, -450, 620, 900, 30); g.fill();
+  g.fillStyle = 'rgba(255,255,255,0.85)'; g.fillRect(-290, -430, 580 * cl(t * 1.2), 6); g.fillStyle = '#fbfbf8'; g.beginPath(); g.arc(-250, -370, 34, 0, 7); g.fill(); plain(g, 'M', -250, -366, 36, '#c8486a', 60, 'center', 'bold'); plain(g, 'Mika', -200, -366, 36, '#ffffff', 300, 'left', 'bold'); plain(g, '12:00 AM', 280, -366, 28, '#ffffff', 200, 'right', 'bold');
+  plain(g, 'Happy 4th', 0, -90, 76, '#ffffff', 560, 'center', 'bold'); plain(g, 'anniversary, hal!', 0, 0, 64, '#ffffff', 560, 'center', 'bold'); plain(g, '♥', 0, 120, 110, '#ff4a6a', 200, 'center', 'bold');
+  const kh = ss((t - 0.45) * 5); if (kh > 0) { g.save(); g.globalAlpha = kh; g.fillStyle = 'rgba(255,255,255,0.95)'; rr(g, -280, 300, 560, 110, 55); g.fill(); plain(g, '♥', -210, 360, 56, '#e8384a', 80, 'center', 'bold'); plain(g, 'Ivan reacted to your story', -160, 362, 30, '#1a1a22', 420, 'left', 'bold'); g.restore(); }
+  g.restore(); };
+Object.assign(KIND, { ntMsg: ntMsgK, ntDay: ntDayK });

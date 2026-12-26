@@ -1911,3 +1911,47 @@ Object.assign(DEFS, {
   msMarW: { ...DEFS.msMar, torso: 'msMarW', sleeve: '#1e2230', sleeveLen: 0.95 },
   msLiaD: { ...DEFS.msLia, torso: 'msLiaD', sleeve: '#2a7a5a', sleeveLen: 0.25, pants: 'skirt', skirtC: '#2a7a5a', pantsC: '#2a7a5a', shoe: '#e8c84a' },
 });
+// ===================== "Next Time" =====================
+// Mika: school uniform (white blouse, blue ribbon, ID lace), home (yellow tee with a heart, denim skirt), pyjamas (lilac with stars), toga with the honors sash,
+// resto uniform (black polo + red apron + name tag), college (denim jacket over a white top). Ivan: rider jacket (black, red stripes), home tee, work polo.
+const heart = (g, x, y, r, c) => { g.fillStyle = c; g.beginPath(); g.moveTo(x, y + r * 0.9); g.bezierCurveTo(x - r * 1.6, y - r * 0.2, x - r * 0.6, y - r * 1.3, x, y - r * 0.4); g.bezierCurveTo(x + r * 0.6, y - r * 1.3, x + r * 1.6, y - r * 0.2, x, y + r * 0.9); g.fill(); };
+const star = (g, x, y, r, c) => { g.fillStyle = c; g.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, q = k % 2 ? r * 0.45 : r; g.lineTo(x + q * Math.cos(a), y + q * Math.sin(a)); } g.fill(); };
+Object.assign(TEX, {
+  ntMikaS: () => plainTex('#fbfbf8', (g, w, h) => { collar(g, w, '#eef0f4', 36); g.fillStyle = '#1f3f8a'; g.beginPath(); g.moveTo(w * 0.5, 34); g.lineTo(w * 0.42, 70); g.lineTo(w * 0.5, 62); g.lineTo(w * 0.58, 70); g.fill(); g.beginPath(); g.arc(w * 0.5, 36, 9, 0, 7); g.fill();
+    g.strokeStyle = '#2a5ac8'; g.lineWidth = 5; g.beginPath(); g.moveTo(w * 0.38, 0); g.lineTo(w * 0.5, 120); g.lineTo(w * 0.62, 0); g.stroke(); g.fillStyle = '#fbfbf8'; g.fillRect(w * 0.44, 118, w * 0.12, 64); g.strokeStyle = '#2a5ac8'; g.lineWidth = 3; g.strokeRect(w * 0.44, 118, w * 0.12, 64); g.fillStyle = '#2a5ac8'; g.fillRect(w * 0.46, 126, w * 0.08, 20);
+    btns(g, w * 0.5, [80, 104, 196], '#c8ccd4', 3); g.fillStyle = '#1f3f8a'; g.fillRect(w * 0.12, 70, 40, 5); }),
+  ntMikaH: () => plainTex('#f2c84a', (g, w, h) => { g.fillStyle = '#e8b830'; g.beginPath(); g.ellipse(w * 0.5, 0, 48, 24, 0, 0, Math.PI); g.fill(); heart(g, w * 0.5, 120, 34, '#e8486a'); heart(g, w * 0.5, 118, 20, '#f6a8b8');
+    g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(0, h - 26, w, 8); }),
+  ntMikaN: () => plainTex('#b8a8e0', (g, w, h) => { for (let i = 0; i < 26; i++) star(g, (i * 97) % w, 20 + (i * 53) % (h - 30), 9, i % 2 ? '#fbf2c8' : '#ffffff'); collar(g, w, '#9a88c8', 34); btns(g, w * 0.5, [60, 100, 140, 180], '#fbfbf8', 4); }),
+  ntMikaG: () => plainTex('#1a2a5a', (g, w, h) => { g.fillStyle = '#f2c230'; g.beginPath(); g.moveTo(w * 0.36, 0); g.lineTo(w * 0.46, h); g.lineTo(w * 0.42, h); g.lineTo(w * 0.33, 0); g.fill(); g.beginPath(); g.moveTo(w * 0.64, 0); g.lineTo(w * 0.54, h); g.lineTo(w * 0.58, h); g.lineTo(w * 0.67, 0); g.fill();
+    g.fillStyle = '#fbfbf8'; g.beginPath(); g.moveTo(w * 0.42, 0); g.lineTo(w * 0.5, 30); g.lineTo(w * 0.58, 0); g.fill(); g.fillStyle = '#f2c230'; g.font = 'bold 15px Arial'; g.textAlign = 'center'; g.fillText('WITH HONORS', w * 0.22, 160); }),
+  ntMikaR: () => plainTex('#1e1e24', (g, w, h) => { collar(g, w, '#2e2e36', 34); g.fillStyle = '#c8283a'; g.fillRect(w * 0.26, 90, w * 0.48, h - 90); g.fillStyle = '#a81e2e'; g.fillRect(w * 0.26, 90, w * 0.48, 8); g.strokeStyle = '#c8283a'; g.lineWidth = 6; g.beginPath(); g.moveTo(w * 0.27, 92); g.lineTo(w * 0.38, 0); g.moveTo(w * 0.73, 92); g.lineTo(w * 0.62, 0); g.stroke();
+    g.fillStyle = '#fbfbf8'; g.fillRect(w * 0.62, 50, 70, 26); g.fillStyle = '#1e1e24'; g.font = 'bold 15px Arial'; g.textAlign = 'center'; g.fillText('MIKA', w * 0.62 + 35, 69); g.fillStyle = '#fbf2dc'; g.fillRect(w * 0.42, 150, w * 0.16, 30); }),
+  ntMikaC: () => plainTex('#4a78b8', (g, w, h) => { g.fillStyle = '#fbfbf8'; g.beginPath(); g.moveTo(w * 0.37, 0); g.lineTo(w * 0.44, h); g.lineTo(w * 0.56, h); g.lineTo(w * 0.63, 0); g.fill(); g.fillStyle = '#e8486a'; heart(g, w * 0.5, 120, 14, '#e8486a');
+    g.strokeStyle = '#2e5a92'; g.lineWidth = 4; g.beginPath(); g.moveTo(w * 0.37, 0); g.lineTo(w * 0.44, h); g.moveTo(w * 0.63, 0); g.lineTo(w * 0.56, h); g.stroke(); g.strokeStyle = '#e8c84a'; g.setLineDash([5, 5]); g.lineWidth = 2; g.strokeRect(w * 0.12, 120, 50, 40); g.strokeRect(w * 0.78, 120, 50, 40); g.setLineDash([]);
+    btns(g, w * 0.36, [60, 110, 160], '#d8c070', 4); btns(g, w * 0.64, [60, 110, 160], '#d8c070', 4); }),
+  ntIvan: () => plainTex('#1e1e22', (g, w, h) => { g.fillStyle = '#c8283a'; g.fillRect(w * 0.08, 0, 14, h); g.fillRect(w * 0.88, 0, 14, h); g.fillRect(0, 118, w, 10); g.fillStyle = '#3a3a42'; g.fillRect(w * 0.49, 0, 6, h); g.fillStyle = '#d8dce0'; g.fillRect(w * 0.488, 20, 8, 12);
+    g.fillStyle = '#2e2e36'; g.beginPath(); g.ellipse(w * 0.5, 0, 52, 26, 0, 0, Math.PI); g.fill(); g.fillStyle = '#fbfbf8'; g.font = 'bold 20px Arial'; g.textAlign = 'center'; g.fillText('I', w * 0.7, 80); }),
+  ntIvanH: () => plainTex('#6a7a8a', (g, w, h) => { g.fillStyle = '#5a6a7a'; g.beginPath(); g.ellipse(w * 0.5, 0, 46, 22, 0, 0, Math.PI); g.fill(); g.fillStyle = '#fbfbf8'; g.fillRect(0, 96, w, 12); g.fillRect(0, 124, w, 6); g.fillStyle = '#f2c230'; g.fillRect(0, 140, w, 4); }),
+  ntIvanW: () => plainTex('#2a6aa8', (g, w, h) => { collar(g, w, '#1e5288', 38); btns(g, w * 0.5, [52, 80], '#e8ecf4', 4); g.fillStyle = '#f2c230'; g.beginPath(); g.arc(w * 0.7, 80, 16, 0, 7); g.fill(); g.fillStyle = '#2a6aa8'; g.font = 'bold 16px Arial'; g.textAlign = 'center'; g.fillText('IV', w * 0.7, 86);
+    g.fillStyle = 'rgba(255,255,255,0.14)'; for (let y = 0; y < h; y += 26) g.fillRect(0, y, w, 3); }),
+  ntMC: () => plainTex('#26263a', (g, w, h) => { g.fillStyle = '#fbfbf8'; g.beginPath(); g.moveTo(w * 0.4, 0); g.lineTo(w * 0.5, h * 0.46); g.lineTo(w * 0.6, 0); g.fill(); g.fillStyle = '#b8202e'; g.beginPath(); g.moveTo(w * 0.44, 16); g.lineTo(w * 0.5, 26); g.lineTo(w * 0.56, 16); g.lineTo(w * 0.56, 36); g.lineTo(w * 0.5, 26); g.lineTo(w * 0.44, 36); g.fill();
+    g.strokeStyle = '#3a3a52'; g.lineWidth = 8; g.beginPath(); g.moveTo(w * 0.38, 0); g.lineTo(w * 0.47, h * 0.55); g.moveTo(w * 0.62, 0); g.lineTo(w * 0.53, h * 0.55); g.stroke(); }),
+  ntBoss: () => plainTex('#fbfbf8', (g, w, h) => { collar(g, w, '#e8e8ec', 38); g.fillStyle = '#1e1e24'; for (const y of [56, 90, 124]) { g.beginPath(); g.arc(w * 0.44, y, 6, 0, 7); g.fill(); g.beginPath(); g.arc(w * 0.56, y, 6, 0, 7); g.fill(); }
+    g.fillStyle = '#c8283a'; g.font = 'bold 15px Arial'; g.textAlign = 'center'; g.fillText('MANAGER', w * 0.72, 78); g.fillStyle = '#c8283a'; g.fillRect(0, h - 22, w, 8); }),
+});
+const NTM = { h: 1.57, headR: 0.15, headS: [0.97, 1.04, 1], eyeK: 1.1, browK: 1.0, skin: '#d8a67c', hair: 'long', hairC: '#2a1810', iris: '#3a2416', earring: true, earringC: '#f2d24a', thin: 0.86 };
+const NTI = { h: 1.71, headR: 0.152, headS: [0.97, 1.05, 1], eyeK: 0.92, browK: 1.15, skin: '#b8805a', hair: 'messy', hairC: '#120c0a', iris: '#2a1a10', thin: 0.93 };
+Object.assign(DEFS, {
+  ntMikaS: { ...NTM, hair: 'pony', torso: 'ntMikaS', sleeve: '#fbfbf8', sleeveLen: 0.3, pants: 'skirt', skirtC: '#1f3f8a', pantsC: '#1f3f8a', shoe: '#1a1a1e', watch: true },
+  ntMikaH: { ...NTM, torso: 'ntMikaH', sleeve: '#f2c84a', sleeveLen: 0.28, pants: 'skirt', skirtC: '#4a6a9a', pantsC: '#4a6a9a', shoe: '#e8486a', slipper: true },
+  ntMikaN: { ...NTM, torso: 'ntMikaN', sleeve: '#b8a8e0', sleeveLen: 0.95, pants: 'slacks', pantsC: '#b8a8e0', shoe: '#f6d8e0', slipper: true },
+  ntMikaG: { ...NTM, hair: 'long', torso: 'ntMikaG', sleeve: '#1a2a5a', sleeveLen: 1, pants: 'skirt', skirtC: '#1a2a5a', pantsC: '#1a2a5a', shoe: '#1a1a1e', grad: true, gradC: '#1a2a5a', tassel: '#f2c230' },
+  ntMikaR: { ...NTM, hair: 'pony', torso: 'ntMikaR', sleeve: '#1e1e24', sleeveLen: 0.3, pants: 'slacks', pantsC: '#1e1e24', shoe: '#1a1a1e', watch: true },
+  ntMikaC: { ...NTM, torso: 'ntMikaC', sleeve: '#4a78b8', sleeveLen: 0.95, pants: 'slacks', pantsC: '#f2ece0', shoe: '#fbfbf8', watch: true },
+  ntIvan: { ...NTI, torso: 'ntIvan', sleeve: '#1e1e22', sleeveLen: 0.95, pants: 'jeans', pantsC: '#2a3448', shoe: '#2a2a30', watch: true },
+  ntIvanH: { ...NTI, torso: 'ntIvanH', sleeve: '#6a7a8a', sleeveLen: 0.28, pants: 'shorts', pantsC: '#2a3448', shoe: '#2a2a30', slipper: true },
+  ntIvanW: { ...NTI, torso: 'ntIvanW', sleeve: '#2a6aa8', sleeveLen: 0.32, pants: 'slacks', pantsC: '#1e2a3a', shoe: '#3a2a1e', watch: true },
+  ntMC: { h: 1.68, headR: 0.152, eyeK: 0.9, skin: '#c48a5e', hair: 'neat', hairC: '#1a1414', iris: '#2a1a10', torso: 'ntMC', sleeve: '#26263a', sleeveLen: 0.95, pants: 'slacks', pantsC: '#26263a', shoe: '#1a1a1e', glasses: true },
+  ntBoss: { h: 1.66, headR: 0.155, eyeK: 0.88, skin: '#a8704a', hair: 'neat', hairC: '#2a2a2a', iris: '#2a1a10', torso: 'ntBoss', sleeve: '#fbfbf8', sleeveLen: 0.3, pants: 'slacks', pantsC: '#1e1e24', shoe: '#1a1a1e', belly: 1.12, watch: true },
+});
