@@ -145,13 +145,31 @@ def organline(t0, t1, prog, beat=2.4, gain=0.1):
 # Kwarenta: hook (tender sad piano + soft drone) -> dawn kitchen (gentle warm piano + music box) -> the joke (light groove)
 #   -> the signs at night (low pad, sad piano) -> following him (light suspense pulse, palengke groove) -> the mango tree + "nasa eskwela" (sad piano swelling)
 #   -> the hug + pocket (warm music box, playful) -> the baunan + note (warm swell) -> under the mango (warm groove) -> 15 years later (warm piano) -> ending (warm piano + music box)
-# Maling Send EP 3: the exposé (dead stop, cold pads, heartbeat) -> Cora (low hit, drone) -> the paper (suspense pulse) -> the feast (bright groove, cheers) -> 3 months later (warm piano + musicbox)
-sustain(0.3, A(6) - 0.3, [40, 47, 52, 55], 0.045, 600); put(music, drone(NOTE(40), A(6)), 0, 0.02)
-sustain(A(6) - 0.2, A(12) - 0.3, [41, 48, 53, 56], 0.04, 700)
-sustain(A(12) - 0.2, A(17) - 0.3, [38, 45, 50, 53], 0.05, 600); put(music, drone(NOTE(26), A(17) - A(12)), A(12), 0.025)
-sustain(A(17) - 0.2, A(22) - 0.3, [45, 52, 57, 60], 0.035, 900); groove(A(17), A(22) - 0.4, 84, sad, None, drums=True, gain=0.014, kit='light')
-groove(A(22) - 0.2, A(25) - 0.6, 112, warm, None, drums=True, gain=0.02)
-pianoline(A(25) - 0.3, TT - 0.6, warm, 2.0, 0.055); musicbox(A(25) + 0.4, TT - 1.0, lull, 0.5, 0.008)
+# Maling Send EP 1: hook at midnight (cold drone + sad piano) -> D Motors by day (light warm groove) -> Bea + the wedding budget (warm piano + music box)
+#   -> the voice message (dead stop, cold pad, heartbeat) -> the sleepless night + Lia (low pad, sad piano, then a warm turn on Lia's promise)
+#   -> the café (uneasy pad + slow heartbeat) -> the paper (warm-but-false piano, then cold pad and a low hit on "sa araw ng kasal")
+TT = N / SR
+# Next Time: hook (cold drone + sad piano) -> hatid-sundo (light warm groove + music box) -> the sumbat at home (uneasy pad, low drone)
+#   -> leaving with Ivan (warm piano) -> graduation (hopeful swell, bright on the medal) -> monthsaries (warm groove + music box)
+#   -> the change + Rica (cold pad, heartbeat) -> the anniversary (lonely piano, near silence) -> leaving (sad piano)
+#   -> Lola's house (warm sad piano) -> three months later (hopeful groove) -> "Wala nang next time" (calm pad, warm piano finale + music box)
+sustain(0.3, A(2) - 0.5, [45, 52, 57, 60, 64], 0.035, 800); pianoline(0.6, A(2) - 0.5, sad, 2.4, 0.045); put(music, drone(NOTE(40), A(2)), 0.1, 0.012)
+groove(A(2) - 0.4, A(9) - 0.4, 96, warm, melW, drums=True, gain=0.022, kit='light'); musicbox(A(7), A(9) - 0.6, lull, 0.5, 0.008)
+sustain(A(9) - 0.3, A(13) - 0.4, [40, 47, 52, 55], 0.04, 600); put(music, drone(NOTE(40), A(13) - A(9)), A(9), 0.016)
+sustain(A(13) - 0.3, A(17), [45, 52, 57, 60], 0.035, 700); pianoline(A(13), A(17), sad, 2.6, 0.045)
+pianoline(A(17), A(19) - 0.4, warm, 2.0, 0.045); sustain(A(19) - 0.4, A(26) - 0.3, [48, 55, 60, 64], 0.03, 900); pianoline(A(19), A(22), warm, 2.0, 0.04)
+sustain(A(22), A(26) - 0.3, [41, 48, 53, 57], 0.035, 800)
+sustain(A(26) - 0.3, A(28) - 0.4, [48, 55, 60, 64, 67], 0.05, 1400); musicbox(A(27), A(28) - 0.5, lull, 0.42, 0.01)
+groove(A(28) - 0.4, A(32) - 0.4, 92, warm, melW, drums=True, gain=0.02, kit='light'); musicbox(A(29), A(32) - 0.5, lull, 0.5, 0.008)
+sustain(A(32) - 0.3, A(43) - 0.4, [40, 47, 52, 55], 0.04, 600); put(music, drone(NOTE(40), A(43) - A(32)), A(32), 0.016)
+sustain(A(43) - 0.4, A(47), [45, 52, 57, 60], 0.035, 700); pianoline(A(43), A(47), sad, 2.6, 0.04)
+sustain(B(48) + 0.1, A(51) - 0.3, [40, 47, 52], 0.035, 500); pianoline(A(49), A(51) - 0.3, sad, 3.0, 0.04)
+sustain(A(51) - 0.3, A(56) - 0.4, [41, 48, 53, 56], 0.035, 700); pianoline(A(52), A(56) - 0.4, sad, 2.8, 0.035)
+sustain(A(56) - 0.3, A(59) - 0.3, [40, 47, 52, 55], 0.04, 600); put(music, drone(NOTE(40), A(59) - A(56)), A(56), 0.016)
+sustain(A(59) - 0.3, A(63) - 0.4, [45, 52, 57, 60, 64], 0.035, 800); pianoline(A(60), A(63) - 0.4, warm, 2.4, 0.045)
+groove(A(63) - 0.4, A(65) - 0.4, 100, warm, melW, drums=True, gain=0.022, kit='light')
+sustain(A(65) - 0.3, A(71) - 0.3, [41, 48, 53, 57], 0.035, 700); pianoline(A(67), A(71) - 0.3, sad, 2.6, 0.035)
+sustain(A(71) - 0.3, TT - 0.8, [48, 55, 60, 64], 0.04, 1000); pianoline(A(71), TT - 1.0, warm, 2.0, 0.045); musicbox(A(72), TT - 1.2, lull, 0.45, 0.009)
 
 def whoosh(d=0.45):
     n = int(d * SR); x = rng.standard_normal(n); t = np.arange(n) / n
@@ -305,7 +323,6 @@ def cough(at, g=0.03):
     for k in range(3): n = int(0.2 * SR); put(sfx, filt(rng.standard_normal(n), lo=250, hi=2500) * env(n, 0.005, 0.07), at + k * 0.32, g)
 def flat(at, d, g=0.03): put(sfx, fade(np.sin(2 * np.pi * 1000 * t_(d)) * 0.4, 0.02, 0.4), at, g)
 F = lambda f: f / 30
-for i in (6, 12, 17, 22, 25): put(sfx, whoosh(), A(i) - 0.45, 0.02)
 def schoolbell(at, d=2.0, g=0.03):
     n = int(d * SR); tt = np.arange(n) / SR; put(sfx, (np.sin(2 * np.pi * 1250 * tt) + 0.5 * np.sin(2 * np.pi * 2500 * tt)) * (np.sin(2 * np.pi * 18 * tt) > 0) * env(n, 0.01, 0.1) * 0.4, at, g)
 def creak(at, g=0.03):
@@ -314,11 +331,26 @@ def creak(at, g=0.03):
 def scrub(t0, t1, g=0.02):
     t = t0
     while t < t1: n = int(0.35 * SR); put(sfx, filt(rng.standard_normal(n), lo=500, hi=3000) * np.sin(np.pi * np.arange(n) / n) * 0.4, t, g); t += 0.66
-put(sfx, murmur(A(22) - A(2), 0.25), A(2), 0.006); put(sfx, gasp(18, 1.2), A(2) + 0.4, 0.025); put(sfx, impact(), A(5) + 0.05, 0.02)
-put(sfx, gasp(18, 1.2), A(7) + 0.3, 0.025); put(sfx, impact(), A(12) + 0.02, 0.022); steps(A(13), B(13) - 0.4, 0.55, 0.012); heartbeat(A(13), B(16), 0.8, 0.012)
-put(sfx, paper(), AT(19, 0.15), 0.02); put(sfx, gasp(18, 1.2), AT(19, 0.7), 0.02); steps(A(22), B(22), 0.5, 0.01)
-put(sfx, murmur(A(25) - A(23), 0.6), A(23), 0.012); put(sfx, door(True), A(24) - 0.2, 0.002)
-put(sfx, birds(TT - A(25)), A(25), 0.002); put(sfx, motor(TT - A(25), idle=True), A(25), 0.003); steps(AT(25, 0.3), AT(25, 0.95), 0.55, 0.012)
+for i in (9, 19, 28, 43, 59, 63): put(sfx, whoosh(), A(i) - 0.45, 0.015)
+put(sfx, crickets(A(2)), 0, 0.004); put(sfx, buzz(), AT(1, 0.2), 0.015)
+put(sfx, birds(A(9) - A(2)), A(2), 0.002); put(sfx, motor(2.5), B(3) - 1.0, 0.006); schoolbell(A(4) + 0.5, 1.6, 0.01); put(sfx, murmur(A(9) - A(5), 0.25), A(5), 0.004)
+steps(A(8), B(8), 0.5, 0.008)
+put(sfx, birds(A(13) - A(9)), A(9), 0.0015); scrub(A(10), B(12), 0.008)
+put(sfx, crickets(A(19) - A(13)), A(13), 0.004); steps(A(13) - 0.4, A(13) + 0.6, 0.45, 0.01); put(sfx, motor(3.0), AT(17, 0.7), 0.006)
+put(sfx, paper(), AT(20, 0.3), 0.012)
+put(sfx, applause(2.4), B(26) + 0.1, 0.012); put(sfx, cheer(1.5), B(26) + 0.2, 0.006); put(sfx, applause(2.0), B(27) - 0.2, 0.01)
+put(sfx, murmur(A(32) - A(28), 0.3), A(28), 0.005); clink(AT(28, 0.4), 0.008); put(sfx, paper(), AT(30, 0.5), 0.012); put(sfx, pop(), AT(29, 0.6), 0.006)
+put(sfx, crickets(A(43) - A(32)), A(32), 0.003); put(sfx, buzz(), A(33) + 0.4, 0.02); put(sfx, ding(), A(34) - 0.2, 0.012); put(sfx, ding(), A(39) - 0.2, 0.012); put(sfx, door(False), B(37) + 0.2, 0.01)
+heartbeat(A(38), B(40), 0.9, 0.012)
+put(sfx, crickets(A(50) - A(43)), A(43), 0.003); taps(A(44) + 0.2, A(44) + 1.6, 0.012); put(sfx, ding(), AT(44, 0.7), 0.012); put(sfx, ding(), A(48) - 0.2, 0.012); heartbeat(A(47), B(49), 0.85, 0.012)
+rooster(AT(50, 0.05), 0.004); put(sfx, birds(4.0), AT(50, 0.3), 0.002); put(sfx, crickets(B(50) - AT(50, 0.66)), AT(50, 0.66), 0.003)
+put(sfx, door(False), B(51) + 0.2, 0.01); put(sfx, motor(2.5), B(51) + 0.6, 0.004)
+put(sfx, crickets(A(56) - A(52)), A(52), 0.003)
+put(sfx, birds(A(59) - A(56)), A(56), 0.0015); put(sfx, door(True), A(57) - 0.6, 0.01); steps(A(58), B(58), 0.55, 0.008)
+put(sfx, birds(A(63) - A(59)), A(59), 0.0015); steps(A(59), AT(59, 0.8), 0.55, 0.008); put(sfx, door(True), A(60) - 0.4, 0.01)
+put(sfx, murmur(A(65) - A(63), 0.25), A(63), 0.004); put(sfx, applause(1.5, 200), B(64) - 0.3, 0.006)
+put(sfx, crickets(A(71) - A(65)), A(65), 0.003); put(sfx, motor(2.2, idle=True), A(65) - 1.2, 0.004)
+put(sfx, birds(TT - A(71)), A(71), 0.0015); put(sfx, door(True), A(72) - 0.5, 0.008)
 os.makedirs('out', exist_ok=True)
 for name, x in (('music', music), ('sfx', sfx)):
     x = x / max(1e-9, np.abs(x).max()) * 0.9
