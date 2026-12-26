@@ -165,7 +165,7 @@ export const OVERLAYS = [
 export const worldAt = (f) => { const S = shotAt(f), id = S.id, set = S.set; const nt = !!S.night; const is = (...k) => k.includes(id), pre = (p) => id.startsWith(p);
   const pw = { tree: false, noX: true, door: 0, bag: false, mugs: false, dark: false }, ub = { flood: false };
   const mr = { home: true, karin: true, arch: false, rope: false, tarp: false, aptNoX: true };
-  const pk = { parol: false, xl: false, noTree: true, door: S.door ?? 1, gate: S.gate ?? 0, plates: false };
+  const pk = { parol: false, xl: false, noTree: true, door: S.door ?? 1, gate: S.gate ?? (is('n17') ? 1 : 0), plates: false };
   const ps = { line: false, bench: false };
   const bg = { smoke: false, grill: true, open: true, jar: true, plate: false, oath: false, gard: false, resto: false, kitJar: false };
   const mv = { pillow: true, bake: true, t1cups: set === 'cafe', t1ens: set === 'cafe' };
@@ -179,7 +179,7 @@ export const worldAt = (f) => { const S = shotAt(f), id = S.id, set = S.set; con
     party: false, banner2: false, noBanner: true, banner3: false, bday: false, kakanin: false, school: true, trikeY: null, motorY: null, chairY: false, clothT: 0,
     night: nt, salaDoor: 0, cases: false, chairSala: false, papers: false, broken: false, chairStudio: false, sacks: false,
     stairOpen: 0, boxIn: false, boxT: null, dining: null, toyBox: false, rec: false, tvOn: false, nbFloor: false, deedCT: false, sigCT: false, carY: null,
-    rcptB: false, boxB: false, rcptT: false, wb: null, alas: { handUp: false, plugged: true, mday: false, noFront: false } , kal: {}, sg: { stall: false, banP: false, kakTag: false }, ks: {},
+    rcptB: false, boxB: false, rcptT: false, wb: null, alas: { handUp: false, plugged: true, mday: false, noFront: false } , kal: {}, sg: { stall: false, banP: false, kakTag: false }, ks: { door: set === 'jhouse' ? 1 : 0 },
     pw, pk, lp: null, ub, mv, mr, ps, bg,
     lampK: S.lampK ?? (nt ? 1.1 : 0.75) }; };
 
@@ -282,7 +282,7 @@ export const actorsAt = (f) => {
   // ---------------- THE SCHOOL GATE + THE WALK HOME ----------------
   if (set === 'gate') { const G = at_(X.gate);
     if (is('g4')) {
-      const m = walk('ntMikaS', A(4) + 16, Bn(4) - 4, [G([0.7, 4.2]), G([0.3, 1.0]), G([0.1, -1.6])], { seed: 3, ex: 'laugh', armLw: 'swing', armRw: 'hold', armR: 'hold', ry: 180, stride: 0.8 });
+      const m = walk('ntMikaS', A(4) + 16, Bn(4) - 4, [G([0.2, 4.0]), G([0.2, 1.0]), G([0.1, -1.6])], { seed: 3, ex: 'laugh', armLw: 'swing', armRw: 'hold', armR: 'hold', ry: 180, stride: 0.8 });
       const iv = stand('ntIvan', G([1.0, 4.35]), 200, { seed: 2, ex: 'laugh', armL: 'hold', armR: f % 36 < 18 ? 'wave' : 'open' }); prop('helmetN', 'ntIvan', 'hand', -1, [0, -0.05, 0.08], { s: 1.0 });
       return done(); }
     if (is('g5', 'g6', 'g7', 'g7b')) {
@@ -371,10 +371,10 @@ export const actorsAt = (f) => {
   // ---------------- THE GRADUATION ----------------
   if (set === 'hall') { const H3 = at_(X.hall);
     for (const [c, x, z] of [['gF3', -1.5, -2.6], ['gM3', 1.5, -2.6], ['gst3', -2.5, -1.5], ['gst6', 2.5, -1.5], ['gst7', -1.5, -0.4], ['gst8', 1.5, -0.4]]) { const g = sit(c, H3([x, z - 0.02]), 180, 0.46, { seed: x * 7 + z, ex: 'laugh', armL: f % 30 < 15 ? 'clap' : 'open', armR: 'clap' }); }
-    const mc = stand('ntMC', H3(HP, SY), 0, { seed: 9, ex: 'laugh', armL: 'counter', armR: 'open' });
+    const mc = stand('ntMC', H3([HP[0], HP[1] - 0.45], SY), 0, { seed: 9, ex: 'laugh', armL: 'counter', armR: 'open' });
     const iv = stand('ntIvanW', H3(HI_, SY), face(HI_, HM_), { seed: 2, ex: 'laugh', armL: 'relax', armR: 'relax' });
     let m;
-    if (is('h26')) { m = walk('ntMikaG', A(26) - 6, A(26) + 46, [H3([3.4, -6.1], SY), H3(HM_, SY)], { seed: 3, ex: 'laugh', armLw: 'swing', armRw: 'swing', ry: 0, stride: 0.75 }); }
+    if (is('h26')) { m = walk('ntMikaG', A(26) - 6, A(26) + 46, [H3([3.4, -6.5], SY), H3([1.3, -6.5], SY), H3(HM_, SY)], { seed: 3, ex: 'laugh', armLw: 'swing', armRw: 'swing', ry: 0, stride: 0.75 }); }
     else { m = stand('ntMikaG', H3(HM_, SY), -18, { seed: 3, ex: 'moved', armL: 'chest', armR: 'relax' }); look(iv, HI_, HM_, 34);
       if (f < at(27, 0.35)) { iv.armL = 'reach'; iv.armR = 'reach'; prop('medalN', 'ntIvanW', 'hand', 1, [0, 0, 0.08], { s: 1.0 }); }
       else { prop('medalN', 'ntMikaG', 'neck', 1, MEDAL_ON, {}); m.ex = 'cry'; m.armL = 'relax'; m.armR = f > at(27, 0.6) ? 'face' : 'relax'; iv.ex = 'warm'; } }
