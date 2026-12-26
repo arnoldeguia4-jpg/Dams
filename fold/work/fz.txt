@@ -1,0 +1,22 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'out/Fold_Paper_42_Times_Shorts.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    title           : What If You Folded a Paper 42 Times?
+    encoder         : Lavf60.16.101
+  Duration: 00:01:12.58, start: 0.000000, bitrate: 3534 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt470bg/unknown/unknown, progressive), 1080x1920 [SAR 1:1 DAR 9:16], 3325 kb/s, 24 fps, 24 tbr, 12288 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+      encoder         : Lavc60.31.102 libx264
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 203 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+      vendor_id       : [0][0][0][0]
+[Parsed_freezedetect_2 @ 0x55b6fb5791c0] Unable to parse option value ".6" as duration
+Error applying option 'd' to filter 'freezedetect': Invalid argument
+[vost#0:0/wrapped_avframe @ 0x55b6fb50d240] Error initializing a simple filtergraph
+Error opening output file -.
+Error opening output files: Invalid argument
