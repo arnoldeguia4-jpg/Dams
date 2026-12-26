@@ -1,0 +1,7 @@
+frames*/
+stills/
+out/*.wav
+work/*.log
+voice.wav
+work/fix/
+work/chk.json
