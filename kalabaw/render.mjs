@@ -14,7 +14,7 @@ const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
 page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.log('[page]', m.text().slice(0, 300)); });
 page.on('pageerror', (e) => console.log('[pageerror]', e.message));
 await page.goto(`http://localhost:${port}/index.html`);
-await page.waitForFunction(() => window.ready === true, null, { timeout: 120000 });
+await page.waitForFunction(() => window.ready === true, null, { timeout: 20000 });
 let t0 = Date.now(), n = 0;
 for (const f of frames) {
   const file = path.join(out, `f${String(f).padStart(4, '0')}.jpg`);

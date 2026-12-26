@@ -1,5 +1,5 @@
 from PIL import Image,ImageDraw,ImageFont,ImageEnhance
-im=ImageEnhance.Contrast(Image.open('stills/d/f9000.jpg').convert('RGB')).enhance(1.08)
+im=ImageEnhance.Contrast(Image.open('stills/e/f9000.jpg').convert('RGB')).enhance(1.08)
 F=lambda s:ImageFont.truetype('fonts/Nunito-Black.ttf',s)
 def txt(I,xy,t,s,c,a='mm'):
     d=ImageDraw.Draw(I); d.text((xy[0]+7,xy[1]+9),t,font=F(s),fill='#120810',anchor=a,stroke_width=14,stroke_fill='#120810'); d.text(xy,t,font=F(s),fill=c,anchor=a,stroke_width=12,stroke_fill='#1c0f1a')

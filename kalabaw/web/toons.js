@@ -180,9 +180,11 @@ export const tatayHead = (g, { f = {}, tilt = 0, sweat = 0, mesh = 0 } = {}) => 
   if (f.kindBag !== 0) for (const k of [-1, 1]) line(g, `M${k * 53 + t * 41 - 18} 42 q18 9 36 0`, 4, 'rgba(70,20,40,.45)');
   const hr = P2('M-132 -8 Q-150 -78 -118 -118 Q-122 -152 -78 -144 Q-58 -184 -14 -160 Q22 -190 48 -156 Q92 -172 104 -126 Q148 -96 130 -8 Q116 -34 110 -58 Q84 -52 70 -78 Q48 -48 22 -76 Q2 -44 -22 -72 Q-46 -42 -68 -74 Q-92 -48 -110 -56 Q-118 -30 -132 -8Z'); shp(g, hr, '#2a1a22', { rim: .1, d: 12, wd: 30 }); line(g, 'M-78 -112 Q-40 -140 2 -128', 9, '#5e4452');
   if (sweat) for (const [x, y, z] of [[-96, -30, 1], [84, -48, .8], [104, 26, .9], [-70, 82, .7]]) { const yy = y + ((sweat * 40 + x) % 14); shp(g, P2(`M${x} ${yy - 14 * z} Q${x + 11 * z} ${yy + 3 * z} ${x} ${yy + 11 * z} Q${x - 11 * z} ${yy + 3 * z} ${x} ${yy - 14 * z}Z`), '#b8e6ff', { lw: 4, sh: 0, rim: 0 }); }
-  if (mesh) { g.save(); const all = new Path2D(); all.addPath(head); all.addPath(hr); g.clip(all); g.globalCompositeOperation = 'source-atop'; // inside the suit: dark, with a warm window of mesh light
-    g.fillStyle = 'rgba(20,16,58,.62)'; g.beginPath(); g.rect(-260, -260, 520, 520); const L = P2('M-150 -62 Q0 -84 150 -62 L142 62 Q0 88 -142 62Z'); g.fill(); g.clip(L); g.globalCompositeOperation = 'lighter'; const gr = g.createRadialGradient(0, -4, 10, 0, 0, 170); gr.addColorStop(0, `rgba(255,176,92,${.36 * mesh})`); gr.addColorStop(1, 'rgba(255,140,60,.1)'); g.fillStyle = gr; g.fillRect(-200, -120, 400, 240);
-    g.globalCompositeOperation = 'source-over'; g.strokeStyle = 'rgba(24,12,44,.13)'; g.lineWidth = 5; for (let i = -7; i < 8; i++) { g.beginPath(); g.moveTo(i * 24 + 0, -110); g.lineTo(i * 24, 110); g.moveTo(-180, i * 24); g.lineTo(180, i * 24); g.stroke(); } g.restore(); }
+  if (mesh) { g.save(); const all = new Path2D(); all.addPath(head); all.addPath(hr); for (const k of [-1, 1]) all.addPath(ell(k * 124 - t * 28, 12, 27, 35)); all.addPath(rr(-48, 80, 96, 84, 20)); g.clip(all); // inside the suit: dark, with a warm window of mesh light
+    const L = P2('M-160 -66 Q0 -90 160 -66 L152 84 Q0 112 -152 84Z'), D = new Path2D(); D.rect(-260, -260, 520, 520); D.addPath(L); g.fillStyle = 'rgba(20,14,58,.6)'; g.fill(D, 'evenodd');
+    g.clip(L); const gr = g.createRadialGradient(0, 0, 30, 0, 0, 175); gr.addColorStop(0, 'rgba(255,190,110,.10)'); gr.addColorStop(.6, 'rgba(255,150,70,.06)'); gr.addColorStop(1, 'rgba(24,12,60,.42)'); g.fillStyle = gr; g.fillRect(-200, -120, 400, 260);
+    g.strokeStyle = 'rgba(24,12,44,.17)'; g.lineWidth = 4; for (let i = -8; i < 9; i++) { g.beginPath(); g.moveTo(i * 22, -110); g.lineTo(i * 22, 130); g.moveTo(-180, i * 22); g.lineTo(180, i * 22); g.stroke(); }
+    g.strokeStyle = 'rgba(255,196,120,.35)'; g.lineWidth = 9; g.stroke(L); g.restore(); }
   g.restore();
 };
 /** casual full/bust body for the flashback, or the inner black shirt while in the suit */

@@ -232,10 +232,10 @@ const finalMat = new THREE.ShaderMaterial({
         for (int i = 0; i < 28; i++) { float t = float(i) / 27. - .5 + (h21(vUv * 913. + float(i)) - .5) / 27.; acc2 += texture2D(tC, vUv - dz * (t + .5) + whip * t).rgb; }
         col = mix(col, acc2 / 28., 1.);
       }
-      if (bloom > 0.001) {   // soft bloom: blurred bright parts added back
-        vec3 b = vec3(0.);
-        for (int i = 0; i < 12; i++) { float a = float(i) * 0.5236; for (int r = 1; r < 4; r++) { vec2 o = vec2(cos(a), sin(a)) * float(r) * 9. / res; vec3 c = texture2D(tC, vUv + o).rgb; b += max(c - 0.62, 0.); } }
-        col += b / 36. * bloom * 2.2;
+      if (bloom > 0.001) {   // soft bloom: jittered golden-spiral gather of the truly bright parts
+        vec3 b = vec3(0.); float j0 = h21(gl_FragCoord.xy) * 6.283, ws = 0.;
+        for (int i = 0; i < 40; i++) { float fi = (float(i) + .5) / 40., r = fi * 58., a = float(i) * 2.39996 + j0; vec3 c = texture2D(tC, vUv + vec2(cos(a), sin(a)) * r / res).rgb; float l = min(c.r, min(c.g, c.b)) * .5 + dot(c, vec3(.3, .5, .2)) * .5; float w = 1. - fi; b += c * smoothstep(.55, 1., l) * w; ws += w; }
+        col += b / ws * bloom * .3;
       }
       if (rays > 0.001) {    // god rays: march toward the sun position, accumulating bright sky/light
         vec2 d = (sunUV - vUv) / 32.; vec2 uv = vUv; float il = 1.; vec3 acc3 = vec3(0.);
