@@ -1,5 +1,5 @@
-# python3 mix.py voice.mp3 music.wav sfx.wav -> out/mix.wav. Music at exactly 50 % of the voice's gated RMS (-6 dB),
-# SFX at 50 % with peaks capped at 0.7x the voice peak. Voice unchanged.
+# python3 mix.py voice.wav music.wav sfx.wav -> out/mix.wav. Music 22 % (-13 dB) and SFX 25 % (-12 dB) of the voice's gated RMS (user asked for quieter).
+# SFX peaks capped at 0.7x the voice peak. Voice unchanged.
 import sys, subprocess, numpy as np, wave
 SR = 48000
 def load(p):
@@ -11,7 +11,7 @@ def grms(x, gate_db=-40):
     w = int(0.4 * SR); k = len(x) // w; b = x[:k * w].reshape(k, w); r = np.sqrt((b ** 2).mean(1))
     r = r[r > 10 ** (gate_db / 20) * r.max()]; return np.sqrt((r ** 2).mean())
 db = lambda x: 20 * np.log10(x)
-V = grms(v); m *= 0.5 * V / grms(m); s *= 0.5 * V / grms(s)
+V = grms(v); m *= 0.22 * V / grms(m); s *= 0.25 * V / grms(s)
 cap = 0.7 * np.abs(v).max(); pk = np.abs(s).max()
 if pk > cap: s *= cap / pk
 print(f'voice gated RMS {db(V):.1f} dBFS | music {db(grms(m)) - db(V):+.1f} dB vs voice | sfx {db(grms(s)) - db(V):+.1f} dB vs voice, peak {np.abs(s).max() / np.abs(v).max():.2f}x voice peak')
