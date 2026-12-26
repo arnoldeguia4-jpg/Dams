@@ -1,4 +1,4 @@
-# NEXT TIME — isang 2-episode na kwento (Dams Studio)
+# NEXT TIME — isang buong episode (mga 6 min, Dams Studio)
 Batay sa kwentong ibinigay ng user. Binago ang mga pangalan (Ley → **Mika**, Ian → **Ivan**, Quennie → **Rica**) at dinagdagan ng panalong wakas: ang pagbabati nila ni Lola at ang pagbangon ni Mika.
 
 **Mga karakter at boses (ElevenLabs, eleven_v4):**
@@ -11,7 +11,6 @@ Ang mga linyang may *(…)* ay stage notes at hindi binabasa. Ang `[tags]` ay pa
 
 ---
 
-# EP 1: "PAYAKAP" (mga 3 min)
 
 ## HOOK
 **01 MIKA:** [soft, sad] Apat na taon kaming magkasama. Pero isang "next time" lang pala... ang sisira sa lahat.
@@ -67,14 +66,7 @@ Ang mga linyang may *(…)* ay stage notes at hindi binabasa. Ang `[tags]` ay pa
 **38 MIKA:** Lumabas siya ng kwarto. Pero naka-log in pa pala sa akin ang account niya... at nakita ko ang reply niya.
 **39 MIKA:** [reading, hurt] *(text sa screen)* "Ah sige pre, 'wag na lang. Next time na lang siguro."
 **40 MIKA:** [breaking] Next time? May next time pa?
-**41 MIKA:** [soft] Abangan ang huling bahagi.
 
----
-
-# EP 2: "ANG IKAAPAT NA TAON" (mga 3 min)
-
-## HOOK
-**42 MIKA:** [sad] Hinintay ko ang alas-dose... pero hindi pala para sa akin ang pagbati niya.
 
 ## ANG ANIBERSARYO
 **43 MIKA:** Hindi ako nagalit. Isinantabi ko na lang. Hanggang dumating ang ikaapat naming anibersaryo.

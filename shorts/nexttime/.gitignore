@@ -1,0 +1,9 @@
+v/frames/
+v/stills/
+v/logs/
+v/work/seg/
+v/work/pc/
+v/work/*.wav
+v/work/x.mp3
+v/out/*.mp4
+v/out/*.wav
