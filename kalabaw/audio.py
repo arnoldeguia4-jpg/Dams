@@ -40,6 +40,11 @@ for a,b in((18.8,24.9),(31.1,36.6),(67.4,70.6)):   # low tension pulse for the b
 # hall reverb
 ir=T(2.4); ir=lp(rng.standard_normal(len(ir)),3800)*np.exp(-2.6*ir); ir/=np.sqrt((ir**2).sum()); L=len(m)+len(ir); wet=np.fft.irfft(np.fft.rfft(m,L)*np.fft.rfft(ir,L),L)[:len(m)]; m=m*.8+wet*.38
 m*=curve([(0,0),(.3,1),(86,1),(88.6,0),(90,0)])
+dk=np.ones(n)   # duck the score under every spoken line, most under the last one
+for l in json.load(open('work/lines.json'))['lines']:
+    g=.34 if l['id']=='happy' else .5 if l['id']=='hug' else .62; tt=np.arange(n)/SR
+    dk=np.minimum(dk,np.interp(tt,[l['a']-.35,l['a']-.02,l['b'],l['b']+.5],[1,g,g,1]))
+m*=dk
 # ---------- SFX ----------
 s=np.zeros(n); F=lambda f:f/30
 def noise(d): return rng.standard_normal(int(d*SR))
@@ -67,7 +72,7 @@ for f in(2236,2262,2285): add(s,F(f),heart(),1)
 add(s,F(2258),cloth(1.1),.35); add(s,F(2314),thud(),.45); add(s,F(2288),chime(),.5); add(s,F(2384),cloth(.6),.25)
 t=F(2484)
 while t<F(2590):
-    g=np.interp(t,[F(2484),F(2500),F(2560),F(2590)],[.1,.4,.35,0]); add(s,t,bp(noise(.05),900,3200)*np.exp(-70*T(.05)),g*(1.1 if t<F(2512) or t>F(2571) else .5)); t+=rng.exponential(.03)
+    g=np.interp(t,[F(2484),F(2500),F(2560),F(2590)],[.1,.4,.35,0]); add(s,t,bp(noise(.05),900,3200)*np.exp(-70*T(.05)),g*(1.1 if t<F(2506) or t>F(2574) else .22)); t+=rng.exponential(.03)
 def save(p,x):
     x=x[:int(D*SR)]; x=x/np.abs(x).max()*.8; w=wave.open(p,'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x*32767).astype('<i2').tobytes())
 save('out/music.wav',m); save('out/sfx.wav',s)
