@@ -1,4 +1,4 @@
-# Thumbnails for "Kwarenta": Tatay with only water under the mango tree (hero) + Jen hiding behind the tub (inset).
+# Thumbnails for "Maling Send" EP 3: Daniel exposing them at the altar (hero) + Aling Cora (inset).
 # out/thumbnail_vertical.jpg (1080x1920) + out/thumbnail_youtube.jpg (1280x720). Never stretched: crops keep the aspect.
 import os
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance
@@ -31,17 +31,17 @@ V = Image.new('RGBA', (1080, 1920), INK + (255,)); V.paste(HERO.crop((0, 280, 10
 V = band(V, 0, 470, 255, 0); V = band(V, 1600, 1920, 0, 245)
 V.alpha_composite(circle(CARLA, FACE, 330, YEL), (712, 1250))
 d = ImageDraw.Draw(V)
-s = 'TUBIG LANG ANG TANGHALIAN'; text(d, (540, 110), s, fit(s, 120, 1010), WHITE, stroke=9)
-s = 'NI TATAY...'; text(d, (540, 245), s, fit(s, 120, 1000), YEL)
-d.rounded_rectangle([40, 1560, 470, 1640], 20, fill=RED, outline=INK, width=6); text(d, (255, 1602), 'P40 NA BAON KO', fit('P40 NA BAON KO', 60, 390), WHITE, stroke=5)
-s = 'SINUNDAN KO SIYA SA PALENGKE'; text(d, (540, 1810), s, fit(s, 130, 1010), YEL)
+s = 'ANG REGALO KO SA KASAL:'; text(d, (540, 110), s, fit(s, 120, 1010), WHITE, stroke=9)
+s = 'ANG BUONG KATOTOHANAN'; text(d, (540, 245), s, fit(s, 120, 1000), YEL)
+d.rounded_rectangle([40, 1560, 470, 1640], 20, fill=RED, outline=INK, width=6); text(d, (255, 1602), 'ANG TUNAY NA ASAWA', fit('ANG TUNAY NA ASAWA', 60, 390), WHITE, stroke=5)
+s = 'EXPOSED SA HARAP NG LAHAT'; text(d, (540, 1810), s, fit(s, 130, 1010), YEL)
 V.convert('RGB').save('out/thumbnail_vertical.jpg', quality=92)
 # ---- YouTube: hero cropped (no stretching) on the left, dark panel on the right with the kiss inset and the text
 H = Image.new('RGBA', (1280, 720), INK + (255,))
 H.paste(HERO.crop((0, 60, 1080, 1275)).resize((640, 720)), (0, 0))
 H.alpha_composite(circle(CARLA, FACE, 280, YEL), (816, 18))
 d = ImageDraw.Draw(H)
-for k, (s_, sz, col, st) in enumerate([('TUBIG LANG', 64, WHITE, 6), ('ANG TANGHALIAN', 64, WHITE, 6), ('NI TATAY...', 74, YEL, 7), ('KWARENTA PESOS', 80, YEL, 8)]):
+for k, (s_, sz, col, st) in enumerate([('ANG REGALO KO', 64, WHITE, 6), ('SA KASAL:', 64, WHITE, 6), ('ANG BUONG', 74, YEL, 7), ('KATOTOHANAN', 80, YEL, 8)]):
     text(d, (960, 380 + k * 84), s_, fit(s_, sz, 600), col, stroke=st)
 H.convert('RGB').save('out/thumbnail_youtube.jpg', quality=92)
 print('out/thumbnail_vertical.jpg out/thumbnail_youtube.jpg')
