@@ -31,17 +31,17 @@ V = Image.new('RGBA', (1080, 1920), INK + (255,)); V.paste(HERO.crop((0, 280, 10
 V = band(V, 0, 470, 255, 0); V = band(V, 1600, 1920, 0, 245)
 V.alpha_composite(circle(CARLA, FACE, 330, YEL), (712, 1250))
 d = ImageDraw.Draw(V)
-s = '"NEXT TIME NA LANG"'; text(d, (540, 110), s, fit(s, 120, 1010), WHITE, stroke=9)
-s = 'WALA NANG NEXT TIME'; text(d, (540, 245), s, fit(s, 120, 1000), YEL)
-d.rounded_rectangle([40, 1560, 470, 1640], 20, fill=RED, outline=INK, width=6); text(d, (255, 1602), '4 NA TAON', fit('4 NA TAON', 60, 390), WHITE, stroke=5)
-s = 'HINDI NA AKO BABALIK'; text(d, (540, 1810), s, fit(s, 130, 1010), YEL)
+s = '3 BESES AKONG UMAMIN'; text(d, (540, 110), s, fit(s, 120, 1010), WHITE, stroke=9)
+s = 'ISANG BESES LANG NIYA AKONG INIWAN'; text(d, (540, 245), s, fit(s, 120, 1000), YEL)
+d.rounded_rectangle([40, 1560, 470, 1640], 20, fill=RED, outline=INK, width=6); text(d, (255, 1602), 'IKATLONG BESES', fit('IKATLONG BESES', 60, 390), WHITE, stroke=5)
+s = 'PINILI KO NA ANG SARILI KO'; text(d, (540, 1810), s, fit(s, 130, 1010), YEL)
 V.convert('RGB').save('out/thumbnail_vertical.jpg', quality=92)
 # ---- YouTube: hero cropped (no stretching) on the left, dark panel on the right with the kiss inset and the text
 H = Image.new('RGBA', (1280, 720), INK + (255,))
 H.paste(HERO.crop((0, 60, 1080, 1275)).resize((640, 720)), (0, 0))
 H.alpha_composite(circle(CARLA, FACE, 280, YEL), (816, 18))
 d = ImageDraw.Draw(H)
-for k, (s_, sz, col, st) in enumerate([('"NEXT TIME', 64, WHITE, 6), ('NA LANG?"', 64, WHITE, 6), ('WALA NANG', 74, YEL, 7), ('NEXT TIME', 80, YEL, 8)]):
+for k, (s_, sz, col, st) in enumerate([('3 BESES', 64, WHITE, 6), ('AKONG UMAMIN', 64, WHITE, 6), ('ISANG BESES', 74, YEL, 7), ('LANG INIWAN', 80, YEL, 8)]):
     text(d, (960, 380 + k * 84), s_, fit(s_, sz, 600), col, stroke=st)
 H.convert('RGB').save('out/thumbnail_youtube.jpg', quality=92)
 print('out/thumbnail_vertical.jpg out/thumbnail_youtube.jpg')
