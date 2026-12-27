@@ -815,14 +815,25 @@ export const makeChar = (key) => {
     const el = grp(sh, [0, -armLen * 0.5, 0]);
     const hand = grp(el, [0, -armLen * 0.46, 0]);
     const chain = [sh, el, hand];
-    hose(skin, uaR * 0.98, uaR * 0.8, 0, 1, chain);
+    // upper arm and forearm as two tubes meeting at a real elbow: a rounded joint, the bony point at the back, a slim wrist
+    hose(skin, uaR * 1.0, uaR * 0.84, 0, 0.53, chain); hose(skin, uaR * 0.86, uaR * 0.6, 0.47, 1, chain);
+    const elM = d.sleeve && d.sleeveLen >= 1 ? sleeveM : skin;
+    mesh(new THREE.SphereGeometry(uaR * (d.sleeve && d.sleeveLen >= 1 ? 1.1 : 0.9), 14, 10), elM, el, [0, 0, 0]);
+    mesh(new THREE.SphereGeometry(uaR * 0.42, 10, 8), elM, el, [0, 0, -uaR * (d.sleeve && d.sleeveLen >= 1 ? 0.82 : 0.66)], [1, 1.2, 0.8]);
+    mesh(new THREE.SphereGeometry(uaR * 0.62, 12, 8), skin, hand, [0, uaR * 0.1, 0], [1, 0.8, 1.15]);
     if (d.sleeve) { if (d.sleeveLen >= 1) { hose(sleeveM, uaR * 1.12, uaR * 1.0, 0, 0.9, chain); hose(toon('#e8e1d0', null, { side: THREE.DoubleSide }), uaR * 1.04, uaR * 1.02, 0.86, 0.92, chain); }
       else hose(sleeveM, uaR * 1.3, uaR * 1.38, 0, 0.5 * d.sleeveLen + 0.04, chain); }
-    mesh(new THREE.SphereGeometry(uaR * 1.18, 16, 12), skin, hand, [0, -uaR * 0.75, 0], [0.82, 1.08, 0.62]);
-    mesh(capsule(uaR * 0.34, uaR * 0.5), skin, hand, [0, -uaR * 0.45, uaR * 0.62], null, [0.9, 0, 0]); // thumb (forward)
+    // a real hand: palm + four two-joint fingers + a two-joint thumb (palm faces the body, thumb forward); fingers curl per pose in setPose
+    mesh(new THREE.SphereGeometry(uaR * 1.0, 16, 12), skin, hand, [0, -uaR * 0.72, 0], [0.6, 1.0, 1.02]);
+    const fing = [], fr = uaR * 0.23, fl = uaR * 0.52;
+    for (const [k, z] of [[0, 0.6], [1, 0.2], [2, -0.2], [3, -0.58]]) { const ln = [1.0, 1.1, 1.02, 0.82][k];
+      const b = grp(hand, [0, -uaR * 1.52, z * uaR]); mesh(capsule(fr, fl * ln), skin, b, [0, -fl * ln * 0.5, 0]);
+      const m = grp(b, [0, -fl * ln, 0]); mesh(capsule(fr * 0.92, fl * ln * 0.85), skin, m, [0, -fl * ln * 0.42, 0]); fing.push({ b, m, k }); }
+    const th = grp(hand, [-s * uaR * 0.12, -uaR * 0.55, uaR * 0.62]); th.rotation.set(0.75, 0, 0); mesh(capsule(fr * 1.08, fl * 0.75), skin, th, [0, -fl * 0.38, 0]);
+    const th2 = grp(th, [0, -fl * 0.75, 0]); mesh(capsule(fr, fl * 0.6), skin, th2, [0, -fl * 0.3, 0]);
     if (d.redString && s === 1) mesh(new THREE.TorusGeometry(uaR * 0.86, uaR * 0.13, 6, 20), toon('#e0242c', null, { emissive: new THREE.Color('#5a0008') }), hand, [0, 0.03 * S, 0], null, [Math.PI / 2, 0, 0]);
     if (d.watch && s === -1) mesh(new THREE.TorusGeometry(uaR * 0.88, uaR * 0.2, 6, 20), toon('#c9a640'), hand, [0, 0.035 * S, 0], null, [Math.PI / 2, 0, 0]);
-    arms.push({ s, sh, el, hand });
+    arms.push({ s, sh, el, hand, fing, th, th2 });
   }
   const legs = [], thR = 0.072 * S * th;
   for (const s of [-1, 1]) {
@@ -853,6 +864,8 @@ const ARMP = {
   // close hugs + carrying a child: arms wrap round the other body; cradle = forearms across under the child; neck = arms round a taller person's neck
   wrap: [1.2, 0.15, 1.3, 1.25], wrapLo: [0.85, -0.28, 1.65, 0.5], cradle: [0.75, 0.06, 1.75, 0.95], neck: [1.95, -0.25, 1.35, 0.4],
 };
+// finger curl per pose: 0 = open hand, 1.5 = fist round a prop
+const CURL = { relax: 0.45, down: 0.4, swing: 0.4, counter: 0.3, hips: 1.0, cross: 0.9, reach: 0.12, offer: 0.08, hold: 1.35, holdHi: 1.35, wave: 0.05, point: 1.4, chest: 0.35, mouth: 0.5, open: 0.08, clap: 0.1, hug: 0.55, phone: 1.3, count: 0.9, face: 0.4, shake: 1.0, wipe: 0.4, pocket: 1.2, carry: 1.3, wrap: 0.6, wrapLo: 0.6, cradle: 0.5, neck: 0.6 };
 const lerpP = (a, b, t) => a.map((v, i) => lerp(v, b[i], t));
 const armPose = (p) => (Array.isArray(p) ? p : ARMP[p] || ARMP.relax);
 
@@ -909,7 +922,18 @@ export const setPose = (C, p) => {
     const sk = (A.s < 0 ? p.armL : p.armR) === 'shake' ? Math.sin(f * 0.6) * 0.25 : (A.s < 0 ? p.armL : p.armR) === 'clap' ? Math.max(0, Math.sin(f * 0.85)) * 0.35 : 0;
     A.sh.rotation.set(-P[0] - idleA * 0.5, sk - A.s * (P[3] || 0), A.s * (P[1] + idleA * 0.3 + wav * 0.3), 'XZY');
     A.el.rotation.set(-P[2] - wav, 0, 0);
-    A.hand.rotation.set(0, 0, 0);
+    // talking beats: the free arm(s) of whoever talks lift and move with the voice; listeners' hands drift a little
+    const nm = (A.s < 0 ? p.armL : p.armR) || 'relax', free = nm === 'relax' || nm === 'down' || nm === 'counter' || nm === 'swing';
+    const talkOn = p.talk !== undefined && p.talk !== false && mode !== 'walk' && mode !== 'run' && p.gest !== false;
+    if (free && talkOn) { const ph = f * 0.11 + seed * 1.7 + (A.s > 0 ? 0 : 2.1), main = A.s === ((seed | 0) % 2 ? -1 : 1);
+      const amp = (main ? 1 : 0.45) * (0.55 + 0.45 * Math.sin(f * 0.031 + seed)) * (+MO[f] >= 2 ? 1.15 : 1), up = Math.max(0, Math.sin(ph) * 0.6 + Math.sin(ph * 2.3 + 1) * 0.4);
+      A.sh.rotation.x -= amp * (0.32 + 0.22 * up); A.el.rotation.x -= amp * (0.55 + 0.55 * up); A.sh.rotation.y -= A.s * amp * 0.25 * Math.sin(ph * 0.7); }
+    else if (free) { A.el.rotation.x -= 0.06 + 0.05 * Math.sin(f * 0.045 + seed * 3 + A.s); }
+    A.hand.rotation.set(0.12 * Math.sin(f * 0.06 + seed + A.s), 0, A.s * 0.1 * Math.sin(f * 0.05 + seed * 2));
+    // fingers: curl per pose, a slow flex so the hands are never frozen
+    const cu = CURL[nm] ?? 0.45, fx = 0.12 * Math.sin(f * 0.08 + seed * 2 + A.s), pt = nm === 'point';
+    for (const F of A.fing) { const c = (pt && F.k === 0 ? 0.05 : pt ? 1.45 : cu) + fx * (1 + F.k * 0.25) + (talkOn && free ? 0.15 * Math.sin(f * 0.13 + F.k) : 0); F.b.rotation.set(0, 0, -A.s * c * 0.85); F.m.rotation.set(0, 0, -A.s * c * 1.0); F.b.rotation.x = (F.k - 1.5) * 0.06 * (1 - Math.min(1, c)); }
+    A.th.rotation.set(0.75 - cu * 0.25, 0, -A.s * (0.25 + cu * 0.45)); A.th2.rotation.set(0, 0, -A.s * cu * 0.6);
   }
   r.root.updateMatrixWorld(true); for (const h of r.hoses) h.update(r.root, h.chain);
   // head

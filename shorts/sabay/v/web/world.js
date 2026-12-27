@@ -550,6 +550,9 @@ export const build = () => {
     const iv = group({ parent: R, x: 0.4, z: -1.0 }); cyl(0.015, 0.015, 1.9, toon('#c0c6ca'), { parent: iv, y: 0.95 }); cyl(0.2, 0.2, 0.03, toon('#c0c6ca'), { parent: iv, y: 0.02 });
     const bag = tbox(0.12, 0.2, 0.04, new THREE.MeshPhongMaterial({ color: '#e8f4ff', transparent: true, opacity: 0.7 }), { parent: iv, y: 1.75, x: 0.08 }); bag.userData.noND = true;
     const cur = plane(1.6, 2.2, toon('#9ac8c0', null, { side: THREE.DoubleSide }), { parent: R, x: -1.45, y: 1.2, z: 0.2, ry: Math.PI / 2 });
+    H.hospCur = cur; H.hospDrip = sph(0.012, new THREE.MeshPhongMaterial({ color: '#dff0ff', transparent: true, opacity: 0.85 }), { parent: iv, x: 0.08, y: 1.6, cast: false });
+    { const mon = group({ parent: R, x: 0.95, y: 2.1, z: -1.74 }); tbox(0.5, 0.34, 0.06, toon('#3a4048'), { parent: mon }); tbox(0.44, 0.28, 0.01, unlit('#0a1a14'), { parent: mon, z: 0.032 });
+      H.hospBeat = []; for (let k = 0; k < 22; k++) { const d = tbox(0.016, 0.016, 0.004, unlit('#4af08a'), { parent: mon, x: -0.2 + k * 0.019, z: 0.04, cast: false }); H.hospBeat.push(d); } }
     tbox(0.5, 0.6, 0.45, toon('#e8e2d2'), { parent: R, x: 0.55, y: 0.3, z: 0.2 });
     bulb(R, 0, 2.6, 0, H, 3.0, '#f0f6ff', 8);
   }
@@ -576,7 +579,7 @@ export const build = () => {
     // --- Lia & Tatay Berto's house dressing: front door (right wall), bedroom curtain + shelf (left wall), parol, lights, sopas
     const fd = group({ parent: R, x: 2.12, z: 0.75 }); tbox(0.06, 2.0, 0.9, toon('#ffffff', T.wood()), { parent: fd, y: 1.0 }); sph(0.03, toon('#e8c84a'), { parent: fd, x: -0.05, y: 1.0, z: -0.35 }); tbox(0.08, 0.08, 1.0, toon('#5a3a1e'), { parent: fd, y: 2.04 });
     const cu = ctex(128, 256, (g, w, h) => { g.fillStyle = '#d8b04a'; g.fillRect(0, 0, w, h); for (let i = 0; i < 40; i++) { g.fillStyle = i % 2 ? '#c8503a' : '#f6f0d8'; g.beginPath(); g.arc((i * 37) % w, (i * 53) % h, 6, 0, 7); g.fill(); } g.fillStyle = 'rgba(0,0,0,0.12)'; for (let x = 0; x < w; x += 16) g.fillRect(x, 0, 4, h); });
-    tbox(0.04, 2.0, 0.9, toon('#1a1414'), { parent: R, x: -2.14, y: 1.0, z: -0.85 }); plane(0.9, 1.9, toon('#ffffff', cu, { side: THREE.DoubleSide }), { parent: R, x: -2.1, y: 1.03, z: -0.85, ry: Math.PI / 2 }); cyl(0.015, 0.015, 1.0, toon('#5a3a1e'), { parent: R, x: -2.1, y: 2.0, z: -0.85, rx: Math.PI / 2 });
+    tbox(0.04, 2.0, 0.9, toon('#1a1414'), { parent: R, x: -2.14, y: 1.0, z: -0.85 }); H.houseCur = plane(0.9, 1.9, toon('#ffffff', cu, { side: THREE.DoubleSide }), { parent: R, x: -2.1, y: 1.03, z: -0.85, ry: Math.PI / 2 }); cyl(0.015, 0.015, 1.0, toon('#5a3a1e'), { parent: R, x: -2.1, y: 2.0, z: -0.85, rx: Math.PI / 2 });
     const shf = group({ parent: R, x: -2.0, z: 0.05 }); tbox(0.25, 0.04, 0.5, toon('#ffffff', T.wood()), { parent: shf, y: 1.1 }); for (const z of [-0.2, 0.2]) tbox(0.04, 0.2, 0.04, toon('#5a3a1e'), { parent: shf, x: 0.08, y: 1.0, z });
     for (const sx of [-0.1, 1.3]) { const st = group({ parent: R, x: sx, z: -0.3 }); cyl(0.17, 0.17, 0.04, toon('#c83a2c'), { parent: st, y: 0.43 }); for (let k = 0; k < 4; k++) cyl(0.015, 0.02, 0.43, toon('#8a5a32'), { parent: st, x: 0.11 * Math.cos(k * 1.57 + 0.78), z: 0.11 * Math.sin(k * 1.57 + 0.78), y: 0.215 }); }
     H.tinShelf = mkTin(R); H.tinShelf.position.set(-2.0, 1.12, 0.05); H.tinShelf.visible = false;
@@ -792,6 +795,8 @@ export const build = () => {
     H.desks = []; for (const z of [0.1, 1.15, 2.2]) for (const x of [-2.1, -0.7, 0.7, 2.1]) { const d = group({ parent: R, x, z }); H.desks.push([x, z]);
       tbox(0.5, 0.04, 0.4, toon('#a8743a'), { parent: d, y: 0.36 }); for (const [a, b] of [[-0.2, -0.16], [0.2, -0.16], [-0.2, 0.16], [0.2, 0.16]]) cyl(0.015, 0.015, 0.36, toon('#3a4a5a'), { parent: d, x: a, z: b, y: 0.18 });
       tbox(0.46, 0.34, 0.04, toon('#a8743a'), { parent: d, y: 0.58, z: 0.2 }); tbox(0.4, 0.03, 0.3, toon('#c8945a'), { parent: d, x: 0.12, y: 0.6, z: -0.28 }); cyl(0.015, 0.015, 0.25, toon('#3a4a5a'), { parent: d, x: 0.25, y: 0.5, z: -0.2, cast: false }); }
+    { const cf = group({ parent: R, x: 0, y: 2.95, z: 0.6 }); cyl(0.02, 0.02, 0.2, toon('#d8d8d0'), { parent: cf, y: -0.05 }); cyl(0.1, 0.1, 0.08, toon('#e8e8e0'), { parent: cf, y: -0.18 });
+      H.clsFan = group({ parent: cf, y: -0.2 }); for (let k = 0; k < 3; k++) { const b = tbox(0.62, 0.012, 0.12, toon('#f2f2ea'), { parent: H.clsFan, x: 0.36 * Math.cos(k * 2.094), z: 0.36 * Math.sin(k * 2.094), cast: false }); b.rotation.y = -k * 2.094; } }
     bulb(R, -1.2, 2.85, -0.3, H, 1.4, '#f6f2e6', 7);
     bulb(R, 1.2, 2.85, 1.0, H, 1.4, '#f6f2e6', 7);
     // back wall (+z) with a door and a bulletin board, so the room is closed behind the students
@@ -2529,7 +2534,7 @@ export const build = () => {
       tbox(0.6, 0.6, 0.02, toon('#3a2a1a'), { parent: g, x: -w * 0.2, y: 1.7, z: 1.01 }); tbox(0.7, 1.1, 0.02, toon('#5a3e24'), { parent: g, x: w * 0.25, y: 1.35, z: 1.01 }); return g; };
     for (const [x, z, w, c] of [[-6.5, 12.5, 3.0, '#c8a870'], [-2.5, 13.2, 2.6, '#b89a64'], [2.4, 12.6, 3.2, '#d0b07a'], [6.6, 13.0, 2.8, '#c0a06c'], [10.5, 12.2, 3.0, '#b89a64'], [-10.5, 12.8, 3.0, '#c8a870']]) nipa(x, z, w, c);
     const palm = (x, z, lean) => { const p = group({ parent: G, x, z }); for (let k = 0; k < 10; k++) cyl(0.13 - k * 0.006, 0.14 - k * 0.006, 0.55, toon(k % 2 ? '#8a6a4a' : '#7a5a3a'), { parent: p, x: lean * k * k * 0.012, y: 0.27 + k * 0.52 });
-      const tx = lean * 81 * 0.012, ty = 5.2; for (let k = 0; k < 8; k++) { const a = k * 0.785; const lf = tbox(0.5, 0.03, 2.2, toon(k % 2 ? '#3f8a3a' : '#2f7a34'), { parent: p, x: tx + Math.cos(a) * 0.9, y: ty - 0.3, z: Math.sin(a) * 0.9 }); lf.rotation.set(0.5 * Math.sin(a), -a + Math.PI / 2, 0.5 * Math.cos(a)); } };
+      const tx = lean * 81 * 0.012, ty = 5.2; for (let k = 0; k < 8; k++) { const a = k * 0.785; const lf = tbox(0.5, 0.03, 2.2, toon(k % 2 ? '#3f8a3a' : '#2f7a34'), { parent: p, x: tx + Math.cos(a) * 0.9, y: ty - 0.3, z: Math.sin(a) * 0.9 }); lf.rotation.set(0.5 * Math.sin(a), -a + Math.PI / 2, 0.5 * Math.cos(a)); lf.userData.r0 = lf.rotation.clone(); (H.sbLeaves ||= []).push(lf); } };
     for (const [x, z, l] of [[-4.6, 6.4, 0.8], [5.4, 6.8, -0.7], [-8.6, 10.6, 0.5], [8.8, 10.4, -0.4], [0.2, 15.5, 0.3]]) palm(x, z, l);
     { const sp = group({ parent: G, x: -0.6, z: 5.0 }); H.sbSpill = sp; const b = cyl(0.3, 0.24, 0.26, toon('#2a6ab0'), { parent: sp, x: -0.45, y: 0.24, open: true }); b.rotation.z = 1.35;
       for (let k = 0; k < 9; k++) { const fsh = sph(0.06, toon('#b8c4cc'), { parent: sp, x: -0.2 + 0.5 * Math.cos(k * 2.3) * (0.4 + k * 0.06), y: 0.03, z: 0.45 * Math.sin(k * 2.3) * (0.4 + k * 0.06) }); fsh.scale.set(2.2, 0.55, 1); fsh.rotation.y = k * 0.8; }
@@ -2537,9 +2542,21 @@ export const build = () => {
     H.sbCar = mkCar(G, '#f2f2f0'); H.sbCar.visible = false; H.sbCar.name = 'kotseSB'; (H.movers ||= []).push(H.sbCar);
     const sun = new THREE.Mesh(new THREE.CircleGeometry(4.5, 32), new THREE.MeshBasicMaterial({ color: '#ffc880', fog: false })); sun.position.set(0, 3.2, -70); G.add(sun); sun.userData.noND = true; H.sbSun = sun;
     const glow = new THREE.Mesh(new THREE.PlaneGeometry(60, 1.2), new THREE.MeshBasicMaterial({ color: '#ffb070', transparent: true, opacity: 0.45, fog: false })); glow.rotation.x = -Math.PI / 2; glow.position.set(0, -0.53, -38); G.add(glow); glow.userData.noND = true; H.sbGlow = glow;
-    H.sbUpdate = (w) => { const s = w.sb || {}; sun.visible = glow.visible = !!s.sun; H.sbSabay.visible = !!s.sabay; H.sbFlip.visible = !!s.flip;
+    // always-moving life: gulls circling over the sea, clouds drifting, the sea pattern sliding, boats rolling, palm fronds swaying
+    H.sbGulls = []; for (let i = 0; i < 6; i++) { const gl = group({ parent: G }); const wm = toon('#f6f6f2'); const body = sph(0.1, wm, { parent: gl, cast: false }); body.scale.set(0.7, 0.6, 1.8);
+      const wl = []; for (const sd of [-1, 1]) { const wg = group({ parent: gl, x: sd * 0.05 }); const m = tbox(0.55, 0.02, 0.18, wm, { parent: wg, x: sd * 0.27, cast: false }); tbox(0.12, 0.022, 0.12, toon('#3a3a3e'), { parent: m, x: sd * 0.24, cast: false }); wl.push([wg, sd]); }
+      gl.userData = { wl, r: 6 + i * 2.2, cz: -14 - i * 3.5, cx: -6 + i * 2.5, y: 4.5 + (i % 3) * 1.4, sp: 0.006 + (i % 4) * 0.0015, ph: i * 1.3 }; H.sbGulls.push(gl); }
+    H.sbClouds = []; for (let i = 0; i < 9; i++) { const cg = group({ parent: G }); const cm = new THREE.MeshBasicMaterial({ color: '#fff4ec', transparent: true, opacity: 0.85, fog: false });
+      for (let k = 0; k < 5; k++) { const b = sph(1.6 + (k % 3) * 0.7, cm, { parent: cg, x: (k - 2) * 1.9, y: (k % 2) * 0.6, cast: false }); b.scale.set(1.3, 0.6, 1); b.userData.noND = true; }
+      cg.userData = { x0: -60 + i * 14, y: 14 + (i % 3) * 4, z: -75 - (i % 4) * 6, sp: 0.01 + (i % 3) * 0.006 }; H.sbClouds.push(cg); }
+    H.sbUpdate = (w) => { const s = w.sb || {}; sun.visible = glow.visible = !!s.sun;
+      { const f = w.f || 0, st = (w.wind || 0); se.offset.set(f * 0.0009, f * 0.0013);
+        H.sbGulls.forEach((g) => { const u = g.userData, a = f * u.sp * (1 + st) + u.ph; g.visible = st < 0.5; g.position.set(u.cx + Math.cos(a) * u.r, u.y + 0.4 * Math.sin(a * 3), u.cz + Math.sin(a) * u.r * 0.5); g.rotation.set(0, -a + Math.PI, 0.25 * Math.sin(a));
+          const fl = Math.sin(f * 0.35 + u.ph * 4) * 0.55; u.wl.forEach(([wg, sd]) => (wg.rotation.z = sd * fl)); });
+        H.sbClouds.forEach((c) => { const u = c.userData; c.visible = st < 0.5; c.position.set(((u.x0 + f * u.sp + 70) % 140) - 70, u.y, u.z); });
+        (H.sbLeaves || []).forEach((l, i) => { const r = l.userData.r0, k = 1 + st * 4; l.rotation.set(r.x + 0.06 * k * Math.sin(f * 0.07 + i * 0.9), r.y + 0.03 * k * Math.sin(f * 0.05 + i), r.z + 0.05 * k * Math.sin(f * 0.09 + i * 1.3)); }); } H.sbSabay.visible = !!s.sabay; H.sbFlip.visible = !!s.flip;
       if (s.flip) { H.sbFlip.position.set(s.flip[0], -0.1 + 0.08 * Math.sin((w.f || 0) * 0.15), s.flip[1]); H.sbFlip.rotation.x = 0.12 * Math.sin((w.f || 0) * 0.11); }
-      H.sbBoats.forEach((b, i) => { b.visible = s.boats !== false; b.position.y = -0.62 + 0.03 * Math.sin((w.f || 0) * 0.05 + i * 2); });
+      H.sbBoats.forEach((b, i) => { b.visible = s.boats !== false; b.position.y = -0.62 + 0.035 * Math.sin((w.f || 0) * 0.05 + i * 2); b.rotation.z = 0.03 * Math.sin((w.f || 0) * 0.04 + i * 1.7); b.rotation.x = 0.015 * Math.sin((w.f || 0) * 0.033 + i); });
       if (s.sabayMove != null) { H.sbSabay.position.set(2.95 + s.sabayMove[0], -0.62 + 0.03 * Math.sin((w.f || 0) * 0.05), s.sabayMove[1]); H.sbSabay.rotation.y = (s.sabayMove[2] ?? 0) * Math.PI / 180; } else { H.sbSabay.position.set(2.95, -0.62 + 0.03 * Math.sin((w.f || 0) * 0.05), 0.0); H.sbSabay.rotation.y = 0; }
       const c = s.car; H.sbCar.visible = !!c; if (c) { H.sbCar.position.set(c[0], 0, c[1]); H.sbCar.rotation.y = (c[2] || 0) * Math.PI / 180; }
       H.sbStall.visible = s.stall !== false; H.sbSpill.visible = !!s.spill; };
@@ -2551,6 +2568,10 @@ export const build = () => {
       pl(K.bike, kw.bike); pl(K.tubFree, kw.tub); K.wheels.forEach((wh) => (wh.rotation.x = kw.spin || 0));
       K.cup.visible = !!kw.cup; K.pan.visible = !!kw.pan; K.baunO.visible = !!kw.baunO; K.basket.visible = !!kw.basket; K.lunchN.visible = !!kw.lunchN;
       K.meals.forEach((m, i) => (m.visible = i < (kw.meals ?? 8))); K.fan.visible = !!kw.fan; K.chair.visible = !!kw.fan; K.fanBl.rotation.z = -f * 0.9; K.fanHd.rotation.y = -0.6 + 0.5 * Math.sin(f * 0.02); }
+    { const f = w.f || 0; if (H.hospCur) { H.hospCur.rotation.set(0.03 * Math.sin(f * 0.04), Math.PI / 2 + 0.04 * Math.sin(f * 0.03), 0.015 * Math.sin(f * 0.05)); H.hospDrip.position.y = 1.6 - ((f % 40) / 40) * 0.18; H.hospDrip.visible = (f % 40) < 34;
+        H.hospBeat.forEach((d, k) => { const x = ((k - f * 0.35) % 22 + 22) % 22, b = x % 11; d.position.y = (b > 4 && b < 6 ? 0.09 * Math.sin((b - 4) * Math.PI) : 0) - (b > 6 && b < 7 ? 0.03 : 0); }); }
+      if (H.houseCur) H.houseCur.rotation.set(0.05 * Math.sin(f * 0.045), Math.PI / 2 + 0.06 * Math.sin(f * 0.032), 0.02 * Math.sin(f * 0.06));
+      if (H.clsFan) H.clsFan.rotation.y = -f * 0.35; }
     H.rainAt(w.f || 0, w.rain || 0, w.rainX ?? X.street, w.rainZ ?? 0);
     if (H.winHD) { H.winHD.visible = !!w.houseDay; H.winHN.visible = !w.houseDay; }
     const wind = w.wind || 0; H.cloth.forEach((c, i) => { c.rotation.x = -wind * (0.9 + 0.3 * Math.sin((w.f || 0) * 0.5 + i * 1.7)); c.rotation.z = wind * 0.2 * Math.sin((w.f || 0) * 0.37 + i); });

@@ -158,6 +158,11 @@ window.renderFrame = (f) => {
     if (a.on) { jointOf(a.on, a.part, a.side ?? 1).getWorldPosition(PV); const off = a.off || [0, -0.08, 0], cr = CH[a.on].root.rotation.y, c = Math.cos(cr), s_ = Math.sin(cr); o.position.set(PV.x + off[0] * c + off[2] * s_, PV.y + off[1], PV.z - off[0] * s_ + off[2] * c); if (a.follow) o.rotation.y += cr; } else o.position.set(...a.at); }
   if (S.track) { const tr = typeof S.track === 'function' ? S.track(f) : S.track; jointOf(tr.c, tr.part, tr.side ?? 1).getWorldPosition(PV); const L = [PV.x + (tr.lo?.[0] || 0), PV.y + (tr.lo?.[1] || 0), PV.z + (tr.lo?.[2] || 0)];
     st.look = L; st.pos = [L[0] + tr.off[0], L[1] + tr.off[1], L[2] + tr.off[2]]; if (tr.fov) st.fov = tr.fov * T.fov; if (tr.roll != null) st.roll = tr.roll; }
+  { // the camera never stands still: a slow push-in through every shot plus a soft handheld drift
+    const P = st.pos, L = st.look, dx = L[0] - P[0], dy = L[1] - P[1], dz = L[2] - P[2], dist = Math.hypot(dx, dy, dz) || 1, tIn = f - S.a;
+    const push = Math.min(0.0006 * tIn, 0.07) * (S.noPush ? 0 : 1), hs = 0.012 * Math.min(2.5, Math.max(1, dist * 0.35));
+    st.pos = [P[0] + dx * push + hs * Math.sin(f * 0.037 + 1), P[1] + dy * push + hs * 0.6 * Math.sin(f * 0.051 + 2), P[2] + dz * push + hs * Math.sin(f * 0.029 + 3)];
+    st.look = [L[0] + hs * 0.4 * Math.sin(f * 0.031), L[1] + hs * 0.3 * Math.sin(f * 0.043 + 1), L[2] + hs * 0.4 * Math.sin(f * 0.027 + 2)]; }
   setCam(st, sh);
   if (S.track) { camera.updateMatrixWorld(true); TXT.forEach((t) => { if (t !== H.notice && part(t)) t.userData.cut = true; else t.userData.cut = false; }); } else TXT.forEach((t) => { t.userData.cut = false; });
   applyLight(S.light || 'street', S.at || [0, 0, 2], null, 0, S.span || 9);
@@ -167,7 +172,7 @@ window.renderFrame = (f) => {
   const d = S.dof ? S.dof(f) : { c: 0 }, L = lookAt(f);
   look.cInf = d.c; look.focus = d.pt ? camera.position.distanceTo(new THREE.Vector3(...d.pt)) : 10;
   look.flash = L.flash || 0; Object.assign(look, T.look);
-  Object.assign(look, { bloom: 0.28, rays: 0, dust: 0, warm: 0.12, time: f / 30, vig: 0.34 }, S.fx || {});
+  Object.assign(look, { bloom: 0.28, rays: 0, dust: S.set === 'pant' ? 0.12 : 0.3, warm: 0.12, time: f / 30, vig: 0.34 }, S.fx || {});
   if (L.fade) look.fade = Math.max(look.fade || 0, L.fade);
   renderAll();
   OG.drawImage(document.getElementById('c'), 0, 0); drawOverlays(OG, f, STORY.OVERLAYS || []);
