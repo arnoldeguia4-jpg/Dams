@@ -908,3 +908,28 @@ const ntDayK = (g, o, t, tl) => { const k = popIn(t, 5, 9); g.save(); ntDim(g, o
   const kh = ss((t - 0.45) * 5); if (kh > 0) { g.save(); g.globalAlpha = kh; g.fillStyle = 'rgba(255,255,255,0.95)'; rr(g, -280, 300, 560, 110, 55); g.fill(); plain(g, '♥', -210, 360, 56, '#e8384a', 80, 'center', 'bold'); plain(g, 'Ivan reacted to your story', -160, 362, 30, '#1a1a22', 420, 'left', 'bold'); g.restore(); }
   g.restore(); };
 Object.assign(KIND, { ntMsg: ntMsgK, ntDay: ntDayK });
+// ===== "Ikatlong Beses": the video call pill (top band) and the chat card (messages pop in one by one; mine in blue on the right) =====
+const ikAv = (g, x, y, r, ch, c) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 4; g.stroke(); plain(g, ch, x, y + 4, r * 1.05, '#ffffff', r * 2, 'center', 'bold'); };
+const ikCallK = (g, o, t, tl) => { const k = popIn(t, 6, 10); g.save(); g.translate(W / 2, o.y ?? 250); g.scale(k, k); const end = o.end != null && t > o.end;
+  g.fillStyle = 'rgba(20,18,28,0.9)'; rr(g, -430, -84, 860, 168, 84); g.fill(); ikAv(g, -340, 0, 56, 'J', '#c8486a'); g.fillStyle = end ? '#e04040' : '#3ac060'; g.beginPath(); g.arc(-292, -44, 14, 0, 7); g.fill();
+  txt(g, o.name || 'Jessa', -250, -28, 50, '#fff', 420, { ow: 0, align: 'left' }); const s = Math.floor((o.t0 || 0) + tl), mm = Math.floor(s / 60), sc = s % 60;
+  plain(g, end ? 'Call ended' : 'video call • ' + mm + ':' + String(sc).padStart(2, '0'), -250, 36, 32, end ? '#ff6a6a' : '#cfd6e0', 520, 'left', end ? 'bold' : '');
+  g.fillStyle = '#e04040'; g.beginPath(); g.arc(350, 0, 50, 0, 7); g.fill(); g.fillStyle = '#fff'; g.save(); g.translate(350, 0); g.rotate(2.3); rr(g, -25, -9, 50, 18, 8); g.fill(); g.restore(); g.restore(); };
+const ikChatK = (g, o, t, tl) => { const k = popIn(t, 5, 9); g.save(); ntDim(g, o, tl); g.translate(W / 2, o.y ?? 470);
+  g.font = 'bold 38px Arial'; const lay = o.msgs.map(([s, mine, at]) => { const words = s.split(' '), lines = []; let cur = ''; for (const w_ of words) { const tt = cur ? cur + ' ' + w_ : w_; if (g.measureText(tt).width > 560) { lines.push(cur); cur = w_; } else cur = tt; } lines.push(cur);
+    return { lines, mine, at, bw: Math.min(660, Math.max(...lines.map((l) => g.measureText(l).width)) + 70), bh: lines.length * 52 + 36 }; });
+  const hh = 200 + lay.reduce((a, m) => a + m.bh + 26, 0) + (o.seen ? 40 : 0); g.scale(k, k);
+  g.fillStyle = 'rgba(250,250,252,0.98)'; rr(g, -450, -hh / 2, 900, hh, 46); g.fill(); g.fillStyle = '#7a1e2e'; rr(g, -450, -hh / 2, 900, 120, 46); g.fill(); g.fillRect(-450, -hh / 2 + 70, 900, 50);
+  ikAv(g, -370, -hh / 2 + 60, 38, o.from[0], '#c8486a'); plain(g, o.from, -310, -hh / 2 + 62, 42, '#ffffff', 560, 'left', 'bold'); if (o.time) plain(g, o.time, 400, -hh / 2 + 62, 30, '#f2dce0', 200, 'right', 'bold');
+  let y = -hh / 2 + 160; for (const m of lay) { const a = ss((t - (m.at || 0)) * 8); if (a > 0) { g.globalAlpha = a; const x0 = m.mine ? 410 - m.bw : -410; g.fillStyle = m.mine ? '#2a6ad8' : '#e8e8ee'; rr(g, x0, y, m.bw, m.bh, 32); g.fill();
+      m.lines.forEach((l, i) => plain(g, l, x0 + 35, y + 46 + i * 52, 38, m.mine ? '#ffffff' : '#1a1a22', 600, 'left', 'bold')); g.globalAlpha = 1; } y += m.bh + 26; }
+  if (o.seen && t > o.seen) plain(g, 'Seen', 410, y + 10, 30, '#8a8d93', 200, 'right', 'bold');
+  g.restore(); };
+// a voice message bubble (her), with the play bar filling
+const ikVmK = (g, o, t, tl) => { const k = popIn(t, 5, 9); g.save(); ntDim(g, o, tl); g.translate(W / 2, o.y ?? 470); g.scale(k, k); const hh = 420;
+  g.fillStyle = 'rgba(250,250,252,0.98)'; rr(g, -450, -hh / 2, 900, hh, 46); g.fill(); g.fillStyle = '#7a1e2e'; rr(g, -450, -hh / 2, 900, 120, 46); g.fill(); g.fillRect(-450, -hh / 2 + 70, 900, 50);
+  ikAv(g, -370, -hh / 2 + 60, 38, 'J', '#c8486a'); plain(g, 'Jessa', -310, -hh / 2 + 62, 42, '#ffffff', 560, 'left', 'bold'); plain(g, o.time || '11:48 PM', 400, -hh / 2 + 62, 30, '#f2dce0', 200, 'right', 'bold');
+  g.fillStyle = '#e8e8ee'; rr(g, -410, -40, 700, 130, 40); g.fill(); g.fillStyle = '#7a1e2e'; g.beginPath(); g.arc(-340, 25, 40, 0, 7); g.fill(); g.fillStyle = '#fff'; g.fillRect(-354, 8, 10, 34); g.fillRect(-334, 8, 10, 34);
+  const p = cl(tl / (o.len || 4.6)); for (let i = 0; i < 26; i++) { const x = -270 + i * 20, h2 = 12 + 50 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.6)); g.fillStyle = i / 26 < p ? '#7a1e2e' : '#b8bcc4'; rr(g, x, 25 - h2 / 2, 11, h2, 5); g.fill(); }
+  plain(g, '0:0' + Math.min(5, Math.floor(p * 5)) + ' / 0:05', 400, 150, 30, '#65676b', 300, 'right', ''); g.restore(); };
+Object.assign(KIND, { ikCall: ikCallK, ikChat: ikChatK, ikVm: ikVmK });

@@ -31,7 +31,7 @@ const CH = {}; import { DEFS } from './char3d.js';
 { const SK = ['#c08a5e', '#d8a67c', '#9a6440', '#b8784a', '#c98a5e', '#a8704a', '#d29a70', '#b88a60', '#c8926a']; const HR = ['bun', 'neat', 'bob', 'messy', 'long', 'neat', 'pony', 'curls', 'neat'];
   for (let i = 1; i <= 9; i++) DEFS['gsB' + i] = { ...DEFS['gst' + (((i + 3) % 9) + 1)], skin: SK[i - 1], hair: HR[i - 1] }; }
 Object.assign(DEFS, { gM2: { ...DEFS.gM, skin: '#c48a5e', hair: 'messy' }, gF2: { ...DEFS.gF, hair: 'bob', skin: '#b8784a' }, gM3: { ...DEFS.gM, skin: '#d8a67c', torso: 'toga', h: 1.7 }, gF3: { ...DEFS.gF, hair: 'bun', skin: '#c8926a', torso: 'toga' } });
-for (const k of ['ntMikaS', 'ntMikaH', 'ntMikaN', 'ntMikaG', 'ntMikaR', 'ntMikaC', 'ntIvan', 'ntIvanH', 'ntIvanW', 'lola', 'ntMC', 'ntBoss', 'gst1', 'gst2', 'gst3', 'gst4', 'gst5', 'gst6', 'gst7', 'gst8', 'gF3', 'gM3', 'gsB1', 'gsB2']) CH[k] = makeChar(k);
+for (const k of ['ikLanceS', 'ikLanceC', 'ikLanceG', 'ikLanceH', 'ikJessaS', 'ikJessaC', 'ikJessaG', 'ikJessaK', 'ikMigo', 'ikMigoS', 'ikNanay', 'ikTatay', 'ikX1', 'ikX2', 'ikX3', 'ikX4', 'ntMC', 'gF3', 'gM3', 'gst3', 'gst6', 'gst7', 'gst8']) CH[k] = makeChar(k);
 import { scene } from './engine.js';
 const mkCupN = (parent) => { const p = new THREE.Group(); parent.add(p); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.04, 0.1, 16), new THREE.MeshToonMaterial({ color: '#f2f2ee' })); c.position.y = 0.05; p.add(c); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.025, 16), new THREE.MeshToonMaterial({ color: '#d83a2a' })); b.position.y = 0.075; p.add(b); return p; };
 const mkCamP = (parent) => { const p = new THREE.Group(); parent.add(p); const b = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.065, 0.03), new THREE.MeshToonMaterial({ color: '#1a1a1e' })); p.add(b); const l = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.02, 14), new THREE.MeshToonMaterial({ color: '#4a5a6a' })); l.rotation.x = Math.PI / 2; l.position.z = 0.02; p.add(l); p.visible = false; return p; };
@@ -108,7 +108,13 @@ const mkBasinT = (parent) => { const p = new THREE.Group(); parent.add(p); const
   for (let k = 0; k < 5; k++) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.04, 0.18), T3(['#e8486a', '#2a6aa8', '#f2c84a', '#3a8a5a', '#fbfbf8'][k])); c.position.set(-0.32 + 0.03 * k, 0.64 + 0.04 * k, -0.18); c.rotation.y = 0.3 * k; p.add(c); } return p; };
 const mkClothesN = (parent) => { const p = new THREE.Group(); parent.add(p); for (let k = 0; k < 6; k++) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.26 - 0.02 * k, 0.05, 0.2), T3(['#c86a9a', '#2a6aa8', '#f2c84a', '#3a8a5a', '#e8e2d8', '#8a3a2a'][k])); c.position.set(0.02 * Math.sin(k * 2), 0.05 * k, 0.02 * Math.cos(k * 3)); c.rotation.y = 0.5 * k; p.add(c); } return p; };
 const mkBadgeN = (parent) => { const p = new THREE.Group(); parent.add(p); const b = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.035, 0.006), T3('#f2c230')); p.add(b); return p; };
-Object.assign(PR, { medalN: mkMedalN(scene), basinT: mkBasinT(scene), clothesN: mkClothesN(scene), clothesN2: mkClothesN(scene), badgeN: mkBadgeN(scene), giftI: mkGBox(scene), duffelN: mkDuffel(scene), helmetN: mkHelmet(scene) });
+const mkGuitar = (parent) => { const p = new THREE.Group(); parent.add(p); const T = (c) => new THREE.MeshToonMaterial({ color: c });
+  const b1 = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.09, 24), T('#c8843a')); b1.rotation.x = Math.PI / 2; b1.position.y = -0.1; p.add(b1);
+  const b2 = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.09, 24), T('#c8843a')); b2.rotation.x = Math.PI / 2; b2.position.y = 0.12; p.add(b2);
+  const hole = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.092, 16), T('#2a1a10')); hole.rotation.x = Math.PI / 2; hole.position.y = 0.04; p.add(hole);
+  const nk = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.42, 0.03), T('#4a2a14')); nk.position.y = 0.44; p.add(nk); const hd = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.1, 0.035), T('#2a1a10')); hd.position.y = 0.69; p.add(hd);
+  p.visible = false; return p; };
+Object.assign(PR, { guitar: mkGuitar(scene), medalN: mkMedalN(scene), basinT: mkBasinT(scene), clothesN: mkClothesN(scene), clothesN2: mkClothesN(scene), badgeN: mkBadgeN(scene), giftI: mkGBox(scene), duffelN: mkDuffel(scene), helmetN: mkHelmet(scene) });
 
 for (const k in PR) PR[k].visible = false;
 const PV = new THREE.Vector3();

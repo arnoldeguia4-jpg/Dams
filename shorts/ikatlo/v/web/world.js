@@ -781,7 +781,7 @@ export const build = () => {
   // ================= CLASSROOM (day) =================
   { const R = room(root, X.cls, 6.4, 5.6, 3.0, T.wall('#f2ead0'), T.tiles(), [6, 6]);
     tbox(6.4, 1.0, 0.02, toon('#a8c8a0'), { parent: R, y: 0.5, z: -2.71, cast: false });
-    const bb = ctex(1024, 400, (g, w, h) => { g.fillStyle = '#2f5a42'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(255,255,255,0.06)'; for (let i = 0; i < 40; i++) g.fillRect(Math.random() * w, Math.random() * h, 60, 3); g.fillStyle = '#f6f6ee'; g.textAlign = 'center'; g.textBaseline = 'middle'; fitText(g, 'GRADE 5 - SAMPAGUITA', w / 2, h * 0.32, w * 0.8, 110); g.font = '44px LG'; fitText(g, 'Huwag kalimutan ang baon!', w / 2, h * 0.72, w * 0.78, 48); });
+    const bb = ctex(1024, 400, (g, w, h) => { g.fillStyle = '#2f5a42'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(255,255,255,0.06)'; for (let i = 0; i < 40; i++) g.fillRect(Math.random() * w, Math.random() * h, 60, 3); g.fillStyle = '#f6f6ee'; g.textAlign = 'center'; g.textBaseline = 'middle'; fitText(g, 'GRADE 12 - STEM', w / 2, h * 0.32, w * 0.8, 110); g.font = '44px LG'; fitText(g, 'Kaya natin \'to, Batch 2026!', w / 2, h * 0.72, w * 0.78, 48); });
     tbox(3.6, 1.5, 0.06, toon('#7a5a3a'), { parent: R, y: 1.65, z: -2.7 }); const bm = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.33), new THREE.MeshBasicMaterial({ map: bb })); bm.position.set(0, 1.65, -2.66); R.add(bm); H.texts.push(bm);
     const fl = ctex(512, 128, (g, w, h) => { for (let i = 0; i < 26; i++) { g.fillStyle = ['#e04a3a', '#f2d24a', '#3a8ad0', '#4aa84a'][i % 4]; g.beginPath(); g.moveTo(i * 20, 0); g.lineTo(i * 20 + 18, 0); g.lineTo(i * 20 + 9, 40); g.fill(); } });
     plane(6.2, 0.3, toon('#ffffff', fl), { parent: R, y: 2.75, z: -2.66, cast: false });
@@ -794,6 +794,10 @@ export const build = () => {
       tbox(0.46, 0.34, 0.04, toon('#a8743a'), { parent: d, y: 0.58, z: 0.2 }); tbox(0.4, 0.03, 0.3, toon('#c8945a'), { parent: d, x: 0.12, y: 0.6, z: -0.28 }); cyl(0.015, 0.015, 0.25, toon('#3a4a5a'), { parent: d, x: 0.25, y: 0.5, z: -0.2, cast: false }); }
     bulb(R, -1.2, 2.85, -0.3, H, 1.4, '#f6f2e6', 7);
     bulb(R, 1.2, 2.85, 1.0, H, 1.4, '#f6f2e6', 7);
+    // back wall (+z) with a door and a bulletin board, so the room is closed behind the students
+    tbox(6.4, 3.0, 0.15, toon('#ffffff', T.wall('#f2ead0')), { parent: R, y: 1.5, z: 2.8, tm: 2 }); tbox(6.4, 1.0, 0.02, toon('#a8c8a0'), { parent: R, y: 0.5, z: 2.71, cast: false });
+    tbox(0.95, 2.1, 0.06, toon('#7a4e2a'), { parent: R, x: 2.4, y: 1.05, z: 2.72 }); tbox(1.8, 1.0, 0.04, toon('#b8844a'), { parent: R, x: -1.2, y: 1.7, z: 2.72 });
+    for (const [x, y, c] of [[-1.65, 1.85, '#f6f2e6'], [-1.2, 1.6, '#f2d24a'], [-0.75, 1.85, '#a8d0f0'], [-1.45, 1.45, '#f6b8c8']]) tbox(0.32, 0.26, 0.01, toon(c), { parent: R, x, y, z: 2.695, cast: false });
   }
 
   // ================= PALENGKE (wet market: Nanay Cora's fish stall + Mang Ben's vegetables) =================
