@@ -2505,7 +2505,7 @@ export const build = () => {
       tbox(0.68, 0.03, 4.2, toon('#6a4e34'), { parent: b, y: 0.3, z: 0 });
       for (const s of [-1, 1]) { cyl(0.07, 0.07, 4.4, toon('#c8b070'), { parent: b, x: s * 1.55, y: 0.5, z: 0, rx: Math.PI / 2 }); for (const zz of [-1.1, 1.1]) cyl(0.035, 0.035, 1.6, toon('#b8a060'), { parent: b, x: s * 0.78, y: 0.66, z: zz, rz: Math.PI / 2 - s * 0.12 }); }
       tbox(0.34, 0.26, 0.4, toon('#2a2a30'), { parent: b, y: 0.75, z: 1.75 }); for (const zz of [-0.6, 0.6]) tbox(0.66, 0.04, 0.22, toon('#8a6a48'), { parent: b, y: 0.67, z: zz });
-      let plate = null; if (name) { plate = plane(1.5, 0.3, new THREE.MeshBasicMaterial({ map: sign(name, '', 1.5, 0.3, col, band), transparent: false }), { parent: b, x: -0.375, y: 0.46, z: 0.8, ry: -Math.PI / 2 }); H.texts.push(plate); }
+      let plate = null; if (name) { plate = plane(1.3, 0.22, new THREE.MeshBasicMaterial({ map: sign(name, '', 1.3, 0.22, '#1e3a6a', '#f6e2a8'), transparent: false }), { parent: b, x: -0.395, y: 0.6, z: 0.0, ry: -Math.PI / 2 }); H.texts.push(plate); }
       b.userData.plate = plate; return b; };
     H.sbBoats = [bangka(-2.95, -5.0, 0, '#f2f0ea', '#2a6ab0', null), bangka(2.95, -5.0, 0, '#3a8ad0', '#f2f0ea', null), bangka(-2.95, 0.0, 0, '#e8e2d2', '#c33a2c', null)];
     H.sbSabay = bangka(2.95, 0.0, 0, '#f6f4ee', '#c33a2c', 'SABAY'); H.sbSabay.visible = false;
@@ -2513,7 +2513,7 @@ export const build = () => {
     // the puto stall
     { const s = group({ parent: G, x: 2.7, z: 4.3 }); H.sbStall = s; tbox(1.1, 0.06, 0.62, toon('#b88a5a'), { parent: s, y: 0.74 }); for (const x of [-0.5, 0.5]) for (const z of [-0.26, 0.26]) tbox(0.05, 0.74, 0.05, toon('#7a5a3a'), { parent: s, x, y: 0.37, z });
       for (const x of [-0.25, 0.25]) { cyl(0.22, 0.2, 0.03, toon('#c8a060'), { parent: s, x, y: 0.79 }); for (let k = 0; k < 7; k++) { const a = k * 0.9; sph(0.045, toon(k % 3 ? '#fbf8f0' : '#f2c8d8'), { parent: s, x: x + 0.11 * Math.cos(a) * (k ? 1 : 0), y: 0.82, z: 0.11 * Math.sin(a) * (k ? 1 : 0) }).scale.set(1, 0.6, 1); } }
-      cyl(0.025, 0.025, 2.0, toon('#5a5a5e'), { parent: s, x: 0.55, y: 1.0, z: 0.3 }); cone(1.0, 0.4, toon('#e8604a'), { parent: s, x: 0.55, y: 2.1, z: 0.3, seg: 8 });
+      cyl(0.025, 0.025, 2.0, toon('#5a5a5e'), { parent: s, x: -0.5, y: 1.0, z: -0.28 }); cone(1.0, 0.4, toon('#e8604a'), { parent: s, x: -0.5, y: 2.1, z: -0.28, seg: 8 });
       H.sbPutoS = plane(0.8, 0.28, new THREE.MeshBasicMaterial({ map: sign('PUTO', 'Aling Ana', 0.8, 0.28, '#fbf2d8', '#c8402a') }), { parent: s, y: 0.55, z: 0.32 }); H.texts.push(H.sbPutoS); }
     // fish basins + crates
     for (const [x, z, c] of [[-2.2, 4.0, '#2a6ab0'], [-2.75, 4.5, '#c33a2c'], [-1.7, 4.7, '#2a8a5a']]) { const bs = group({ parent: G, x, z }); cyl(0.3, 0.24, 0.26, toon(c), { parent: bs, y: 0.13, open: true }); cyl(0.24, 0.24, 0.02, toon('#9ab8c8'), { parent: bs, y: 0.2 });

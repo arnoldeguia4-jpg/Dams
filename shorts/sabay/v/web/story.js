@@ -34,7 +34,7 @@ const SH2 = (id, a, b, set, light, p0, l0, v0, p1, l1, v1, o = {}) => { const T 
 // pant: the bench at the end of the pier (seat 0.45, faces -z); the base of the pier; the puto stall; the road (z 9)
 const BS = 0.45, BM = [-0.4, -8.9], BA = [0.4, -8.9], BC = [0.0, -8.9], BAo = [0.25, -8.9];
 const PA = [0, 1.35], PM = [0, 0.4];           // the farewell: Ana (faces -z), Miguel (faces +z)
-const SA = [2.7, 3.62], SC = [2.7, 5.05];      // behind the stall (faces +z), the customer (faces -z)
+const SA = [2.7, 3.8], SC = [2.7, 4.85];      // behind the stall (faces +z), the customer (faces -z)
 const FALL = [-0.3, 4.85];                     // where Miguel slips
 const HA = [0, 1.02], HMg = [0, 0.6];          // the dawn hug
 const NM = [-0.45, 1.9], NN = [0.45, 1.9];     // Miguel and Nora at the base of the pier
@@ -64,13 +64,13 @@ SH2('a3', A(3) - 18, Bn(3) + 4, 'pant', DY, [4.6, 1.9, 8.8], [0.5, 1.0, 2.6], 52
 SH2('a4', A(4) - 4, Bn(4) + 4, 'pant', DY, [1.6, 1.45, 7.9], [-0.3, 0.8, 4.4], 46, [1.4, 1.3, 7.4], [-0.3, 0.65, 4.8], 44);
 TKC('a5', A(5) - 4, 'pant', DY, 'sbAnaY', 0, -1, 0.5, 0.44, { deg: 34 });
 SH2('a6', A(6) - 4, at(6, 0.55), 'pant', DY, [1.2, 1.5, 8.5], [1.1, 1.1, 5.1], 44, [1.15, 1.45, 8.1], [1.0, 1.15, 5.1], 40);
-SH2('a6b', at(6, 0.55), Bn(6) + 4, 'pant', DY, [4.7, 1.5, 4.9], [2.7, 1.15, 4.3], 42, [4.5, 1.45, 4.7], [2.7, 1.15, 4.3], 38);
+SH2('a6b', at(6, 0.55), Bn(6) + 4, 'pant', DY, [6.1, 1.55, 4.4], [2.7, 1.2, 4.33], 44, [5.9, 1.5, 4.4], [2.7, 1.2, 4.33], 41);
 // ANG PANGAKO (sunset, the bench at the end of the pier)
 SH2('b7', A(7) - 18, Bn(7) + 4, 'pant', DU, [-1.7, 1.05, -11.4], [0, 0.85, -8.9], 46, [-1.35, 1.0, -11.0], [0, 0.85, -8.9], 40);
-TKC('b8', A(8) - 4, 'pant', DU, 'sbAnaY', 180, -1, 0.5, 0.44, { deg: 34 });
-TKC('b9', A(9) - 4, 'pant', DU, 'sbMigY', 180, 1, 0.5, 0.44, { deg: 34 });
-TKC('b10', A(10) - 4, 'pant', DU, 'sbAnaY', 180, -1, 0.48, 0.42, { deg: 30 });
-SH2('b10b', at(10, 0.6), Bn(10) + 4, 'pant', DU, [0, 1.0, -11.2], [0, 0.85, -8.9], 40, [0, 0.98, -10.9], [0, 0.85, -8.9], 36);
+TKC('b8', A(8) - 4, 'pant', DU, 'sbAnaY', 180, 1, 0.5, 0.44, { deg: 34 });
+TKC('b9', A(9) - 4, 'pant', DU, 'sbMigY', 180, -1, 0.5, 0.44, { deg: 34 });
+TKC('b10', A(10) - 4, 'pant', DU, 'sbAnaY', 180, 1, 0.48, 0.42, { deg: 30 });
+SH2('b10b', at(10, 0.6), Bn(10) + 4, 'pant', DU, [0, 1.05, -12.5], [0, 0.85, -8.9], 40, [0, 1.02, -12.2], [0, 0.85, -8.9], 38);
 // ANG BAGYO (night storm at sea, then dawn at the pier)
 SH2('c11', A(11) - 18, Bn(11) + 4, 'pant', ST, [-10.6, 0.35, -21.6], [-12.6, -0.2, -24.6], 46, [-10.9, 0.3, -22.1], [-12.6, -0.2, -24.6], 42, { night: true });
 SH2('c12', A(12) - 4, Bn(12) + 4, 'pant', DW, [1.7, 1.5, 3.7], [0, 1.0, -1.6], 48, [1.5, 1.45, 3.4], [0, 1.05, -0.6], 44);
@@ -78,11 +78,11 @@ TKC('c13', A(13) - 4, 'pant', DW, 'sbAnaY', 180, -1, 0.52, 0.46, { deg: 36 });
 SH2('c14', A(14) - 4, Bn(14) + 4, 'pant', DW, [2.7, 1.45, 0.4], [0, 1.15, 0.8], 44, [2.45, 1.4, 0.6], [0, 1.15, 0.8], 40);
 // ANG PLANO (Miguel's house at night, the savings tin)
 SH2('h15', A(15) - 18, Bn(15) + 4, 'house', HO, [1.1, 1.5, 2.5], [0.2, 0.9, -0.4], 50, [0.9, 1.45, 2.15], [0.2, 0.9, -0.4], 46, { night: true });
-TKC('h16', A(16) - 4, 'house', HO, 'sbNoraY', fNS, 1, 0.5, 0.44, { deg: 30, night: true });
-TKC('h17', A(17) - 4, 'house', HO, 'sbMigH', 90, 1, 0.5, 0.44, { deg: 34, night: true });
+TKC('h16', A(16) - 4, 'house', HO, 'sbNoraY', -90, 1, 0.5, 0.44, { deg: 30, night: true });
+TKC('h17', A(17) - 4, 'house', HO, 'sbMigH', 90, -1, 0.5, 0.44, { deg: 34, night: true });
 // ANG PAGBABAGO (Ana thin and quiet; the white car; Nora worried)
 SH2('d18', A(18) - 18, Bn(18) + 4, 'pant', DY, [3.6, 1.5, 10.7], [-1.5, 1.05, 8.4], 46, [3.4, 1.45, 10.4], [0.5, 1.05, 8.4], 44);
-SH2('d19', A(19) - 4, Bn(19) + 4, 'pant', DY, [-0.7, 1.55, 4.5], [0.8, 1.1, 8.2], 46, [-0.5, 1.5, 4.8], [0.9, 1.1, 8.2], 42);
+SH2('d19', A(19) - 4, Bn(19) + 4, 'pant', DY, [1.5, 1.55, 4.3], [1.6, 1.2, 7.9], 44, [1.6, 1.5, 4.6], [1.8, 1.2, 7.9], 40);
 TKC('d20', A(20) - 4, 'pant', DY, 'sbNoraY', -90, 1, 0.5, 0.44, { deg: 42 });
 TKC('d21', A(21) - 4, 'pant', DY, 'sbMigY', 90, -1, 0.5, 0.44, { deg: 42 });
 // ANG PAALAM (sunset, the base of the pier, the white car waiting on the road)
@@ -100,7 +100,7 @@ SH2('g30', A(30) - 4, Bn(30) + 4, 'pant', DY, [3.8, 1.8, 7.5], [0, 0.9, 0.5], 50
 TKC('g31', A(31) - 4, 'pant', DY, 'sbNoraO', -90, 1, 0.5, 0.44, { deg: 42 });
 TKS('g32', A(32) - 4, 'pant', DU, 'sbMigO', 180, 0.56, 0.46, { fov: 33, dy: -0.16 });
 // ANG ORAS NG KATOTOHANAN (2026, the hospital in Manila)
-SH2('o33', A(33) - 18, Bn(33) + 4, 'hosp', HP, [2.0, 1.5, 3.0], [0.3, 1.15, 0.9], 50, [1.8, 1.45, 2.65], [0.3, 1.15, 0.9], 46);
+SH2('o33', A(33) - 18, Bn(33) + 4, 'hosp', HP, [0.3, 1.55, 5.3], [0.3, 1.2, 1.1], 50, [0.3, 1.5, 5.0], [0.35, 1.2, 1.1], 48);
 TKC('o34', A(34) - 4, 'hosp', HP, 'sbMigO', -90, 1, 0.5, 0.44, { deg: 38 });
 TKC('o35', A(35) - 4, 'hosp', HP, 'sbRafO', 90, -1, 0.5, 0.44, { deg: 38 });
 TKC('o36', A(36) - 4, 'hosp', HP, 'sbMigO', -90, 1, 0.48, 0.42, { deg: 38 });
@@ -111,7 +111,7 @@ TKC('o38b', at(38, 0.72), 'hosp', HP, 'sbMigO', -90, 1, 0.44, 0.38, { deg: 30 })
 SH2('r39', A(39) - 50, Bn(39) + 4, 'hosp', HP, [1.6, 1.45, 1.7], [-0.2, 1.0, -0.6], 48, [1.4, 1.4, 1.4], [-0.2, 1.0, -0.6], 44);
 TKS('r40', A(40) - 4, 'hosp', HP, 'sbAnaS', 0, 0.5, 0.42, { fov: 33, dy: -0.14 });
 TKC('r41', A(41) - 4, 'hosp', HP, 'sbRafY', fRH, 1, 0.5, 0.44, { deg: 30 });
-TKC('r42', A(42) - 4, 'hosp', HP, 'sbAnaS', 0, -1, 0.48, 0.42, { deg: 30 });
+TKC('r42', A(42) - 4, 'hosp', HP, 'sbAnaS', 0, 1, 0.48, 0.42, { deg: 30 });
 // ANG LATA (Ana outside Miguel's house at night, listening)
 SH2('l43', A(43) - 18, Bn(43) + 4, 'house', HO, [2.0, 1.5, 0.25], [1.2, 1.25, 1.95], 44, [1.95, 1.48, 0.4], [1.2, 1.25, 1.95], 40, { night: true });
 TKC('l44', A(44) - 4, 'house', HO, 'sbMigH', 90, -1, 0.5, 0.44, { deg: 32, night: true });
@@ -132,10 +132,10 @@ SH2('s54', A(54) - 4, Bn(54) + 4, 'cls', DY, [1.5, 1.5, 1.7], [0, 1.15, -1.4], 4
 SH2('v55', A(55) - 18, Bn(55) + 4, 'pant', DY, [2.7, 1.5, 10.5], [-2.2, 1.1, 8.4], 46, [2.5, 1.45, 10.3], [-1.2, 1.1, 8.3], 44);
 SH2('v56', A(56) - 4, at(56, 0.6), 'pant', DY, [-1.3, 1.6, 7.4], [-0.1, 1.0, 2.2], 34, [-1.25, 1.58, 7.1], [-0.1, 1.0, 2.2], 30);
 TKS('v56b', at(56, 0.6), 'pant', DY, 'sbAnaO', 180, 0.5, 0.44, { fov: 33, dy: -0.12 });
-SH2('v57', A(57) - 4, Bn(57) + 4, 'pant', DY, [-4.8, 1.5, 10.3], [-1.6, 1.1, 8.2], 46, [-4.7, 1.48, 10.1], [-3.2, 1.1, 8.3], 44);
+SH2('v57', A(57) - 4, Bn(57) + 4, 'pant', DY, [-9.2, 1.5, 10.6], [-2.6, 1.1, 8.2], 44, [-9.0, 1.48, 10.4], [-4.6, 1.1, 8.3], 42);
 TKS('v58', A(58) - 4, 'pant', DU, 'sbAnaO', 180, 0.58, 0.48, { fov: 33, dy: -0.16 });
 // ANG PANTALAN (2026, December, five in the afternoon)
-SH2('x59', A(59) - 18, Bn(59) + 4, 'pant', DU, [2.9, 1.35, -10.3], [0.4, 0.95, -7.8], 50, [2.65, 1.3, -10.0], [0.4, 0.95, -8.2], 46);
+SH2('x59', A(59) - 18, Bn(59) + 4, 'pant', DU, [2.2, 1.3, -11.3], [0.35, 0.95, -8.5], 54, [2.05, 1.28, -11.1], [0.4, 0.95, -8.6], 50);
 TKC('x60', A(60) - 4, 'pant', DU, 'sbMigO', fMX, 1, 0.5, 0.44, { deg: 26 });
 TKC('x61', A(61) - 4, 'pant', DU, 'sbAnaO', 90, 1, 0.5, 0.44, { deg: 42 });
 TKC('x62', A(62) - 4, 'pant', DU, 'sbMigO', -90, -1, 0.5, 0.44, { deg: 42 });
@@ -144,19 +144,19 @@ TKC('x64', A(64) - 4, 'pant', DU, 'sbMigO', -90, -1, 0.48, 0.42, { deg: 40 });
 TKC('x65', A(65) - 4, 'pant', DU, 'sbAnaO', 90, 1, 0.48, 0.42, { deg: 40 });
 TKC('x66', A(66) - 4, 'pant', DU, 'sbMigO', -90, -1, 0.44, 0.38, { deg: 36 });
 // ANG KABIBE
-SH2('k67', A(67) - 18, Bn(67) + 4, 'pant', DU, [0.45, 1.45, -10.5], [0.45, 1.2, -8.15], 36, [0.45, 1.45, -10.2], [0.45, 1.22, -8.15], 32);
+SH2('k67', A(67) - 18, Bn(67) + 4, 'pant', DU, [0.45, 1.45, -4.6], [0.45, 1.2, -8.15], 40, [0.45, 1.45, -4.9], [0.45, 1.22, -8.15], 38);
 TKC('k68', A(68) - 4, 'pant', DU, 'sbMigO', -90, -1, 0.48, 0.42, { deg: 40 });
-SH2('k69', A(69) - 4, Bn(69) + 4, 'pant', DU, [0.45, 1.5, -10.0], [0.45, 1.35, -8.15], 30, [0.45, 1.5, -9.8], [0.45, 1.38, -8.15], 27);
+SH2('k69', A(69) - 4, Bn(69) + 4, 'pant', DU, [0.45, 1.5, -4.8], [0.45, 1.35, -8.15], 36, [0.45, 1.5, -5.0], [0.45, 1.38, -8.15], 34);
 TKC('k70', A(70) - 4, 'pant', DU, 'sbMigO', -90, -1, 0.48, 0.42, { deg: 40 });
 // ANG BANGKA: the SABAY at its berth
-SH2('y71', A(71) - 18, at(71, 0.55), 'pant', DU, [-0.4, 1.6, 0.95], [2.58, -0.12, 0.8], 50, [-0.3, 1.5, 0.9], [2.58, -0.12, 0.8], 46);
-SH2('y71b', at(71, 0.55), Bn(71) + 4, 'pant', DU, [2.05, 1.3, -1.0], [0.6, 1.25, -1.0], 44, [2.0, 1.28, -1.0], [0.6, 1.28, -1.0], 40);
-TKC('y72', A(72) - 4, 'pant', DU, 'sbMigO', 60, 1, 0.5, 0.44, { deg: 26 });
-TKC('y73', A(73) - 4, 'pant', DU, 'sbAnaO', 120, -1, 0.48, 0.42, { deg: 26 });
-TKC('y74', A(74) - 4, 'pant', DU, 'sbMigO', 60, 1, 0.48, 0.42, { deg: 26 });
+SH2('y71', A(71) - 18, at(71, 0.55), 'pant', DU, [-0.5, 1.6, 0.0], [2.58, -0.12, 0.0], 48, [-0.4, 1.5, 0.0], [2.58, -0.12, 0.0], 44);
+SH2('y71b', at(71, 0.55), Bn(71) + 4, 'pant', DU, [3.6, 1.35, -1.0], [0.6, 1.25, -1.0], 44, [3.5, 1.33, -1.0], [0.6, 1.28, -1.0], 41);
+TKC('y72', A(72) - 4, 'pant', DU, 'sbMigO', 30, -1, 0.5, 0.44, { deg: 26 });
+TKC('y73', A(73) - 4, 'pant', DU, 'sbAnaO', 150, 1, 0.48, 0.42, { deg: 26 });
+TKC('y74', A(74) - 4, 'pant', DU, 'sbMigO', 30, -1, 0.48, 0.42, { deg: 26 });
 // WAKAS: out to sea in the SABAY; Nora and her son wave from the pier
 SH2('w75', A(75) - 18, Bn(75) + 4, 'pant', DU, [0.5, 2.0, 2.6], [4.5, 0.0, -7.5], 46, [0.6, 2.1, 2.2], [6.5, 0.0, -10.5], 42);
-SH2('w76', A(76) - 4, Bn(76) + 4, 'pant', DU, [9.8, 1.05, -9.95], [6.95, 0.35, -11.0], 44, [9.6, 1.0, -10.05], [6.95, 0.38, -11.0], 40);
+SH2('w76', A(76) - 4, Bn(76) + 4, 'pant', DU, [10.9, 1.1, -9.6], [6.95, 0.35, -11.0], 42, [10.7, 1.05, -9.65], [6.95, 0.38, -11.0], 40);
 TKC('w77', A(77) - 4, 'pant', DU, 'sbNoraO', fNW, -1, 0.5, 0.44, { deg: 30 });
 TKC('w78', A(78) - 4, 'pant', DU, 'sbMigO', 160, 1, 0.48, 0.42, { deg: 30 });
 TKC('w79', A(79) - 4, 'pant', DU, 'sbAnaO', -20, -1, 0.48, 0.42, { deg: 30 });
@@ -277,7 +277,7 @@ export const actorsAt = (f) => {
       if (is('b10', 'b10b')) { a.ex = 'warm'; a.armR = 'chest'; m.armR = 'holdHi'; shellIn('sbMigY'); m.ex = is('b10b') ? 'moved' : 'smile'; if (is('b10b')) { a.ex = 'smile'; a.head = [-14, 8, 0]; } }
       return done(); }
     // the storm at sea
-    if (is('c11')) { const m = stand('sbMigY', P([-12.4, -24.4], -1.18), 40, { seed: 2, ex: 'shock', armL: 'reach', armR: f % 40 < 20 ? 'reach' : 'open' }); m.head = [8 * Math.sin(f * 0.2), 10 * Math.sin(f * 0.13), 0]; return done(); }
+    if (is('c11')) { const m = stand('sbMigY', P([-12.4, -24.4], -1.8), 40, { seed: 2, ex: 'shock', armL: 'reach', armR: f % 40 < 20 ? 'reach' : 'open' }); m.head = [8 * Math.sin(f * 0.2), 10 * Math.sin(f * 0.13), 0]; return done(); }
     // dawn: she waited all night
     if (is('c12', 'c13', 'c14')) {
       if (is('c12')) { const a = stand('sbAnaY', P([0, 1.6]), 180, { seed: 3, ex: 'sad', armL: 'chest', armR: 'chest' });
@@ -311,13 +311,13 @@ export const actorsAt = (f) => {
       if (is('e22')) { a.ex = 'stern'; if (f > at(22, 0.8)) m.ex = 'shock'; }
       if (is('e23')) { a.ex = 'stern'; a.armR = 'offer'; shellIn('sbAnaS'); m.ex = 'shock'; }
       if (is('e24')) { m.ex = 'shock'; m.armR = 'holdHi'; shellIn('sbMigY'); m.armL = 'open'; }
-      if (is('e25')) { a.ex = 'stern'; a.armL = 'cross'; a.armR = 'cross'; shellIn('sbMigY'); m.armR = 'holdHi'; m.ex = 'shock'; }
+      if (is('e25')) { a.ex = 'stern'; a.armL = 'cross'; a.armR = 'cross'; shellIn('sbMigY'); m.armR = 'hold'; m.ex = 'shock'; }
       if (is('e26')) { m.ex = 'cry'; m.armR = 'holdHi'; m.armL = 'reach'; shellIn('sbMigY'); }
-      if (is('e27')) { a.ex = 'sad'; a.head = [0, 8, 0]; shellIn('sbMigY'); m.armR = 'holdHi'; }
+      if (is('e27')) { a.ex = 'sad'; a.head = [0, 8, 0]; shellIn('sbMigY'); m.armR = 'hold'; }
       if (is('e28', 'e28b')) { m.ex = 'cry'; m.armR = 'holdHi'; m.armL = 'face'; shellIn('sbMigY'); m.ry = is('e28b') ? 10 : 0; if (f > at(28, 0.55)) { const i = L.indexOf(a); if (i >= 0) L.splice(i, 1); const j = L.indexOf(r); if (j >= 0) L.splice(j, 1); } }
       if (is('m46')) { a.ex = 'sad'; a.armL = 'chest'; a.armR = 'chest'; tremble(a, 1); a.head = [0, 6, 0]; }
       if (is('m47')) { a.ex = f > at(47, 0.5) ? 'cry' : 'stern'; tremble(a, 0.7); m.ex = 'cry'; m.armL = 'reach'; m.armR = 'open'; }
-      if (is('m48')) { a.ex = 'cry'; tremble(a, 0.8); shellIn('sbMigY'); m.armR = 'holdHi'; }
+      if (is('m48')) { a.ex = 'cry'; tremble(a, 0.8); shellIn('sbMigY'); m.armR = 'hold'; }
       if (is('m49')) { m.ex = 'cry'; m.armR = 'holdHi'; m.armL = 'face'; shellIn('sbMigY'); if (a.x > X.pant + 1.6 && a.z > 7.6) { const j = L.indexOf(a); if (f > Bn(49) - 8) L.splice(j, 1); } }
       if (is('m50')) { r.ex = 'sad'; look(r, [2.15, 7.8], AC, 30); }
       return done(); }
@@ -357,7 +357,7 @@ export const actorsAt = (f) => {
       if (is('k70')) { m.ex = 'shy'; m.armL = 'point'; a.ex = 'moved'; }
       return done(); }
     // the SABAY at its berth
-    if (pre('y')) { const a = stand('sbAnaO', P(YA), is('y71') ? 90 : 120, { seed: 3, ex: 'moved', armL: 'mouth', armR: 'relax' }), m = stand('sbMigO', P(YM), is('y71') ? 90 : 60, { seed: 2, ex: 'smile', armL: 'relax', armR: 'point' });
+    if (pre('y')) { const a = stand('sbAnaO', P(YA), is('y71') ? 90 : 150, { seed: 3, ex: 'moved', armL: 'mouth', armR: 'relax' }), m = stand('sbMigO', P(YM), is('y71') ? 90 : 30, { seed: 2, ex: 'smile', armL: 'relax', armR: 'point' });
       if (is('y71b')) { a.ex = 'cry'; a.armL = 'mouth'; m.ex = 'smile'; a.head = [0, 0, 0]; m.head = [0, 0, 0]; }
       if (is('y72')) { look(m, YM, YA, 30); look(a, YA, YM, 30); m.ex = 'warm'; m.armR = 'point'; a.ex = 'moved'; a.armL = 'chest'; }
       if (is('y73')) { look(m, YM, YA, 30); look(a, YA, YM, 30); a.ex = 'laugh'; a.armL = 'face'; m.ex = 'smile'; }
@@ -376,9 +376,9 @@ export const actorsAt = (f) => {
   // ======================= MIGUEL'S HOUSE =======================
   if (set === 'house') { const Hh = at_(X.house);
     if (is('h15', 'h16', 'h17')) { const m = sit('sbMigH', Hh(HM), 90, 0.45, { seed: 2, ex: 'smile', armL: 'counter', armR: f % 50 < 25 ? 'count' : 'counter' }); m.head = [0, 18, 0];
-      const n = stand('sbNoraY', Hh(NS), fNS, { seed: 5, ex: 'laugh', armL: 'hips', armR: 'point' });
-      if (is('h16')) { n.armR = f % 50 < 25 ? 'point' : 'open'; look(m, HM, NS, 40); m.ex = 'shy'; }
-      if (is('h17')) { look(m, HM, NS, 40); m.ex = 'laugh'; m.armR = 'open'; m.armL = 'chest'; n.ex = 'laugh'; n.armL = 'clap'; n.armR = 'clap'; }
+      const n = sit('sbNoraY', Hh(HN), -90, 0.45, { seed: 5, ex: 'laugh', armL: 'counter', armR: 'point' });
+      if (is('h16')) { n.armR = f % 50 < 25 ? 'point' : 'open'; look(m, HM, HN, 40); m.ex = 'shy'; }
+      if (is('h17')) { look(m, HM, HN, 40); m.ex = 'laugh'; m.armR = 'open'; m.armL = 'chest'; n.ex = 'laugh'; n.armL = 'clap'; n.armR = 'clap'; }
       return done(); }
     if (is('g29')) { const m = sit('sbMigH', Hh(HM), 90, 0.45, { seed: 2, ex: 'sad', armL: 'counter', armR: 'counter' }); m.head = [0, 28, 6 * Math.sin(f * 0.03)];
       add({ p: 'btl1', at: Hh([0.25, -0.15], 0.75), ry: 0, s: 1.0 }); add({ p: 'btl2', at: Hh([0.4, -0.45], 0.75), ry: 40, s: 1.0 }); return done(); }
@@ -393,7 +393,7 @@ export const actorsAt = (f) => {
   // ======================= THE HOSPITAL =======================
   if (set === 'hosp') { const Ho = at_(X.hosp);
     if (pre('o')) { const m = stand('sbMigO', Ho(MO), -90, { seed: 2, ex: 'stern', armL: 'relax', armR: 'relax' });
-      const r = is('o33') ? walk('sbRafO', A(33) - 10, at(33, 0.8), [Ho([-1.7, 1.55]), Ho(RO)], { seed: 6, ex: 'neutral', armLw: 'swing', armRw: 'hold', armR: 'hold', ry: 90, stride: 0.75 }) : stand('sbRafO', Ho(RO), 90, { seed: 6, ex: 'neutral', armL: 'relax', armR: 'hold' });
+      const r = is('o33') ? walk('sbRafO', A(33) - 10, at(33, 0.8), [Ho([-1.25, 1.4]), Ho(RO)], { seed: 6, ex: 'neutral', armLw: 'swing', armRw: 'hold', armR: 'hold', ry: 90, stride: 0.75 }) : stand('sbRafO', Ho(RO), 90, { seed: 6, ex: 'neutral', armL: 'relax', armR: 'hold' });
       prop('folder', 'sbRafO', 'hand', 1, [0, 0.02, 0.06], { s: 1.0 });
       if (!is('o33')) { look(m, MO, RO, 30); look(r, RO, MO, 30); }
       if (is('o34')) { m.ex = 'stern'; m.armL = 'hips'; m.armR = 'open'; r.ex = 'shock'; }
