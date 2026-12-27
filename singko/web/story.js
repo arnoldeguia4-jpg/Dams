@@ -21,7 +21,7 @@ export const SHOTS = [
   S('sayo1', 363, 450, 'gold', M, [.3, 1.34, 0], 2.3, [.3, 1.36, 0], 1.8, { ox: -.3, train: 'stop' }),
   S('sayo2', 451, 530, 'gold', M, [0, 1.25, 0], 2.7, [0, 1.3, 0], 2.1, { train: 'leave' }),
   S('araw1', 531, 650, 'gold', M, [LX * .4, 1.3, 0], 6.2, [LX * .7, 1.1, 0], 4.2, { c: 2, board: 1, oy: .5 }),
-  S('araw2', 651, 750, 'gold', M, [0, 1.0, .4], 2.0, [-.2, 1.0, .4], 1.3),
+  S('araw2', 651, 750, 'gold', M, [0, 1.0, .4], 3.0, [-.04, 1.0, .4], 2.5),
   S('matanda', 751, 890, 'gold', M, [.03, 1.1, 0], 4.6, [.03, 1.12, 0], 4.2, { c: 2 }),
   S('miss', 891, 978, 'gold', M, [.02, 1.06, 0], 4.2, [.03, 1.08, 0], 3.9, { ox: .3, c: 4 }),
   S('opo', 979, 1064, 'gold', M, l1, 2.3, l1, 1.9, { ox: .3 }),
@@ -161,4 +161,4 @@ export const actorsAt = (f) => {
   if (s.rain) rain();
   return A;
 };
-export const lookAt = (f) => { let fl = 0; for (const [a, v] of [[2490, .8], [2673, .6], [4833, .55], [5471, .6]]) if (f >= a && f < a + 12) fl = Math.max(fl, v * (1 - (f - a) / 12)); return { fade: f > 8000 ? 0 : f < 6 ? 1 - f / 6 : f > 5548 ? ss(win(f, 5548, 5574)) : 0, flash: fl }; };
+export const lookAt = (f) => { let fl = 0; for (const [a, v] of [[2490, .8], [2673, .6], [4833, .55], [5471, .6]]) if (f >= a && f < a + 12) fl = Math.max(fl, v * (1 - (f - a) / 12)); return { fade: f > 8000 ? 0 : f > 5548 ? ss(win(f, 5548, 5574)) : 0, flash: fl }; };
