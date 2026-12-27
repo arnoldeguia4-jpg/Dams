@@ -138,7 +138,11 @@ export const mkSupot = (parent) => { const p = new THREE.Group(); parent.add(p);
   for (const s of [-1, 1]) { const h = new THREE.Mesh(new THREE.TorusGeometry(0.04, 0.008, 6, 14, Math.PI), new THREE.MeshPhongMaterial({ color: '#f4f2ea' })); h.position.set(s * 0.06, 0.0, 0); p.add(h); } p.visible = false; return p; };
 export const mkBandage = (parent) => { const p = new THREE.Group(); parent.add(p); const m = toon('#f6f6f2'); const a = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.065, 0.16, 12), m); a.rotation.x = Math.PI / 2; p.add(a); p.visible = false; return p; };
 export const mkPhone = (parent) => { const p = new THREE.Group(); parent.add(p); const b = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.15, 0.012), toon('#1a1c22')); b.castShadow = true; p.add(b);
-  const sc = new THREE.Mesh(new THREE.PlaneGeometry(0.064, 0.13), unlit('#8fd0ff')); sc.position.z = 0.007; sc.userData.noND = true; p.add(sc); return p; };
+  const sc = new THREE.Mesh(new THREE.PlaneGeometry(0.064, 0.13), new THREE.MeshBasicMaterial({ color: '#08090c' })); sc.position.z = 0.007; sc.userData.noND = true; p.add(sc);
+  // the back of the phone (what the viewer sees when the screen faces the holder): a camera bump and a logo dot
+  const cm = new THREE.Mesh(new THREE.BoxGeometry(0.026, 0.03, 0.004), toon('#2a2c34')); cm.position.set(-0.018, 0.05, -0.008); p.add(cm);
+  const lg = new THREE.Mesh(new THREE.CircleGeometry(0.008, 16), toon('#5a5c66')); lg.position.set(0, 0, -0.0065); lg.rotation.y = Math.PI; p.add(lg);
+  p.userData.screen = sc; return p; };
 export const mkMedal = (parent) => { const p = new THREE.Group(); parent.add(p); const rib = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.012, 6, 30, Math.PI), toon('#2a4ab0')); rib.rotation.z = Math.PI; rib.scale.set(0.9, 1.35, 1); rib.position.y = 0.17; p.add(rib);
   const d = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.01, 24), toon('#f2c230', null, { emissive: new THREE.Color('#5a4000') })); d.rotation.x = Math.PI / 2; p.add(d); return p; };
 export const mkDiploma = (parent) => { const p = new THREE.Group(); parent.add(p); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.3, 12), toon('#f4efe2')); c.rotation.z = Math.PI / 2; p.add(c);

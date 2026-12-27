@@ -2,7 +2,7 @@
 import { THREE, camera, applyLight, LIGHTS, look, renderAll, setCam, camFromKeys, kick } from './engine.js';
 import { build, mkThermos, mkDiploma, mkPlate, mkLaptop, mkMilkTea, mkPhone, mkPaper, mkBag, mkMic, mkBox, mkEnvelope, mkBill, mkKey, mkPlank, mkFolder, mkSuitcase, mkLetter, mkReceipt, mkMoney, mkTatayBox, mkBilao, mkGiftNice, mkHammer, mkFrame, mkHandset, mkBunny, mkShoebox, mkTape, mkToyJeep, mkBottle, mkCone, mkDoll, mkShopBag, mkDrawing, mkCardF, mkGoldBag, mkMilk, mkBimpo, mkDnaEnv, mkBaby, mkWallet, mkCane, mkFishball, mkUmbrellaY, mkSackP, mkRingS, mkRingBox, mkTicket, mkSupotS, mkCanS, mkCash, mkGBox, mkBouquet, mkFlute, mkDuffel, mkBall, mkHelmet } from './world.js';
 import { drawOverlays } from './ov.js';
-import { makeChar, setPose } from './char3d.js';
+import { makeChar, setPose, holdPhone } from './char3d.js';
 import * as STORY from './story.js';
 import { transAt } from './transitions.js';
 const { shotAt, worldAt, actorsAt, lookAt, TOTAL } = STORY;
@@ -126,7 +126,7 @@ const mkBasinP = (parent) => { const p = new THREE.Group(); parent.add(p); const
   for (let k = 0; k < 6; k++) { const f = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), T3('#b8c4cc')); f.scale.set(2.2, 0.6, 1); f.position.set(0.1 * Math.cos(k), 0.06, 0.1 * Math.sin(k)); f.rotation.y = k; p.add(f); } return p; };
 Object.assign(PR, { shell: mkShellP(scene), puto: mkPutoS(scene), basinF: mkBasinP(scene), basinF2: mkBasinP(scene) });
 for (const k in PR) PR[k].visible = false;
-const PV = new THREE.Vector3();
+const PV = new THREE.Vector3(), PV2 = new THREE.Vector3();
 const jointOf = (c, part, side = 1) => { const r = CH[c].rig; if (part === 'head') return r.head; if (part === 'neck') return r.neck; if (part === 'spine') return r.spine; if (part === 'foot') return r.legs.find((l) => l.s === side).ft; if (part === 'sh') return r.arms.find((a) => a.s === side).sh; if (part === 'el') return r.arms.find((a) => a.s === side).el; return r.arms.find((a) => a.s === side).hand; };
 
 const TXT = [...H.texts];
@@ -152,10 +152,16 @@ window.renderFrame = (f) => {
   let sh = T.shake ? [T.shake * Math.sin(f * 3.1), T.shake * Math.cos(f * 2.3)] : [0, 0];
   for (const [at, amp] of S.kicks || []) { const k = kick(f, at, amp); sh = [sh[0] + k * 0.6, sh[1] + k]; }
   for (const k in CH) CH[k].root.visible = false; for (const k in PR) PR[k].visible = false;
-  const acts = actorsAt(f, H, CH);
+  const acts = actorsAt(f, H, CH).concat(window.__extraActs || []);
+  if (window.__poseOv) for (const a of acts) if (a.c === window.__poseOv.c) Object.assign(a, window.__poseOv);
+  window.__acts = acts;
   for (const a of acts) if (a.c && CH[a.c]) setPose(CH[a.c], { f, ...a });
   for (const a of acts) if (a.p && PR[a.p]) { const o = PR[a.p]; o.visible = true; o.rotation.set(a.rx || 0, (a.ry || 0) * Math.PI / 180, a.rz || 0); o.scale.setScalar(a.s || 1);
-    if (a.on) { jointOf(a.on, a.part, a.side ?? 1).getWorldPosition(PV); const off = a.off || [0, -0.08, 0], cr = CH[a.on].root.rotation.y, c = Math.cos(cr), s_ = Math.sin(cr); o.position.set(PV.x + off[0] * c + off[2] * s_, PV.y + off[1], PV.z - off[0] * s_ + off[2] * c); if (a.follow) o.rotation.y += cr; } else o.position.set(...a.at); }
+    if (a.on) { jointOf(a.on, a.part, a.side ?? 1).getWorldPosition(PV); const off = a.off || [0, -0.08, 0], cr = CH[a.on].root.rotation.y, c = Math.cos(cr), s_ = Math.sin(cr); o.position.set(PV.x + off[0] * c + off[2] * s_, PV.y + off[1], PV.z - off[0] * s_ + off[2] * c); if (a.follow) o.rotation.y += cr; } else if (a.at) o.position.set(...a.at);
+    // a phone held to read: it sits in front of the palm (never inside the hand or body) with its screen turned to the holder's eyes;
+    // the screen stays dark unless a.screen is set, and its content is only shown as an overlay card while the text is being read
+    if (a.read && CH[a.read]) { o.rotation.set(0, 0, 0); a.gripErr = holdPhone(CH[a.read], o, a.side ?? 1, a); }
+    if (o.userData.screen) o.userData.screen.material.color.set(a.screen ? (a.screenCol || '#9fd4ff') : '#08090c'); }
   if (S.track) { const tr = typeof S.track === 'function' ? S.track(f) : S.track; jointOf(tr.c, tr.part, tr.side ?? 1).getWorldPosition(PV); const L = [PV.x + (tr.lo?.[0] || 0), PV.y + (tr.lo?.[1] || 0), PV.z + (tr.lo?.[2] || 0)];
     st.look = L; st.pos = [L[0] + tr.off[0], L[1] + tr.off[1], L[2] + tr.off[2]]; if (tr.fov) st.fov = tr.fov * T.fov; if (tr.roll != null) st.roll = tr.roll; }
   { // the camera never stands still: a slow push-in through every shot plus a soft handheld drift

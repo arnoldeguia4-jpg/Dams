@@ -860,12 +860,12 @@ const ARMP = {
   down: [0.05, 0.12, 0.15], relax: [0.1, 0.16, 0.35], hips: [0.0, 0.7, 1.9, 1.45], cross: [0.75, 0.12, 2.0, 1.25],
   reach: [1.25, 0.1, 0.2], offer: [0.95, 0.12, 0.6], hold: [0.55, 0.12, 1.3], holdHi: [0.9, 0.05, 1.6],
   wave: [0.2, 2.6, 0.6], point: [1.45, 0.25, 0.05], chest: [0.45, 0.08, 2.1, 1.15], mouth: [0.6, 0.1, 2.4], open: [0.6, 0.55, 0.7],
-  clap: [0.95, -0.05, 1.2, 1.0], hug: [1.1, 0.25, 1.0, 0.9], phone: [0.35, 0.3, 2.55, 0.2], count: [0.7, 0.05, 1.5, 0.4], face: [0.75, 0.1, 2.5, 0.7], shake: [0.6, 0.5, 0.9], wipe: [0.5, -0.05, 2.5], pocket: [-0.15, 0.06, 0.6], carry: [0.2, 0.5, 2.6], counter: [0.85, 0.1, 0.9],
+  clap: [0.95, -0.05, 1.2, 1.0], hug: [1.1, 0.25, 1.0, 0.9], phone: [0.35, 0.3, 2.55, 0.2], read: [0.5, 0.1, 1.95, 0.55], read2: [0.55, -0.05, 1.85, 0.75], count: [0.7, 0.05, 1.5, 0.4], face: [0.75, 0.1, 2.5, 0.7], shake: [0.6, 0.5, 0.9], wipe: [0.5, -0.05, 2.5], pocket: [-0.15, 0.06, 0.6], carry: [0.2, 0.5, 2.6], counter: [0.85, 0.1, 0.9],
   // close hugs + carrying a child: arms wrap round the other body; cradle = forearms across under the child; neck = arms round a taller person's neck
   wrap: [1.2, 0.15, 1.3, 1.25], wrapLo: [0.85, -0.28, 1.65, 0.5], cradle: [0.75, 0.06, 1.75, 0.95], neck: [1.95, -0.25, 1.35, 0.4],
 };
 // finger curl per pose: 0 = open hand, 1.5 = fist round a prop
-const CURL = { relax: 0.45, down: 0.4, swing: 0.4, counter: 0.3, hips: 1.0, cross: 0.9, reach: 0.12, offer: 0.08, hold: 1.35, holdHi: 1.35, wave: 0.05, point: 1.4, chest: 0.35, mouth: 0.5, open: 0.08, clap: 0.1, hug: 0.55, phone: 1.3, count: 0.9, face: 0.4, shake: 1.0, wipe: 0.4, pocket: 1.2, carry: 1.3, wrap: 0.6, wrapLo: 0.6, cradle: 0.5, neck: 0.6 };
+const CURL = { relax: 0.45, down: 0.4, swing: 0.4, counter: 0.3, hips: 1.0, cross: 0.9, reach: 0.12, offer: 0.08, hold: 1.35, holdHi: 1.35, wave: 0.05, point: 1.4, chest: 0.35, mouth: 0.5, open: 0.08, clap: 0.1, hug: 0.55, phone: 1.3, read: 1.25, read2: 1.25, count: 0.9, face: 0.4, shake: 1.0, wipe: 0.4, pocket: 1.2, carry: 1.3, wrap: 0.6, wrapLo: 0.6, cradle: 0.5, neck: 0.6 };
 const lerpP = (a, b, t) => a.map((v, i) => lerp(v, b[i], t));
 const armPose = (p) => (Array.isArray(p) ? p : ARMP[p] || ARMP.relax);
 
@@ -958,6 +958,31 @@ export const setPose = (C, p) => {
     e.brow.rotation.z = Math.PI / 2 + e.s * tilt;
   }
 };
+
+/** hold a phone to read: put it in front of the face (screen to the eyes, upright), then reach the hand to it (small IK on shoulder + elbow)
+ *  so the palm is behind the phone and the fingers wrap its edges; nothing passes through the hand or the body. Returns the phone's world pose. */
+const _pv = new THREE.Vector3(), _ph = new THREE.Vector3(), _pt = new THREE.Vector3(), _pe = new THREE.Vector3(), _pq = new THREE.Quaternion(), _pm = new THREE.Matrix4();
+export const holdPhone = (C, phone, side = 1, o = {}) => { const r = C.rig, A = r.arms.find((a) => a.s === side), S = r.S;
+  r.root.updateMatrixWorld(true); r.head.getWorldPosition(_pe); _pe.y += 0.02 * S;
+  const ry = r.root.rotation.y, fw = new THREE.Vector3(Math.sin(ry), 0, Math.cos(ry)), rt = new THREE.Vector3(Math.cos(ry), 0, -Math.sin(ry));
+  const dist = (o.dist ?? 0.3) * S, drop = (o.drop ?? 0.27) * S;
+  _pt.copy(_pe).addScaledVector(fw, dist).addScaledVector(rt, -side * (o.out ?? 0.035) * S); _pt.y -= drop;   // the phone's centre
+  // phone orientation: screen (+z) to the eyes, top (+y) up and a little away
+  const z = _pe.clone().sub(_pt).normalize(), up = new THREE.Vector3(0, 1, 0), x = up.clone().cross(z).normalize(), y = z.clone().cross(x).normalize();
+  _pm.makeBasis(x, y, z); phone.quaternion.setFromRotationMatrix(_pm); phone.position.copy(_pt);
+  // grip point: behind the phone, low and on the holder's side edge
+  const grip = _pt.clone().addScaledVector(z, -0.03 * S).addScaledVector(y, -0.035 * S).addScaledVector(x, (side > 0 ? -1 : 1) * 0.012 * S);
+  const err = () => { r.root.updateMatrixWorld(true); A.hand.localToWorld(_ph.set(0, -0.05 * S * 0.75, 0)); return _ph.distanceToSquared(grip); };
+  let best = err(); const st = [0.25, 0.12, 0.06, 0.03, 0.015, 0.008];
+  for (const d of st) for (let it = 0; it < 6; it++) { let moved = false;
+    for (const [obj, ax] of [[A.sh, 'x'], [A.sh, 'z'], [A.sh, 'y'], [A.el, 'x']]) for (const sg of [1, -1]) { obj.rotation[ax] += sg * d; const e = err(); if (e < best - 1e-9) { best = e; moved = true; } else obj.rotation[ax] -= sg * d; }
+    if (!moved) break; }
+  // wrist: palm turned to the back of the phone; fingers wrap round the edge
+  A.hand.updateMatrixWorld(true); A.hand.getWorldQuaternion(_pq); const inv = _pq.clone().invert(); const zl = z.clone().applyQuaternion(inv);
+  A.hand.rotation.y += Math.atan2(zl.x, zl.z) * 0.5 * -side;
+  for (const F of A.fing) { F.b.rotation.z = -A.s * 1.05; F.m.rotation.z = -A.s * 1.1; } A.th.rotation.set(0.35, 0, -A.s * 0.9);
+  r.root.updateMatrixWorld(true); for (const h of r.hoses) h.update(r.root, h.chain);
+  return Math.sqrt(best); };
 
 /** put a prop in a character's hand (right hand default); returns the group */
 export const attach = (C, obj, side = 1, off = [0, -0.06, 0.04]) => { const A = C.rig.arms.find((a) => a.s === side); obj.position.set(...off); A.hand.add(obj); return obj; };

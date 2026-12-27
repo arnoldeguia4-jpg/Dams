@@ -72,6 +72,15 @@ These are standing orders. Check every one on the stills sheet **before** the fu
 - Entrances/exits: characters walk in/out of frame or through doors; no popping in/out. Running = faster stride + bigger lean.
 - Big moments: anticipation squash before a jump/shock, small overshoot after (`back`), camera kick.
 
+**6. Real hands and arms; nothing ever stands still (user, 2026-12-28).**
+- Every hand has a palm, four two-joint fingers and a thumb; fingers curl per pose (`CURL` in char3d.js). Arms have a visible elbow and a slimmer forearm and wrist.
+- Whoever talks moves the free hand(s) with the voice; listeners breathe, blink and their hands drift. The camera always pushes in slowly and drifts (main.js).
+- Every set has motion: sea, boats, palm fronds, birds, clouds, curtains, fans, IV drip, monitors, dust motes. Check the QA freeze list: nothing static for over 1 s.
+
+**7. Phones (user, 2026-12-28).**
+- A held phone turns its screen to the holder's eyes (the viewer sees its back), sits in the hand and never passes through the hand, face or body. Use the actor `{ p: 'phone', read: '<char>', side, screen }` and the `read`/`read2` arm pose; `holdPhone` in char3d.js reaches the arm to it.
+- The screen is dark unless `screen: true`. Show the screen's content only as an overlay card while the text on it is being read, then take it away.
+
 ## Stage 5 — Stills review (hard gate)
 `node stills.mjs stills/a` (mid-frame of every shot) → `python3 sheet.py stills/a out/sheet_a.jpg`. Read the sheet against ALL quality rules above + framing (faces whole, camera in front of the speaker, not behind a guest). Re-render only fixed frames to verify. Send the sheet to the user.
 
