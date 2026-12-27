@@ -1,0 +1,397 @@
+[
+{
+"id": 1,
+"spk": "miguel",
+"text": "Dalawampung taon kong kinamuhian ang babaeng 'yan."
+},
+{
+"id": 2,
+"spk": "miguel",
+"text": "Ngayon, nasa dulo siya ng pantalan namin... at hindi ko alam kung lalapitan ko siya o tatalikuran ulit."
+},
+{
+"id": 3,
+"spk": "miguel",
+"text": "Dalawampu't dalawang taon ako noon. Bagong mangingisda. Siya, si Ana, nagtitinda ng puto sa dulo ng pantalan."
+},
+{
+"id": 4,
+"spk": "miguel",
+"text": "Unang kita namin, nadulas ako sa harap niya. Sa isang balde ng galunggong."
+},
+{
+"id": 5,
+"spk": "ana",
+"text": "Kuya, ang isda dapat ang madulas, hindi ikaw!"
+},
+{
+"id": 6,
+"spk": "miguel",
+"text": "Binigyan niya ako ng isang puto. Libre daw, pampalubag-loob. Kinabukasan, bumalik ako. At sa susunod pa. Hindi dahil sa puto."
+},
+{
+"id": 7,
+"spk": "miguel",
+"text": "Tuwing hapon, sabay kaming nakaupo sa gilid ng pantalan. Isang puto, hati kaming dalawa."
+},
+{
+"id": 8,
+"spk": "ana",
+"text": "O, sa'yo 'to. Para pag nasa laot ka, may kasama kang uuwi."
+},
+{
+"id": 9,
+"spk": "miguel",
+"text": "Kabibe lang 'to, Ana."
+},
+{
+"id": 10,
+"spk": "ana",
+"text": "Basta. Pangako, Miguel. Sabay tayong uuwi. Lagi."
+},
+{
+"id": 11,
+"spk": "miguel",
+"text": "Isang gabi, inabutan kami ng bagyo sa laot. Tumaob ang bangka. Buong gabi akong kumapit sa isang piraso ng kahoy."
+},
+{
+"id": 12,
+"spk": "miguel",
+"text": "Pagdating ko sa pampang, madaling-araw na. Nandoon siya. Basang-basa. Hindi umuwi buong gabi."
+},
+{
+"id": 13,
+"spk": "ana",
+"text": "Sabi ko sa'yo, 'di ba? Sabay tayong uuwi."
+},
+{
+"id": 14,
+"spk": "miguel",
+"text": "Doon ko nalaman. Siya na. Wala nang iba."
+},
+{
+"id": 15,
+"spk": "miguel",
+"text": "Nag-ipon ako. Pambili ng sariling bangka, at pang-pamamanhikan."
+},
+{
+"id": 16,
+"spk": "nora",
+"text": "Kuya, ang dami mo nang ipon! Kailan mo na ba siya papakasalan?"
+},
+{
+"id": 17,
+"spk": "miguel",
+"text": "Pag nabili ko na ang bangka, Nora. Siya ang unang isasakay ko."
+},
+{
+"id": 18,
+"spk": "miguel",
+"text": "Pero nagbago siya. Pumunta raw siya sa Maynila, \"magpapa-checkup lang.\" Pagbalik niya, pumayat. Tahimik. Malamig."
+},
+{
+"id": 19,
+"spk": "miguel",
+"text": "Tapos, may dumating na kotse sa bayan. Isang doktor mula sa Maynila. Si Rafael. Lagi na siyang sinusundo."
+},
+{
+"id": 20,
+"spk": "nora",
+"text": "Kuya... nakita ko si Ate Ana, sumakay ulit sa kotse ng doktor."
+},
+{
+"id": 21,
+"spk": "miguel",
+"text": "Kaibigan lang 'yon, Nora. Kilala ko si Ana."
+},
+{
+"id": 22,
+"spk": "miguel",
+"text": "Isang hapon, hinintay niya ako sa pantalan. Hindi siya umupo sa dati naming pwesto."
+},
+{
+"id": 23,
+"spk": "ana",
+"text": "Miguel, ibabalik ko na 'to."
+},
+{
+"id": 24,
+"spk": "miguel",
+"text": "Ana? Ano'ng... sa susunod na buwan na ang pamamanhikan."
+},
+{
+"id": 25,
+"spk": "ana",
+"text": "Wala nang pamamanhikan. Ayokong tumanda sa amoy ng isda. Sasama na ako kay Rafael sa Maynila. Mas maganda ang buhay doon."
+},
+{
+"id": 26,
+"spk": "miguel",
+"text": "'Di ba sabi mo... sabay tayong uuwi?"
+},
+{
+"id": 27,
+"spk": "ana",
+"text": "Hindi na tayo pareho ng uuwian."
+},
+{
+"id": 28,
+"spk": "miguel",
+"text": "Sumakay siya sa kotse. Hindi man lang lumingon. Naiwan sa palad ko ang kabibe."
+},
+{
+"id": 29,
+"spk": "miguel",
+"text": "Ilang buwan akong lasing. Tapos isang umaga, nagising ako na may galit. Ginamit ko 'yon."
+},
+{
+"id": 30,
+"spk": "miguel",
+"text": "Binili ko ang bangka. Tapos ang pangalawa. Pagkalipas ng sampung taon, may sarili na akong pantalan ng isda. Para ipakita sa kanya na hindi lang amoy ng isda ang kaya ko."
+},
+{
+"id": 31,
+"spk": "nora",
+"text": "Kuya, mag-asawa ka na kaya. Ang tagal na."
+},
+{
+"id": 32,
+"spk": "miguel",
+"text": "Hindi ko rin alam kung bakit hindi ko maitapon ang kabibe. Dalawampung taon, nasa bulsa ko pa rin."
+},
+{
+"id": 33,
+"spk": "miguel",
+"text": "Ngayong taon, napunta ako sa isang ospital sa Maynila. Sa corridor, may doktor na kilala ko. Puti na ang buhok. Si Rafael."
+},
+{
+"id": 34,
+"spk": "miguel",
+"text": "Dok. Kumusta ang asawa mo? Masaya ba si Ana sa magandang buhay?"
+},
+{
+"id": 35,
+"spk": "rafael",
+"text": "Asawa? Miguel... pinsan ko si Ana. Hindi ko siya asawa. Kailanman."
+},
+{
+"id": 36,
+"spk": "miguel",
+"text": "Ano'ng sinasabi mo? Sumama siya sa'yo. Nakita ko."
+},
+{
+"id": 37,
+"spk": "rafael",
+"text": "Wala ba talagang nagsabi sa'yo? May sakit si Ana noon. Sa puso. Kailangan niya ng operasyon. Kalahati lang ang tsansang mabuhay siya."
+},
+{
+"id": 38,
+"spk": "rafael",
+"text": "Tuwing Disyembre, umuuwi siya sa bayan ninyo. Umuupo sa dulo ng pantalan, alas-singko. Bukas 'yon."
+},
+{
+"id": 39,
+"spk": "ana",
+"text": "Dalawang beses akong nagsinungaling kay Miguel. \"Ayoko sa amoy ng isda.\" At \"hindi na tayo pareho ng uuwian.\""
+},
+{
+"id": 40,
+"spk": "ana",
+"text": "Rheumatic heart disease. Sira na ang balbula ng puso ko. Kailangan ng operasyon, at mga taon ng gamutan pagkatapos."
+},
+{
+"id": 41,
+"spk": "rafael",
+"text": "Ana, sabihin mo na kay Miguel. Karapatan niyang malaman."
+},
+{
+"id": 42,
+"spk": "ana",
+"text": "Kilala ko siya, Kuya. Pag sinabi ko, ibebenta niya ang ipon niya. Ang bangka. Ang pangarap niya. Para sa operasyong baka hindi ko pa malampasan."
+},
+{
+"id": 43,
+"spk": "ana",
+"text": "Isang gabi, dumaan ako sa kanila. Narinig ko siyang kausap si Nora."
+},
+{
+"id": 44,
+"spk": "miguel",
+"text": "Pag kinailangan ni Ana ng pera, ibibigay ko lahat 'to. Kahit 'yung bangka, hindi na bale."
+},
+{
+"id": 45,
+"spk": "ana",
+"text": "Doon ako nagpasya. Kailangan niyang magalit sa akin. Kasi ang galit, mabilis maghilom. Ang awa, hindi."
+},
+{
+"id": 46,
+"spk": "ana",
+"text": "Ilang beses kong inensayo ang mga salita. Sa harap ng salamin. Walang luha."
+},
+{
+"id": 47,
+"spk": "ana",
+"text": "Pero nang sabihin niyang, \"'Di ba sabi mo, sabay tayong uuwi?\"... muntik na akong bumigay."
+},
+{
+"id": 48,
+"spk": "ana",
+"text": "Kaya sinabi ko ang pinakamasakit na kaya ko. \"Hindi na tayo pareho ng uuwian.\" Kasi baka nga. Baka hindi na ako umuwi kahit kailan."
+},
+{
+"id": 49,
+"spk": "ana",
+"text": "Sa kotse, hindi ako lumingon. Kasi pag lumingon ako, tatakbo ako pabalik."
+},
+{
+"id": 50,
+"spk": "rafael",
+"text": "Umiyak ka na, Ana. Wala na siya. Hindi ka na niya nakikita."
+},
+{
+"id": 51,
+"spk": "ana",
+"text": "Walong oras ang operasyon. Bago ako patulugin, isa lang ang hiniling ko."
+},
+{
+"id": 52,
+"spk": "ana",
+"text": "Kuya... kung hindi ako magising, huwag mo nang sabihin kay Miguel. Hayaan mo na lang siyang magalit."
+},
+{
+"id": 53,
+"spk": "rafael",
+"text": "Ana. Gising ka na. Tapos na. Buhay ka."
+},
+{
+"id": 54,
+"spk": "ana",
+"text": "Nabuhay ako. Pero dalawang taon akong halos hindi makalakad. Nang gumaling ako, nag-aral ulit ako. Naging guro ako sa Maynila."
+},
+{
+"id": 55,
+"spk": "ana",
+"text": "Pagkalipas ng limang taon, umuwi ako. Handa na akong magpaliwanag."
+},
+{
+"id": 56,
+"spk": "ana",
+"text": "Pero nakita ko siya sa pantalan. May kasamang babae, may batang hawak sa kamay. Masaya sila."
+},
+{
+"id": 57,
+"spk": "ana",
+"text": "Hindi na ako lumapit. Sabi ko sa sarili ko... ito ang gusto ko para sa kanya, 'di ba? May sarili na siyang uuwian."
+},
+{
+"id": 58,
+"spk": "ana",
+"text": "Pero tuwing Disyembre, bumabalik pa rin ako. Umuupo sa dulo ng pantalan. Alas-singko. Kahit hindi na niya ako hinihintay."
+},
+{
+"id": 59,
+"spk": "ana",
+"text": "Ngayong taon, may narinig akong yabag. Mabigat. Kilala ko ang lakad na 'yon."
+},
+{
+"id": 60,
+"spk": "miguel",
+"text": "Ana."
+},
+{
+"id": 61,
+"spk": "ana",
+"text": "Miguel... pasensya na. Aalis na ako. Ayokong magalit pa ang asawa mo."
+},
+{
+"id": 62,
+"spk": "miguel",
+"text": "Asawa? Ana... wala akong asawa. 'Yung nakita mo noon... si Nora 'yon. At ang anak niya."
+},
+{
+"id": 63,
+"spk": "ana",
+"text": "Si... Nora?"
+},
+{
+"id": 64,
+"spk": "miguel",
+"text": "Dalawampung taon. Kinamuhian kita, Ana. Bakit hindi mo ako pinapili?"
+},
+{
+"id": 65,
+"spk": "ana",
+"text": "Kasi alam ko kung ano ang pipiliin mo. Ako. At mawawala sa'yo ang lahat."
+},
+{
+"id": 66,
+"spk": "miguel",
+"text": "Ana... ikaw nga ang lahat."
+},
+{
+"id": 67,
+"spk": "ana",
+"text": "Itinago mo?"
+},
+{
+"id": 68,
+"spk": "miguel",
+"text": "Dalawampung taon. Hindi ko maitapon. Kasi hindi pa tayo sabay na umuuwi."
+},
+{
+"id": 69,
+"spk": "ana",
+"text": "Hinawakan ko ang mukha niya. May puti na sa buhok. May peklat sa kamay mula sa lambat. Lahat ng taon na wala ako."
+},
+{
+"id": 70,
+"spk": "miguel",
+"text": "Ana... may ipapakita ako sa'yo."
+},
+{
+"id": 71,
+"spk": "ana",
+"text": "Sa gilid ng pantalan, may bagong pinturang bangka. Nakasulat sa gilid: SABAY."
+},
+{
+"id": 72,
+"spk": "miguel",
+"text": "Ito ang una kong bangka. Marami na akong bangka ngayon, pero ito, hindi ko kailanman isinakay sa iba. Sabi ko noon, ikaw ang unang isasakay ko."
+},
+{
+"id": 73,
+"spk": "ana",
+"text": "Akala ko galit ka sa akin."
+},
+{
+"id": 74,
+"spk": "miguel",
+"text": "Galit nga ako. Pero hindi ko kailanman pinalitan ang pangalan."
+},
+{
+"id": 75,
+"spk": "ana",
+"text": "Dalawampung taon kaming hindi magkasama. Pero hindi pala nawala ang pagmamahal. Naghintay lang."
+},
+{
+"id": 76,
+"spk": "ana",
+"text": "Minsan, bibitawan mo ang taong mahal mo para iligtas siya. Pero sana, sa susunod... hayaan mo siyang pumili. Kasi ang pagmamahal, hindi dapat dinadala nang mag-isa."
+},
+{
+"id": 77,
+"spk": "nora",
+"text": "Kuya! Ate Ana! Ingat kayo! Umuwi kayo bago gumabi!"
+},
+{
+"id": 78,
+"spk": "miguel",
+"text": "Ana... uuwi na tayo?"
+},
+{
+"id": 79,
+"spk": "ana",
+"text": "Oo, Miguel. Sabay na."
+}
+]
