@@ -1,9 +1,9 @@
-# Thumbnails for "Next Time": Mika at the resto ("Wala nang next time") + Ivan with the flowers (inset).
+# Thumbnails for "Sabay Tayong Uuwi": old Miguel in tears at the pier + Ana smiling (inset).
 # out/thumbnail_vertical.jpg (1080x1920) + out/thumbnail_youtube.jpg (1280x720). Never stretched: crops keep the aspect.
 import os
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance
 F = 'fonts/LuckiestGuy-Regular.ttf'
-fr = lambda p: ImageEnhance.Contrast(ImageEnhance.Color(Image.open(p).convert('RGB')).enhance(1.25)).enhance(1.08)
+fr = lambda p: ImageEnhance.Brightness(ImageEnhance.Contrast(ImageEnhance.Color(Image.open(p).convert('RGB')).enhance(1.2)).enhance(1.08)).enhance(1.3)
 HERO, CARLA = fr('work/th_hero.jpg'), fr('work/th_pair.jpg')
 INK, YEL, RED, WHITE, PINK = (18, 12, 22), (255, 214, 64), (214, 34, 52), (255, 255, 255), (255, 120, 170)
 
@@ -31,17 +31,17 @@ V = Image.new('RGBA', (1080, 1920), INK + (255,)); V.paste(HERO.crop((0, 280, 10
 V = band(V, 0, 470, 255, 0); V = band(V, 1600, 1920, 0, 245)
 V.alpha_composite(circle(CARLA, FACE, 330, YEL), (712, 1250))
 d = ImageDraw.Draw(V)
-s = '3 BESES AKONG UMAMIN'; text(d, (540, 110), s, fit(s, 120, 1010), WHITE, stroke=9)
-s = 'ISANG BESES LANG NIYA AKONG INIWAN'; text(d, (540, 245), s, fit(s, 120, 1000), YEL)
-d.rounded_rectangle([40, 1560, 470, 1640], 20, fill=RED, outline=INK, width=6); text(d, (255, 1602), 'IKATLONG BESES', fit('IKATLONG BESES', 60, 390), WHITE, stroke=5)
-s = 'PINILI KO NA ANG SARILI KO'; text(d, (540, 1810), s, fit(s, 130, 1010), YEL)
+s = 'DALAWAMPUNG TAON'; text(d, (540, 110), s, fit(s, 120, 1010), WHITE, stroke=9)
+s = 'KO SIYANG KINAMUHIAN'; text(d, (540, 245), s, fit(s, 120, 1000), YEL)
+d.rounded_rectangle([40, 1560, 470, 1640], 20, fill=RED, outline=INK, width=6); text(d, (255, 1602), 'SABAY TAYONG UUWI', fit('SABAY TAYONG UUWI', 60, 390), WHITE, stroke=5)
+s = 'HANGGANG NALAMAN KO ANG TOTOO'; text(d, (540, 1810), s, fit(s, 130, 1010), YEL)
 V.convert('RGB').save('out/thumbnail_vertical.jpg', quality=92)
 # ---- YouTube: hero cropped (no stretching) on the left, dark panel on the right with the kiss inset and the text
 H = Image.new('RGBA', (1280, 720), INK + (255,))
 H.paste(HERO.crop((0, 60, 1080, 1275)).resize((640, 720)), (0, 0))
 H.alpha_composite(circle(CARLA, FACE, 280, YEL), (816, 18))
 d = ImageDraw.Draw(H)
-for k, (s_, sz, col, st) in enumerate([('3 BESES', 64, WHITE, 6), ('AKONG UMAMIN', 64, WHITE, 6), ('ISANG BESES', 74, YEL, 7), ('LANG INIWAN', 80, YEL, 8)]):
+for k, (s_, sz, col, st) in enumerate([('20 TAON KO', 64, WHITE, 6), ('SIYANG KINAMUHIAN', 64, WHITE, 6), ('HANGGANG', 74, YEL, 7), ('NALAMAN KO', 80, YEL, 8)]):
     text(d, (960, 380 + k * 84), s_, fit(s_, sz, 600), col, stroke=st)
 H.convert('RGB').save('out/thumbnail_youtube.jpg', quality=92)
 print('out/thumbnail_vertical.jpg out/thumbnail_youtube.jpg')
