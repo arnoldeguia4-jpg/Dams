@@ -2534,7 +2534,7 @@ export const build = () => {
     { const sp = group({ parent: G, x: -0.6, z: 5.0 }); H.sbSpill = sp; const b = cyl(0.3, 0.24, 0.26, toon('#2a6ab0'), { parent: sp, x: -0.45, y: 0.24, open: true }); b.rotation.z = 1.35;
       for (let k = 0; k < 9; k++) { const fsh = sph(0.06, toon('#b8c4cc'), { parent: sp, x: -0.2 + 0.5 * Math.cos(k * 2.3) * (0.4 + k * 0.06), y: 0.03, z: 0.45 * Math.sin(k * 2.3) * (0.4 + k * 0.06) }); fsh.scale.set(2.2, 0.55, 1); fsh.rotation.y = k * 0.8; }
       const wet = plane(1.6, 1.1, new THREE.MeshBasicMaterial({ color: '#5a6a74', transparent: true, opacity: 0.35 }), { parent: sp, rx: -Math.PI / 2, y: 0.008 }); sp.visible = false; }
-    H.sbCar = mkCar(G, '#f2f2f0'); H.sbCar.visible = false;
+    H.sbCar = mkCar(G, '#f2f2f0'); H.sbCar.visible = false; H.sbCar.name = 'kotseSB'; (H.movers ||= []).push(H.sbCar);
     const sun = new THREE.Mesh(new THREE.CircleGeometry(4.5, 32), new THREE.MeshBasicMaterial({ color: '#ffc880', fog: false })); sun.position.set(0, 3.2, -70); G.add(sun); sun.userData.noND = true; H.sbSun = sun;
     const glow = new THREE.Mesh(new THREE.PlaneGeometry(60, 1.2), new THREE.MeshBasicMaterial({ color: '#ffb070', transparent: true, opacity: 0.45, fog: false })); glow.rotation.x = -Math.PI / 2; glow.position.set(0, -0.53, -38); G.add(glow); glow.userData.noND = true; H.sbGlow = glow;
     H.sbUpdate = (w) => { const s = w.sb || {}; sun.visible = glow.visible = !!s.sun; H.sbSabay.visible = !!s.sabay; H.sbFlip.visible = !!s.flip;

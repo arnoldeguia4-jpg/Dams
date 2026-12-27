@@ -40,12 +40,12 @@ const HA = [0, 1.02], HMg = [0, 0.6];          // the dawn hug
 const NM = [-0.45, 1.9], NN = [0.45, 1.9];     // Miguel and Nora at the base of the pier
 const XA = [0.0, -8.15], XM = [0.9, -8.15], MX = [0.95, -8.2];  // 2026: both standing behind the bench; Miguel arriving
 const YA = [0.6, -0.55], YM = [0.6, -1.45];    // beside the SABAY
-const CAR = [2.6, 9.0], RC = [2.4, 7.85], AC = [1.75, 7.72];
+const CAR = [2.6, 9.0], RC = [2.65, 7.85], AC = [1.75, 7.72];
 const NW = [0.9, -1.2], KW = [0.5, -1.0];      // Nora and her son wave from the pier
 // house: Miguel's stool (faces +x), Nora's stool (faces -x), Nora standing at the door side, Ana listening at the open front
 const HM = [-0.1, -0.3], HN = [1.3, -0.3], NS = [1.75, 0.5], AH = [1.2, 1.95];
 // hosp: the bed (sitting up, straight legs, seat 0.62); beside the bed; 2026 Miguel and Rafael in front of the bed
-const BEDP = [-0.4, -0.72], RH = [0.45, -0.42], MO = [0.95, 1.15], RO = [-0.2, 1.15];
+const BEDP = [-0.4, -0.72], RH = [1.12, -0.3], MO = [0.95, 1.15], RO = [-0.2, 1.15];
 // the boat: offsets of the SABAY (from its berth at pant (2.95, 0)) and its seats (local z ±0.6, floor y -0.305, seat 0.375)
 const BOAT = (f) => { if (f < A(75) - 18) return [0, 0, 0]; const k = ss(win(f, A(75) - 6, Bn(75))); if (f <= Bn(79) + 6) return [4 * k, -11 * k, -20 * k];
   const k2 = win(f, Bn(79) + 6, TT); return [4 + 2 * k2, -11 - 6 * k2, -20]; };
@@ -108,7 +108,7 @@ TKC('o37', A(37) - 4, 'hosp', HP, 'sbRafO', 90, -1, 0.48, 0.42, { deg: 36 });
 TKC('o38', A(38) - 4, 'hosp', HP, 'sbRafO', 90, -1, 0.46, 0.4, { deg: 34 });
 TKC('o38b', at(38, 0.72), 'hosp', HP, 'sbMigO', -90, 1, 0.44, 0.38, { deg: 30 });
 // PART 2. ANG RESETA (2006, the hospital: the results)
-SH2('r39', A(39) - 50, Bn(39) + 4, 'hosp', HP, [1.6, 1.45, 1.7], [-0.2, 1.0, -0.6], 48, [1.4, 1.4, 1.4], [-0.2, 1.0, -0.6], 44);
+SH2('r39', A(39) - 50, Bn(39) + 4, 'hosp', HP, [0.0, 1.5, 2.7], [0.3, 1.05, -0.5], 54, [0.0, 1.48, 2.45], [0.3, 1.05, -0.5], 50);
 TKS('r40', A(40) - 4, 'hosp', HP, 'sbAnaS', 0, 0.5, 0.42, { fov: 33, dy: -0.14 });
 TKC('r41', A(41) - 4, 'hosp', HP, 'sbRafY', fRH, 1, 0.5, 0.44, { deg: 30 });
 TKC('r42', A(42) - 4, 'hosp', HP, 'sbAnaS', 0, 1, 0.48, 0.42, { deg: 30 });
@@ -123,7 +123,7 @@ TKC('m48', A(48) - 4, 'pant', DU, 'sbAnaS', 180, -1, 0.42, 0.36, { deg: 28 });
 SH2('m49', A(49) - 4, Bn(49) + 4, 'pant', DU, [1.4, 1.5, 6.6], [0.6, 1.2, 3.0], 46, [1.35, 1.5, 6.4], [1.2, 1.2, 4.6], 44);
 SH2('m50', A(50) - 4, Bn(50) + 4, 'pant', DU, [-0.5, 1.55, 6.1], [2.1, 1.25, 7.8], 44, [-0.3, 1.5, 6.3], [2.1, 1.25, 7.8], 40);
 // ANG OPERASYON
-SH2('s51', A(51) - 18, Bn(51) + 4, 'hosp', HP, [1.5, 1.5, 1.8], [-0.3, 0.95, -0.6], 48, [1.3, 1.45, 1.5], [-0.3, 0.95, -0.6], 44);
+SH2('s51', A(51) - 18, Bn(51) + 4, 'hosp', HP, [0.05, 1.5, 2.7], [0.3, 1.0, -0.5], 54, [0.05, 1.48, 2.45], [0.3, 1.0, -0.5], 50);
 TKS('s52', A(52) - 4, 'hosp', HP, 'sbAnaH', 0, 0.5, 0.44, { fov: 33, dy: -0.14 });
 TKC('s53', A(53) - 4, 'hosp', HP, 'sbRafY', fRH, 1, 0.5, 0.44, { deg: 30 });
 TKS('s53b', at(53, 0.6), 'hosp', HP, 'sbAnaH', 0, 0.48, 0.42, { fov: 33, dy: -0.14 });
@@ -304,7 +304,7 @@ export const actorsAt = (f) => {
       const walking = is('e28', 'm49') || (is('e28b') && f < at(28, 0.55));
       if (walking) { const n = is('m49') ? 49 : 28; a = walk('sbAnaS', A(n) - 4, is('m49') ? Bn(49) - 4 : at(28, 0.55), [P(PA), P([0.6, 3.6]), P([1.7, 7.4]), P(AC)], { seed: 3, ex: is('m49') ? 'cry' : 'stern', armLw: 'swing', armRw: 'swing', stride: 0.8 }); }
       else if (!is('e28b', 'm50')) a = stand('sbAnaS', P(PA), 180, { seed: 3, ex: 'stern', armL: 'relax', armR: 'relax' });
-      if (is('m50')) { a = stand('sbAnaS', P(AC), 80, { seed: 3, ex: 'cry', armL: 'face', armR: 'relax' }); r.x = X.pant + 2.15; r.z = 7.8; r.ry = -100; if (f > at(50, 0.35)) { hug(r, a); a.head = [0, 12, 0]; } }
+      if (is('m50')) { a = stand('sbAnaS', P(AC), 80, { seed: 3, ex: 'cry', armL: 'face', armR: 'relax' }); r.x = X.pant + (f > at(50, 0.35) ? 2.15 : 2.5); r.z = 7.8; r.ry = -100; if (f > at(50, 0.35)) { hug(r, a); a.head = [0, 12, 0]; } }
       if (!is('m46')) m = is('e22') ? walk('sbMigY', A(22) - 18, at(22, 0.8), [P([0.1, -5.5]), P(PM)], { seed: 2, ex: 'smile', armLw: 'swing', armRw: 'swing', ry: 0, stride: 0.85 })
         : stand('sbMigY', P(PM), 0, { seed: 2, ex: 'neutral', armL: 'relax', armR: 'relax' });
       if (a && m && !walking && !is('m50')) { look(a, PA, PM, 30); look(m, PM, PA, 30); }
