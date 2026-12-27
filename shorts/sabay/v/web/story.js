@@ -224,7 +224,7 @@ export const actorsAt = (f) => {
   const S = shotAt(f), id = S.id, set = S.set, L = [];
   const add = (o) => (L.push(o), o);
   const stand = (c, p, ry, o = {}) => add({ c, x: p[0], y: p[1], z: p[2], ry, seed: o.seed ?? 1, ex: 'neutral', armL: 'relax', armR: 'relax', head: breath(f, o.seed ?? 1), ...o });
-  const sit = (c, p, ry, sh, o = {}) => add({ c, x: p[0], y: p[1], z: p[2], ry, mode: 'sit', seatH: sh, seed: o.seed ?? 1, ex: 'neutral', armL: 'counter', armR: 'counter', head: breath(f, o.seed ?? 1), ...o });
+  const sit = (c, p, ry, sh, o = {}) => add({ c, x: p[0], y: p[1], z: p[2], ry, mode: 'sit', seatH: sh, seed: o.seed ?? 1, ex: 'neutral', armL: 'lap', armR: 'lap', head: breath(f, o.seed ?? 1), ...o });
   const walk = (c, f0, f1, pts, o = {}) => { const w = path(f, f0, f1, pts, o.stride ?? 1.05, !!o.lin); return add({ c, ...w, mode: w.moving ? (o.run ? 'run' : 'walk') : 'stand', ry: w.moving ? w.ry : (o.ry ?? w.ry), seed: o.seed ?? 1, ex: o.ex ?? 'neutral', lean: o.lean, armL: w.moving ? o.armLw : (o.armL ?? 'relax'), armR: w.moving ? o.armRw : (o.armR ?? 'relax'), head: breath(f, o.seed ?? 1) }); };
   const prop = (p, on, part, side, off, o = {}) => add({ p, on, part, side, off, follow: true, ...o });
   const look = (o, from, to, lim = 32) => { o.head = headTo(from, o.ry, to, f, o.seed, lim); return o; };
@@ -249,27 +249,27 @@ export const actorsAt = (f) => {
     if (is('p1', 'p2', 'p2b')) {
       const m = stand('sbMigO', P([0, 1.2]), 180, { seed: 2, ex: 'sad', armL: 'relax', armR: 'holdHi' }); shellIn('sbMigO'); m.head = [0, 10, 0];
       if (is('p2b')) { m.ex = 'sad'; m.armL = 'chest'; tremble(m, 0.6); }
-      const a = sit('sbAnaO', P(BAo), 180, BS, { seed: 3, ex: 'sad', armL: 'counter', armR: 'counter' }); a.head = [0, 6, 0];
+      const a = sit('sbAnaO', P(BAo), 180, BS, { seed: 3, ex: 'sad', armL: 'lap', armR: 'lap' }); a.head = [0, 6, 0];
       return done(); }
     // 2006 morning: fishermen, the stall, Miguel slips
     if (is('a3', 'a4', 'a5', 'a6', 'a6b')) {
       const fis = is('a3', 'a4');
       if (fis) { walk('sbF1', S.a - 10, S.b, [P([0.35, -7.0]), P([0.35, 2.4]), P([-1.6, 4.4])], { seed: 7, ex: 'neutral', armLw: 'carry', armRw: 'carry', stride: 0.9 }); prop('basinF2', 'sbF1', 'hand', 1, [0.0, 0.06, 0.12], { s: 1.0 });
-        stand('sbF2', P([-2.7, 3.9]), 60, { seed: 8, ex: 'laugh', armL: 'hips', armR: f % 70 < 35 ? 'open' : 'point' }); }
+        stand('sbF2', P([-2.7, 3.9]), 60, { seed: 8, ex: 'laugh', armL: 'hips', armR: 'point' }); }
       const a = is('a6') ? walk('sbAnaY', A(6) - 4, at(6, 0.4), [P(SA), P([3.45, 3.8]), P([3.4, 5.1]), P([1.45, 5.2])], { seed: 3, ex: 'laugh', armLw: 'swing', armRw: 'hold', armR: 'offer', ry: -90, stride: 0.8 })
         : stand('sbAnaY', P(SA), is('a6b') ? 0 : 0, { seed: 3, ex: 'smile', armL: 'counter', armR: 'counter' });
       if (is('a3')) { const m = walk('sbMigY', A(3) - 10, Bn(3), [P([-0.2, -5.5]), P([-0.2, 2.2])], { seed: 2, ex: 'smile', armLw: 'carry', armRw: 'carry', stride: 0.9 }); prop('basinF', 'sbMigY', 'hand', 1, [0.0, 0.06, 0.12], { s: 1.0 }); look(a, SA, [-0.2, 2.2], 30); }
       if (is('a4')) { if (f < at(4, 0.42)) { walk('sbMigY', A(4) - 4, at(4, 0.42), [P([-0.2, 2.3]), P([-0.3, 4.6])], { seed: 2, ex: 'smile', armLw: 'carry', armRw: 'carry', stride: 0.9 }); prop('basinF', 'sbMigY', 'hand', 1, [0.0, 0.06, 0.12], { s: 1.0 }); }
         else { const m = sit('sbMigY', P(FALL), 30, 0.1, { seed: 2, ex: f < at(4, 0.7) ? 'shock' : 'laugh', armL: 'open', armR: 'open', straight: true }); m.head = [0, -6, 0]; }
         look(a, SA, FALL, 40); if (f > at(4, 0.45)) { a.ex = 'laugh'; a.armL = 'mouth'; } }
-      if (is('a5')) { sit('sbMigY', P(FALL), 30, 0.1, { seed: 2, ex: 'shy', armL: 'open', armR: 'relax', straight: true }); a.ex = 'laugh'; a.armR = 'point'; a.armL = 'mouth'; look(a, SA, FALL, 40); }
+      if (is('a5')) { sit('sbMigY', P(FALL), 30, 0.1, { seed: 2, ex: 'shy', armL: 'relax', armR: 'relax', straight: true }); a.ex = 'laugh'; a.armR = 'point'; a.armL = 'mouth'; look(a, SA, FALL, 40); }
       if (is('a6')) { const m = stand('sbMigY', P([0.6, 5.2]), 90, { seed: 2, ex: 'shy', armL: 'relax', armR: 'relax' });
         if (f > at(6, 0.4)) { a.ry = -90; a.armR = 'offer'; m.armR = 'reach'; m.ex = 'laugh'; prop('puto', f < at(6, 0.5) ? 'sbAnaY' : 'sbMigY', 'hand', 1, [0, 0.02, 0.06], { s: 1.0 }); } }
-      if (is('a6b')) { const m = stand('sbMigY', P(SC), 180, { seed: 2, ex: 'laugh', armL: 'relax', armR: f % 60 < 30 ? 'wave' : 'open' }); a.ex = 'laugh'; a.armR = 'offer'; prop('puto', 'sbAnaY', 'hand', 1, [0, 0.02, 0.06], { s: 1.0 }); sway(a, 0.6); }
+      if (is('a6b')) { const m = stand('sbMigY', P(SC), 180, { seed: 2, ex: 'laugh', armL: 'relax', armR: f % 90 < 30 ? 'wave' : 'relax' }); a.ex = 'laugh'; a.armR = 'offer'; prop('puto', 'sbAnaY', 'hand', 1, [0, 0.02, 0.06], { s: 1.0 }); sway(a, 0.6); }
       return done(); }
     // the promise on the bench at sunset
     if (pre('b')) {
-      const m = sit('sbMigY', P(BM), 180, BS, { seed: 2, ex: 'smile', armL: 'counter', armR: 'counter' }), a = sit('sbAnaY', P(BA), 180, BS, { seed: 3, ex: 'smile', armL: 'counter', armR: 'counter' });
+      const m = sit('sbMigY', P(BM), 180, BS, { seed: 2, ex: 'smile', armL: 'lap', armR: 'lap' }), a = sit('sbAnaY', P(BA), 180, BS, { seed: 3, ex: 'smile', armL: 'lap', armR: 'lap' });
       look(m, BM, BA, 40); look(a, BA, BM, 40);
       if (is('b7')) { m.ex = 'laugh'; a.ex = 'laugh'; prop('puto', 'sbAnaY', 'hand', 1, [0, 0.02, 0.06], { s: 1.0 }); a.armR = 'offer'; if (f % 120 > 60) { a.head = [0, 10, 0]; } }
       if (is('b8')) { a.armR = 'offer'; a.ex = 'warm'; shellIn('sbAnaY'); m.ex = 'smile'; }
@@ -292,10 +292,10 @@ export const actorsAt = (f) => {
     if (is('d19')) { const r = stand('sbRafY', P(RC), -100, { seed: 6, ex: 'warm', armL: 'relax', armR: 'relax' }); const a = walk('sbAnaS', A(19) - 4, at(19, 0.55), [P([-3.2, 7.9]), P([1.55, 7.8])], { seed: 3, ex: 'sad', armLw: 'hold', armRw: 'swing', ry: 80, stride: 0.75 });
       prop('bag', 'sbAnaS', 'hand', -1, [0, -0.05, 0.02], { s: 0.9 }); if (f > at(19, 0.55)) { look(r, RC, [1.55, 7.8], 30); r.armR = 'offer'; } return done(); }
     if (is('d20', 'd21')) { const m = stand('sbMigY', P(NM), 90, { seed: 2, ex: 'neutral', armL: 'relax', armR: 'relax' });
-      const n = is('d20') && f < at(20, 0.2) ? walk('sbNoraY', A(20) - 20, at(20, 0.2), [P([1.6, 4.2]), P(NN)], { seed: 5, ex: 'sad', armLw: 'swing', armRw: 'swing', ry: -90, run: true, stride: 1.2 }) : stand('sbNoraY', P(NN), -90, { seed: 5, ex: 'sad', armL: 'chest', armR: 'open' });
+      const n = is('d20') && f < at(20, 0.2) ? walk('sbNoraY', A(20) - 20, at(20, 0.2), [P([1.6, 4.2]), P(NN)], { seed: 5, ex: 'sad', armLw: 'swing', armRw: 'swing', ry: -90, run: true, stride: 1.2 }) : stand('sbNoraY', P(NN), -90, { seed: 5, ex: 'sad', armL: 'chest', armR: 'relax' });
       look(m, NM, NN, 30); look(n, NN, NM, 30);
-      if (is('d20')) { m.ex = 'shock'; n.armR = f % 60 < 30 ? 'point' : 'open'; }
-      if (is('d21')) { m.ex = 'smile'; m.armR = 'open'; m.armL = 'hips'; n.ex = 'sad'; n.armL = 'chest'; n.armR = 'relax'; }
+      if (is('d20')) { m.ex = 'shock'; n.armR = f % 90 < 30 ? 'point' : 'relax'; }
+      if (is('d21')) { m.ex = 'smile'; m.armR = 'relax'; m.armL = 'hips'; n.ex = 'sad'; n.armL = 'chest'; n.armR = 'relax'; }
       return done(); }
     // the farewell (Part 1: e; Part 2 from Ana's side: m)
     if (pre('e') || pre('m')) {
@@ -310,13 +310,13 @@ export const actorsAt = (f) => {
       if (a && m && !walking && !is('m50')) { look(a, PA, PM, 30); look(m, PM, PA, 30); }
       if (is('e22')) { a.ex = 'stern'; if (f > at(22, 0.8)) m.ex = 'shock'; }
       if (is('e23')) { a.ex = 'stern'; a.armR = 'offer'; shellIn('sbAnaS'); m.ex = 'shock'; }
-      if (is('e24')) { m.ex = 'shock'; m.armR = 'holdHi'; shellIn('sbMigY'); m.armL = 'open'; }
+      if (is('e24')) { m.ex = 'shock'; m.armR = 'holdHi'; shellIn('sbMigY'); m.armL = 'relax'; }
       if (is('e25')) { a.ex = 'stern'; a.armL = 'cross'; a.armR = 'cross'; shellIn('sbMigY'); m.armR = 'hold'; m.ex = 'shock'; }
       if (is('e26')) { m.ex = 'cry'; m.armR = 'holdHi'; m.armL = 'reach'; shellIn('sbMigY'); }
       if (is('e27')) { a.ex = 'sad'; a.head = [0, 8, 0]; shellIn('sbMigY'); m.armR = 'hold'; }
       if (is('e28', 'e28b')) { m.ex = 'cry'; m.armR = 'holdHi'; m.armL = 'face'; shellIn('sbMigY'); m.ry = is('e28b') ? 10 : 0; if (f > at(28, 0.55)) { const i = L.indexOf(a); if (i >= 0) L.splice(i, 1); const j = L.indexOf(r); if (j >= 0) L.splice(j, 1); } }
       if (is('m46')) { a.ex = 'sad'; a.armL = 'chest'; a.armR = 'chest'; tremble(a, 1); a.head = [0, 6, 0]; }
-      if (is('m47')) { a.ex = f > at(47, 0.5) ? 'cry' : 'stern'; tremble(a, 0.7); m.ex = 'cry'; m.armL = 'reach'; m.armR = 'open'; }
+      if (is('m47')) { a.ex = f > at(47, 0.5) ? 'cry' : 'stern'; tremble(a, 0.7); m.ex = 'cry'; m.armL = 'reach'; m.armR = 'relax'; }
       if (is('m48')) { a.ex = 'cry'; tremble(a, 0.8); shellIn('sbMigY'); m.armR = 'hold'; }
       if (is('m49')) { m.ex = 'cry'; m.armR = 'holdHi'; m.armL = 'face'; shellIn('sbMigY'); if (a.x > X.pant + 1.6 && a.z > 7.6) { const j = L.indexOf(a); if (f > Bn(49) - 8) L.splice(j, 1); } }
       if (is('m50')) { r.ex = 'sad'; look(r, [2.15, 7.8], AC, 30); }
@@ -326,30 +326,30 @@ export const actorsAt = (f) => {
       walk('sbF1', A(30) - 10, Bn(30), [P([0.3, -7.5]), P([0.3, 2.0]), P([-1.8, 4.4])], { seed: 7, ex: 'neutral', armLw: 'carry', armRw: 'carry', stride: 0.9 }); prop('basinF', 'sbF1', 'hand', 1, [0.0, 0.06, 0.12], { s: 1.0 });
       walk('sbF2', A(30) + 20, Bn(30), [P([-0.35, -7.0]), P([-0.35, 1.6]), P([-2.4, 4.6])], { seed: 8, ex: 'neutral', armLw: 'carry', armRw: 'carry', stride: 0.9 }); prop('basinF2', 'sbF2', 'hand', 1, [0.0, 0.06, 0.12], { s: 1.0 });
       return done(); }
-    if (is('g31')) { const m = stand('sbMigO', P(NM), 90, { seed: 2, ex: 'neutral' }), n = stand('sbNoraO', P(NN), -90, { seed: 5, ex: 'warm', armL: 'chest', armR: f % 70 < 35 ? 'open' : 'reach' }); look(m, NM, NN, 30); look(n, NN, NM, 30); m.head[1] = 10; return done(); }
-    if (is('g32')) { const m = sit('sbMigO', P(BC), 180, BS, { seed: 2, ex: 'sad', armL: 'counter', armR: 'holdHi' }); shellIn('sbMigO'); m.head = [0, 16, 0]; return done(); }
+    if (is('g31')) { const m = stand('sbMigO', P(NM), 90, { seed: 2, ex: 'neutral' }), n = stand('sbNoraO', P(NN), -90, { seed: 5, ex: 'warm', armL: 'chest', armR: 'reach' }); look(m, NM, NN, 30); look(n, NN, NM, 30); m.head[1] = 10; return done(); }
+    if (is('g32')) { const m = sit('sbMigO', P(BC), 180, BS, { seed: 2, ex: 'sad', armL: 'lap', armR: 'holdHi' }); shellIn('sbMigO'); m.head = [0, 16, 0]; return done(); }
     // five years later: Ana on the road; Miguel with Nora and her son
     if (is('v55')) { walk('sbAnaO', A(55) - 18, Bn(55), [P([-6.5, 8.4]), P([-1.0, 8.1])], { seed: 3, ex: 'smile', armLw: 'swing', armRw: 'swing', stride: 0.8, lin: true }); return done(); }
     if (is('v56', 'v56b', 'v57')) {
-      const m = stand('sbMigY', P([-0.55, 2.0]), 60, { seed: 2, ex: 'laugh', armL: 'relax', armR: f % 60 < 30 ? 'wave' : 'open' }), n = stand('sbNoraO', P([0.4, 2.1]), -60, { seed: 5, ex: 'laugh', armL: 'hold', armR: 'open' });
+      const m = stand('sbMigY', P([-0.55, 2.0]), 60, { seed: 2, ex: 'laugh', armL: 'relax', armR: f % 90 < 30 ? 'wave' : 'relax' }), n = stand('sbNoraO', P([0.4, 2.1]), -60, { seed: 5, ex: 'laugh', armL: 'hold', armR: 'relax' });
       const k = stand('sbKid', P([0.1, 2.55]), 180, { seed: 9, ex: 'laugh', armL: 'relax', armR: 'hold' }); k.head = [0, -16, 0]; look(m, [-0.55, 2.0], [0.4, 2.1], 30); look(n, [0.4, 2.1], [-0.55, 2.0], 30);
       if (is('v57')) { L.length = 0; walk('sbAnaO', A(57) - 4, Bn(57), [P([-1.0, 8.1]), P([-7.5, 8.4])], { seed: 3, ex: 'sad', armLw: 'swing', armRw: 'chest', stride: 0.75, lin: true }); return done(); }
       const a = stand('sbAnaO', P([-1.0, 8.1]), 175, { seed: 3, ex: is('v56b') ? 'cry' : 'sad', armL: 'chest', armR: 'relax' }); if (is('v56b')) a.armL = 'mouth';
       return done(); }
-    if (is('v58')) { const a = sit('sbAnaO', P(BC), 180, BS, { seed: 3, ex: 'sad', armL: 'counter', armR: 'counter' }); a.head = [0, 6, 0]; sway(a, 0.4); return done(); }
+    if (is('v58')) { const a = sit('sbAnaO', P(BC), 180, BS, { seed: 3, ex: 'sad', armL: 'lap', armR: 'lap' }); a.head = [0, 6, 0]; sway(a, 0.4); return done(); }
     // 2026: the end of the pier
     if (pre('x') || pre('k')) {
-      if (is('x59', 'x60')) { const a = sit('sbAnaO', P(BAo), 180, BS, { seed: 3, ex: 'sad', armL: 'counter', armR: 'counter' });
+      if (is('x59', 'x60')) { const a = sit('sbAnaO', P(BAo), 180, BS, { seed: 3, ex: 'sad', armL: 'lap', armR: 'lap' });
         const m = is('x59') ? walk('sbMigO', A(59) - 18, at(59, 0.95), [P([0.5, -2.2]), P(MX)], { seed: 2, ex: 'sad', armLw: 'swing', armRw: 'swing', ry: fMX, stride: 0.8 }) : stand('sbMigO', P(MX), fMX, { seed: 2, ex: 'moved', armL: 'relax', armR: 'relax' });
         if (is('x59') && f > at(59, 0.7)) { a.ex = 'shock'; a.head = [0, -4, 0]; }
         if (is('x60')) { a.ex = 'shock'; a.head = [0, 0, 0]; look(a, BAo, MX, 60); m.ex = 'moved'; }
         return done(); }
       const a = stand('sbAnaO', P(XA), 90, { seed: 3, ex: 'sad', armL: 'relax', armR: 'relax' }), m = stand('sbMigO', P(XM), -90, { seed: 2, ex: 'sad', armL: 'relax', armR: 'relax' });
       look(a, XA, XM, 30); look(m, XM, XA, 30);
-      if (is('x61')) { a.ex = 'sad'; a.armL = 'chest'; a.armR = 'open'; tremble(a, 0.6); }
+      if (is('x61')) { a.ex = 'sad'; a.armL = 'chest'; a.armR = 'relax'; tremble(a, 0.6); }
       if (is('x62')) { m.ex = f < at(62, 0.3) ? 'shock' : 'laugh'; m.armL = 'open'; m.armR = 'open'; a.ex = 'shock'; }
       if (is('x63')) { a.ex = 'shock'; a.armL = 'mouth'; }
-      if (is('x64')) { m.ex = 'cry'; m.armL = 'chest'; m.armR = 'open'; a.ex = 'cry'; }
+      if (is('x64')) { m.ex = 'cry'; m.armL = 'chest'; m.armR = 'relax'; a.ex = 'cry'; }
       if (is('x65')) { a.ex = 'cry'; a.armL = 'chest'; a.armR = 'reach'; }
       if (is('x66')) { m.ex = 'cry'; m.armR = 'reach'; m.armL = 'chest'; a.ex = 'cry'; }
       if (is('k67', 'k68')) { m.ex = 'moved'; m.armR = 'offer'; shellIn('sbMigO'); a.ex = 'shock'; a.armL = 'mouth'; if (is('k68')) { m.ex = 'cry'; a.ex = 'cry'; a.armL = 'chest'; } }
@@ -361,13 +361,13 @@ export const actorsAt = (f) => {
       if (is('y71b')) { a.ex = 'cry'; a.armL = 'mouth'; m.ex = 'smile'; a.head = [0, 0, 0]; m.head = [0, 0, 0]; }
       if (is('y72')) { look(m, YM, YA, 30); look(a, YA, YM, 30); m.ex = 'warm'; m.armR = 'point'; a.ex = 'moved'; a.armL = 'chest'; }
       if (is('y73')) { look(m, YM, YA, 30); look(a, YA, YM, 30); a.ex = 'laugh'; a.armL = 'face'; m.ex = 'smile'; }
-      if (is('y74')) { look(m, YM, YA, 30); look(a, YA, YM, 30); m.ex = 'laugh'; m.armR = 'open'; a.ex = 'laugh'; }
+      if (is('y74')) { look(m, YM, YA, 30); look(a, YA, YM, 30); m.ex = 'laugh'; m.armR = 'relax'; a.ex = 'laugh'; }
       return done(); }
     // out to sea in the SABAY
     if (pre('w')) { const [, , bry] = BOAT(f);
-      const m = sit('sbMigO', inBoat(f, 0, 0.6), 180 + bry, 0.375, { seed: 2, ex: 'smile', armL: 'counter', armR: 'counter' }), a = sit('sbAnaO', inBoat(f, 0, -0.6), bry, 0.375, { seed: 3, ex: 'smile', armL: 'counter', armR: 'counter' });
+      const m = sit('sbMigO', inBoat(f, 0, 0.6), 180 + bry, 0.375, { seed: 2, ex: 'smile', armL: 'lap', armR: 'lap' }), a = sit('sbAnaO', inBoat(f, 0, -0.6), bry, 0.375, { seed: 3, ex: 'smile', armL: 'lap', armR: 'lap' });
       m.keep = a.keep = true;
-      const n = stand('sbNoraO', P(NW), fNW, { seed: 5, ex: 'cry', armL: 'face', armR: f % 30 < 15 ? 'wave' : 'open' }), k = stand('sbKid', P(KW), fNW, { seed: 9, ex: 'laugh', armL: 'relax', armR: f % 24 < 12 ? 'wave' : 'open' });
+      const n = stand('sbNoraO', P(NW), fNW, { seed: 5, ex: 'cry', armL: 'face', armR: f % 90 < 30 ? 'wave' : 'relax' }), k = stand('sbKid', P(KW), fNW, { seed: 9, ex: 'laugh', armL: 'relax', armR: f % 90 < 30 ? 'wave' : 'relax' });
       if (is('w77')) { n.ex = 'laugh'; n.armL = 'wave'; }
       if (is('w76', 'w78', 'w79', 'w80')) { m.ex = 'laugh'; a.ex = 'laugh'; if (is('w79')) a.ex = 'smile'; if (is('w78')) m.ex = 'warm'; }
       return done(); }
@@ -377,8 +377,8 @@ export const actorsAt = (f) => {
   if (set === 'house') { const Hh = at_(X.house);
     if (is('h15', 'h16', 'h17')) { const m = sit('sbMigH', Hh(HM), 90, 0.45, { seed: 2, ex: 'smile', armL: 'counter', armR: f % 50 < 25 ? 'count' : 'counter' }); m.head = [0, 18, 0];
       const n = sit('sbNoraY', Hh(HN), -90, 0.45, { seed: 5, ex: 'laugh', armL: 'counter', armR: 'point' });
-      if (is('h16')) { n.armR = f % 50 < 25 ? 'point' : 'open'; look(m, HM, HN, 40); m.ex = 'shy'; }
-      if (is('h17')) { look(m, HM, HN, 40); m.ex = 'laugh'; m.armR = 'open'; m.armL = 'chest'; n.ex = 'laugh'; n.armL = 'clap'; n.armR = 'clap'; }
+      if (is('h16')) { n.armR = f % 90 < 30 ? 'point' : 'relax'; look(m, HM, HN, 40); m.ex = 'shy'; }
+      if (is('h17')) { look(m, HM, HN, 40); m.ex = 'laugh'; m.armR = 'relax'; m.armL = 'chest'; n.ex = 'laugh'; n.armL = 'clap'; n.armR = 'clap'; }
       return done(); }
     if (is('g29')) { const m = sit('sbMigH', Hh(HM), 90, 0.45, { seed: 2, ex: 'sad', armL: 'counter', armR: 'counter' }); m.head = [0, 28, 6 * Math.sin(f * 0.03)];
       add({ p: 'btl1', at: Hh([0.25, -0.15], 0.75), ry: 0, s: 1.0 }); add({ p: 'btl2', at: Hh([0.4, -0.45], 0.75), ry: 40, s: 1.0 }); return done(); }
@@ -396,15 +396,15 @@ export const actorsAt = (f) => {
       const r = is('o33') ? walk('sbRafO', A(33) - 10, at(33, 0.8), [Ho([-1.25, 1.4]), Ho(RO)], { seed: 6, ex: 'neutral', armLw: 'swing', armRw: 'hold', armR: 'hold', ry: 90, stride: 0.75 }) : stand('sbRafO', Ho(RO), 90, { seed: 6, ex: 'neutral', armL: 'relax', armR: 'hold' });
       prop('folder', 'sbRafO', 'hand', 1, [0, 0.02, 0.06], { s: 1.0 });
       if (!is('o33')) { look(m, MO, RO, 30); look(r, RO, MO, 30); }
-      if (is('o34')) { m.ex = 'stern'; m.armL = 'hips'; m.armR = 'open'; r.ex = 'shock'; }
-      if (is('o35')) { r.ex = 'shock'; r.armL = 'open'; m.ex = 'shock'; }
+      if (is('o34')) { m.ex = 'stern'; m.armL = 'hips'; m.armR = 'relax'; r.ex = 'shock'; }
+      if (is('o35')) { r.ex = 'shock'; r.armL = 'relax'; m.ex = 'shock'; }
       if (is('o36')) { m.ex = 'angry'; m.armR = 'point'; r.ex = 'sad'; }
       if (is('o37')) { r.ex = 'sad'; r.armL = 'chest'; m.ex = 'shock'; }
-      if (is('o38', 'o38b')) { r.ex = 'warm'; r.armL = 'open'; m.ex = is('o38b') ? 'cry' : 'shock'; m.armL = is('o38b') ? 'mouth' : 'relax'; }
+      if (is('o38', 'o38b')) { r.ex = 'warm'; r.armL = 'relax'; m.ex = is('o38b') ? 'cry' : 'shock'; m.armL = is('o38b') ? 'mouth' : 'relax'; }
       return done(); }
     if (pre('r')) { const a = sit('sbAnaS', Ho(BEDP), 0, 0.62, { seed: 3, ex: 'sad', armL: 'holdHi', armR: 'holdHi', straight: true }); prop('paper', 'sbAnaS', 'hand', 1, [0, 0.02, 0.06], { s: 1.0 }); a.head = [0, 20, 0];
       const r = stand('sbRafY', Ho(RH), fRH, { seed: 6, ex: 'sad', armL: 'relax', armR: 'relax' }); look(r, RH, BEDP, 30);
-      if (is('r41')) { r.ex = 'warm'; r.armR = 'open'; r.armL = 'chest'; look(a, BEDP, RH, 40); a.ex = 'sad'; }
+      if (is('r41')) { r.ex = 'warm'; r.armR = 'relax'; r.armL = 'chest'; look(a, BEDP, RH, 40); a.ex = 'sad'; }
       if (is('r42')) { a.ex = 'cry'; look(a, BEDP, RH, 40); a.armL = 'chest'; r.ex = 'sad'; }
       return done(); }
     if (pre('s')) { const asleep = is('s51') || (is('s53') && f < at(53, 0.3));
@@ -412,14 +412,14 @@ export const actorsAt = (f) => {
       const r = stand('sbRafY', Ho(RH), fRH, { seed: 6, ex: 'sad', armL: 'relax', armR: 'relax' }); look(r, RH, BEDP, 30);
       if (is('s51')) a.ex = f < at(51, 0.5) ? 'sad' : 'sleep';
       if (is('s52')) { a.ex = 'sad'; look(a, BEDP, RH, 40); }
-      if (is('s53', 's53b')) { r.ex = 'laugh'; r.armL = 'chest'; r.armR = 'open'; if (!asleep) { a.ex = 'moved'; look(a, BEDP, RH, 40); } }
+      if (is('s53', 's53b')) { r.ex = 'laugh'; r.armL = 'chest'; r.armR = 'relax'; if (!asleep) { a.ex = 'moved'; look(a, BEDP, RH, 40); } }
       return done(); }
     return done(); }
 
   // ======================= ANA'S CLASSROOM =======================
   if (set === 'cls') { const R = at_(X.cls);
-    const a = stand('sbAnaO', R([0.0, -1.5]), 10, { seed: 3, ex: 'laugh', armL: 'hold', armR: f % 70 < 35 ? 'point' : 'open' }); prop('books', 'sbAnaO', 'hand', -1, [0, 0.02, 0.06], { s: 1.4 }); a.armL = 'hold';
-    const k = sit('sbKid', R([-0.7, 1.19]), 180, 0.38, { seed: 9, ex: 'laugh', armL: 'counter', armR: f % 90 < 45 ? 'wave' : 'counter' });
+    const a = stand('sbAnaO', R([0.0, -1.5]), 10, { seed: 3, ex: 'laugh', armL: 'hold', armR: f % 90 < 30 ? 'point' : 'relax' }); prop('books', 'sbAnaO', 'hand', -1, [0, 0.02, 0.06], { s: 1.4 }); a.armL = 'hold';
+    const k = sit('sbKid', R([-0.7, 1.19]), 180, 0.38, { seed: 9, ex: 'laugh', armL: 'lap', armR: f % 90 < 45 ? 'wave' : 'lap' });
     return done(); }
   return done();
 };

@@ -74,7 +74,9 @@ These are standing orders. Check every one on the stills sheet **before** the fu
 
 **6. Real hands and arms; nothing ever stands still (user, 2026-12-28).**
 - Every hand has a palm, four two-joint fingers and a thumb; fingers curl per pose (`CURL` in char3d.js). Arms have a visible elbow and a slimmer forearm and wrist.
-- Whoever talks moves the free hand(s) with the voice; listeners breathe, blink and their hands drift. The camera always pushes in slowly and drifts (main.js).
+- Hands go up ONLY when they do something (hold, give, wave goodbye, point at a thing, reach for someone, hand on the heart, cover the mouth, wipe tears, clap). Talking alone is not a reason: the talker's hands stay down with only a small wrist and finger beat. Seated people rest their hands on their laps (`lap`), or on a table only when there is one (`counter`).
+- Touch poses (`chest`, `mouth`, `face`) reach the real spot with IK (hand on the heart, hand at the mouth, hand wiping under the eye). Arm poses ease from one to the next over ~10 frames, never snap.
+- Listeners breathe, blink and their hands drift a little. The camera always pushes in slowly and drifts (main.js).
 - Every set has motion: sea, boats, palm fronds, birds, clouds, curtains, fans, IV drip, monitors, dust motes. Check the QA freeze list: nothing static for over 1 s.
 
 **7. Phones (user, 2026-12-28).**

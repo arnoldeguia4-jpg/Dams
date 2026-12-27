@@ -2,7 +2,7 @@
 import { THREE, camera, applyLight, LIGHTS, look, renderAll, setCam, camFromKeys, kick } from './engine.js';
 import { build, mkThermos, mkDiploma, mkPlate, mkLaptop, mkMilkTea, mkPhone, mkPaper, mkBag, mkMic, mkBox, mkEnvelope, mkBill, mkKey, mkPlank, mkFolder, mkSuitcase, mkLetter, mkReceipt, mkMoney, mkTatayBox, mkBilao, mkGiftNice, mkHammer, mkFrame, mkHandset, mkBunny, mkShoebox, mkTape, mkToyJeep, mkBottle, mkCone, mkDoll, mkShopBag, mkDrawing, mkCardF, mkGoldBag, mkMilk, mkBimpo, mkDnaEnv, mkBaby, mkWallet, mkCane, mkFishball, mkUmbrellaY, mkSackP, mkRingS, mkRingBox, mkTicket, mkSupotS, mkCanS, mkCash, mkGBox, mkBouquet, mkFlute, mkDuffel, mkBall, mkHelmet } from './world.js';
 import { drawOverlays } from './ov.js';
-import { makeChar, setPose, holdPhone } from './char3d.js';
+import { makeChar, setPose, holdPhone, armPose } from './char3d.js';
 import * as STORY from './story.js';
 import { transAt } from './transitions.js';
 const { shotAt, worldAt, actorsAt, lookAt, TOTAL } = STORY;
@@ -155,6 +155,11 @@ window.renderFrame = (f) => {
   const acts = actorsAt(f, H, CH).concat(window.__extraActs || []);
   if (window.__poseOv) for (const a of acts) if (a.c === window.__poseOv.c) Object.assign(a, window.__poseOv);
   window.__acts = acts;
+  // arms ease from one pose to the next over ~10 frames (no snapping): average the pose of the last frames
+  if (!window.__noEase) { const NB = 10, hist = []; for (let k = 1; k < NB; k++) if (f - k >= S.a) hist.push(actorsAt(f - k, H, CH)); 
+    for (const a of acts) { if (!a.c || a.mode === 'walk' || a.mode === 'run') continue; for (const side of ['armL', 'armR']) { const cur = armPose(a[side] || 'relax'), sum = cur.map((v) => v), n0 = [1];
+      let n = 1; for (const h of hist) { const b = h.find((x) => x.c === a.c); if (!b || b.mode === 'walk' || b.mode === 'run') continue; const q = armPose(b[side] || 'relax'); for (let i = 0; i < 4; i++) sum[i] = (sum[i] || 0) + (q[i] || 0); n++; }
+      if (n > 1) a[side + 'v'] = [0, 1, 2, 3].map((i) => ((sum[i] || 0)) / n); } } }
   for (const a of acts) if (a.c && CH[a.c]) setPose(CH[a.c], { f, ...a });
   for (const a of acts) if (a.p && PR[a.p]) { const o = PR[a.p]; o.visible = true; o.rotation.set(a.rx || 0, (a.ry || 0) * Math.PI / 180, a.rz || 0); o.scale.setScalar(a.s || 1);
     if (a.on) { jointOf(a.on, a.part, a.side ?? 1).getWorldPosition(PV); const off = a.off || [0, -0.08, 0], cr = CH[a.on].root.rotation.y, c = Math.cos(cr), s_ = Math.sin(cr); o.position.set(PV.x + off[0] * c + off[2] * s_, PV.y + off[1], PV.z - off[0] * s_ + off[2] * c); if (a.follow) o.rotation.y += cr; } else if (a.at) o.position.set(...a.at);

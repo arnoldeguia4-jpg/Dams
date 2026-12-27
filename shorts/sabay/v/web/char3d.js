@@ -850,7 +850,7 @@ export const makeChar = (key) => {
   // clean faces: no cast shadows and only a very soft shade band on the head
   { const soft = new Map(); neck.traverse((m) => { if (!m.isMesh) return; m.receiveShadow = false; m.castShadow = false;
       const mt = m.material; if (mt && mt.isMeshToonMaterial) { if (!soft.has(mt)) { const c = mt.clone(); c.gradientMap = SOFT_GRAD; soft.set(mt, c); } m.material = soft.get(mt); } }); }
-  const rig = { root, body, hips, spine, neck, head, eyes, arms, legs, hoses, face: { fg, ftex, key: null }, S, hipY, legLen, tl };
+  const rig = { R, tw, root, body, hips, spine, neck, head, eyes, arms, legs, hoses, face: { fg, ftex, key: null }, S, hipY, legLen, tl };
   return { root, rig, def: d, key };
 };
 
@@ -860,14 +860,14 @@ const ARMP = {
   down: [0.05, 0.12, 0.15], relax: [0.1, 0.16, 0.35], hips: [0.0, 0.7, 1.9, 1.45], cross: [0.75, 0.12, 2.0, 1.25],
   reach: [1.25, 0.1, 0.2], offer: [0.95, 0.12, 0.6], hold: [0.55, 0.12, 1.3], holdHi: [0.9, 0.05, 1.6],
   wave: [0.2, 2.6, 0.6], point: [1.45, 0.25, 0.05], chest: [0.45, 0.08, 2.1, 1.15], mouth: [0.6, 0.1, 2.4], open: [0.6, 0.55, 0.7],
-  clap: [0.95, -0.05, 1.2, 1.0], hug: [1.1, 0.25, 1.0, 0.9], phone: [0.35, 0.3, 2.55, 0.2], read: [0.5, 0.1, 1.95, 0.55], read2: [0.55, -0.05, 1.85, 0.75], count: [0.7, 0.05, 1.5, 0.4], face: [0.75, 0.1, 2.5, 0.7], shake: [0.6, 0.5, 0.9], wipe: [0.5, -0.05, 2.5], pocket: [-0.15, 0.06, 0.6], carry: [0.2, 0.5, 2.6], counter: [0.85, 0.1, 0.9],
+  clap: [0.95, -0.05, 1.2, 1.0], hug: [1.1, 0.25, 1.0, 0.9], phone: [0.35, 0.3, 2.55, 0.2], lap: [0.32, 0.1, 0.95, 0.35], read: [0.5, 0.1, 1.95, 0.55], read2: [0.55, -0.05, 1.85, 0.75], count: [0.7, 0.05, 1.5, 0.4], face: [0.75, 0.1, 2.5, 0.7], shake: [0.6, 0.5, 0.9], wipe: [0.5, -0.05, 2.5], pocket: [-0.15, 0.06, 0.6], carry: [0.2, 0.5, 2.6], counter: [0.85, 0.1, 0.9],
   // close hugs + carrying a child: arms wrap round the other body; cradle = forearms across under the child; neck = arms round a taller person's neck
   wrap: [1.2, 0.15, 1.3, 1.25], wrapLo: [0.85, -0.28, 1.65, 0.5], cradle: [0.75, 0.06, 1.75, 0.95], neck: [1.95, -0.25, 1.35, 0.4],
 };
 // finger curl per pose: 0 = open hand, 1.5 = fist round a prop
-const CURL = { relax: 0.45, down: 0.4, swing: 0.4, counter: 0.3, hips: 1.0, cross: 0.9, reach: 0.12, offer: 0.08, hold: 1.35, holdHi: 1.35, wave: 0.05, point: 1.4, chest: 0.35, mouth: 0.5, open: 0.08, clap: 0.1, hug: 0.55, phone: 1.3, read: 1.25, read2: 1.25, count: 0.9, face: 0.4, shake: 1.0, wipe: 0.4, pocket: 1.2, carry: 1.3, wrap: 0.6, wrapLo: 0.6, cradle: 0.5, neck: 0.6 };
+const CURL = { relax: 0.45, down: 0.4, lap: 0.5, swing: 0.4, counter: 0.3, hips: 1.0, cross: 0.9, reach: 0.12, offer: 0.08, hold: 1.35, holdHi: 1.35, wave: 0.05, point: 1.4, chest: 0.35, mouth: 0.5, open: 0.08, clap: 0.1, hug: 0.55, phone: 1.3, read: 1.25, read2: 1.25, count: 0.9, face: 0.4, shake: 1.0, wipe: 0.4, pocket: 1.2, carry: 1.3, wrap: 0.6, wrapLo: 0.6, cradle: 0.5, neck: 0.6 };
 const lerpP = (a, b, t) => a.map((v, i) => lerp(v, b[i], t));
-const armPose = (p) => (Array.isArray(p) ? p : ARMP[p] || ARMP.relax);
+export const armPose = (p) => (Array.isArray(p) ? p : ARMP[p] || ARMP.relax);
 
 /**
  * p: { x,y,z, ry, mode:'stand'|'walk'|'run'|'sit'|'kneel'|'carried' (kneel: p.kneel 0..1), phase (walk cycle 0..1 per stride), armL, armR, armMix (0..1 to blend from relax),
@@ -880,7 +880,7 @@ export const setPose = (C, p) => {
   const mode = p.mode || 'stand';
   // reset
   r.body.position.set(0, 0, 0); r.body.rotation.set(0, 0, 0); r.spine.rotation.set(0, 0, 0); r.hips.rotation.set(0, 0, 0); r.hips.position.y = r.hipY;
-  let aL = armPose(p.armL || 'relax'), aR = armPose(p.armR || 'relax');
+  let aL = p.armLv || armPose(p.armL || 'relax'), aR = p.armRv || armPose(p.armR || 'relax');
   const breath = Math.sin(f * 0.09 + seed) * 0.5 + 0.5;
   r.spine.scale.set(1 + 0.012 * breath, 1 + 0.008 * breath, 1 + 0.015 * breath);
   if (mode === 'walk' || mode === 'run') {
@@ -923,11 +923,10 @@ export const setPose = (C, p) => {
     A.sh.rotation.set(-P[0] - idleA * 0.5, sk - A.s * (P[3] || 0), A.s * (P[1] + idleA * 0.3 + wav * 0.3), 'XZY');
     A.el.rotation.set(-P[2] - wav, 0, 0);
     // talking beats: the free arm(s) of whoever talks lift and move with the voice; listeners' hands drift a little
-    const nm = (A.s < 0 ? p.armL : p.armR) || 'relax', free = nm === 'relax' || nm === 'down' || nm === 'counter' || nm === 'swing';
+    const nm = (A.s < 0 ? p.armL : p.armR) || 'relax', free = nm === 'relax' || nm === 'down' || nm === 'counter' || nm === 'swing' || nm === 'lap';
     const talkOn = p.talk !== undefined && p.talk !== false && mode !== 'walk' && mode !== 'run' && p.gest !== false;
-    if (free && talkOn) { const ph = f * 0.11 + seed * 1.7 + (A.s > 0 ? 0 : 2.1), main = A.s === ((seed | 0) % 2 ? -1 : 1);
-      const amp = (main ? 1 : 0.45) * (0.55 + 0.45 * Math.sin(f * 0.031 + seed)) * (+MO[f] >= 2 ? 1.15 : 1), up = Math.max(0, Math.sin(ph) * 0.6 + Math.sin(ph * 2.3 + 1) * 0.4);
-      A.sh.rotation.x -= amp * (0.32 + 0.22 * up); A.el.rotation.x -= amp * (0.55 + 0.55 * up); A.sh.rotation.y -= A.s * amp * 0.25 * Math.sin(ph * 0.7); }
+    // talking: the hands stay down where they are (no lifting without a reason); only a small wrist and finger beat with the voice
+    if (free && talkOn) { A.el.rotation.x -= 0.04 + 0.04 * Math.max(0, Math.sin(f * 0.11 + seed * 1.7 + A.s)); }
     else if (free) { A.el.rotation.x -= 0.06 + 0.05 * Math.sin(f * 0.045 + seed * 3 + A.s); }
     A.hand.rotation.set(0.12 * Math.sin(f * 0.06 + seed + A.s), 0, A.s * 0.1 * Math.sin(f * 0.05 + seed * 2));
     // fingers: curl per pose, a slow flex so the hands are never frozen
@@ -941,6 +940,13 @@ export const setPose = (C, p) => {
   const nod = p.talk !== undefined && p.talk !== false ? 2.2 * Math.sin(f * 0.16) + (+MO[f] >= 2 ? 1.2 : 0) : 0;
   r.neck.rotation.set((hd[1] + idl[1] + nod) * D2R * 0.4, (hd[0] + idl[0]) * D2R * 0.4, 0);
   r.head.rotation.set((hd[1] + idl[1] + nod) * D2R * 0.6, (hd[0] + idl[0]) * D2R * 0.6, (hd[2] + idl[2]) * D2R);
+  // touch poses: the hand really reaches the spot (hand on the heart, hand over the mouth, hand to the cheek)
+  for (const A of r.arms) { const nm = A.s < 0 ? p.armL : p.armR; if (nm !== 'chest' && nm !== 'mouth' && nm !== 'face') continue;
+    r.root.updateMatrixWorld(true); const tg = new THREE.Vector3(), fw = new THREE.Vector3(0, 0, 1).transformDirection(r.spine.matrixWorld), sd = new THREE.Vector3(1, 0, 0).transformDirection(r.spine.matrixWorld);
+    if (nm === 'chest') { r.spine.getWorldPosition(tg); tg.addScaledVector(new THREE.Vector3(0, 1, 0).transformDirection(r.spine.matrixWorld), r.tl * 0.7).addScaledVector(fw, r.tw * 0.75 + 0.03 * S).addScaledVector(sd, A.s * 0.03 * S); }
+    else { r.head.getWorldPosition(tg); const hf = new THREE.Vector3(0, 0, 1).transformDirection(r.head.matrixWorld); tg.addScaledVector(hf, r.R * 1.02); tg.y -= r.R * (nm === 'mouth' ? 0.66 : 0.42); if (nm === 'face') tg.addScaledVector(sd, A.s * r.R * 0.78); else tg.addScaledVector(hf, r.R * 0.08); }
+    reachTo(r, A, tg, S); }
+  r.root.updateMatrixWorld(true); for (const h of r.hoses) h.update(r.root, h.chain);
   // face
   const ex = p.ex || 'neutral', E = EXPR[ex] || EXPR.neutral;
   const talking = p.talk !== undefined && p.talk !== false;
@@ -959,6 +965,12 @@ export const setPose = (C, p) => {
   }
 };
 
+// small IK: turn the shoulder and bend the elbow until the palm sits at the target
+const _rh = new THREE.Vector3();
+const reachTo = (r, A, tg, S) => { const err = () => { r.root.updateMatrixWorld(true); A.hand.localToWorld(_rh.set(0, -0.0375 * S, 0)); return _rh.distanceToSquared(tg); };
+  let best = err(); for (const d of [0.25, 0.12, 0.06, 0.03, 0.015]) for (let it = 0; it < 6; it++) { let moved = false;
+    for (const [obj, ax] of [[A.sh, 'x'], [A.sh, 'z'], [A.sh, 'y'], [A.el, 'x']]) for (const sg of [1, -1]) { obj.rotation[ax] += sg * d; const e = err(); if (e < best - 1e-9) { best = e; moved = true; } else obj.rotation[ax] -= sg * d; }
+    if (!moved) break; } return Math.sqrt(best); };
 /** hold a phone to read: put it in front of the face (screen to the eyes, upright), then reach the hand to it (small IK on shoulder + elbow)
  *  so the palm is behind the phone and the fingers wrap its edges; nothing passes through the hand or the body. Returns the phone's world pose. */
 const _pv = new THREE.Vector3(), _ph = new THREE.Vector3(), _pt = new THREE.Vector3(), _pe = new THREE.Vector3(), _pq = new THREE.Quaternion(), _pm = new THREE.Matrix4();
