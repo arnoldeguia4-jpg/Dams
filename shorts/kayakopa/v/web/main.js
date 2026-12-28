@@ -1,6 +1,6 @@
 // "Ang Tatlong Magkakaibigan sa Sitio Condring" frame renderer: 3D characters (char3d.js) + sets (world.js), then 2D phone/app overlays (ov.js) on canvas #o.
 import { THREE, camera, applyLight, LIGHTS, look, renderAll, setCam, camFromKeys, kick } from './engine.js';
-import { build, mkThermos, mkDiploma, mkPlate, mkLaptop, mkMilkTea, mkPhone, mkPaper, mkBag, mkMic, mkBox, mkEnvelope, mkBill, mkKey, mkPlank, mkFolder, mkSuitcase, mkLetter, mkReceipt, mkMoney, mkTatayBox, mkBilao, mkGiftNice, mkHammer, mkFrame, mkHandset, mkBunny, mkShoebox, mkTape, mkToyJeep, mkBottle, mkCone, mkDoll, mkShopBag, mkDrawing, mkCardF, mkGoldBag, mkMilk, mkBimpo, mkDnaEnv, mkBaby, mkWallet, mkCane, mkFishball, mkUmbrellaY, mkSackP, mkRingS, mkRingBox, mkTicket, mkSupotS, mkCanS, mkCash, mkGBox, mkBouquet, mkFlute, mkDuffel, mkBall, mkHelmet } from './world.js';
+import { build, mkRadioS, mkPandesalC, mkChamp, mkCassette, mkTrophy, mkLabaBasin, mkThermos, mkDiploma, mkPlate, mkLaptop, mkMilkTea, mkPhone, mkPaper, mkBag, mkMic, mkBox, mkEnvelope, mkBill, mkKey, mkPlank, mkFolder, mkSuitcase, mkLetter, mkReceipt, mkMoney, mkTatayBox, mkBilao, mkGiftNice, mkHammer, mkFrame, mkHandset, mkBunny, mkShoebox, mkTape, mkToyJeep, mkBottle, mkCone, mkDoll, mkShopBag, mkDrawing, mkCardF, mkGoldBag, mkMilk, mkBimpo, mkDnaEnv, mkBaby, mkWallet, mkCane, mkFishball, mkUmbrellaY, mkSackP, mkRingS, mkRingBox, mkTicket, mkSupotS, mkCanS, mkCash, mkGBox, mkBouquet, mkFlute, mkDuffel, mkBall, mkHelmet } from './world.js';
 import { drawOverlays } from './ov.js';
 import { makeChar, setPose, holdPhone, armPose } from './char3d.js';
 import * as STORY from './story.js';
@@ -31,7 +31,7 @@ const CH = {}; import { DEFS } from './char3d.js';
 { const SK = ['#c08a5e', '#d8a67c', '#9a6440', '#b8784a', '#c98a5e', '#a8704a', '#d29a70', '#b88a60', '#c8926a']; const HR = ['bun', 'neat', 'bob', 'messy', 'long', 'neat', 'pony', 'curls', 'neat'];
   for (let i = 1; i <= 9; i++) DEFS['gsB' + i] = { ...DEFS['gst' + (((i + 3) % 9) + 1)], skin: SK[i - 1], hair: HR[i - 1] }; }
 Object.assign(DEFS, { gM2: { ...DEFS.gM, skin: '#c48a5e', hair: 'messy' }, gF2: { ...DEFS.gF, hair: 'bob', skin: '#b8784a' }, gM3: { ...DEFS.gM, skin: '#d8a67c', torso: 'toga', h: 1.7 }, gF3: { ...DEFS.gF, hair: 'bun', skin: '#c8926a', torso: 'toga' } });
-for (const k of ['sbMigY', 'sbMigH', 'sbMigO', 'sbAnaY', 'sbAnaS', 'sbAnaH', 'sbAnaO', 'sbRafY', 'sbRafO', 'sbNoraY', 'sbNoraO', 'sbKid', 'sbF1', 'sbF2']) CH[k] = makeChar(k);
+for (const k of ['kkPaoY', 'kkPaoT', 'kkPaoE', 'kkPaoF', 'kkPaoR', 'kkBata', 'kkBataS', 'kkRosaY', 'kkRosaYs', 'kkRosa', 'kkRosaO', 'kkRosaOn', 'kkRosaH', 'kkHost', 'kkClass', 'kkCl2', 'kkCl3', 'kkNurse', 'kkTess', 'kkDJ', 'kkCash', 'kkTatay', 'kkCr1', 'kkCr2', 'kkCr3', 'kkCr4', 'kkKid', 'kkM1', 'kkM2', 'kkPaoC', 'kkPaoEh', 'kkPaoYd']) CH[k] = makeChar(k);
 import { scene } from './engine.js';
 const mkCupN = (parent) => { const p = new THREE.Group(); parent.add(p); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.04, 0.1, 16), new THREE.MeshToonMaterial({ color: '#f2f2ee' })); c.position.y = 0.05; p.add(c); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.025, 16), new THREE.MeshToonMaterial({ color: '#d83a2a' })); b.position.y = 0.075; p.add(b); return p; };
 const mkCamP = (parent) => { const p = new THREE.Group(); parent.add(p); const b = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.065, 0.03), new THREE.MeshToonMaterial({ color: '#1a1a1e' })); p.add(b); const l = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.02, 14), new THREE.MeshToonMaterial({ color: '#4a5a6a' })); l.rotation.x = Math.PI / 2; l.position.z = 0.02; p.add(l); p.visible = false; return p; };
@@ -125,6 +125,14 @@ const mkBasinP = (parent) => { const p = new THREE.Group(); parent.add(p); const
   const bt = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.01, 20), T3('#2a6ab0')); bt.position.y = -0.1; p.add(bt);
   for (let k = 0; k < 6; k++) { const f = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), T3('#b8c4cc')); f.scale.set(2.2, 0.6, 1); f.position.set(0.1 * Math.cos(k), 0.06, 0.1 * Math.sin(k)); f.rotation.y = k; p.add(f); } return p; };
 Object.assign(PR, { shell: mkShellP(scene), puto: mkPutoS(scene), basinF: mkBasinP(scene), basinF2: mkBasinP(scene) });
+// "Kaya Ko Pa, 'Nak": the red radio (whole / taped), the champorado bowl, the cassette, the ledger notebook, the phone, the mic, the trophy, the laundry basin, the bayong
+const mkBayong = (parent) => { const p = new THREE.Group(); parent.add(p); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.17, 0.34, 6, 1, true), new THREE.MeshToonMaterial({ color: '#c8a060', side: THREE.DoubleSide })); b.position.y = -0.17; p.add(b);
+  const bo = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.01, 6), T3('#b8904e')); bo.position.y = -0.34; p.add(bo); for (let k = 0; k < 3; k++) { const st = new THREE.Mesh(new THREE.CylinderGeometry(0.202, 0.2, 0.025, 6, 1, true), new THREE.MeshToonMaterial({ color: ['#c8302a', '#2a6ab0', '#3a8a5a'][k], side: THREE.DoubleSide })); st.position.y = -0.08 - k * 0.09; p.add(st); }
+  ['#e8486a', '#fbfbf8', '#f2c84a'].forEach((c, k) => { const cl = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.06, 0.16), T3(c)); cl.position.set(0.03 * k, -0.02 + k * 0.03, 0); cl.rotation.y = k; p.add(cl); });
+  const h = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.012, 6, 16, Math.PI), T3('#8a6a3a')); p.add(h); p.visible = false; return p; };
+const mkLedger = (parent) => { const p = new THREE.Group(); parent.add(p); const b = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.2, 0.012), T3('#3a6a9a')); p.add(b); const pg = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.19, 0.013), T3('#fbf6e0')); pg.position.x = 0.004; p.add(pg); p.visible = false; return p; };
+Object.assign(PR, { radio: mkRadioS(scene, '#c8302a'), radioT: mkRadioS(scene, '#c8302a', { tape: true }), champ: mkChamp(scene), champ2: mkChamp(scene), cass: mkCassette(scene), ledger: mkLedger(scene), phoneP: mkPhone(scene), phoneR: mkPhone(scene),
+  micH: mkMic(scene), trophy: mkTrophy(scene), labaB: mkLabaBasin(scene), bayong: mkBayong(scene), letterP: mkPaper(scene), hatP: mkHelmet(scene), pdHand: (() => { const g = new THREE.Group(); scene.add(g); mkPandesalC(g, true); return g; })(), shirtW: (() => { const g = new THREE.Group(); scene.add(g); const m = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.03, 0.22), T3('#5ab4d8')); g.add(m); return g; })() });
 for (const k in PR) PR[k].visible = false;
 const PV = new THREE.Vector3(), PV2 = new THREE.Vector3();
 const jointOf = (c, part, side = 1) => { const r = CH[c].rig; if (part === 'head') return r.head; if (part === 'neck') return r.neck; if (part === 'spine') return r.spine; if (part === 'foot') return r.legs.find((l) => l.s === side).ft; if (part === 'sh') return r.arms.find((a) => a.s === side).sh; if (part === 'el') return r.arms.find((a) => a.s === side).el; return r.arms.find((a) => a.s === side).hand; };
@@ -183,7 +191,7 @@ window.renderFrame = (f) => {
   const d = S.dof ? S.dof(f) : { c: 0 }, L = lookAt(f);
   look.cInf = d.c; look.focus = d.pt ? camera.position.distanceTo(new THREE.Vector3(...d.pt)) : 10;
   look.flash = L.flash || 0; Object.assign(look, T.look);
-  Object.assign(look, { bloom: 0.28, rays: 0, dust: S.set === 'pant' ? 0.12 : 0.3, warm: 0.12, time: f / 30, vig: 0.34 }, S.fx || {});
+  Object.assign(look, { bloom: 0.28, rays: 0, dust: S.set === 'kbus' || S.set === 'kkalye' ? 0.1 : 0.3, warm: 0.12, time: f / 30, vig: 0.34 }, S.fx || {});
   if (L.fade) look.fade = Math.max(look.fade || 0, L.fade);
   renderAll();
   OG.drawImage(document.getElementById('c'), 0, 0); drawOverlays(OG, f, STORY.OVERLAYS || []);

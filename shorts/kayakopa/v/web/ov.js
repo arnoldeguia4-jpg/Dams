@@ -933,3 +933,30 @@ const ikVmK = (g, o, t, tl) => { const k = popIn(t, 5, 9); g.save(); ntDim(g, o,
   const p = cl(tl / (o.len || 4.6)); for (let i = 0; i < 26; i++) { const x = -270 + i * 20, h2 = 12 + 50 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.6)); g.fillStyle = i / 26 < p ? '#7a1e2e' : '#b8bcc4'; rr(g, x, 25 - h2 / 2, 11, h2, 5); g.fill(); }
   plain(g, '0:0' + Math.min(5, Math.floor(p * 5)) + ' / 0:05', 400, 150, 30, '#65676b', 300, 'right', ''); g.restore(); };
 Object.assign(KIND, { ikCall: ikCallK, ikChat: ikChatK, ikVm: ikVmK });
+
+// ===== "Kaya Ko Pa, 'Nak" =====
+// a phone call chip at the top (who, "tumatawag..." or the timer); phone=true draws a small handset icon
+const kkCallK = (g, o, t, tl) => { const k = popIn(t, 6, 10); g.save(); g.translate(W / 2, o.y ?? 230); g.scale(k, k);
+  g.fillStyle = 'rgba(20,18,28,0.9)'; rr(g, -430, -84, 860, 168, 84); g.fill(); g.fillStyle = o.col || '#c8486a'; g.beginPath(); g.arc(-340, 0, 56, 0, 7); g.fill(); plain(g, (o.name || '?')[0], -340, 4, 56, '#fff', 90, 'center', 'bold');
+  g.fillStyle = '#3ac060'; g.beginPath(); g.arc(-292, -44, 14, 0, 7); g.fill(); txt(g, o.name, -250, -28, 50, '#fff', 520, { ow: 0, align: 'left' });
+  const s = Math.floor((o.t0 || 0) + tl), mm = Math.floor(s / 60), sc = s % 60; plain(g, o.sub || ('tawag • ' + mm + ':' + String(sc).padStart(2, '0')), -250, 36, 32, '#cfd6e0', 560, 'left', '');
+  g.fillStyle = '#e04040'; g.beginPath(); g.arc(350, 0, 50, 0, 7); g.fill(); g.fillStyle = '#fff'; g.save(); g.translate(350, 0); g.rotate(2.3); rr(g, -25, -9, 50, 18, 8); g.fill(); g.restore(); g.restore(); };
+// the cassette insert: a black cassette with the handwritten label, the reels turning
+const kkCassK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#16120e'); const z = 1 + 0.04 * ss(t); g.translate(W / 2, Hh / 2); g.scale(z, z); g.rotate(-0.03);
+  g.fillStyle = 'rgba(0,0,0,0.4)'; rr(g, -400, -230, 820, 500, 30); g.fill(); g.fillStyle = '#1e1e22'; rr(g, -410, -250, 820, 500, 30); g.fill();
+  g.fillStyle = '#fbf2d8'; rr(g, -350, -200, 700, 230, 14); g.fill(); g.fillStyle = '#e8486a'; g.fillRect(-350, -200, 700, 34);
+  plain(g, o.text || 'Para kay Paolo', 0, -90, 84, '#24306a', 620, 'center', 'italic bold'); plain(g, o.sub || '♥  — Nanay', 0, -10, 40, '#24306a', 600, 'center', 'italic bold');
+  g.fillStyle = '#3a3a42'; rr(g, -230, 70, 460, 120, 60); g.fill(); for (const sx of [-140, 140]) { g.fillStyle = '#e8e2d2'; g.beginPath(); g.arc(sx, 130, 46, 0, 7); g.fill(); g.save(); g.translate(sx, 130); g.rotate(tl * 2.5); g.fillStyle = '#3a3a42'; for (let i = 0; i < 6; i++) { g.rotate(Math.PI / 3); g.fillRect(-5, 14, 10, 24); } g.restore(); }
+  for (const sx of [-380, 380]) for (const sy of [-220, 220]) { g.fillStyle = '#5a5a62'; g.beginPath(); g.arc(sx, sy, 10, 0, 7); g.fill(); }
+  g.restore(); };
+// the ledger on the back of the cassette case: date, family, amount, song; the rows write in one by one
+const kkLedgerK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#18140e'); const z = 1 + 0.03 * ss(t); g.translate(W / 2, Hh / 2); g.scale(z, z); g.rotate(0.015); g.translate(-W / 2, -Hh / 2);
+  const x0 = 90, y0 = 420, pw = W - 180, ph = 1080; g.fillStyle = 'rgba(0,0,0,0.35)'; rr(g, x0 + 14, y0 + 18, pw, ph, 8); g.fill(); g.fillStyle = '#fbf6e2'; rr(g, x0, y0, pw, ph, 8); g.fill();
+  plain(g, o.title || 'LABADA', W / 2, y0 + 80, 60, '#7a1e2e', pw - 80, 'center', 'italic bold'); g.strokeStyle = 'rgba(80,110,200,0.35)'; g.lineWidth = 3;
+  for (let y = y0 + 150; y < y0 + ph - 30; y += 104) { g.beginPath(); g.moveTo(x0 + 30, y); g.lineTo(x0 + pw - 30, y); g.stroke(); }
+  const R = o.rows || []; R.forEach((r, i) => { const k = ss((t * (R.length + 1.2) - i - 0.2) * 2.4); if (k <= 0) return; g.save(); g.globalAlpha *= k; const y = y0 + 205 + i * 104;
+    plain(g, r[0], x0 + 40, y, 40, '#24306a', 170, 'left', 'italic bold'); plain(g, r[1], x0 + 520, y, 46, '#24306a', 150, 'right', 'italic bold'); plain(g, '♪ ' + r[2], x0 + 560, y, 40, '#a83a5a', pw - 600, 'left', 'italic bold'); g.restore(); });
+  g.restore(); };
+// a title / year card in the middle (soft, big)
+const kkYearK = (g, o, t, tl) => { const a = ss(t * 6) * ss((1 - t) * 6); g.save(); g.globalAlpha = a; g.translate(W / 2, o.y ?? 300); txt(g, o.text, 0, 0, o.px || 96, o.col || '#ffd88a', 900, { ow: 10 }); if (o.sub) plain(g, o.sub, 0, 90, 44, '#fbf2d8', 900, 'center', 'bold'); g.restore(); };
+Object.assign(KIND, { kkCall: kkCallK, kkCass: kkCassK, kkLedger: kkLedgerK, kkYear: kkYearK });
