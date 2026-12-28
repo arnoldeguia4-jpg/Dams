@@ -178,6 +178,9 @@ window.renderFrame = (f) => {
     if (a.read && CH[a.read]) { o.rotation.set(0, 0, 0); a.gripErr = holdPhone(CH[a.read], o, a.side ?? 1, a); }
     if (o.userData.screen) o.userData.screen.material.color.set(a.screen ? (a.screenCol || '#9fd4ff') : '#08090c'); }
   if (S.track) { const tr = typeof S.track === 'function' ? S.track(f) : S.track; jointOf(tr.c, tr.part, tr.side ?? 1).getWorldPosition(PV); const L = [PV.x + (tr.lo?.[0] || 0), PV.y + (tr.lo?.[1] || 0), PV.z + (tr.lo?.[2] || 0)];
+    if (tr.c2 && CH[tr.c2] && CH[tr.c2].root.visible) { const Q = new THREE.Vector3(); jointOf(tr.c2, 'head').getWorldPosition(Q); const m = tr.mix ?? 0.5; L[0] += (Q.x - L[0]) * m; L[1] += (Q.y + (tr.lo?.[1] || 0) - L[1]) * m; L[2] += (Q.z - L[2]) * m;
+      let dx = Q.x - PV.x, dz = Q.z - PV.z; const n = Math.hypot(dx, dz) || 1; dx /= n; dz /= n; const r = (tr.skew || 0) * Math.PI / 180, px = (dz * Math.cos(r) - dx * Math.sin(r)) * tr.s2, pz = (-dx * Math.cos(r) - dz * Math.sin(r)) * tr.s2;
+      tr.off = [px * tr.dist, tr.up ?? 0.05, pz * tr.dist]; }
     st.look = L; st.pos = [L[0] + tr.off[0], L[1] + tr.off[1], L[2] + tr.off[2]]; if (tr.fov) st.fov = tr.fov * T.fov; if (tr.roll != null) st.roll = tr.roll; }
   { // the camera never stands still: a slow push-in through every shot plus a soft handheld drift
     const P = st.pos, L = st.look, dx = L[0] - P[0], dy = L[1] - P[1], dz = L[2] - P[2], dist = Math.hypot(dx, dy, dz) || 1, tIn = f - S.a;
