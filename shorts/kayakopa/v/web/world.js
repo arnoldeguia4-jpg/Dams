@@ -2813,6 +2813,7 @@ export const build = () => {
     }
 
     H.kkUpdate = (w) => { const k = w.kk || {}, f = w.f || 0, st = w.wind || 0;
+      if (H.hospStool) H.hospStool.visible = !w.kk;
       sw.forEach((g) => { const u = g.userData; g.rotation.set(0.12 * Math.sin(f * 0.06 + u.ph) * (1 + st * 3), 0.1 * Math.sin(f * 0.045 + u.ph * 1.3), 0.05 * Math.sin(f * 0.07 + u.ph)); });
       (K.leaves || []).forEach((l, i) => { const r = l.userData.r0; l.rotation.set(r.x + 0.05 * Math.sin(f * 0.07 + i * 0.9), r.y + 0.03 * Math.sin(f * 0.05 + i), r.z + 0.04 * Math.sin(f * 0.09 + i * 1.3)); });
       K.flags.forEach((fl) => { const u = fl.userData; fl.rotation.set(0.35 * Math.sin(f * 0.09 + u.ph), 0.25 * Math.sin(f * 0.07 + u.ph * 1.7), 0); });

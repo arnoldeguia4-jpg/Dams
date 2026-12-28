@@ -46,7 +46,7 @@ const PB = [0.98, -0.05], RB = [0.24, 0.42];
 // hosp
 const BEDP = [-0.4, -0.72], PK = [0.34, -0.42], NU = [0.95, 0.95];
 // kopis: the cashier window (local 0), the office (local 10)
-const PC = [0, -0.35], CA = [-0.28, -1.78], PO = [10, -1.15];
+const PC = [0, -0.35], CA = [-0.8, -1.5], PO = [10, -1.15];
 // kradyo: studio chairs (local 0), the laundry (local 14)
 const DJ = [-0.55, -1.05], PS = [0.55, -1.05], PE = [15.3, 1.7];
 const MOMS = [['kkM1', [-2.95, -4.25]], ['kkM2', [-2.25, -4.25]], ['kkCr2', [0.35, -4.25]], ['kkTess', [2.25, -4.25]], ['kkCr4', [2.95, -4.25]]];

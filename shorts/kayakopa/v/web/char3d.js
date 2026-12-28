@@ -2163,7 +2163,7 @@ Object.assign(DEFS, {
   kkBataS: { h: 1.16, headR: 0.15, eyeK: 1.16, skin: '#b8805a', hair: 'neat', hairC: '#16100c', iris: '#2a1a10', torso: 'kkBataS', sleeve: '#f8f8f4', sleeveLen: 0.32, pants: 'shorts', pantsC: '#1e2a4a', shoe: '#1a1414', thin: 0.95 },
   kkRosaY: { ...KKR, h: 1.56, skin: '#cc9468', hair: 'long', hairC: '#1a100c', torso: 'kkRosaY', sleeve: '#d8303a', sleeveLen: 0.22, pants: 'skirt', skirtC: '#d8303a', pantsC: '#d8303a', shoe: '#f2e6d8', gown: true, headband: '#fbf6ee', thin: 0.84 },
   kkRosaYs: { ...KKR, h: 1.56, skin: '#cc9468', hair: 'long', hairC: '#1a100c', torso: 'kkRosaYs', sleeve: '#d8303a', sleeveLen: 0.22, pants: 'skirt', skirtC: '#a81e28', pantsC: '#a81e28', shoe: '#8a5a3a', slipper: true, thin: 0.84 },
-  kkRosa: { ...KKR, torso: 'kkRosaW', sleeve: '#e8a8b4', sleeveLen: 0.3, pants: 'skirt', skirtC: '#3a6a4a', pantsC: '#3a6a4a', shoe: '#8a5a3a', slipper: true, towel: '#f2ece0', headband: '#3a8ab0' },
+  kkRosa: { ...KKR, torso: 'kkRosaW', sleeve: '#e8a8b4', sleeveLen: 0.3, pants: 'skirt', skirtC: '#3a6a4a', pantsC: '#3a6a4a', shoe: '#8a5a3a', slipper: true, headband: '#3a8ab0' },
   kkRosaO: { ...KKR, hairC: '#5e5650', eyeK: 0.98, torso: 'kkRosaO', sleeve: '#7a2a3a', sleeveLen: 0.55, pants: 'skirt', skirtC: '#3a3036', pantsC: '#3a3036', shoe: '#6a4a3a', slipper: true, thin: 0.84 },
   kkRosaOn: { ...KKR, hairC: '#5e5650', eyeK: 0.98, torso: 'kkRosaO', sleeve: '#7a2a3a', sleeveLen: 0.55, pants: 'skirt', skirtC: '#3a3036', pantsC: '#3a3036', shoe: '#6a4a3a', slipper: true, thin: 0.84, earring: false },
   kkRosaH: { ...KKR, hairC: '#8a827c', eyeK: 0.94, skin: '#c89a7a', torso: 'patient', sleeve: '#f2f2ee', sleeveLen: 0.4, pants: 'slacks', pantsC: '#e8e8e2', shoe: '#e8e8e2', slipper: true, thin: 0.76, earring: false },
