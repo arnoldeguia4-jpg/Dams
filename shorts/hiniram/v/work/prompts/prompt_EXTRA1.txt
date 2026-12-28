@@ -1,0 +1,13 @@
+[formal, agent] Sa lahat ng nag-exam, isa ang pinakamataas. Lito Santiago.
+
+[formal, agent] Ang huling kailangan na lang ay ang medical exam. Sa health center, bukas ng umaga.
+
+[careful, doctor] Lito, ikaw na muna ang lumabas sandali. Kakausapin ko lang ang kasama mo.
+
+[cold, agent] Nag-withdraw ka raw, sabi ng kaibigan mo. Siya ang pumalit.
+
+[calm, doctor] May butas ang puso mo, Lito. Matagal na pala. Kailangan kang operahan agad.
+
+[gossiping, Aling Bining] Lito, nabalitaan mo na ba? Umuwi na raw si Ben galing Japan. Payat na payat daw. Hindi na raw nagtrabaho.
+
+[sad, Aling Bining] Nasa likod siya, Lito. Naaksidente raw sa pabrika sa Japan, kaya pinauwi. Hindi na makagamit ng isang kamay.

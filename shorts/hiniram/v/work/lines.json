@@ -1,0 +1,434 @@
+[
+{
+"id": 1,
+"spk": "LITO",
+"text": "Magnanakaw ka, Ben! Ninakaw mo ang pangarap ko!",
+"tagged": "[shouting, furious] Magnanakaw ka, Ben! Ninakaw mo ang pangarap ko!"
+},
+{
+"id": 2,
+"spk": "BEN",
+"text": "Lito... pakinggan mo muna ako.",
+"tagged": "[quiet, pained] Lito... pakinggan mo muna ako."
+},
+{
+"id": 3,
+"spk": "LITO",
+"text": "Pangalan ko ang nasa listahan! Ako ang pumasa! Tapos ikaw ang aalis?!",
+"tagged": "[screaming] Pangalan ko ang nasa listahan! Ako ang pumasa! Tapos ikaw ang aalis?!"
+},
+{
+"id": 4,
+"spk": "BEN",
+"text": "Patawad, pare. Balang araw, maiintindihan mo.",
+"tagged": "[whisper, as the bus door closes] Patawad, pare. Balang araw, maiintindihan mo."
+},
+{
+"id": 5,
+"spk": "LITO",
+"text": "Sampung taon ko siyang kinamuhian. Sampung taon kong hindi sinagot ang mga sulat niya. At hindi ko alam... na ang kaibigang tinawag kong magnanakaw ang dahilan kung bakit buhay pa ako.",
+"tagged": "[narrating, heavy] Sampung taon ko siyang kinamuhian. Sampung taon kong hindi sinagot ang mga sulat niya. At hindi ko alam... na ang kaibigang tinawag kong magnanakaw ang dahilan kung bakit buhay pa ako."
+},
+{
+"id": 6,
+"spk": "LITO",
+"text": "Pitong taon kami nang magkakilala ni Ben. Siya ang batang laging may dalang tirador, ako naman ang laging may hawak na turnilyo.",
+"tagged": "[warm, narrating] Pitong taon kami nang magkakilala ni Ben. Siya ang batang laging may dalang tirador, ako naman ang laging may hawak na turnilyo."
+},
+{
+"id": 7,
+"spk": "LITO",
+"text": "Kahit anong sirang bagay sa baryo, kami ang umaayos. Bisikleta, radyo, bentilador.",
+"tagged": "[narrating, fond] Kahit anong sirang bagay sa baryo, kami ang umaayos. Bisikleta, radyo, bentilador."
+},
+{
+"id": 8,
+"spk": "KID",
+"text": "Paglaki natin, Lito, magtatrabaho tayo sa Japan! Sabay tayong aalis, sabay tayong uuwi nang mayaman!",
+"tagged": "[child, young Ben, excited] Paglaki natin, Lito, magtatrabaho tayo sa Japan! Sabay tayong aalis, sabay tayong uuwi nang mayaman!"
+},
+{
+"id": 9,
+"spk": "KID",
+"text": "Sige! Pero ako ang driver ng kotse natin!",
+"tagged": "[child, young Lito, laughing] Sige! Pero ako ang driver ng kotse natin!"
+},
+{
+"id": 10,
+"spk": "LITO",
+"text": "Hinati ni Ben ang strap ng relo ng lolo niya. Isa sa akin, isa sa kanya.",
+"tagged": "[narrating] Hinati ni Ben ang strap ng relo ng lolo niya. Isa sa akin, isa sa kanya."
+},
+{
+"id": 11,
+"spk": "KID",
+"text": "Ayan. Kapag pinagdikit, buo ang oras. Sabay tayo, pare.",
+"tagged": "[child, young Ben, solemn] Ayan. Kapag pinagdikit, buo ang oras. Sabay tayo, pare."
+},
+{
+"id": 12,
+"spk": "LITO",
+"text": "Paglaki namin, hindi nagbago ang pangarap. Pareho kaming nag-aral ng mekaniko sa vocational school sa bayan.",
+"tagged": "[narrating] Paglaki namin, hindi nagbago ang pangarap. Pareho kaming nag-aral ng mekaniko sa vocational school sa bayan."
+},
+{
+"id": 13,
+"spk": "CORA",
+"text": "O, mga anak, kain muna. Hindi kayo yayaman kung gutom kayo.",
+"tagged": "[cheerful] O, mga anak, kain muna. Hindi kayo yayaman kung gutom kayo."
+},
+{
+"id": 14,
+"spk": "BEN",
+"text": "Salamat po, Nay Cora! Pag nasa Japan na kami, ipagpapagawa namin kayo ng bahay na bato!",
+"tagged": "[playful] Salamat po, Nay Cora! Pag nasa Japan na kami, ipagpapagawa namin kayo ng bahay na bato!"
+},
+{
+"id": 15,
+"spk": "CORA",
+"text": "Hay naku, Ben. Basta umuwi lang kayong buo, okay na ako.",
+"tagged": "[laughing] Hay naku, Ben. Basta umuwi lang kayong buo, okay na ako."
+},
+{
+"id": 16,
+"spk": "LITO",
+"text": "Tapos isang araw, dumating ang balita. Isang ahensya ang naghahanap ng mekaniko papuntang Japan. Isa lang ang kukunin sa bayan namin.",
+"tagged": "[narrating, tense] Tapos isang araw, dumating ang balita. Isang ahensya ang naghahanap ng mekaniko papuntang Japan. Isa lang ang kukunin sa bayan namin."
+},
+{
+"id": 17,
+"spk": "EXTRA",
+"text": "Sa lahat ng nag-exam, isa ang pinakamataas. Lito Santiago.",
+"tagged": "[formal, agent] Sa lahat ng nag-exam, isa ang pinakamataas. Lito Santiago."
+},
+{
+"id": 18,
+"spk": "LITO",
+"text": "Ako. Ako ang pumasa. Sa unang pagkakataon sa buhay ko, pakiramdam ko kaya kong abutin ang langit.",
+"tagged": "[narrating, joyful] Ako. Ako ang pumasa. Sa unang pagkakataon sa buhay ko, pakiramdam ko kaya kong abutin ang langit."
+},
+{
+"id": 19,
+"spk": "BEN",
+"text": "Pare! Sabi ko sa'yo, eh! Ikaw talaga ang pinakamagaling sa'tin!",
+"tagged": "[shouting happily] Pare! Sabi ko sa'yo, eh! Ikaw talaga ang pinakamagaling sa'tin!"
+},
+{
+"id": 20,
+"spk": "LITO",
+"text": "Niyakap niya ako. Wala akong nakitang inggit sa mukha niya. Kaya hindi ko maintindihan ang nangyari pagkatapos.",
+"tagged": "[narrating] Niyakap niya ako. Wala akong nakitang inggit sa mukha niya. Kaya hindi ko maintindihan ang nangyari pagkatapos."
+},
+{
+"id": 21,
+"spk": "EXTRA",
+"text": "Ang huling kailangan na lang ay ang medical exam. Sa health center, bukas ng umaga.",
+"tagged": "[formal, agent] Ang huling kailangan na lang ay ang medical exam. Sa health center, bukas ng umaga."
+},
+{
+"id": 22,
+"spk": "EXTRA",
+"text": "Lito, ikaw na muna ang lumabas sandali. Kakausapin ko lang ang kasama mo.",
+"tagged": "[careful, doctor] Lito, ikaw na muna ang lumabas sandali. Kakausapin ko lang ang kasama mo."
+},
+{
+"id": 23,
+"spk": "LITO",
+"text": "Bakit si Ben ang kinausap niya, at hindi ako? Hindi ko na tinanong. Inisip kong may kulang lang siguro sa papeles.",
+"tagged": "[narrating, puzzled] Bakit si Ben ang kinausap niya, at hindi ako? Hindi ko na tinanong. Inisip kong may kulang lang siguro sa papeles."
+},
+{
+"id": 24,
+"spk": "LITO",
+"text": "Mahaba ang usapan nila. Paglabas ni Ben, namumula ang mata niya.",
+"tagged": "[narrating] Mahaba ang usapan nila. Paglabas ni Ben, namumula ang mata niya."
+},
+{
+"id": 25,
+"spk": "LITO",
+"text": "O, bakit ganyan ang mukha mo? May problema ba?",
+"tagged": "[curious] O, bakit ganyan ang mukha mo? May problema ba?"
+},
+{
+"id": 26,
+"spk": "BEN",
+"text": "Wala, pare. Napuwing lang. Pasado ka raw. Pirmahan na lang.",
+"tagged": "[forced laugh] Wala, pare. Napuwing lang. Pasado ka raw. Pirmahan na lang."
+},
+{
+"id": 27,
+"spk": "LITO",
+"text": "Tatlong araw pagkatapos, ipinaskil ang pinal na listahan. Isang pangalan lang ang nakasulat.",
+"tagged": "[narrating, voice tightening] Tatlong araw pagkatapos, ipinaskil ang pinal na listahan. Isang pangalan lang ang nakasulat."
+},
+{
+"id": 28,
+"spk": "LITO",
+"text": "Benjamin Cruz... Si Ben?",
+"tagged": "[reading, shocked] Benjamin Cruz... Si Ben?"
+},
+{
+"id": 29,
+"spk": "EXTRA",
+"text": "Nag-withdraw ka raw, sabi ng kaibigan mo. Siya ang pumalit.",
+"tagged": "[cold, agent] Nag-withdraw ka raw, sabi ng kaibigan mo. Siya ang pumalit."
+},
+{
+"id": 30,
+"spk": "LITO",
+"text": "Hindi ako nag-withdraw! Hindi ako pumirma ng kahit ano!",
+"tagged": "[angry, disbelieving] Hindi ako nag-withdraw! Hindi ako pumirma ng kahit ano!"
+},
+{
+"id": 31,
+"spk": "LITO",
+"text": "Nalaman kong si Ben mismo ang pumunta sa opisina. Siya ang nagdala ng sulat. Kapalit ko.",
+"tagged": "[narrating, bitter] Nalaman kong si Ben mismo ang pumunta sa opisina. Siya ang nagdala ng sulat. Kapalit ko."
+},
+{
+"id": 32,
+"spk": "LITO",
+"text": "At iyon ang gabing tinawag ko siyang magnanakaw.",
+"tagged": "[narrating, cold] At iyon ang gabing tinawag ko siyang magnanakaw."
+},
+{
+"id": 33,
+"spk": "LITO",
+"text": "Buwan-buwan, may dumarating na sulat galing Japan. Hindi ko binubuksan. Itinatapon ko lang sa lumang kahon ng piyesa.",
+"tagged": "[narrating] Buwan-buwan, may dumarating na sulat galing Japan. Hindi ko binubuksan. Itinatapon ko lang sa lumang kahon ng piyesa."
+},
+{
+"id": 34,
+"spk": "CORA",
+"text": "'Nak, basahin mo naman kahit isa. Kaibigan mo 'yan.",
+"tagged": "[gentle, pleading] 'Nak, basahin mo naman kahit isa. Kaibigan mo 'yan."
+},
+{
+"id": 35,
+"spk": "LITO",
+"text": "Wala akong kaibigang magnanakaw, 'Nay.",
+"tagged": "[cold] Wala akong kaibigang magnanakaw, 'Nay."
+},
+{
+"id": 36,
+"spk": "LITO",
+"text": "Ilang buwan pagkaalis niya, bigla akong nahimatay sa talyer. Nagising ako sa ospital sa lungsod.",
+"tagged": "[narrating, quieter] Ilang buwan pagkaalis niya, bigla akong nahimatay sa talyer. Nagising ako sa ospital sa lungsod."
+},
+{
+"id": 37,
+"spk": "EXTRA",
+"text": "May butas ang puso mo, Lito. Matagal na pala. Kailangan kang operahan agad.",
+"tagged": "[calm, doctor] May butas ang puso mo, Lito. Matagal na pala. Kailangan kang operahan agad."
+},
+{
+"id": 38,
+"spk": "LITO",
+"text": "Tatlong daang libo. Kahit ibenta namin ang bahay, hindi aabot.",
+"tagged": "[narrating, afraid] Tatlong daang libo. Kahit ibenta namin ang bahay, hindi aabot."
+},
+{
+"id": 39,
+"spk": "CORA",
+"text": "May foundation daw na sasagot, 'Nak. Huwag mo nang alalahanin.",
+"tagged": "[soft, hiding something] May foundation daw na sasagot, 'Nak. Huwag mo nang alalahanin."
+},
+{
+"id": 40,
+"spk": "LITO",
+"text": "Naoperahan ako. Nabuhay ako. Pinasalamatan ko ang foundation sa aking dasal. Hindi ko na inalam kung sino sila.",
+"tagged": "[narrating] Naoperahan ako. Nabuhay ako. Pinasalamatan ko ang foundation sa aking dasal. Hindi ko na inalam kung sino sila."
+},
+{
+"id": 41,
+"spk": "LITO",
+"text": "Unti-unti, nakapagpatayo ako ng sariling talyer. May mga tauhan na ako. May kotse na rin, kahit luma.",
+"tagged": "[narrating, proud but empty] Unti-unti, nakapagpatayo ako ng sariling talyer. May mga tauhan na ako. May kotse na rin, kahit luma."
+},
+{
+"id": 42,
+"spk": "LITO",
+"text": "Pero tuwing may naririnig akong tunog ng bus sa gabi, naaalala ko pa rin ang terminal. At galit pa rin ako.",
+"tagged": "[narrating] Pero tuwing may naririnig akong tunog ng bus sa gabi, naaalala ko pa rin ang terminal. At galit pa rin ako."
+},
+{
+"id": 43,
+"spk": "EXTRA",
+"text": "Lito, nabalitaan mo na ba? Umuwi na raw si Ben galing Japan. Payat na payat daw. Hindi na raw nagtrabaho.",
+"tagged": "[gossiping, Aling Bining] Lito, nabalitaan mo na ba? Umuwi na raw si Ben galing Japan. Payat na payat daw. Hindi na raw nagtrabaho."
+},
+{
+"id": 44,
+"spk": "LITO",
+"text": "Wala na po akong pakialam, Aling Bining.",
+"tagged": "[cold] Wala na po akong pakialam, Aling Bining."
+},
+{
+"id": 45,
+"spk": "CORA",
+"text": "'Nak. May ipinangako ako kay Ben na hindi ko sasabihin. Pero sampung taon na. Hindi ko na kaya.",
+"tagged": "[serious, trembling] 'Nak. May ipinangako ako kay Ben na hindi ko sasabihin. Pero sampung taon na. Hindi ko na kaya."
+},
+{
+"id": 46,
+"spk": "LITO",
+"text": "Anong ipinangako, 'Nay?",
+"tagged": "[confused] Anong ipinangako, 'Nay?"
+},
+{
+"id": 47,
+"spk": "CORA",
+"text": "Walang foundation, Lito. Walang ganoon.",
+"tagged": "[tearful] Walang foundation, Lito. Walang ganoon."
+},
+{
+"id": 48,
+"spk": "CORA",
+"text": "Buwan-buwan, nagpapadala si Ben. Kalahati ng sahod niya. Iyon ang ipinambayad sa ospital mo. Hanggang ngayon, siya pa rin ang nagbabayad ng mga gamot mo.",
+"tagged": "[crying softly] Buwan-buwan, nagpapadala si Ben. Kalahati ng sahod niya. Iyon ang ipinambayad sa ospital mo. Hanggang ngayon, siya pa rin ang nagbabayad ng mga gamot mo."
+},
+{
+"id": 49,
+"spk": "LITO",
+"text": "Si Ben...?",
+"tagged": "[whisper, stunned] Si Ben...?"
+},
+{
+"id": 50,
+"spk": "BEN",
+"text": "Pare. Alam kong galit ka. Okay lang. Mas gusto kong galit ka sa akin kaysa malaman mo ito nang ganito.",
+"tagged": "[letter voice, gentle] Pare. Alam kong galit ka. Okay lang. Mas gusto kong galit ka sa akin kaysa malaman mo ito nang ganito."
+},
+{
+"id": 51,
+"spk": "BEN",
+"text": "Noong araw ng medical, ako ang kinausap ng doktora. Hindi ka pala papasa. May sakit ka sa puso. Kahit makapunta ka sa Japan, pauuwiin ka rin nila. Baka doon ka pa atakihin, malayo kay Nanay Cora.",
+"tagged": "[letter voice] Noong araw ng medical, ako ang kinausap ng doktora. Hindi ka pala papasa. May sakit ka sa puso. Kahit makapunta ka sa Japan, pauuwiin ka rin nila. Baka doon ka pa atakihin, malayo kay Nanay Cora."
+},
+{
+"id": 52,
+"spk": "BEN",
+"text": "Kilala kita. Kapag nalaman mong may sakit ka at wala tayong pera, hindi ka magpapagamot. Magtatrabaho ka hanggang bumagsak ka.",
+"tagged": "[letter voice, emotional] Kilala kita. Kapag nalaman mong may sakit ka at wala tayong pera, hindi ka magpapagamot. Magtatrabaho ka hanggang bumagsak ka."
+},
+{
+"id": 53,
+"spk": "BEN",
+"text": "Kaya pinakiusapan ko ang ahente. Ako na lang ang ipalit. Ang sahod ko ang magpapagamot sa'yo.",
+"tagged": "[letter voice] Kaya pinakiusapan ko ang ahente. Ako na lang ang ipalit. Ang sahod ko ang magpapagamot sa'yo."
+},
+{
+"id": 54,
+"spk": "BEN",
+"text": "Hindi ko ninakaw ang pangarap mo, pare. Hiniram ko lang. Para may buhay kang maabutan kapag ibinalik ko na.",
+"tagged": "[letter voice, breaking] Hindi ko ninakaw ang pangarap mo, pare. Hiniram ko lang. Para may buhay kang maabutan kapag ibinalik ko na."
+},
+{
+"id": 55,
+"spk": "LITO",
+"text": "Sampung taon. Sampung taon niyang dinala ang pangalan kong magnanakaw. Para lang mabuhay ako.",
+"tagged": "[narrating, crying] Sampung taon. Sampung taon niyang dinala ang pangalan kong magnanakaw. Para lang mabuhay ako."
+},
+{
+"id": 56,
+"spk": "LITO",
+"text": "Hindi ko na hinintay ang umaga. Tumakbo ako sa bahay nila Ben. Sa parehong daan na nilalakad namin noong mga bata pa kami.",
+"tagged": "[narrating, desperate] Hindi ko na hinintay ang umaga. Tumakbo ako sa bahay nila Ben. Sa parehong daan na nilalakad namin noong mga bata pa kami."
+},
+{
+"id": 57,
+"spk": "EXTRA",
+"text": "Nasa likod siya, Lito. Naaksidente raw sa pabrika sa Japan, kaya pinauwi. Hindi na makagamit ng isang kamay.",
+"tagged": "[sad, Aling Bining] Nasa likod siya, Lito. Naaksidente raw sa pabrika sa Japan, kaya pinauwi. Hindi na makagamit ng isang kamay."
+},
+{
+"id": 58,
+"spk": "BEN",
+"text": "Lito...",
+"tagged": "[surprised, soft] Lito..."
+},
+{
+"id": 59,
+"spk": "LITO",
+"text": "Bakit hindi mo sinabi?! Bakit mo hinayaang tawagin kitang magnanakaw?!",
+"tagged": "[crying, angry at himself] Bakit hindi mo sinabi?! Bakit mo hinayaang tawagin kitang magnanakaw?!"
+},
+{
+"id": 60,
+"spk": "BEN",
+"text": "Kasi kung sinabi ko, hindi mo tatanggapin. Kilala kita, pare. Mas matigas pa ang ulo mo sa turnilyong kalawangin.",
+"tagged": "[smiling sadly] Kasi kung sinabi ko, hindi mo tatanggapin. Kilala kita, pare. Mas matigas pa ang ulo mo sa turnilyong kalawangin."
+},
+{
+"id": 61,
+"spk": "LITO",
+"text": "Ikaw dapat ang galit sa akin. Sinira ko ang sampung taon natin.",
+"tagged": "[broken] Ikaw dapat ang galit sa akin. Sinira ko ang sampung taon natin."
+},
+{
+"id": 62,
+"spk": "BEN",
+"text": "Hindi mo sinira. Andito ka pa rin. Buhay ka. 'Yon lang ang gusto ko.",
+"tagged": "[gentle] Hindi mo sinira. Andito ka pa rin. Buhay ka. 'Yon lang ang gusto ko."
+},
+{
+"id": 63,
+"spk": "LITO",
+"text": "Pinulot pala ni Nanay ang relo sa terminal noong gabing iyon. Itinago niya ng sampung taon.",
+"tagged": "[narrating, whisper] Pinulot pala ni Nanay ang relo sa terminal noong gabing iyon. Itinago niya ng sampung taon."
+},
+{
+"id": 64,
+"spk": "BEN",
+"text": "Buo na ulit ang oras, pare.",
+"tagged": "[laughing through tears] Buo na ulit ang oras, pare."
+},
+{
+"id": 65,
+"spk": "LITO",
+"text": "Ibinenta ko ang luma kong kotse. Ginawa naming paaralan ng mekaniko ang talyer. Libre para sa mga batang gustong matuto.",
+"tagged": "[narrating, proud] Ibinenta ko ang luma kong kotse. Ginawa naming paaralan ng mekaniko ang talyer. Libre para sa mga batang gustong matuto."
+},
+{
+"id": 66,
+"spk": "LITO",
+"text": "Si Ben ang guro. Isang kamay man lang ang gumagana, siya pa rin ang pinakamagaling na mekanikong nakilala ko.",
+"tagged": "[narrating] Si Ben ang guro. Isang kamay man lang ang gumagana, siya pa rin ang pinakamagaling na mekanikong nakilala ko."
+},
+{
+"id": 67,
+"spk": "BEN",
+"text": "Tandaan n'yo, mga bata: ang makina, naaayos. Ang kaibigan, naaayos din. Kailangan lang ng tiyaga.",
+"tagged": "[playful, to students] Tandaan n'yo, mga bata: ang makina, naaayos. Ang kaibigan, naaayos din. Kailangan lang ng tiyaga."
+},
+{
+"id": 68,
+"spk": "CORA",
+"text": "O, mga anak, kain muna! Hindi kayo yayaman kung gutom kayo!",
+"tagged": "[laughing] O, mga anak, kain muna! Hindi kayo yayaman kung gutom kayo!"
+},
+{
+"id": 69,
+"spk": "LITO",
+"text": "Ngayon, ako na ang bumibili ng mga gamot niya. Ang buhay na hiniram niya para sa akin... unti-unti ko nang ibinabalik.",
+"tagged": "[narrating, warm] Ngayon, ako na ang bumibili ng mga gamot niya. Ang buhay na hiniram niya para sa akin... unti-unti ko nang ibinabalik."
+},
+{
+"id": 70,
+"spk": "BEN",
+"text": "Sabay tayo, pare?",
+"tagged": "[grinning] Sabay tayo, pare?"
+},
+{
+"id": 71,
+"spk": "LITO",
+"text": "Sabay tayo, pare. Hanggang dulo.",
+"tagged": "[smiling, firm] Sabay tayo, pare. Hanggang dulo."
+},
+{
+"id": 72,
+"spk": "LITO",
+"text": "Ikaw? May kaibigan ka bang tinawag mong traydor... nang hindi mo muna tinanong kung bakit?",
+"tagged": "[to the viewer, gentle] Ikaw? May kaibigan ka bang tinawag mong traydor... nang hindi mo muna tinanong kung bakit?"
+}
+]
