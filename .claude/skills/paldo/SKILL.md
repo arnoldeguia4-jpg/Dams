@@ -88,7 +88,15 @@ I studied 2 reference shorts the user supplied ("The Planes That Never Came Back
 - **Particles and props:** falling grain, sparks, dust and debris on impacts. Characters always hold or use a prop that relates to the line being spoken.
 - **Pacing:** one visual change every 1–2 s (a camera move, a prop action, a counter tick or a reveal). The hook question lands in the first 2 s, over the most dramatic image.
 - **Titles in this style** (optional second format, use it when the user asks): "The [Person/Thing] That/Who [paradox]", ending on a counter-intuitive lesson (survivorship bias, bad incentives, observer effect). Don't reveal the answer in the title.
-\n## Stage 1: Intake
+\n## Opening hook: the user's standing request (2026-12-28), every new video, drama stories included
+Goal: a higher 3-second view rate on Facebook and Shorts.
+1. **Trailer first (3-5 s).** Open on the most intense moment of the story (the shouting, the door opening, the secret about to come out), then cut back to the start with a clear transition ("whip" or "zoom" plus a short label such as "3 LINGGO BAGO NITO"). Reuse the real line and shot from the climax. Stop **before** the answer: tease the twist, never reveal it.
+2. **Tension.** The first narrated line after the trailer is a hard question or a strange situation that is only answered at the end. Plant one clue before the 15 s mark.
+3. **Visual hook.** Frame 0 is already a big, emotional face (crying, shocked or angry) in close-up, with the caption on screen. No fade-in, no empty set, no slow opening, no title card.
+- **Check before the full render:** look at stills of frames 0, 15, 45 and 90 at phone size. The emotion and the question must be clear with the sound off.
+- The trailer counts toward the length: keep the total under 3:00.
+
+## Stage 1: Intake
 Ask one AskUserQuestion: **"Where are you starting from?"** The options are: need ideas + script / have a script / voiceover ready. Also ask the length: 20–30 s or 45–60 s. This user chose **45–60 s**.
 
 ## Story format: "WHY …? → THAT'S WHY …" (the user's standing choice, 2026-11-25)
