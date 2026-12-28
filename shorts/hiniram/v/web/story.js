@@ -47,7 +47,7 @@ const BEDP = [-0.4, -0.72], DOC = [0.75, -0.25], HB = [1.25, 0.7], HL2 = [0.35, 
 // house: table x 0.05..1.15, z -0.6..0 (top 0.745); stools SB (-0.1,-0.3) SR (1.3,-0.3) seat 0.45; bench (-1.0, 0.1) seat 0.47
 const SB = [-0.1, -0.3], SR = [1.3, -0.3], BEN_ = [-1.0, 0.12], CH = [0.15, 0.72], BOX = [0.45, -0.3];
 // klaba (Ben's backyard): his low stool (-0.3,-0.5) seat 0.3, the bicycle upside down in front of him, the gate gap (x 6, z 2.2..3.2)
-const BS = [-0.3, -0.5], BIKE = [-0.3, 0.45, 0], LY = [0.75, 0.45], GATE = [6.6, 2.7], BINg = [4.9, 2.4];
+const BS = [-0.3, -0.5], BIKE = [-0.3, 0.45, 0], LY = [0.75, 0.45], GATE = [6.6, 2.7], BINg = [4.9, 1.85];
 
 const DY = 'day', NT = 'night', HO = 'home', DU = 'dusk', ST = 'storm', HP = 'hosp';
 // the throw: Lito tears the half watch off his wrist and throws it on the wet platform
@@ -146,16 +146,16 @@ TKS('l55', A(55) - 8, 'house', HO, 'hrLitoB', 90, 0.46, 0.38, { night: true, dy:
 // THE RUN: dawn, the barrio road, Ben's backyard
 SH2('r56', A(56) - 18, at(56, 0.6), 'kkalye', DU, [0.7, 1.55, 6.8], [0.2, 1.1, -3.0], 46, [0.7, 1.5, 6.4], [0.2, 1.1, 1.0], 44);
 TKS('r56b', at(56, 0.6), 'klaba', DU, 'hrLitoB', -70, 0.7, 0.55, { dy: -0.1, fov: 36 });
-TKC('r57', A(57) - 4, 'klaba', DU, 'hrBining', face(BINg, [5.6, 2.9]), 1, 0.48, 0.42, { deg: 30 });
+TKC('r57', A(57) - 4, 'klaba', DU, 'hrBining', face(BINg, [5.9, 1.9]), 1, 0.48, 0.42, { deg: 30 });
 SH2('r57b', at(57, 0.7), A(58) - 2, 'klaba', DU, [2.4, 1.5, 3.4], [-0.3, 0.75, -0.3], 44, [2.1, 1.45, 3.0], [-0.3, 0.75, -0.3], 40);
 TKC('r58', A(58) - 2, 'klaba', DU, 'hrBenH', face(BS, LY), 1, 0.44, 0.38, { deg: 30 });
 TKC('r59', A(59) - 4, 'klaba', DU, 'hrLitoB', face(LY, BS), -1, 0.44, 0.38, { deg: 30, kicks: [[A(59) + 4, 0.6]] });
 TKC('r60', A(60) - 4, 'klaba', DU, 'hrBenH', face(BS, LY), 1, 0.46, 0.4, { deg: 30 });
-TKC('r61', A(61) - 4, 'klaba', DU, 'hrLitoB', face([0.2, -0.05], BS), -1, 0.42, 0.36, { deg: 32 });
-TKC('r62', A(62) - 4, 'klaba', DU, 'hrBenH', face(BS, [0.2, -0.05]), 1, 0.44, 0.38, { deg: 30 });
+TKC('r61', A(61) - 4, 'klaba', DU, 'hrLitoB', face([0.4, -0.12], BS), -1, 0.42, 0.36, { deg: 32 });
+TKC('r62', A(62) - 4, 'klaba', DU, 'hrBenH', face(BS, [0.4, -0.12]), 1, 0.44, 0.38, { deg: 30 });
 TW('r63', A(63) - 6, 'klaba', DU, 'hrBenH', 'hrLitoB', 1, 1.7, 1.5, { fov: 36, dy: -0.3, up: -0.05 });
 TW('r63b', at(63, 0.55), 'klaba', DU, 'hrBenH', 'hrLitoB', 1, 1.5, 1.35, { fov: 34, dy: -0.32, up: -0.08 });
-TKC('r64', A(64) - 4, 'klaba', DU, 'hrBenH', face(BS, [0.2, -0.05]), 1, 0.46, 0.4, { deg: 30 });
+TKC('r64', A(64) - 4, 'klaba', DU, 'hrBenH', face(BS, [0.4, -0.12]), 1, 0.46, 0.4, { deg: 30 });
 TW('r64b', at(64, 0.6), 'klaba', DU, 'hrBenH', 'hrLitoB', 1, 2.3, 2.0, { fov: 40, dy: -0.2 });
 // ONE YEAR LATER: the free school of mechanics
 SH2('e65', A(65) - 18, at(65, 0.55), 'talyer', DY, [0.2, 2.1, 6.2], [0.4, 1.4, -1.0], 48, [0.2, 2.0, 5.4], [0.4, 1.4, -1.0], 46);
@@ -386,7 +386,7 @@ export const actorsAt = (f) => {
       const d = stand('hrDoc', Ho(DOC), face(DOC, mem || is('d23', 'd24', 'd24b') ? HB : BEDP), { seed: 5, ex: 'neutral', armL: 'hold', armR: 'relax' }); prop('folder', 'hrDoc', 'hand', -1, [0, 0.02, 0.06], { s: 1.0 });
       if (is('d22', 'd22b')) { const l = sit('hrLito', Ho([BEDP[0] + 0.4, BEDP[1] + 0.25]), 0, 0.62, { seed: 2, ex: 'smile', armL: 'lap', armR: 'lap' }); look(l, [BEDP[0] + 0.4, BEDP[1] + 0.25], DOC, 40);
         const b = stand('hrBen', Ho(HB), face(HB, DOC), { seed: 4, ex: 'neutral' }); look(b, HB, DOC, 30); look(d, DOC, BEDP, 40); if (is('d22b')) { d.armR = 'open'; d.ex = 'stern'; l.ex = 'neutral'; } return done(); }
-      if (is('d23') && f < at(23, 0.35)) walk('hrLito', A(23) - 10, at(23, 0.35), [Ho([0.0, -0.4]), Ho([0.3, 1.0]), Ho([0.6, 3.0])], { seed: 2, ex: 'neutral', armLw: undefined, armRw: undefined, stride: 0.8 });
+      if (is('d23') && f < at(23, 0.35)) walk('hrLito', A(23) - 10, at(23, 0.35), [Ho([0.35, -0.2]), Ho([0.45, 1.0]), Ho([0.6, 3.0])], { seed: 2, ex: 'neutral', armLw: undefined, armRw: undefined, stride: 0.8 });
       if (is('d23', 'd24', 'l51', 'l51b')) { const b = stand('hrBen', Ho([1.1, 0.35]), face([1.1, 0.35], DOC), { seed: 4, ex: 'shock' }); look(b, [1.1, 0.35], DOC, 30); d.ry = face(DOC, [1.1, 0.35]); look(d, DOC, [1.1, 0.35], 30); d.armR = f % 90 < 45 ? 'open' : 'relax'; d.ex = 'sad';
         if (f > at(23, 0.6) || is('d24', 'l51', 'l51b')) { b.ex = 'cry'; b.armL = 'mouth'; tremble(b, 0.4); } if (is('l51b')) { b.armL = 'chest'; } return done(); }
       // lines 24-26: Ben comes out to Lito by the door
@@ -400,7 +400,7 @@ export const actorsAt = (f) => {
     const r = sit('hrLitoH', Ho(BEDP), 0, 0.62, { seed: 2, ex: 'sad', armL: 'lap', armR: 'lap', straight: true }); r.head = [-8, 4, 0];
     if (is('y36b')) { r.ex = 'sleep'; r.head = [-14, 10, 6]; return done(); }
     const c = stand('hrCoraH', Ho(HC), -90, { seed: 3, ex: 'sad', armL: 'relax', armR: 'reach' }); look(c, HC, BEDP, 40);
-    const d = stand('hrDoc', Ho([0.85, 0.35]), face([0.85, 0.35], BEDP), { seed: 5, ex: 'sad', armL: 'hold', armR: 'relax' }); prop('folder', 'hrDoc', 'hand', -1, [0, 0.02, 0.06], { s: 1.0 }); look(d, [0.85, 0.35], BEDP, 30);
+    const d = stand('hrDoc', Ho([1.05, 0.6]), face([1.05, 0.6], BEDP), { seed: 5, ex: 'sad', armL: 'hold', armR: 'relax' }); prop('folder', 'hrDoc', 'hand', -1, [0, 0.02, 0.06], { s: 1.0 }); look(d, [1.05, 0.6], BEDP, 30);
     if (is('y37')) { d.ex = 'stern'; d.armR = 'open'; r.ex = 'shock'; c.armR = 'mouth'; c.ex = 'shock'; }
     if (is('y38')) { r.ex = 'cry'; r.head = [0, 18, 0]; tremble(r, 0.4); c.ex = 'sad'; }
     if (is('y39')) { L.splice(L.indexOf(d), 1); L.splice(L.findIndex((o) => o.p === 'folder'), 1); c.ex = f < at(39, 0.5) ? 'smile' : 'sad'; c.armR = 'reach'; c.head[1] -= 4; r.ex = 'sad'; look(r, BEDP, HC, 40); }
@@ -439,17 +439,17 @@ export const actorsAt = (f) => {
   if (set === 'klaba') { const B = at_(X.klaba);
     const b = sit('hrBenH', B(BS), 0, 0.3, { seed: 4, ex: 'neutral', armL: 'lap', armR: 'lap' }); b.head = [0, 22, 0];
     const spin = (f % 90) < 60; b.armR = spin ? [1.05 + 0.15 * Math.sin(f * 0.2), 0.1, 0.9 + 0.3 * Math.sin(f * 0.2)] : 'reach'; b.lean = 0.2;
-    if (is('r56b', 'r57')) { const g = stand('hrBining', B(BINg), face(BINg, [5.6, 2.9]), { seed: 5, ex: 'sad', armL: 'chest', armR: 'relax' }); look(g, BINg, [5.6, 2.9], 30);
-      const l = is('r56b') ? walk('hrLitoB', at(56, 0.6) - 10, Bn(56) - 4, [B([8.5, 3.0]), B([5.6, 2.9])], { seed: 2, ex: 'cry', armLw: undefined, armRw: undefined, run: true, stride: 1.1, ry: face([5.6, 2.9], BINg) }) : stand('hrLitoB', B([5.6, 2.9]), face([5.6, 2.9], BINg), { seed: 2, ex: 'sad' });
-      if (!l.moving) look(l, [5.6, 2.9], BINg, 30); if (is('r57')) { g.armR = f % 80 < 40 ? 'point' : 'relax'; l.ex = 'shock'; } return done(); }
+    if (is('r56b', 'r57')) { const g = stand('hrBining', B(BINg), face(BINg, [5.9, 1.9]), { seed: 5, ex: 'sad', armL: 'chest', armR: 'relax' }); look(g, BINg, [5.9, 1.9], 30);
+      const l = is('r56b') ? walk('hrLitoB', at(56, 0.6) - 10, Bn(56) - 4, [B([8.5, 3.0]), B([5.9, 1.9])], { seed: 2, ex: 'cry', armLw: undefined, armRw: undefined, run: true, stride: 1.1, ry: face([5.9, 1.9], BINg) }) : stand('hrLitoB', B([5.9, 1.9]), face([5.9, 1.9], BINg), { seed: 2, ex: 'sad' });
+      if (!l.moving) look(l, [5.9, 1.9], BINg, 30); if (is('r57')) { g.armR = f % 80 < 40 ? 'point' : 'relax'; l.ex = 'shock'; } return done(); }
     // Lito comes in from the gate; the talk; he kneels; the watch halves; the hug
     const lIn = is('r57b') && f < A(58) - 4;
-    const l = lIn ? walk('hrLitoB', at(57, 0.7), A(58) - 6, [B([5.6, 2.9]), B([2.4, 1.4]), B(LY)], { seed: 2, ex: 'cry', armLw: undefined, armRw: undefined, stride: 0.8, ry: face(LY, BS) }) : stand('hrLitoB', B(f >= A(61) - 4 ? [0.2, -0.05] : LY), face(f >= A(61) - 4 ? [0.2, -0.05] : LY, BS), { seed: 2, ex: 'cry' });
-    if (!l.moving) look(l, f >= A(61) - 4 ? [0.2, -0.05] : LY, BS, 40);
+    const l = lIn ? walk('hrLitoB', at(57, 0.7), A(58) - 6, [B([5.9, 1.9]), B([2.4, 1.4]), B(LY)], { seed: 2, ex: 'cry', armLw: undefined, armRw: undefined, stride: 0.8, ry: face(LY, BS) }) : stand('hrLitoB', B(f >= A(61) - 4 ? [0.4, -0.12] : LY), face(f >= A(61) - 4 ? [0.4, -0.12] : LY, BS), { seed: 2, ex: 'cry' });
+    if (!l.moving) look(l, f >= A(61) - 4 ? [0.4, -0.12] : LY, BS, 40);
     if (is('r58')) { b.ex = 'shock'; b.armR = 'relax'; look(b, BS, LY, 40); b.lean = 0; }
     if (is('r59')) { l.ex = 'cry'; l.armL = 'open'; l.armR = 'open'; tremble(l, 0.5); b.ex = 'sad'; b.armR = 'relax'; look(b, BS, LY, 40); b.lean = 0; }
     if (is('r60')) { b.ex = f < at(60, 0.5) ? 'sad' : 'smile'; b.armR = 'relax'; look(b, BS, LY, 40); b.lean = 0; l.ex = 'cry'; }
-    if (is('r61', 'r62', 'r63', 'r63b', 'r64', 'r64b')) { l.mode = 'kneel'; l.kneel = ss(win(f, A(61) - 4, A(61) + 14)); l.lean = 0.1; b.armR = 'relax'; b.lean = 0.05; b.head = headTo(BS, 0, [0.2, -0.05], f, 4, 40); b.head[1] = 12; }
+    if (is('r61', 'r62', 'r63', 'r63b', 'r64', 'r64b')) { l.mode = 'kneel'; l.kneel = ss(win(f, A(61) - 4, A(61) + 14)); l.lean = 0.1; b.armR = 'relax'; b.lean = 0.05; b.head = headTo(BS, 0, [0.4, -0.12], f, 4, 40); b.head[1] = 12; }
     if (is('r61')) { l.ex = 'cry'; tremble(l, 0.6); l.armL = 'relax'; l.armR = 'relax'; b.ex = 'sad'; }
     if (is('r62')) { b.ex = 'warm'; b.armR = 'reach'; l.ex = 'cry'; }
     if (is('r63', 'r63b', 'r64', 'r64b')) { // the two halves held together
