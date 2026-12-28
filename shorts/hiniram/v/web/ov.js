@@ -960,3 +960,14 @@ const kkLedgerK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#18140e');
 // a title / year card in the middle (soft, big)
 const kkYearK = (g, o, t, tl) => { const a = ss(t * 6) * ss((1 - t) * 6); g.save(); g.globalAlpha = a; g.translate(W / 2, o.y ?? 300); txt(g, o.text, 0, 0, o.px || 96, o.col || '#ffd88a', 900, { ow: 10 }); if (o.sub) plain(g, o.sub, 0, 90, 44, '#fbf2d8', 900, 'center', 'bold'); g.restore(); };
 Object.assign(KIND, { kkCall: kkCallK, kkCass: kkCassK, kkLedger: kkLedgerK, kkYear: kkYearK });
+// "Hiniram Ko Lang": a printed list / a stack of remittance slips (title + rows [left, middle, right]), read only while it is on screen
+const hrListK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#18140e'); const z = 1 + 0.03 * ss(t); g.translate(W / 2, Hh / 2); g.scale(z, z); g.rotate(o.rot ?? -0.012); g.translate(-W / 2, -Hh / 2);
+  const x0 = 100, y0 = 440, pw = W - 200, ph = o.ph || 1020; g.fillStyle = 'rgba(0,0,0,0.35)'; rr(g, x0 + 14, y0 + 18, pw, ph, 8); g.fill(); g.fillStyle = o.paper || '#fbfaf4'; rr(g, x0, y0, pw, ph, 8); g.fill();
+  g.fillStyle = o.band || '#1f4a7a'; rr(g, x0, y0, pw, 130, 8); g.fill(); plain(g, o.title || '', W / 2, y0 + 82, 58, '#fff6d8', pw - 80, 'center', 'bold');
+  if (o.sub) plain(g, o.sub, W / 2, y0 + 190, 38, '#3a3a40', pw - 80, 'center', 'bold');
+  const R = o.rows || []; R.forEach((r, i) => { const k = ss((t * (R.length + 1.2) - i - 0.2) * 2.4); if (k <= 0) return; g.save(); g.globalAlpha *= k; const y = y0 + (o.sub ? 300 : 250) + i * (o.rowH || 100);
+    if (r[3]) { g.fillStyle = r[3]; rr(g, x0 + 24, y - 58, pw - 48, 84, 10); g.fill(); }
+    plain(g, r[0], x0 + 50, y, 42, '#24306a', 250, 'left', 'bold'); plain(g, r[1], x0 + 320, y, 44, '#1a1a1e', pw - 640, 'left', 'bold'); plain(g, r[2] || '', x0 + pw - 50, y, 42, '#a8302a', 280, 'right', 'bold'); g.restore(); });
+  if (o.stamp) { const ks = ss((t - 0.55) * 6); if (ks > 0) { g.save(); g.globalAlpha *= ks * 0.85; g.translate(W / 2 + 180, y0 + ph - 170); g.rotate(-0.25); g.strokeStyle = '#c8302a'; g.lineWidth = 10; rr(g, -200, -60, 400, 120, 14); g.stroke(); plain(g, o.stamp, 0, 18, 58, '#c8302a', 360, 'center', 'bold'); g.restore(); } }
+  g.restore(); };
+Object.assign(KIND, { hrList: hrListK });
