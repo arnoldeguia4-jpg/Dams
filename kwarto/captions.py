@@ -26,7 +26,7 @@ for l in L:
                 elif j: s+=' '
                 s+=(r'{\alpha&H00&}' if j<k else r'{\alpha&H90&\t(0,90,\alpha&H00&)}' if j==k else r'{\alpha&HFF&}')+x['t']
             ev.append(f"Dialogue: 0,{ts(a)},{ts(b)},C,,0,0,0,,{{\\an5\\pos(540,{y})\\c{COL[l['who']]}}}{s}")
-ev.append(f"Dialogue: 1,{ts(4608/30)},{ts(4703/30)},E,,0,0,0,,{{\\an5\\pos(540,900)\\fad(350,250)}}Minsan, ang mga pinakamahigpit...\\Nsila pala ang pinakanagmamahal.")
+ev.append(f"Dialogue: 1,{ts(4608/30)},{ts(4703/30)},E,,0,0,0,,{{\\an5\\pos(540,900)\\fad(350,250)}}Minsan, kung sino pa\\Nang pinakamahigpit...\\Nsiya pala ang pinakanagmamahal.")
 ev.append(f"Dialogue: 2,{ts(153/30)},{ts(222/30)},B,,0,0,0,,{{\\an5\\pos(540,330)\\fad(120,200)}}3 LINGGO BAGO NITO")
 open('work/captions.ass','w').write("""[Script Info]
 PlayResX: 1080
