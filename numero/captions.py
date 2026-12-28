@@ -9,9 +9,10 @@ def wrap(ws):  # two balanced lines when long
 ev=[]
 for l in L:
     ph=[];cur=[]
-    for w in l['words']:
+    for wi,w in enumerate(l['words']):
+        nx=l['words'][wi+1]['t'] if wi+1<len(l['words']) else ''
         cur.append(w); n=sum(len(x['t'])+1 for x in cur)
-        if w['t'][-1] in '.?!,' and n>=9 or n>=36: ph.append(cur);cur=[]
+        if w['t'][-1] in '.?!,' and n>=9 or n>=36 and not(nx[-1:] in '.?!' and nx and len(nx)<6): ph.append(cur);cur=[]
     if cur:
         if ph and len(cur)==1 and len(cur[0]['t'])<6 and sum(len(x['t'])+1 for x in ph[-1])<30: ph[-1]+=cur
         else: ph.append(cur)
