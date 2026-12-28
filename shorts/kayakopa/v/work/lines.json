@@ -1,0 +1,382 @@
+[
+{
+"id": 1,
+"spk": "PAOLO",
+"text": "Nakakahiya kayo! Labandera lang kayo! Buong buhay ko, puro kusot at sabon ang amoy ng bahay na 'to!"
+},
+{
+"id": 2,
+"spk": "ROSA",
+"text": "'Nak..."
+},
+{
+"id": 3,
+"spk": "PAOLO",
+"text": "Sana iba na lang ang naging nanay ko!"
+},
+{
+"id": 4,
+"spk": "ROSA",
+"text": "Ako na, 'Nak. Baka masugatan ka. Kaya ko pa."
+},
+{
+"id": 5,
+"spk": "PAOLO",
+"text": "'Yan ang huling beses na narinig kong tumugtog ang radyo ni Nanay. At hindi ko alam... may itinatago pala siya sa akin. Mula pa bago ako ipinanganak."
+},
+{
+"id": 6,
+"spk": "PAOLO",
+"text": "Bago siya naging nanay ko, si Rosa ang pinakamagandang boses sa buong baryo."
+},
+{
+"id": 7,
+"spk": "PAOLO",
+"text": "Tuwing pista, siya ang kumakanta sa entablado. Nanalo pa siya sa paligsahan ng bayan."
+},
+{
+"id": 8,
+"spk": "EXTRA",
+"text": "At ang nanalo... Rosa Dimaano! May imbitasyon ka sa Maynila, iha! Audition sa radyo!"
+},
+{
+"id": 9,
+"spk": "PAOLO",
+"text": "Isang linggo bago ang audition, nalaman niyang buntis siya. Sa akin."
+},
+{
+"id": 10,
+"spk": "PAOLO",
+"text": "Umalis ang tatay ko. Hindi na bumalik. Si Nanay, nanatili."
+},
+{
+"id": 11,
+"spk": "PAOLO",
+"text": "Naglaba siya para sa labing-limang pamilya. Araw-araw. Ulan man o araw."
+},
+{
+"id": 12,
+"spk": "PAOLO",
+"text": "At habang kumukusot, kumakanta siya. Kasabay ng lumang radyo na binili niya sa unang sahod niya."
+},
+{
+"id": 13,
+"spk": "BATA",
+"text": "Nay, bakit po kayo laging kumakanta?"
+},
+{
+"id": 14,
+"spk": "ROSA",
+"text": "Para hindi marinig ng mga damit na pagod na ako."
+},
+{
+"id": 15,
+"spk": "BATA",
+"text": "Nay, ang bigat po niyang palanggana. Tulungan ko na po kayo."
+},
+{
+"id": 16,
+"spk": "ROSA",
+"text": "Kaya ko pa, 'Nak. Ikaw, mag-aral ka na lang."
+},
+{
+"id": 17,
+"spk": "PAOLO",
+"text": "'Yan ang lagi niyang sagot. Sa bigat ng palanggana. Sa sugat sa kamay dahil sa sabon. Sa lagnat na hindi niya pinapansin."
+},
+{
+"id": 18,
+"spk": "PAOLO",
+"text": "Kaya ko pa, 'Nak."
+},
+{
+"id": 19,
+"spk": "PAOLO",
+"text": "Isang araw ng baha, binuhat niya ako papasok sa eskwela. Tuyo ang sapatos ko. Siya, basang-basa hanggang baywang."
+},
+{
+"id": 20,
+"spk": "BATA",
+"text": "Nay, basa na po kayo."
+},
+{
+"id": 21,
+"spk": "ROSA",
+"text": "Mas mahalaga ang sapatos mo. Isang pares lang 'yan!"
+},
+{
+"id": 22,
+"spk": "PAOLO",
+"text": "Noong ikawalong kaarawan ko, wala kaming pambili ng regalo."
+},
+{
+"id": 23,
+"spk": "PAOLO",
+"text": "Kaya binuksan ni Nanay ang radyo, at kinantahan niya ako. Buong kanta. Para lang sa akin."
+},
+{
+"id": 24,
+"spk": "ROSA",
+"text": "Sa ilalim ng buwan... ikaw lang ang aking awit..."
+},
+{
+"id": 25,
+"spk": "BATA",
+"text": "Nay, kayo po ba 'yung kumakanta sa radyo?"
+},
+{
+"id": 26,
+"spk": "ROSA",
+"text": "Hindi, 'Nak. Pero balang araw, maririnig mo rin ako diyan."
+},
+{
+"id": 27,
+"spk": "PAOLO",
+"text": "Habang lumalaki ako, lumiliit siya sa paningin ko."
+},
+{
+"id": 28,
+"spk": "EXTRA",
+"text": "Uy, Paolo! Nanay mo ba 'yung labandera?"
+},
+{
+"id": 29,
+"spk": "PAOLO",
+"text": "Hindi. Kapitbahay lang namin."
+},
+{
+"id": 30,
+"spk": "PAOLO",
+"text": "Narinig niya. Alam kong narinig niya. Pero nang gabing iyon, may baon pa rin akong adobo sa mesa. At may sulat."
+},
+{
+"id": 31,
+"spk": "ROSA",
+"text": "\"Galingan mo bukas sa exam, 'Nak. Kaya mo 'yan. Kaya ko pa.\""
+},
+{
+"id": 32,
+"spk": "PAOLO",
+"text": "Nakapasa ako sa engineering sa Maynila. Mahal ang matrikula."
+},
+{
+"id": 33,
+"spk": "PAOLO",
+"text": "Nay... 'wag na lang po. Magtatrabaho na lang ako."
+},
+{
+"id": 34,
+"spk": "ROSA",
+"text": "Hindi. Mag-aaral ka. Kaya ko pa, 'Nak."
+},
+{
+"id": 35,
+"spk": "PAOLO",
+"text": "Mula noon, dumoble ang labada niya. Gabi-gabi, naririnig ko pa rin siyang kumakanta. Pero mas mahina na. Parang hinahabol ang hininga."
+},
+{
+"id": 36,
+"spk": "PAOLO",
+"text": "Huling taon ko na. Hindi ako pinapasok sa review dahil kulang ang bayad. Sa harap ng lahat."
+},
+{
+"id": 37,
+"spk": "PAOLO",
+"text": "Umuwi ako. Galit. Umuulan. At si Nanay, nakangiti, may hawak na champorado. Paborito ko."
+},
+{
+"id": 38,
+"spk": "ROSA",
+"text": "'Nak! Tamang-tama ang dating mo. Mainit pa 'to."
+},
+{
+"id": 39,
+"spk": "PAOLO",
+"text": "Pinahiya ako, 'Nay! Kulang daw ang bayad!"
+},
+{
+"id": 40,
+"spk": "ROSA",
+"text": "Bukas, 'Nak. Mababayaran ko na. Kaya ko pa."
+},
+{
+"id": 41,
+"spk": "PAOLO",
+"text": "Lagi na lang \"kaya ko pa\"! Hindi n'yo kaya! Wala kayong kayang gawin kundi maglaba at kumanta!"
+},
+{
+"id": 42,
+"spk": "PAOLO",
+"text": "Nabasag ang radyo. At sa sahig, kasama ng mga piraso... may maliit na kandila sa pandesal."
+},
+{
+"id": 43,
+"spk": "PAOLO",
+"text": "Kaarawan ko pala. Nakalimutan ko. Siya, hindi."
+},
+{
+"id": 44,
+"spk": "PAOLO",
+"text": "Umalis ako nang gabing iyon. Paandar na ang bus nang may kumatok sa bintana."
+},
+{
+"id": 45,
+"spk": "ROSA",
+"text": "'Nak... 'yung champorado mo. Baka magutom ka sa biyahe. Maligayang kaarawan."
+},
+{
+"id": 46,
+"spk": "PAOLO",
+"text": "Hindi ako sumagot. Kinuha ko lang. Hindi ko man lang siya tiningnan."
+},
+{
+"id": 47,
+"spk": "PAOLO",
+"text": "Kinabukasan, bayad na ang review ko. Saka ko naalala ang kamay niya sa bintana. Wala na ang hikaw na suot niya mula pa noong dalaga siya."
+},
+{
+"id": 48,
+"spk": "PAOLO",
+"text": "Pumasa ako sa board. Inhinyero na ako. Pero bihira na akong umuwi."
+},
+{
+"id": 49,
+"spk": "ROSA",
+"text": "'Nak, kumain ka na ba? Umuulan dito. Kumakanta pa rin ako habang naglalaba, para may kasama."
+},
+{
+"id": 50,
+"spk": "PAOLO",
+"text": "'Nay, busy po ako. Mamaya na lang."
+},
+{
+"id": 51,
+"spk": "ROSA",
+"text": "O sige, sige. Ingat ka diyan, 'Nak."
+},
+{
+"id": 52,
+"spk": "PAOLO",
+"text": "Gusto kong humingi ng tawad. Sabi ko, sa susunod na tawag na lang."
+},
+{
+"id": 53,
+"spk": "PAOLO",
+"text": "Pero ang sumunod na tawag... hindi na boses ni Nanay."
+},
+{
+"id": 54,
+"spk": "EXTRA",
+"text": "Kayo po ba si Paolo? Nandito po ang nanay ninyo sa ospital. Mahina na po ang puso niya."
+},
+{
+"id": 55,
+"spk": "PAOLO",
+"text": "Matagal na pala niyang alam. Ilang taon na niyang dinadala ang sakit, habang naglalaba para sa akin."
+},
+{
+"id": 56,
+"spk": "PAOLO",
+"text": "'Nay... 'yung sinabi ko noon... patawarin n'yo po ako."
+},
+{
+"id": 57,
+"spk": "ROSA",
+"text": "Ha? Anong sinabi mo, 'Nak? Wala akong maalala. Ang naaalala ko lang... ang ganda ng boses mo noong bata ka."
+},
+{
+"id": 58,
+"spk": "ROSA",
+"text": "Kantahan mo naman ako."
+},
+{
+"id": 59,
+"spk": "PAOLO",
+"text": "Sinubukan ko. Pero hindi ko na maalala ang mga salita ng kanta niya. Siya ang tumuloy, mahina, pabulong."
+},
+{
+"id": 60,
+"spk": "ROSA",
+"text": "Sa ilalim ng buwan... ikaw lang ang aking awit..."
+},
+{
+"id": 61,
+"spk": "PAOLO",
+"text": "At sa gitna ng kanta... noon lang nagpahinga si Nanay."
+},
+{
+"id": 62,
+"spk": "PAOLO",
+"text": "Pag-uwi ko pagkatapos ng libing, nandoon sa bangkito ng labahan... ang radyo."
+},
+{
+"id": 63,
+"spk": "PAOLO",
+"text": "Buo na. Pinagdikit-dikit niya ang bawat piraso. At may nakaipit na cassette. Nakasulat: \"Para kay Paolo.\""
+},
+{
+"id": 64,
+"spk": "EXTRA",
+"text": "Gabi-gabi niyang inayos 'yan, Paolo. Sabi niya, may iiwan daw siyang regalo sa kaarawan mo."
+},
+{
+"id": 65,
+"spk": "ROSA",
+"text": "'Nak. Kung naririnig mo 'to, wala na si Nanay. 'Wag kang malungkot ha."
+},
+{
+"id": 66,
+"spk": "ROSA",
+"text": "May hindi ako nasabi sa'yo. Bago ka ipinanganak, may audition ako sa Maynila. Pangarap kong kumanta sa radyo."
+},
+{
+"id": 67,
+"spk": "ROSA",
+"text": "Hindi ako pumunta. Kasi ikaw ang naging pinakamagandang kanta ko. Hindi ako nagsisi, kahit isang araw."
+},
+{
+"id": 68,
+"spk": "ROSA",
+"text": "Kaya pakinggan mo 'to. Ito 'yung kanta na para sa'yo. Ngayon... maririnig mo na ako sa radyo."
+},
+{
+"id": 69,
+"spk": "PAOLO",
+"text": "Sa likod ng cassette, may listahan. Bawat piso ng labada, nakasulat. Sa tabi ng bawat halaga, ang kantang kinanta niya noong araw na iyon."
+},
+{
+"id": 70,
+"spk": "PAOLO",
+"text": "Ang matrikula ko... ay binayaran ng labinlimang taon ng mga kanta."
+},
+{
+"id": 71,
+"spk": "EXTRA",
+"text": "Mga kababayan, ngayong gabi, isang espesyal na awit. Mula sa isang labandera na hindi nakarating sa radyo... hanggang ngayon."
+},
+{
+"id": 72,
+"spk": "PAOLO",
+"text": "Itinayo ko ang unang proyekto ko bilang inhinyero: isang libreng labahan para sa mga nanay ng baryo. May radyo sa bawat sulok."
+},
+{
+"id": 73,
+"spk": "PAOLO",
+"text": "At ngayong gabi, sa unang pagkakataon, tumugtog sa radyo ang boses ni Nanay. Sa buong bayan."
+},
+{
+"id": 74,
+"spk": "ROSA",
+"text": "Sa ilalim ng buwan... ikaw lang ang aking awit..."
+},
+{
+"id": 75,
+"spk": "PAOLO",
+"text": "'Nay... narinig na po kayo ng lahat. Ako naman ngayon. Kaya ko na po."
+},
+{
+"id": 76,
+"spk": "PAOLO",
+"text": "Ikaw? Kailan mo huling tinanong ang nanay mo kung ano ang pangarap niya?"
+}
+]

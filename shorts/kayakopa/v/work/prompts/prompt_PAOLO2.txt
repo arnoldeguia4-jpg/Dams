@@ -1,0 +1,29 @@
+[narrating, heavy] Narinig niya. Alam kong narinig niya. Pero nang gabing iyon, may baon pa rin akong adobo sa mesa. At may sulat.
+
+[narrating, proud] Nakapasa ako sa engineering sa Maynila. Mahal ang matrikula.
+
+[hesitant] Nay... 'wag na lang po. Magtatrabaho na lang ako.
+
+[narrating] Mula noon, dumoble ang labada niya. Gabi-gabi, naririnig ko pa rin siyang kumakanta. Pero mas mahina na. Parang hinahabol ang hininga.
+
+[narrating, bitter] Huling taon ko na. Hindi ako pinapasok sa review dahil kulang ang bayad. Sa harap ng lahat.
+
+[narrating] Umuwi ako. Galit. Umuulan. At si Nanay, nakangiti, may hawak na champorado. Paborito ko.
+
+[angry] Pinahiya ako, 'Nay! Kulang daw ang bayad!
+
+[exploding] Lagi na lang "kaya ko pa"! Hindi n'yo kaya! Wala kayong kayang gawin kundi maglaba at kumanta!
+
+[narrating, breaking] Nabasag ang radyo. At sa sahig, kasama ng mga piraso... may maliit na kandila sa pandesal.
+
+[narrating, whisper] Kaarawan ko pala. Nakalimutan ko. Siya, hindi.
+
+[narrating] Umalis ako nang gabing iyon. Paandar na ang bus nang may kumatok sa bintana.
+
+[narrating, ashamed] Hindi ako sumagot. Kinuha ko lang. Hindi ko man lang siya tiningnan.
+
+[narrating, quiet] Kinabukasan, bayad na ang review ko. Saka ko naalala ang kamay niya sa bintana. Wala na ang hikaw na suot niya mula pa noong dalaga siya.
+
+[narrating] Pumasa ako sa board. Inhinyero na ako. Pero bihira na akong umuwi.
+
+[tired, short] 'Nay, busy po ako. Mamaya na lang.
