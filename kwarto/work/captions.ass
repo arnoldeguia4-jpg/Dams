@@ -1,0 +1,294 @@
+[Script Info]
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Nunito Black,84,&H00FFFFFF,&H00FFFFFF,&H00180C16,&H60000000,0,0,0,0,100,100,0,0,1,6,4,5,40,40,40,1
+Style: E,Nunito Black,68,&H00D8F0FF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,40,40,40,1
+Style: B,Nunito Black,76,&H0000D8FF,&H00FFFFFF,&H00180C16,&H60000000,0,0,0,0,100,100,2,0,1,7,4,5,40,40,40,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.09,0:00:00.49,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Sino {\alpha&HFF&}po {\alpha&HFF&}ang {\alpha&HFF&}itinatago\N{\alpha&HFF&}n'yo {\alpha&HFF&}d'yan?!
+Dialogue: 0,0:00:00.49,0:00:00.69,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Sino {\alpha&H90&\t(0,90,\alpha&H00&)}po {\alpha&HFF&}ang {\alpha&HFF&}itinatago\N{\alpha&HFF&}n'yo {\alpha&HFF&}d'yan?!
+Dialogue: 0,0:00:00.69,0:00:00.85,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Sino {\alpha&H00&}po {\alpha&H90&\t(0,90,\alpha&H00&)}ang {\alpha&HFF&}itinatago\N{\alpha&HFF&}n'yo {\alpha&HFF&}d'yan?!
+Dialogue: 0,0:00:00.85,0:00:01.41,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Sino {\alpha&H00&}po {\alpha&H00&}ang {\alpha&H90&\t(0,90,\alpha&H00&)}itinatago\N{\alpha&HFF&}n'yo {\alpha&HFF&}d'yan?!
+Dialogue: 0,0:00:01.41,0:00:01.63,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Sino {\alpha&H00&}po {\alpha&H00&}ang {\alpha&H00&}itinatago\N{\alpha&H90&\t(0,90,\alpha&H00&)}n'yo {\alpha&HFF&}d'yan?!
+Dialogue: 0,0:00:01.63,0:00:02.51,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Sino {\alpha&H00&}po {\alpha&H00&}ang {\alpha&H00&}itinatago\N{\alpha&H00&}n'yo {\alpha&H90&\t(0,90,\alpha&H00&)}d'yan?!
+Dialogue: 0,0:00:02.39,0:00:02.64,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Huwag {\alpha&HFF&}mong\N{\alpha&HFF&}bubuksan {\alpha&HFF&}'yan!
+Dialogue: 0,0:00:02.64,0:00:02.77,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Huwag {\alpha&H90&\t(0,90,\alpha&H00&)}mong\N{\alpha&HFF&}bubuksan {\alpha&HFF&}'yan!
+Dialogue: 0,0:00:02.77,0:00:03.33,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Huwag {\alpha&H00&}mong\N{\alpha&H90&\t(0,90,\alpha&H00&)}bubuksan {\alpha&HFF&}'yan!
+Dialogue: 0,0:00:03.33,0:00:04.14,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Huwag {\alpha&H00&}mong\N{\alpha&H00&}bubuksan {\alpha&H90&\t(0,90,\alpha&H00&)}'yan!
+Dialogue: 0,0:00:05.40,0:00:05.64,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}May {\alpha&HFF&}kwarto {\alpha&HFF&}sa {\alpha&HFF&}bahay\N{\alpha&HFF&}ng {\alpha&HFF&}biyenan {\alpha&HFF&}ko {\alpha&HFF&}na
+Dialogue: 0,0:00:05.64,0:00:06.04,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}May {\alpha&H90&\t(0,90,\alpha&H00&)}kwarto {\alpha&HFF&}sa {\alpha&HFF&}bahay\N{\alpha&HFF&}ng {\alpha&HFF&}biyenan {\alpha&HFF&}ko {\alpha&HFF&}na
+Dialogue: 0,0:00:06.04,0:00:06.20,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}May {\alpha&H00&}kwarto {\alpha&H90&\t(0,90,\alpha&H00&)}sa {\alpha&HFF&}bahay\N{\alpha&HFF&}ng {\alpha&HFF&}biyenan {\alpha&HFF&}ko {\alpha&HFF&}na
+Dialogue: 0,0:00:06.20,0:00:06.52,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}May {\alpha&H00&}kwarto {\alpha&H00&}sa {\alpha&H90&\t(0,90,\alpha&H00&)}bahay\N{\alpha&HFF&}ng {\alpha&HFF&}biyenan {\alpha&HFF&}ko {\alpha&HFF&}na
+Dialogue: 0,0:00:06.52,0:00:06.68,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}May {\alpha&H00&}kwarto {\alpha&H00&}sa {\alpha&H00&}bahay\N{\alpha&H90&\t(0,90,\alpha&H00&)}ng {\alpha&HFF&}biyenan {\alpha&HFF&}ko {\alpha&HFF&}na
+Dialogue: 0,0:00:06.68,0:00:07.08,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}May {\alpha&H00&}kwarto {\alpha&H00&}sa {\alpha&H00&}bahay\N{\alpha&H00&}ng {\alpha&H90&\t(0,90,\alpha&H00&)}biyenan {\alpha&HFF&}ko {\alpha&HFF&}na
+Dialogue: 0,0:00:07.08,0:00:07.24,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}May {\alpha&H00&}kwarto {\alpha&H00&}sa {\alpha&H00&}bahay\N{\alpha&H00&}ng {\alpha&H00&}biyenan {\alpha&H90&\t(0,90,\alpha&H00&)}ko {\alpha&HFF&}na
+Dialogue: 0,0:00:07.24,0:00:07.40,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}May {\alpha&H00&}kwarto {\alpha&H00&}sa {\alpha&H00&}bahay\N{\alpha&H00&}ng {\alpha&H00&}biyenan {\alpha&H00&}ko {\alpha&H90&\t(0,90,\alpha&H00&)}na
+Dialogue: 0,0:00:07.40,0:00:07.76,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}bawal {\alpha&HFF&}kong {\alpha&HFF&}buksan.
+Dialogue: 0,0:00:07.76,0:00:07.96,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}bawal {\alpha&H90&\t(0,90,\alpha&H00&)}kong {\alpha&HFF&}buksan.
+Dialogue: 0,0:00:07.96,0:00:09.16,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}bawal {\alpha&H00&}kong {\alpha&H90&\t(0,90,\alpha&H00&)}buksan.
+Dialogue: 0,0:00:09.16,0:00:09.44,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Pero {\alpha&HFF&}gabi-gabi...
+Dialogue: 0,0:00:09.44,0:00:10.76,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Pero {\alpha&H90&\t(0,90,\alpha&H00&)}gabi-gabi...
+Dialogue: 0,0:00:10.76,0:00:10.92,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}may {\alpha&HFF&}umiiyak {\alpha&HFF&}sa {\alpha&HFF&}loob.
+Dialogue: 0,0:00:10.92,0:00:11.56,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}may {\alpha&H90&\t(0,90,\alpha&H00&)}umiiyak {\alpha&HFF&}sa {\alpha&HFF&}loob.
+Dialogue: 0,0:00:11.56,0:00:11.76,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}may {\alpha&H00&}umiiyak {\alpha&H90&\t(0,90,\alpha&H00&)}sa {\alpha&HFF&}loob.
+Dialogue: 0,0:00:11.76,0:00:12.58,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}may {\alpha&H00&}umiiyak {\alpha&H00&}sa {\alpha&H90&\t(0,90,\alpha&H00&)}loob.
+Dialogue: 0,0:00:12.84,0:00:13.40,C,,0,0,0,,{\an5\pos(540,1500)\c&HE8C8B0&}{\alpha&H90&\t(0,90,\alpha&H00&)}Anak {\alpha&HFF&}ko...
+Dialogue: 0,0:00:13.40,0:00:14.20,C,,0,0,0,,{\an5\pos(540,1500)\c&HE8C8B0&}{\alpha&H00&}Anak {\alpha&H90&\t(0,90,\alpha&H00&)}ko...
+Dialogue: 0,0:00:14.20,0:00:14.76,C,,0,0,0,,{\an5\pos(540,1500)\c&HE8C8B0&}{\alpha&H90&\t(0,90,\alpha&H00&)}nasaan {\alpha&HFF&}ang\N{\alpha&HFF&}anak {\alpha&HFF&}ko...
+Dialogue: 0,0:00:14.76,0:00:14.92,C,,0,0,0,,{\an5\pos(540,1500)\c&HE8C8B0&}{\alpha&H00&}nasaan {\alpha&H90&\t(0,90,\alpha&H00&)}ang\N{\alpha&HFF&}anak {\alpha&HFF&}ko...
+Dialogue: 0,0:00:14.92,0:00:15.52,C,,0,0,0,,{\an5\pos(540,1500)\c&HE8C8B0&}{\alpha&H00&}nasaan {\alpha&H00&}ang\N{\alpha&H90&\t(0,90,\alpha&H00&)}anak {\alpha&HFF&}ko...
+Dialogue: 0,0:00:15.52,0:00:16.68,C,,0,0,0,,{\an5\pos(540,1500)\c&HE8C8B0&}{\alpha&H00&}nasaan {\alpha&H00&}ang\N{\alpha&H00&}anak {\alpha&H90&\t(0,90,\alpha&H00&)}ko...
+Dialogue: 0,0:00:17.34,0:00:18.38,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Nay... {\alpha&HFF&}sino {\alpha&HFF&}po\N{\alpha&HFF&}'yong {\alpha&HFF&}umiiyak?
+Dialogue: 0,0:00:18.38,0:00:18.66,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Nay... {\alpha&H90&\t(0,90,\alpha&H00&)}sino {\alpha&HFF&}po\N{\alpha&HFF&}'yong {\alpha&HFF&}umiiyak?
+Dialogue: 0,0:00:18.66,0:00:18.74,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Nay... {\alpha&H00&}sino {\alpha&H90&\t(0,90,\alpha&H00&)}po\N{\alpha&HFF&}'yong {\alpha&HFF&}umiiyak?
+Dialogue: 0,0:00:18.74,0:00:18.94,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Nay... {\alpha&H00&}sino {\alpha&H00&}po\N{\alpha&H90&\t(0,90,\alpha&H00&)}'yong {\alpha&HFF&}umiiyak?
+Dialogue: 0,0:00:18.94,0:00:20.12,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Nay... {\alpha&H00&}sino {\alpha&H00&}po\N{\alpha&H00&}'yong {\alpha&H90&\t(0,90,\alpha&H00&)}umiiyak?
+Dialogue: 0,0:00:20.48,0:00:20.77,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Walang {\alpha&HFF&}umiiyak.
+Dialogue: 0,0:00:20.77,0:00:21.73,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Walang {\alpha&H90&\t(0,90,\alpha&H00&)}umiiyak.
+Dialogue: 0,0:00:21.73,0:00:22.17,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Matulog {\alpha&HFF&}ka {\alpha&HFF&}na.
+Dialogue: 0,0:00:22.17,0:00:22.29,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Matulog {\alpha&H90&\t(0,90,\alpha&H00&)}ka {\alpha&HFF&}na.
+Dialogue: 0,0:00:22.29,0:00:22.91,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Matulog {\alpha&H00&}ka {\alpha&H90&\t(0,90,\alpha&H00&)}na.
+Dialogue: 0,0:00:23.37,0:00:23.65,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Nasa {\alpha&HFF&}barko\N{\alpha&HFF&}ang {\alpha&HFF&}asawa {\alpha&HFF&}ko.
+Dialogue: 0,0:00:23.65,0:00:23.97,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Nasa {\alpha&H90&\t(0,90,\alpha&H00&)}barko\N{\alpha&HFF&}ang {\alpha&HFF&}asawa {\alpha&HFF&}ko.
+Dialogue: 0,0:00:23.97,0:00:24.09,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Nasa {\alpha&H00&}barko\N{\alpha&H90&\t(0,90,\alpha&H00&)}ang {\alpha&HFF&}asawa {\alpha&HFF&}ko.
+Dialogue: 0,0:00:24.09,0:00:24.61,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Nasa {\alpha&H00&}barko\N{\alpha&H00&}ang {\alpha&H90&\t(0,90,\alpha&H00&)}asawa {\alpha&HFF&}ko.
+Dialogue: 0,0:00:24.61,0:00:25.21,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Nasa {\alpha&H00&}barko\N{\alpha&H00&}ang {\alpha&H00&}asawa {\alpha&H90&\t(0,90,\alpha&H00&)}ko.
+Dialogue: 0,0:00:25.21,0:00:25.53,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Kaming {\alpha&HFF&}dalawa {\alpha&HFF&}lang\N{\alpha&HFF&}ang {\alpha&HFF&}tao {\alpha&HFF&}sa {\alpha&HFF&}bahay.
+Dialogue: 0,0:00:25.53,0:00:25.85,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Kaming {\alpha&H90&\t(0,90,\alpha&H00&)}dalawa {\alpha&HFF&}lang\N{\alpha&HFF&}ang {\alpha&HFF&}tao {\alpha&HFF&}sa {\alpha&HFF&}bahay.
+Dialogue: 0,0:00:25.85,0:00:25.97,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Kaming {\alpha&H00&}dalawa {\alpha&H90&\t(0,90,\alpha&H00&)}lang\N{\alpha&HFF&}ang {\alpha&HFF&}tao {\alpha&HFF&}sa {\alpha&HFF&}bahay.
+Dialogue: 0,0:00:25.97,0:00:26.09,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Kaming {\alpha&H00&}dalawa {\alpha&H00&}lang\N{\alpha&H90&\t(0,90,\alpha&H00&)}ang {\alpha&HFF&}tao {\alpha&HFF&}sa {\alpha&HFF&}bahay.
+Dialogue: 0,0:00:26.09,0:00:26.37,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Kaming {\alpha&H00&}dalawa {\alpha&H00&}lang\N{\alpha&H00&}ang {\alpha&H90&\t(0,90,\alpha&H00&)}tao {\alpha&HFF&}sa {\alpha&HFF&}bahay.
+Dialogue: 0,0:00:26.37,0:00:26.49,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Kaming {\alpha&H00&}dalawa {\alpha&H00&}lang\N{\alpha&H00&}ang {\alpha&H00&}tao {\alpha&H90&\t(0,90,\alpha&H00&)}sa {\alpha&HFF&}bahay.
+Dialogue: 0,0:00:26.49,0:00:27.45,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Kaming {\alpha&H00&}dalawa {\alpha&H00&}lang\N{\alpha&H00&}ang {\alpha&H00&}tao {\alpha&H00&}sa {\alpha&H90&\t(0,90,\alpha&H00&)}bahay.
+Dialogue: 0,0:00:27.45,0:00:28.33,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Kaya... {\alpha&HFF&}sino {\alpha&HFF&}'yon?
+Dialogue: 0,0:00:28.33,0:00:28.61,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Kaya... {\alpha&H90&\t(0,90,\alpha&H00&)}sino {\alpha&HFF&}'yon?
+Dialogue: 0,0:00:28.61,0:00:29.43,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Kaya... {\alpha&H00&}sino {\alpha&H90&\t(0,90,\alpha&H00&)}'yon?
+Dialogue: 0,0:00:29.99,0:00:30.43,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Kakaiba {\alpha&HFF&}rin {\alpha&HFF&}ang\N{\alpha&HFF&}trato {\alpha&HFF&}niya {\alpha&HFF&}sa {\alpha&HFF&}'kin.
+Dialogue: 0,0:00:30.43,0:00:30.55,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Kakaiba {\alpha&H90&\t(0,90,\alpha&H00&)}rin {\alpha&HFF&}ang\N{\alpha&HFF&}trato {\alpha&HFF&}niya {\alpha&HFF&}sa {\alpha&HFF&}'kin.
+Dialogue: 0,0:00:30.55,0:00:30.71,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Kakaiba {\alpha&H00&}rin {\alpha&H90&\t(0,90,\alpha&H00&)}ang\N{\alpha&HFF&}trato {\alpha&HFF&}niya {\alpha&HFF&}sa {\alpha&HFF&}'kin.
+Dialogue: 0,0:00:30.71,0:00:31.03,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Kakaiba {\alpha&H00&}rin {\alpha&H00&}ang\N{\alpha&H90&\t(0,90,\alpha&H00&)}trato {\alpha&HFF&}niya {\alpha&HFF&}sa {\alpha&HFF&}'kin.
+Dialogue: 0,0:00:31.03,0:00:31.19,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Kakaiba {\alpha&H00&}rin {\alpha&H00&}ang\N{\alpha&H00&}trato {\alpha&H90&\t(0,90,\alpha&H00&)}niya {\alpha&HFF&}sa {\alpha&HFF&}'kin.
+Dialogue: 0,0:00:31.19,0:00:31.35,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Kakaiba {\alpha&H00&}rin {\alpha&H00&}ang\N{\alpha&H00&}trato {\alpha&H00&}niya {\alpha&H90&\t(0,90,\alpha&H00&)}sa {\alpha&HFF&}'kin.
+Dialogue: 0,0:00:31.35,0:00:32.07,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Kakaiba {\alpha&H00&}rin {\alpha&H00&}ang\N{\alpha&H00&}trato {\alpha&H00&}niya {\alpha&H00&}sa {\alpha&H90&\t(0,90,\alpha&H00&)}'kin.
+Dialogue: 0,0:00:32.07,0:00:32.39,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Bawal {\alpha&HFF&}magbuhat.
+Dialogue: 0,0:00:32.39,0:00:33.35,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Bawal {\alpha&H90&\t(0,90,\alpha&H00&)}magbuhat.
+Dialogue: 0,0:00:33.35,0:00:33.67,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Bawal {\alpha&HFF&}lumabas.
+Dialogue: 0,0:00:33.67,0:00:34.77,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Bawal {\alpha&H90&\t(0,90,\alpha&H00&)}lumabas.
+Dialogue: 0,0:00:34.88,0:00:35.08,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Ako {\alpha&HFF&}na {\alpha&HFF&}d'yan!
+Dialogue: 0,0:00:35.08,0:00:35.20,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Ako {\alpha&H90&\t(0,90,\alpha&H00&)}na {\alpha&HFF&}d'yan!
+Dialogue: 0,0:00:35.20,0:00:35.68,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Ako {\alpha&H00&}na {\alpha&H90&\t(0,90,\alpha&H00&)}d'yan!
+Dialogue: 0,0:00:35.68,0:00:36.12,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Maupo {\alpha&HFF&}ka!
+Dialogue: 0,0:00:36.12,0:00:36.70,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Maupo {\alpha&H90&\t(0,90,\alpha&H00&)}ka!
+Dialogue: 0,0:00:37.46,0:00:37.72,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Isang {\alpha&HFF&}araw,
+Dialogue: 0,0:00:37.72,0:00:38.52,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Isang {\alpha&H90&\t(0,90,\alpha&H00&)}araw,
+Dialogue: 0,0:00:38.52,0:00:38.92,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}nawala {\alpha&HFF&}ang\N{\alpha&HFF&}singsing {\alpha&HFF&}ko.
+Dialogue: 0,0:00:38.92,0:00:39.04,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}nawala {\alpha&H90&\t(0,90,\alpha&H00&)}ang\N{\alpha&HFF&}singsing {\alpha&HFF&}ko.
+Dialogue: 0,0:00:39.04,0:00:39.64,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}nawala {\alpha&H00&}ang\N{\alpha&H90&\t(0,90,\alpha&H00&)}singsing {\alpha&HFF&}ko.
+Dialogue: 0,0:00:39.64,0:00:40.36,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}nawala {\alpha&H00&}ang\N{\alpha&H00&}singsing {\alpha&H90&\t(0,90,\alpha&H00&)}ko.
+Dialogue: 0,0:00:40.36,0:00:40.52,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}At {\alpha&HFF&}nakita {\alpha&HFF&}ko {\alpha&HFF&}siya...
+Dialogue: 0,0:00:40.52,0:00:40.92,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}At {\alpha&H90&\t(0,90,\alpha&H00&)}nakita {\alpha&HFF&}ko {\alpha&HFF&}siya...
+Dialogue: 0,0:00:40.92,0:00:41.08,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}At {\alpha&H00&}nakita {\alpha&H90&\t(0,90,\alpha&H00&)}ko {\alpha&HFF&}siya...
+Dialogue: 0,0:00:41.08,0:00:41.64,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}At {\alpha&H00&}nakita {\alpha&H00&}ko {\alpha&H90&\t(0,90,\alpha&H00&)}siya...
+Dialogue: 0,0:00:41.64,0:00:41.80,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}sa {\alpha&HFF&}sanglaan.
+Dialogue: 0,0:00:41.80,0:00:42.98,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}sa {\alpha&H90&\t(0,90,\alpha&H00&)}sanglaan.
+Dialogue: 0,0:00:43.34,0:00:43.52,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Huwag {\alpha&HFF&}ka {\alpha&HFF&}nang\N{\alpha&HFF&}magtanong.
+Dialogue: 0,0:00:43.52,0:00:43.60,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Huwag {\alpha&H90&\t(0,90,\alpha&H00&)}ka {\alpha&HFF&}nang\N{\alpha&HFF&}magtanong.
+Dialogue: 0,0:00:43.60,0:00:43.80,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Huwag {\alpha&H00&}ka {\alpha&H90&\t(0,90,\alpha&H00&)}nang\N{\alpha&HFF&}magtanong.
+Dialogue: 0,0:00:43.80,0:00:44.73,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Huwag {\alpha&H00&}ka {\alpha&H00&}nang\N{\alpha&H90&\t(0,90,\alpha&H00&)}magtanong.
+Dialogue: 0,0:00:44.73,0:00:44.97,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Para {\alpha&HFF&}sa {\alpha&HFF&}'yo {\alpha&HFF&}rin {\alpha&HFF&}'to.
+Dialogue: 0,0:00:44.97,0:00:45.09,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Para {\alpha&H90&\t(0,90,\alpha&H00&)}sa {\alpha&HFF&}'yo {\alpha&HFF&}rin {\alpha&HFF&}'to.
+Dialogue: 0,0:00:45.09,0:00:45.20,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Para {\alpha&H00&}sa {\alpha&H90&\t(0,90,\alpha&H00&)}'yo {\alpha&HFF&}rin {\alpha&HFF&}'to.
+Dialogue: 0,0:00:45.20,0:00:45.41,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Para {\alpha&H00&}sa {\alpha&H00&}'yo {\alpha&H90&\t(0,90,\alpha&H00&)}rin {\alpha&HFF&}'to.
+Dialogue: 0,0:00:45.41,0:00:46.14,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Para {\alpha&H00&}sa {\alpha&H00&}'yo {\alpha&H00&}rin {\alpha&H90&\t(0,90,\alpha&H00&)}'to.
+Dialogue: 0,0:00:46.91,0:00:47.30,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Tapos {\alpha&HFF&}isang {\alpha&HFF&}gabi,
+Dialogue: 0,0:00:47.30,0:00:47.62,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Tapos {\alpha&H90&\t(0,90,\alpha&H00&)}isang {\alpha&HFF&}gabi,
+Dialogue: 0,0:00:47.62,0:00:48.42,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Tapos {\alpha&H00&}isang {\alpha&H90&\t(0,90,\alpha&H00&)}gabi,
+Dialogue: 0,0:00:48.42,0:00:48.85,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}lumabas {\alpha&HFF&}siya {\alpha&HFF&}sa\N{\alpha&HFF&}kwartong {\alpha&HFF&}'yon...
+Dialogue: 0,0:00:48.85,0:00:48.98,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}lumabas {\alpha&H90&\t(0,90,\alpha&H00&)}siya {\alpha&HFF&}sa\N{\alpha&HFF&}kwartong {\alpha&HFF&}'yon...
+Dialogue: 0,0:00:48.98,0:00:49.06,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}lumabas {\alpha&H00&}siya {\alpha&H90&\t(0,90,\alpha&H00&)}sa\N{\alpha&HFF&}kwartong {\alpha&HFF&}'yon...
+Dialogue: 0,0:00:49.06,0:00:49.59,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}lumabas {\alpha&H00&}siya {\alpha&H00&}sa\N{\alpha&H90&\t(0,90,\alpha&H00&)}kwartong {\alpha&HFF&}'yon...
+Dialogue: 0,0:00:49.59,0:00:50.42,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}lumabas {\alpha&H00&}siya {\alpha&H00&}sa\N{\alpha&H00&}kwartong {\alpha&H90&\t(0,90,\alpha&H00&)}'yon...
+Dialogue: 0,0:00:50.42,0:00:50.66,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}may {\alpha&HFF&}dalang\N{\alpha&HFF&}bote {\alpha&HFF&}ng {\alpha&HFF&}gatas.
+Dialogue: 0,0:00:50.66,0:00:51.06,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}may {\alpha&H90&\t(0,90,\alpha&H00&)}dalang\N{\alpha&HFF&}bote {\alpha&HFF&}ng {\alpha&HFF&}gatas.
+Dialogue: 0,0:00:51.06,0:00:51.30,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}may {\alpha&H00&}dalang\N{\alpha&H90&\t(0,90,\alpha&H00&)}bote {\alpha&HFF&}ng {\alpha&HFF&}gatas.
+Dialogue: 0,0:00:51.30,0:00:51.47,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}may {\alpha&H00&}dalang\N{\alpha&H00&}bote {\alpha&H90&\t(0,90,\alpha&H00&)}ng {\alpha&HFF&}gatas.
+Dialogue: 0,0:00:51.47,0:00:52.56,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}may {\alpha&H00&}dalang\N{\alpha&H00&}bote {\alpha&H00&}ng {\alpha&H90&\t(0,90,\alpha&H00&)}gatas.
+Dialogue: 0,0:00:53.33,0:00:53.59,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Pero {\alpha&HFF&}ang {\alpha&HFF&}mas\N{\alpha&HFF&}nakakatakot...
+Dialogue: 0,0:00:53.59,0:00:53.79,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Pero {\alpha&H90&\t(0,90,\alpha&H00&)}ang {\alpha&HFF&}mas\N{\alpha&HFF&}nakakatakot...
+Dialogue: 0,0:00:53.79,0:00:53.99,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Pero {\alpha&H00&}ang {\alpha&H90&\t(0,90,\alpha&H00&)}mas\N{\alpha&HFF&}nakakatakot...
+Dialogue: 0,0:00:53.99,0:00:55.59,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Pero {\alpha&H00&}ang {\alpha&H00&}mas\N{\alpha&H90&\t(0,90,\alpha&H00&)}nakakatakot...
+Dialogue: 0,0:00:55.59,0:00:55.91,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}tuwing {\alpha&HFF&}umaga,
+Dialogue: 0,0:00:55.91,0:00:56.79,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}tuwing {\alpha&H90&\t(0,90,\alpha&H00&)}umaga,
+Dialogue: 0,0:00:56.79,0:00:57.19,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}basa {\alpha&HFF&}ng {\alpha&HFF&}luha\N{\alpha&HFF&}ang {\alpha&HFF&}unan {\alpha&HFF&}ko.
+Dialogue: 0,0:00:57.19,0:00:57.43,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}basa {\alpha&H90&\t(0,90,\alpha&H00&)}ng {\alpha&HFF&}luha\N{\alpha&HFF&}ang {\alpha&HFF&}unan {\alpha&HFF&}ko.
+Dialogue: 0,0:00:57.43,0:00:57.83,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}basa {\alpha&H00&}ng {\alpha&H90&\t(0,90,\alpha&H00&)}luha\N{\alpha&HFF&}ang {\alpha&HFF&}unan {\alpha&HFF&}ko.
+Dialogue: 0,0:00:57.83,0:00:57.99,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}basa {\alpha&H00&}ng {\alpha&H00&}luha\N{\alpha&H90&\t(0,90,\alpha&H00&)}ang {\alpha&HFF&}unan {\alpha&HFF&}ko.
+Dialogue: 0,0:00:57.99,0:00:58.39,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}basa {\alpha&H00&}ng {\alpha&H00&}luha\N{\alpha&H00&}ang {\alpha&H90&\t(0,90,\alpha&H00&)}unan {\alpha&HFF&}ko.
+Dialogue: 0,0:00:58.39,0:00:59.19,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}basa {\alpha&H00&}ng {\alpha&H00&}luha\N{\alpha&H00&}ang {\alpha&H00&}unan {\alpha&H90&\t(0,90,\alpha&H00&)}ko.
+Dialogue: 0,0:00:59.19,0:00:59.35,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}At {\alpha&HFF&}hindi {\alpha&HFF&}ko\N{\alpha&HFF&}alam {\alpha&HFF&}kung {\alpha&HFF&}bakit.
+Dialogue: 0,0:00:59.35,0:00:59.63,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}At {\alpha&H90&\t(0,90,\alpha&H00&)}hindi {\alpha&HFF&}ko\N{\alpha&HFF&}alam {\alpha&HFF&}kung {\alpha&HFF&}bakit.
+Dialogue: 0,0:00:59.63,0:00:59.75,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}At {\alpha&H00&}hindi {\alpha&H90&\t(0,90,\alpha&H00&)}ko\N{\alpha&HFF&}alam {\alpha&HFF&}kung {\alpha&HFF&}bakit.
+Dialogue: 0,0:00:59.75,0:01:00.07,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}At {\alpha&H00&}hindi {\alpha&H00&}ko\N{\alpha&H90&\t(0,90,\alpha&H00&)}alam {\alpha&HFF&}kung {\alpha&HFF&}bakit.
+Dialogue: 0,0:01:00.07,0:01:00.39,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}At {\alpha&H00&}hindi {\alpha&H00&}ko\N{\alpha&H00&}alam {\alpha&H90&\t(0,90,\alpha&H00&)}kung {\alpha&HFF&}bakit.
+Dialogue: 0,0:01:00.39,0:01:01.33,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}At {\alpha&H00&}hindi {\alpha&H00&}ko\N{\alpha&H00&}alam {\alpha&H00&}kung {\alpha&H90&\t(0,90,\alpha&H00&)}bakit.
+Dialogue: 0,0:01:01.99,0:01:02.55,C,,0,0,0,,{\an5\pos(540,1500)\c&HE8C8B0&}{\alpha&H90&\t(0,90,\alpha&H00&)}Anak {\alpha&HFF&}ko...
+Dialogue: 0,0:01:02.55,0:01:03.35,C,,0,0,0,,{\an5\pos(540,1500)\c&HE8C8B0&}{\alpha&H00&}Anak {\alpha&H90&\t(0,90,\alpha&H00&)}ko...
+Dialogue: 0,0:01:03.35,0:01:03.91,C,,0,0,0,,{\an5\pos(540,1500)\c&HE8C8B0&}{\alpha&H90&\t(0,90,\alpha&H00&)}nasaan {\alpha&HFF&}ang\N{\alpha&HFF&}anak {\alpha&HFF&}ko...
+Dialogue: 0,0:01:03.91,0:01:04.07,C,,0,0,0,,{\an5\pos(540,1500)\c&HE8C8B0&}{\alpha&H00&}nasaan {\alpha&H90&\t(0,90,\alpha&H00&)}ang\N{\alpha&HFF&}anak {\alpha&HFF&}ko...
+Dialogue: 0,0:01:04.07,0:01:04.67,C,,0,0,0,,{\an5\pos(540,1500)\c&HE8C8B0&}{\alpha&H00&}nasaan {\alpha&H00&}ang\N{\alpha&H90&\t(0,90,\alpha&H00&)}anak {\alpha&HFF&}ko...
+Dialogue: 0,0:01:04.67,0:01:05.83,C,,0,0,0,,{\an5\pos(540,1500)\c&HE8C8B0&}{\alpha&H00&}nasaan {\alpha&H00&}ang\N{\alpha&H00&}anak {\alpha&H90&\t(0,90,\alpha&H00&)}ko...
+Dialogue: 0,0:01:06.17,0:01:06.60,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Isang {\alpha&HFF&}gabi,
+Dialogue: 0,0:01:06.60,0:01:07.11,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Isang {\alpha&H90&\t(0,90,\alpha&H00&)}gabi,
+Dialogue: 0,0:01:07.11,0:01:07.39,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}hindi {\alpha&HFF&}ko {\alpha&HFF&}na {\alpha&HFF&}kinaya.
+Dialogue: 0,0:01:07.39,0:01:07.50,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}hindi {\alpha&H90&\t(0,90,\alpha&H00&)}ko {\alpha&HFF&}na {\alpha&HFF&}kinaya.
+Dialogue: 0,0:01:07.50,0:01:07.70,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}hindi {\alpha&H00&}ko {\alpha&H90&\t(0,90,\alpha&H00&)}na {\alpha&HFF&}kinaya.
+Dialogue: 0,0:01:07.70,0:01:08.55,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}hindi {\alpha&H00&}ko {\alpha&H00&}na {\alpha&H90&\t(0,90,\alpha&H00&)}kinaya.
+Dialogue: 0,0:01:08.55,0:01:09.03,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Kinuha {\alpha&HFF&}ko {\alpha&HFF&}ang {\alpha&HFF&}susi.
+Dialogue: 0,0:01:09.03,0:01:09.19,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Kinuha {\alpha&H90&\t(0,90,\alpha&H00&)}ko {\alpha&HFF&}ang {\alpha&HFF&}susi.
+Dialogue: 0,0:01:09.19,0:01:09.31,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Kinuha {\alpha&H00&}ko {\alpha&H90&\t(0,90,\alpha&H00&)}ang {\alpha&HFF&}susi.
+Dialogue: 0,0:01:09.31,0:01:10.20,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Kinuha {\alpha&H00&}ko {\alpha&H00&}ang {\alpha&H90&\t(0,90,\alpha&H00&)}susi.
+Dialogue: 0,0:01:11.47,0:01:11.86,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Sino {\alpha&HFF&}po {\alpha&HFF&}ang {\alpha&HFF&}itinatago\N{\alpha&HFF&}n'yo {\alpha&HFF&}d'yan?!
+Dialogue: 0,0:01:11.86,0:01:12.06,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Sino {\alpha&H90&\t(0,90,\alpha&H00&)}po {\alpha&HFF&}ang {\alpha&HFF&}itinatago\N{\alpha&HFF&}n'yo {\alpha&HFF&}d'yan?!
+Dialogue: 0,0:01:12.06,0:01:12.22,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Sino {\alpha&H00&}po {\alpha&H90&\t(0,90,\alpha&H00&)}ang {\alpha&HFF&}itinatago\N{\alpha&HFF&}n'yo {\alpha&HFF&}d'yan?!
+Dialogue: 0,0:01:12.22,0:01:12.78,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Sino {\alpha&H00&}po {\alpha&H00&}ang {\alpha&H90&\t(0,90,\alpha&H00&)}itinatago\N{\alpha&HFF&}n'yo {\alpha&HFF&}d'yan?!
+Dialogue: 0,0:01:12.78,0:01:13.00,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Sino {\alpha&H00&}po {\alpha&H00&}ang {\alpha&H00&}itinatago\N{\alpha&H90&\t(0,90,\alpha&H00&)}n'yo {\alpha&HFF&}d'yan?!
+Dialogue: 0,0:01:13.00,0:01:13.88,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Sino {\alpha&H00&}po {\alpha&H00&}ang {\alpha&H00&}itinatago\N{\alpha&H00&}n'yo {\alpha&H90&\t(0,90,\alpha&H00&)}d'yan?!
+Dialogue: 0,0:01:13.80,0:01:14.04,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Huwag {\alpha&HFF&}mong\N{\alpha&HFF&}bubuksan {\alpha&HFF&}'yan!
+Dialogue: 0,0:01:14.04,0:01:14.17,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Huwag {\alpha&H90&\t(0,90,\alpha&H00&)}mong\N{\alpha&HFF&}bubuksan {\alpha&HFF&}'yan!
+Dialogue: 0,0:01:14.17,0:01:14.73,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Huwag {\alpha&H00&}mong\N{\alpha&H90&\t(0,90,\alpha&H00&)}bubuksan {\alpha&HFF&}'yan!
+Dialogue: 0,0:01:14.73,0:01:15.54,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Huwag {\alpha&H00&}mong\N{\alpha&H00&}bubuksan {\alpha&H90&\t(0,90,\alpha&H00&)}'yan!
+Dialogue: 0,0:01:17.30,0:01:17.56,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Walang {\alpha&HFF&}tao {\alpha&HFF&}sa {\alpha&HFF&}loob.
+Dialogue: 0,0:01:17.56,0:01:17.84,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Walang {\alpha&H90&\t(0,90,\alpha&H00&)}tao {\alpha&HFF&}sa {\alpha&HFF&}loob.
+Dialogue: 0,0:01:17.84,0:01:17.96,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Walang {\alpha&H00&}tao {\alpha&H90&\t(0,90,\alpha&H00&)}sa {\alpha&HFF&}loob.
+Dialogue: 0,0:01:17.96,0:01:19.00,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Walang {\alpha&H00&}tao {\alpha&H00&}sa {\alpha&H90&\t(0,90,\alpha&H00&)}loob.
+Dialogue: 0,0:01:19.00,0:01:19.40,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Isang {\alpha&HFF&}kuna.
+Dialogue: 0,0:01:19.40,0:01:20.36,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Isang {\alpha&H90&\t(0,90,\alpha&H00&)}kuna.
+Dialogue: 0,0:01:20.36,0:01:20.68,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Mga {\alpha&HFF&}damit\N{\alpha&HFF&}ng {\alpha&HFF&}sanggol.
+Dialogue: 0,0:01:20.68,0:01:21.00,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Mga {\alpha&H90&\t(0,90,\alpha&H00&)}damit\N{\alpha&HFF&}ng {\alpha&HFF&}sanggol.
+Dialogue: 0,0:01:21.00,0:01:21.12,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Mga {\alpha&H00&}damit\N{\alpha&H90&\t(0,90,\alpha&H00&)}ng {\alpha&HFF&}sanggol.
+Dialogue: 0,0:01:21.12,0:01:22.28,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Mga {\alpha&H00&}damit\N{\alpha&H00&}ng {\alpha&H90&\t(0,90,\alpha&H00&)}sanggol.
+Dialogue: 0,0:01:22.28,0:01:22.44,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}At {\alpha&HFF&}sa {\alpha&HFF&}sahig...
+Dialogue: 0,0:01:22.44,0:01:22.60,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}At {\alpha&H90&\t(0,90,\alpha&H00&)}sa {\alpha&HFF&}sahig...
+Dialogue: 0,0:01:22.60,0:01:23.56,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}At {\alpha&H00&}sa {\alpha&H90&\t(0,90,\alpha&H00&)}sahig...
+Dialogue: 0,0:01:23.56,0:01:23.76,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}ang {\alpha&HFF&}tsinelas {\alpha&HFF&}ko.
+Dialogue: 0,0:01:23.76,0:01:24.44,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}ang {\alpha&H90&\t(0,90,\alpha&H00&)}tsinelas {\alpha&HFF&}ko.
+Dialogue: 0,0:01:24.44,0:01:25.58,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}ang {\alpha&H00&}tsinelas {\alpha&H90&\t(0,90,\alpha&H00&)}ko.
+Dialogue: 0,0:01:26.44,0:01:26.84,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Ikaw {\alpha&HFF&}'yon,
+Dialogue: 0,0:01:26.84,0:01:27.16,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Ikaw {\alpha&H90&\t(0,90,\alpha&H00&)}'yon,
+Dialogue: 0,0:01:27.16,0:01:28.12,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}anak. {\alpha&HFF&}Ikaw\N{\alpha&HFF&}ang {\alpha&HFF&}umiiyak.
+Dialogue: 0,0:01:28.12,0:01:28.44,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}anak. {\alpha&H90&\t(0,90,\alpha&H00&)}Ikaw\N{\alpha&HFF&}ang {\alpha&HFF&}umiiyak.
+Dialogue: 0,0:01:28.44,0:01:28.60,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}anak. {\alpha&H00&}Ikaw\N{\alpha&H90&\t(0,90,\alpha&H00&)}ang {\alpha&HFF&}umiiyak.
+Dialogue: 0,0:01:28.60,0:01:30.04,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}anak. {\alpha&H00&}Ikaw\N{\alpha&H00&}ang {\alpha&H90&\t(0,90,\alpha&H00&)}umiiyak.
+Dialogue: 0,0:01:30.04,0:01:30.56,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Gabi-gabi {\alpha&HFF&}kang\N{\alpha&HFF&}pumupunta {\alpha&HFF&}rito...
+Dialogue: 0,0:01:30.56,0:01:30.76,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Gabi-gabi {\alpha&H90&\t(0,90,\alpha&H00&)}kang\N{\alpha&HFF&}pumupunta {\alpha&HFF&}rito...
+Dialogue: 0,0:01:30.76,0:01:31.32,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Gabi-gabi {\alpha&H00&}kang\N{\alpha&H90&\t(0,90,\alpha&H00&)}pumupunta {\alpha&HFF&}rito...
+Dialogue: 0,0:01:31.32,0:01:32.20,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Gabi-gabi {\alpha&H00&}kang\N{\alpha&H00&}pumupunta {\alpha&H90&\t(0,90,\alpha&H00&)}rito...
+Dialogue: 0,0:01:32.20,0:01:32.44,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}nang {\alpha&HFF&}tulog.
+Dialogue: 0,0:01:32.44,0:01:33.38,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}nang {\alpha&H90&\t(0,90,\alpha&H00&)}tulog.
+Dialogue: 0,0:01:33.84,0:01:34.40,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Anak {\alpha&HFF&}ko...
+Dialogue: 0,0:01:34.40,0:01:35.20,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Anak {\alpha&H90&\t(0,90,\alpha&H00&)}ko...
+Dialogue: 0,0:01:35.20,0:01:35.76,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}nasaan {\alpha&HFF&}ang\N{\alpha&HFF&}anak {\alpha&HFF&}ko...
+Dialogue: 0,0:01:35.76,0:01:35.92,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}nasaan {\alpha&H90&\t(0,90,\alpha&H00&)}ang\N{\alpha&HFF&}anak {\alpha&HFF&}ko...
+Dialogue: 0,0:01:35.92,0:01:36.52,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}nasaan {\alpha&H00&}ang\N{\alpha&H90&\t(0,90,\alpha&H00&)}anak {\alpha&HFF&}ko...
+Dialogue: 0,0:01:36.52,0:01:37.18,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}nasaan {\alpha&H00&}ang\N{\alpha&H00&}anak {\alpha&H90&\t(0,90,\alpha&H00&)}ko...
+Dialogue: 0,0:01:37.94,0:01:38.59,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Naaksidente\N{\alpha&HFF&}pala {\alpha&HFF&}ako...
+Dialogue: 0,0:01:38.59,0:01:39.03,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Naaksidente\N{\alpha&H90&\t(0,90,\alpha&H00&)}pala {\alpha&HFF&}ako...
+Dialogue: 0,0:01:39.03,0:01:39.55,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Naaksidente\N{\alpha&H00&}pala {\alpha&H90&\t(0,90,\alpha&H00&)}ako...
+Dialogue: 0,0:01:39.55,0:01:39.91,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}habang {\alpha&HFF&}buntis.
+Dialogue: 0,0:01:39.91,0:01:41.23,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}habang {\alpha&H90&\t(0,90,\alpha&H00&)}buntis.
+Dialogue: 0,0:01:41.23,0:01:41.59,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Dalawang {\alpha&HFF&}buwan\N{\alpha&HFF&}na {\alpha&HFF&}ang {\alpha&HFF&}nakalipas.
+Dialogue: 0,0:01:41.59,0:01:41.83,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Dalawang {\alpha&H90&\t(0,90,\alpha&H00&)}buwan\N{\alpha&HFF&}na {\alpha&HFF&}ang {\alpha&HFF&}nakalipas.
+Dialogue: 0,0:01:41.83,0:01:41.91,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Dalawang {\alpha&H00&}buwan\N{\alpha&H90&\t(0,90,\alpha&H00&)}na {\alpha&HFF&}ang {\alpha&HFF&}nakalipas.
+Dialogue: 0,0:01:41.91,0:01:42.03,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Dalawang {\alpha&H00&}buwan\N{\alpha&H00&}na {\alpha&H90&\t(0,90,\alpha&H00&)}ang {\alpha&HFF&}nakalipas.
+Dialogue: 0,0:01:42.03,0:01:43.31,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Dalawang {\alpha&H00&}buwan\N{\alpha&H00&}na {\alpha&H00&}ang {\alpha&H90&\t(0,90,\alpha&H00&)}nakalipas.
+Dialogue: 0,0:01:43.31,0:01:43.47,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}At {\alpha&HFF&}nakalimutan\N{\alpha&HFF&}ko {\alpha&HFF&}ang {\alpha&HFF&}lahat.
+Dialogue: 0,0:01:43.47,0:01:44.19,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}At {\alpha&H90&\t(0,90,\alpha&H00&)}nakalimutan\N{\alpha&HFF&}ko {\alpha&HFF&}ang {\alpha&HFF&}lahat.
+Dialogue: 0,0:01:44.19,0:01:44.31,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}At {\alpha&H00&}nakalimutan\N{\alpha&H90&\t(0,90,\alpha&H00&)}ko {\alpha&HFF&}ang {\alpha&HFF&}lahat.
+Dialogue: 0,0:01:44.31,0:01:44.43,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}At {\alpha&H00&}nakalimutan\N{\alpha&H00&}ko {\alpha&H90&\t(0,90,\alpha&H00&)}ang {\alpha&HFF&}lahat.
+Dialogue: 0,0:01:44.43,0:01:45.77,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}At {\alpha&H00&}nakalimutan\N{\alpha&H00&}ko {\alpha&H00&}ang {\alpha&H90&\t(0,90,\alpha&H00&)}lahat.
+Dialogue: 0,0:01:46.33,0:01:46.65,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Sabi {\alpha&HFF&}ng {\alpha&HFF&}doktor,
+Dialogue: 0,0:01:46.65,0:01:46.81,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Sabi {\alpha&H90&\t(0,90,\alpha&H00&)}ng {\alpha&HFF&}doktor,
+Dialogue: 0,0:01:46.81,0:01:47.61,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Sabi {\alpha&H00&}ng {\alpha&H90&\t(0,90,\alpha&H00&)}doktor,
+Dialogue: 0,0:01:47.61,0:01:47.81,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}huwag {\alpha&HFF&}kang {\alpha&HFF&}biglain.
+Dialogue: 0,0:01:47.81,0:01:48.01,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}huwag {\alpha&H90&\t(0,90,\alpha&H00&)}kang {\alpha&HFF&}biglain.
+Dialogue: 0,0:01:48.01,0:01:49.13,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}huwag {\alpha&H00&}kang {\alpha&H90&\t(0,90,\alpha&H00&)}biglain.
+Dialogue: 0,0:01:49.13,0:01:49.37,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Kaya {\alpha&HFF&}ikinandado {\alpha&HFF&}ko.
+Dialogue: 0,0:01:49.37,0:01:50.09,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Kaya {\alpha&H90&\t(0,90,\alpha&H00&)}ikinandado {\alpha&HFF&}ko.
+Dialogue: 0,0:01:50.09,0:01:51.05,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Kaya {\alpha&H00&}ikinandado {\alpha&H90&\t(0,90,\alpha&H00&)}ko.
+Dialogue: 0,0:01:51.05,0:01:51.45,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Ayokong {\alpha&HFF&}magising\N{\alpha&HFF&}ka {\alpha&HFF&}rito...
+Dialogue: 0,0:01:51.45,0:01:51.85,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Ayokong {\alpha&H90&\t(0,90,\alpha&H00&)}magising\N{\alpha&HFF&}ka {\alpha&HFF&}rito...
+Dialogue: 0,0:01:51.85,0:01:52.21,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Ayokong {\alpha&H00&}magising\N{\alpha&H90&\t(0,90,\alpha&H00&)}ka {\alpha&HFF&}rito...
+Dialogue: 0,0:01:52.21,0:01:52.73,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Ayokong {\alpha&H00&}magising\N{\alpha&H00&}ka {\alpha&H90&\t(0,90,\alpha&H00&)}rito...
+Dialogue: 0,0:01:52.73,0:01:52.89,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}nang {\alpha&HFF&}mag-isa.
+Dialogue: 0,0:01:52.89,0:01:53.99,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}nang {\alpha&H90&\t(0,90,\alpha&H00&)}mag-isa.
+Dialogue: 0,0:01:54.65,0:01:55.69,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Nay... {\alpha&HFF&}patay {\alpha&HFF&}na\N{\alpha&HFF&}po {\alpha&HFF&}ba {\alpha&HFF&}ang {\alpha&HFF&}anak {\alpha&HFF&}ko?
+Dialogue: 0,0:01:55.69,0:01:56.09,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Nay... {\alpha&H90&\t(0,90,\alpha&H00&)}patay {\alpha&HFF&}na\N{\alpha&HFF&}po {\alpha&HFF&}ba {\alpha&HFF&}ang {\alpha&HFF&}anak {\alpha&HFF&}ko?
+Dialogue: 0,0:01:56.09,0:01:56.25,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Nay... {\alpha&H00&}patay {\alpha&H90&\t(0,90,\alpha&H00&)}na\N{\alpha&HFF&}po {\alpha&HFF&}ba {\alpha&HFF&}ang {\alpha&HFF&}anak {\alpha&HFF&}ko?
+Dialogue: 0,0:01:56.25,0:01:56.37,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Nay... {\alpha&H00&}patay {\alpha&H00&}na\N{\alpha&H90&\t(0,90,\alpha&H00&)}po {\alpha&HFF&}ba {\alpha&HFF&}ang {\alpha&HFF&}anak {\alpha&HFF&}ko?
+Dialogue: 0,0:01:56.37,0:01:56.49,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Nay... {\alpha&H00&}patay {\alpha&H00&}na\N{\alpha&H00&}po {\alpha&H90&\t(0,90,\alpha&H00&)}ba {\alpha&HFF&}ang {\alpha&HFF&}anak {\alpha&HFF&}ko?
+Dialogue: 0,0:01:56.49,0:01:56.65,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Nay... {\alpha&H00&}patay {\alpha&H00&}na\N{\alpha&H00&}po {\alpha&H00&}ba {\alpha&H90&\t(0,90,\alpha&H00&)}ang {\alpha&HFF&}anak {\alpha&HFF&}ko?
+Dialogue: 0,0:01:56.65,0:01:57.09,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Nay... {\alpha&H00&}patay {\alpha&H00&}na\N{\alpha&H00&}po {\alpha&H00&}ba {\alpha&H00&}ang {\alpha&H90&\t(0,90,\alpha&H00&)}anak {\alpha&HFF&}ko?
+Dialogue: 0,0:01:57.09,0:01:58.07,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Nay... {\alpha&H00&}patay {\alpha&H00&}na\N{\alpha&H00&}po {\alpha&H00&}ba {\alpha&H00&}ang {\alpha&H00&}anak {\alpha&H90&\t(0,90,\alpha&H00&)}ko?
+Dialogue: 0,0:01:59.75,0:01:60.00,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Hindi, {\alpha&HFF&}anak.
+Dialogue: 0,0:01:60.00,0:02:00.72,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Hindi, {\alpha&H90&\t(0,90,\alpha&H00&)}anak.
+Dialogue: 0,0:02:00.72,0:02:01.12,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Buhay {\alpha&HFF&}siya.
+Dialogue: 0,0:02:01.12,0:02:01.84,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Buhay {\alpha&H90&\t(0,90,\alpha&H00&)}siya.
+Dialogue: 0,0:02:01.84,0:02:02.48,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Hinihintay {\alpha&HFF&}ka {\alpha&HFF&}niya.
+Dialogue: 0,0:02:02.48,0:02:02.64,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Hinihintay {\alpha&H90&\t(0,90,\alpha&H00&)}ka {\alpha&HFF&}niya.
+Dialogue: 0,0:02:02.64,0:02:03.50,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Hinihintay {\alpha&H00&}ka {\alpha&H90&\t(0,90,\alpha&H00&)}niya.
+Dialogue: 0,0:02:04.16,0:02:04.36,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Ang {\alpha&HFF&}gatas...
+Dialogue: 0,0:02:04.36,0:02:05.28,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Ang {\alpha&H90&\t(0,90,\alpha&H00&)}gatas...
+Dialogue: 0,0:02:05.28,0:02:05.52,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}para {\alpha&HFF&}sa {\alpha&HFF&}anak {\alpha&HFF&}ko.
+Dialogue: 0,0:02:05.52,0:02:05.68,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}para {\alpha&H90&\t(0,90,\alpha&H00&)}sa {\alpha&HFF&}anak {\alpha&HFF&}ko.
+Dialogue: 0,0:02:05.68,0:02:06.00,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}para {\alpha&H00&}sa {\alpha&H90&\t(0,90,\alpha&H00&)}anak {\alpha&HFF&}ko.
+Dialogue: 0,0:02:06.00,0:02:06.80,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}para {\alpha&H00&}sa {\alpha&H00&}anak {\alpha&H90&\t(0,90,\alpha&H00&)}ko.
+Dialogue: 0,0:02:06.80,0:02:06.96,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Ang {\alpha&HFF&}singsing...
+Dialogue: 0,0:02:06.96,0:02:07.84,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Ang {\alpha&H90&\t(0,90,\alpha&H00&)}singsing...
+Dialogue: 0,0:02:07.84,0:02:08.36,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}pambayad {\alpha&HFF&}sa {\alpha&HFF&}ospital.
+Dialogue: 0,0:02:08.36,0:02:08.72,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}pambayad {\alpha&H90&\t(0,90,\alpha&H00&)}sa {\alpha&HFF&}ospital.
+Dialogue: 0,0:02:08.72,0:02:09.68,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}pambayad {\alpha&H00&}sa {\alpha&H90&\t(0,90,\alpha&H00&)}ospital.
+Dialogue: 0,0:02:09.68,0:02:09.84,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Siya {\alpha&HFF&}pala {\alpha&HFF&}ang {\alpha&HFF&}nag-alaga\N{\alpha&HFF&}sa {\alpha&HFF&}aming {\alpha&HFF&}dalawa.
+Dialogue: 0,0:02:09.84,0:02:10.04,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Siya {\alpha&H90&\t(0,90,\alpha&H00&)}pala {\alpha&HFF&}ang {\alpha&HFF&}nag-alaga\N{\alpha&HFF&}sa {\alpha&HFF&}aming {\alpha&HFF&}dalawa.
+Dialogue: 0,0:02:10.04,0:02:10.16,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Siya {\alpha&H00&}pala {\alpha&H90&\t(0,90,\alpha&H00&)}ang {\alpha&HFF&}nag-alaga\N{\alpha&HFF&}sa {\alpha&HFF&}aming {\alpha&HFF&}dalawa.
+Dialogue: 0,0:02:10.16,0:02:10.80,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Siya {\alpha&H00&}pala {\alpha&H00&}ang {\alpha&H90&\t(0,90,\alpha&H00&)}nag-alaga\N{\alpha&HFF&}sa {\alpha&HFF&}aming {\alpha&HFF&}dalawa.
+Dialogue: 0,0:02:10.80,0:02:11.04,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Siya {\alpha&H00&}pala {\alpha&H00&}ang {\alpha&H00&}nag-alaga\N{\alpha&H90&\t(0,90,\alpha&H00&)}sa {\alpha&HFF&}aming {\alpha&HFF&}dalawa.
+Dialogue: 0,0:02:11.04,0:02:11.28,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Siya {\alpha&H00&}pala {\alpha&H00&}ang {\alpha&H00&}nag-alaga\N{\alpha&H00&}sa {\alpha&H90&\t(0,90,\alpha&H00&)}aming {\alpha&HFF&}dalawa.
+Dialogue: 0,0:02:11.28,0:02:12.14,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Siya {\alpha&H00&}pala {\alpha&H00&}ang {\alpha&H00&}nag-alaga\N{\alpha&H00&}sa {\alpha&H00&}aming {\alpha&H90&\t(0,90,\alpha&H00&)}dalawa.
+Dialogue: 0,0:02:13.08,0:02:14.09,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Apo... {\alpha&HFF&}ito {\alpha&HFF&}na\N{\alpha&HFF&}ang {\alpha&HFF&}nanay {\alpha&HFF&}mo.
+Dialogue: 0,0:02:14.09,0:02:14.33,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Apo... {\alpha&H90&\t(0,90,\alpha&H00&)}ito {\alpha&HFF&}na\N{\alpha&HFF&}ang {\alpha&HFF&}nanay {\alpha&HFF&}mo.
+Dialogue: 0,0:02:14.33,0:02:14.45,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Apo... {\alpha&H00&}ito {\alpha&H90&\t(0,90,\alpha&H00&)}na\N{\alpha&HFF&}ang {\alpha&HFF&}nanay {\alpha&HFF&}mo.
+Dialogue: 0,0:02:14.45,0:02:14.57,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Apo... {\alpha&H00&}ito {\alpha&H00&}na\N{\alpha&H90&\t(0,90,\alpha&H00&)}ang {\alpha&HFF&}nanay {\alpha&HFF&}mo.
+Dialogue: 0,0:02:14.57,0:02:15.05,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Apo... {\alpha&H00&}ito {\alpha&H00&}na\N{\alpha&H00&}ang {\alpha&H90&\t(0,90,\alpha&H00&)}nanay {\alpha&HFF&}mo.
+Dialogue: 0,0:02:15.05,0:02:15.87,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Apo... {\alpha&H00&}ito {\alpha&H00&}na\N{\alpha&H00&}ang {\alpha&H00&}nanay {\alpha&H90&\t(0,90,\alpha&H00&)}mo.
+Dialogue: 0,0:02:17.21,0:02:17.94,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Ngayon, {\alpha&HFF&}bukas\N{\alpha&HFF&}na {\alpha&HFF&}ang {\alpha&HFF&}kwarto.
+Dialogue: 0,0:02:17.94,0:02:18.22,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Ngayon, {\alpha&H90&\t(0,90,\alpha&H00&)}bukas\N{\alpha&HFF&}na {\alpha&HFF&}ang {\alpha&HFF&}kwarto.
+Dialogue: 0,0:02:18.22,0:02:18.34,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Ngayon, {\alpha&H00&}bukas\N{\alpha&H90&\t(0,90,\alpha&H00&)}na {\alpha&HFF&}ang {\alpha&HFF&}kwarto.
+Dialogue: 0,0:02:18.34,0:02:18.50,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Ngayon, {\alpha&H00&}bukas\N{\alpha&H00&}na {\alpha&H90&\t(0,90,\alpha&H00&)}ang {\alpha&HFF&}kwarto.
+Dialogue: 0,0:02:18.50,0:02:19.38,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Ngayon, {\alpha&H00&}bukas\N{\alpha&H00&}na {\alpha&H00&}ang {\alpha&H90&\t(0,90,\alpha&H00&)}kwarto.
+Dialogue: 0,0:02:19.38,0:02:19.54,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}At {\alpha&HFF&}gabi-gabi,
+Dialogue: 0,0:02:19.54,0:02:20.52,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}At {\alpha&H90&\t(0,90,\alpha&H00&)}gabi-gabi,
+Dialogue: 0,0:02:20.52,0:02:20.66,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}may {\alpha&HFF&}umiiyak {\alpha&HFF&}pa\N{\alpha&HFF&}rin {\alpha&HFF&}sa {\alpha&HFF&}loob.
+Dialogue: 0,0:02:20.66,0:02:21.18,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}may {\alpha&H90&\t(0,90,\alpha&H00&)}umiiyak {\alpha&HFF&}pa\N{\alpha&HFF&}rin {\alpha&HFF&}sa {\alpha&HFF&}loob.
+Dialogue: 0,0:02:21.18,0:02:21.30,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}may {\alpha&H00&}umiiyak {\alpha&H90&\t(0,90,\alpha&H00&)}pa\N{\alpha&HFF&}rin {\alpha&HFF&}sa {\alpha&HFF&}loob.
+Dialogue: 0,0:02:21.30,0:02:21.46,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}may {\alpha&H00&}umiiyak {\alpha&H00&}pa\N{\alpha&H90&\t(0,90,\alpha&H00&)}rin {\alpha&HFF&}sa {\alpha&HFF&}loob.
+Dialogue: 0,0:02:21.46,0:02:21.62,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}may {\alpha&H00&}umiiyak {\alpha&H00&}pa\N{\alpha&H00&}rin {\alpha&H90&\t(0,90,\alpha&H00&)}sa {\alpha&HFF&}loob.
+Dialogue: 0,0:02:21.62,0:02:22.76,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}may {\alpha&H00&}umiiyak {\alpha&H00&}pa\N{\alpha&H00&}rin {\alpha&H00&}sa {\alpha&H90&\t(0,90,\alpha&H00&)}loob.
+Dialogue: 0,0:02:24.42,0:02:24.62,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Ako {\alpha&HFF&}na {\alpha&HFF&}d'yan,
+Dialogue: 0,0:02:24.62,0:02:24.74,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Ako {\alpha&H90&\t(0,90,\alpha&H00&)}na {\alpha&HFF&}d'yan,
+Dialogue: 0,0:02:24.74,0:02:25.08,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}Ako {\alpha&H00&}na {\alpha&H90&\t(0,90,\alpha&H00&)}d'yan,
+Dialogue: 0,0:02:25.08,0:02:25.78,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}anak. {\alpha&HFF&}Matulog {\alpha&HFF&}ka {\alpha&HFF&}na.
+Dialogue: 0,0:02:25.78,0:02:26.26,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}anak. {\alpha&H90&\t(0,90,\alpha&H00&)}Matulog {\alpha&HFF&}ka {\alpha&HFF&}na.
+Dialogue: 0,0:02:26.26,0:02:26.46,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}anak. {\alpha&H00&}Matulog {\alpha&H90&\t(0,90,\alpha&H00&)}ka {\alpha&HFF&}na.
+Dialogue: 0,0:02:26.46,0:02:27.04,C,,0,0,0,,{\an5\pos(540,1500)\c&H5FDCFF&}{\alpha&H00&}anak. {\alpha&H00&}Matulog {\alpha&H00&}ka {\alpha&H90&\t(0,90,\alpha&H00&)}na.
+Dialogue: 0,0:02:27.66,0:02:28.09,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Hindi {\alpha&HFF&}po,
+Dialogue: 0,0:02:28.09,0:02:28.32,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Hindi {\alpha&H90&\t(0,90,\alpha&H00&)}po,
+Dialogue: 0,0:02:28.32,0:02:28.94,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H90&\t(0,90,\alpha&H00&)}Nay. {\alpha&HFF&}Ako {\alpha&HFF&}na.
+Dialogue: 0,0:02:28.94,0:02:29.18,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Nay. {\alpha&H90&\t(0,90,\alpha&H00&)}Ako {\alpha&HFF&}na.
+Dialogue: 0,0:02:29.18,0:02:29.87,C,,0,0,0,,{\an5\pos(540,1500)\c&HFFFFFF&}{\alpha&H00&}Nay. {\alpha&H00&}Ako {\alpha&H90&\t(0,90,\alpha&H00&)}na.
+Dialogue: 1,0:02:33.60,0:02:36.77,E,,0,0,0,,{\an5\pos(540,900)\fad(350,250)}Minsan, ang mga pinakamahigpit...\Nsila pala ang pinakanagmamahal.
+Dialogue: 2,0:00:05.10,0:00:07.40,B,,0,0,0,,{\an5\pos(540,330)\fad(120,200)}3 LINGGO BAGO NITO
