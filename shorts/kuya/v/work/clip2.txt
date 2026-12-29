@@ -1,0 +1,27 @@
+s28 (4811-4854)
+    kyMarco in furniture @80.30,-0.02..80.80,0.42 x5
+s30 (5006-5159)
+    kyMarco in furniture @80.30,-0.02..80.80,0.42 x3
+    kyMarco in furniture @80.41,-0.72..80.83,-0.28 x1
+    kyMarco in furniture @80.79,-0.72..80.85,-0.28 x1
+    kyMarco in furniture @80.78,-0.33..80.82,-0.29 x1
+w36 (5960-6083)
+    kyMarcoW in WALL @2402.84,-3.80..2403.40,-2.80 x2
+    kyMarcoW in WALL @2402.83,-3.30..2402.85,-2.80 x2
+    kyMarcoW in WALL @2402.85,-3.76..2402.87,-2.84 x2
+    kyMarcoW in furniture @2402.86,-3.76..2403.30,-2.84 x2
+    kyMarcoW in furniture @2402.90,-3.05..2403.26,-2.91 x1
+w41 (7042-7185)
+    kyJeromeS in WALL @1039.36,-2.14..1039.44,-2.06 x1
+f51 (9226-9311)
+    kyJerome~kyMarcoW 0.32m x1
+    kyJerome in WALL @2399.48,-1.06..2399.65,-0.06 x1
+    kyJerome in furniture @2399.54,-0.90..2399.64,-0.20 x1
+f57b (10251-10496)
+    kkM1~kyRamon 0.39m x1
+    kkM1~kyRamon 0.35m x1
+    kyRamon in furniture @2399.18,3.40..2399.36,4.19 x1
+e59c (10897-10962)
+    kyJeromeE in furniture @203.36,-5.39..203.60,-5.15 x1
+    kyJeromeE in furniture @203.22,-5.38..203.46,-5.14 x1
+19 problems

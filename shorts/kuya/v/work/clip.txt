@@ -1,0 +1,57 @@
+p11 (1818-1910)
+    kyJeromeY in furniture @2400.71,-2.32..2400.77,-2.26 x4
+p12 (1990-2159)
+    kyJeromeY in furniture @2400.71,-2.32..2400.77,-2.26 x12
+t16 (2625-2738)
+    kyNanay in furniture @2397.90,-0.88..2402.10,0.88 x8
+t17 (2813-3029)
+    kyNanay in furniture @2397.90,-0.88..2402.10,0.88 x15
+t19 (3261-3321)
+    kyNanay in furniture @2397.90,-0.88..2402.10,0.88 x5
+g25 (4348-4481)
+    kyJoy in furniture @2399.43,-2.16..2399.87,-1.74 x9
+    kyJoy in furniture @2399.82,-2.15..2399.86,-2.11 x9
+g26 (4482-4623)
+    kyMarco in furniture @2400.71,-2.32..2400.77,-2.26 x10
+s28 (4811-4854)
+    kyMarco in furniture @80.41,-0.72..80.83,-0.28 x3
+    kyMarco in furniture @80.79,-0.72..80.85,-0.28 x3
+    kyMarco in furniture @80.78,-0.33..80.82,-0.29 x3
+s30 (5006-5159)
+    kyMarco in furniture @80.41,-0.72..80.83,-0.28 x4
+    kyMarco in furniture @80.79,-0.72..80.85,-0.28 x4
+    kyMarco in furniture @80.78,-0.33..80.82,-0.29 x3
+    kyMarco in furniture @80.78,-0.71..80.82,-0.67 x1
+w36 (5960-6083)
+    kyMarcoW in furniture @2402.13,-2.56..2402.57,-2.14 x1
+    kyMarcoW in furniture @2402.13,-2.59..2402.57,-2.51 x1
+    kyMarcoW in furniture @2402.52,-2.55..2402.56,-2.51 x1
+w41 (7042-7185)
+    kyJeromeS in WALL @1039.36,-2.14..1039.44,-2.06 x1
+f51 (9226-9311)
+    kyJerome in WALL @2399.48,-1.06..2399.65,-0.06 x1
+f55 (9816-9945)
+    kyNurse in furniture @2401.58,-1.66..2402.02,-1.24 x8
+    kyNurse in furniture @2401.58,-1.69..2402.02,-1.61 x8
+f57b (10251-10496)
+    kkM1~kyRamon 0.12m x1
+e59 (10686-10846)
+    kyMarcoG in furniture @199.60,-5.85..200.40,-5.35 x11
+e59b (10847-10896)
+    kyJeromeE in furniture @203.27,-1.72..203.73,-1.28 x2
+e59c (10897-10962)
+    kyJeromeE in furniture @203.20,-5.60..203.60,-5.20 x1
+    kyJeromeE in furniture @203.43,-5.52..203.67,-5.28 x1
+    kyJeromeE in furniture @203.36,-5.39..203.60,-5.15 x1
+    kyJeromeE in furniture @203.42,-5.56..203.66,-5.32 x1
+e60 (10963-11113)
+    kyJeromeE in furniture @203.20,-5.60..203.60,-5.20 x11
+    kyJeromeE in furniture @203.43,-5.52..203.67,-5.28 x11
+    kyJeromeE in furniture @203.36,-5.39..203.60,-5.15 x11
+    kyJeromeE in furniture @203.22,-5.38..203.46,-5.14 x11
+    kyJeromeE in furniture @203.32,-5.66..203.56,-5.42 x11
+    kyJeromeE in furniture @203.42,-5.56..203.66,-5.32 x11
+    kyJeromeE in furniture @203.18,-5.63..203.42,-5.39 x10
+e61 (11114-11301)
+    kyMarcoE in furniture @1040.10,0.70..1040.30,1.10 x13
+37 problems

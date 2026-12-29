@@ -1,0 +1,11 @@
+s30 (5006-5159)
+    kyMarco in furniture @80.79,-0.72..80.85,-0.28 x2
+    kyMarco in furniture @80.41,-0.72..80.83,-0.28 x1
+f51 (9226-9311)
+    kyJerome~kyMarcoW 0.30m x1
+e59c (10897-10962)
+    kyJeromeE in furniture @203.20,-5.60..203.60,-5.20 x2
+    kyJeromeE in furniture @203.32,-5.66..203.56,-5.42 x2
+    kyJeromeE in furniture @203.42,-5.56..203.66,-5.32 x1
+    kyJeromeE in furniture @203.18,-5.63..203.42,-5.39 x1
+7 problems

@@ -39,16 +39,16 @@ const SH2 = (id, a, b, set, light, p0, l0, v0, p1, l1, v1, o = {}) => { const T 
 // the aparador (x 3.2, z -3.4, faces -x); the casket (-0.4, -4.05) in the wake; mourners' chairs rows z -2.35 / -1.45; porch z 0..2.6, gate z 3.4, street z 3.6..10
 const F1 = [-1.15, -3.45], F2 = [-0.35, -3.45], N1 = [-1.15, -1.95], N2 = [-0.35, -1.95], SHB = 0.48;
 const MH = [0.05, 0.55], JH = [0.1, 1.55], JH2 = [0.35, 2.5], JR = [0.55, 3.05];                    // the hook: Marco at the door, Jerome on the porch, then in the rain
-const NY = F2, JY = [0.7, -2.2], MTp = [2.15, -1.45], JKn = [1.55, -1.5];                          // the leaving: Nanay at the table, Jerome with his bag, Marco by the wall
-const PN = [-0.45, 1.0], PM = [-1.05, 1.25], PR_ = [0.55, 1.5], VAN = [-2.2, 5.4];                   // Tito Ramon's visit on the porch
+const NY = F2, JY = [0.95, -2.0], MTp = [2.15, -1.45], JKn = [1.55, -1.5];                          // the leaving: Nanay at the table, Jerome with his bag, Marco by the wall
+const PN = [-0.4, 1.3], PM = [-1.05, 1.25], PR_ = [0.55, 1.5], VAN = [-2.2, 5.4];                   // Tito Ramon's visit on the porch
 const APc = [2.55, -3.35], CAB = [2.0, -4.62];                                                     // in front of the aparador; the low cabinet (the tin on top)
-const MJ = [0.75, -2.15], JOYp = [-0.05, -2.2];                                                    // Marco and Joy by the table (line 25-26)
+const MJ = [0.95, -1.95], JOYp = [0.2, -1.6];                                                    // Marco and Joy by the table (line 25-26)
 const RW = [-0.2, -2.9], MW = [-2.05, -1.45], MOURN = [[-2.6, -2.35], [-2.6, -1.45], [1.25, -2.35], [1.8, -2.35], [2.35, -1.45], [1.25, -1.45]];
-const RF = [-0.05, -3.25], NURSEp = [1.8, -1.45], MF = [0.2, -1.6], JF = [-0.45, -1.25];          // the showdown: Ramon by the casket, Marco and Jerome come in
+const RF = [-0.05, -3.25], NURSEp = [1.8, -1.45], MF = [0.35, -1.7], JF = [-0.3, -1.45];          // the showdown: Ramon by the casket, Marco and Jerome come in
 // kkalye (the road along z; the school gate arch at z -10)
 const MK = [0.32, 0.9], JK = [-0.32, 0.9];
 // hosp: the bed (-0.4, -0.72) seat 0.62; the stool by the bed; the window (1.0, -1.72)
-const BEDP = [-0.4, -0.72], STL = [0.62, -0.5], NRS = [0.9, 0.6], WIN = [0.95, -1.15];
+const BEDP = [-0.4, -0.72], STL = [0.62, -0.5], NRS = [0.9, 0.6], WIN = [1.2, -1.15];
 // kbus: the bench at (-3.0, 0) (seat 0.47, faces +x); Marco runs down the platform
 const JB = [-2.85, 0.15], MB = [-2.1, 0.0];
 // hall: the stage deck z -8.2..-5.0 (top 1.07), the podium (0, -5.6), the stairs at x 4.0 (bottom z -3.9 .. top z -4.95), chairs face -z (rows from z -2.6)
@@ -372,7 +372,7 @@ export const actorsAt = (f) => {
         if (is('w35b')) r.ex = 'laugh'; return done(); }
       // midnight: Marco alone; the aparador, the tin
       if (is('w36')) { const k = f > at(36, 0.4);
-        const m = !k ? walk('kyMarcoW', A(36) - 6, at(36, 0.4), [B3([2.35, -1.6]), B3(APc)], { seed: 2, ex: 'sad', armLw: undefined, armRw: undefined, stride: 0.6, ry: 90 }) : stand('kyMarcoW', B3(APc), 90, { seed: 2, ex: 'sad', mode: 'kneel', kneel: 1, armL: 'reach', armR: 'reach' });
+        const m = !k ? walk('kyMarcoW', A(36) - 6, at(36, 0.4), [B3([0.4, -1.0]), B3([0.4, -2.95]), B3([2.0, -3.05]), B3(APc)], { seed: 2, ex: 'sad', armLw: undefined, armRw: undefined, stride: 0.6, ry: 90 }) : stand('kyMarcoW', B3(APc), 90, { seed: 2, ex: 'sad', mode: 'kneel', kneel: 1, armL: 'reach', armR: 'reach' });
         if (k) m.head = [0, 18, 0]; return done(); }
       const MKN = [2.5, -3.4], TIN = [2.05, -3.4];
       const m = stand('kyMarcoW', B3(MKN), -90, { seed: 2, ex: 'sad', mode: 'kneel', kneel: 1, armL: 'reach', armR: 'reach' }); m.head = [0, 26, 0];
@@ -385,14 +385,14 @@ export const actorsAt = (f) => {
 
     // ---- the last day of the wake: the showdown ----
     if (pre('f') && !is('f57b')) { mourners(true);
-      const nu = is('f55', 'f56', 'f57') && f > A(55) - 6 ? stand('kyNurse', B3(NURSEp), face(NURSEp, RF), { seed: 30, ex: 'stern', armL: 'relax', armR: 'open' }) : sit('kyNurse', B3(NURSEp), -25, SHB, { seed: 30, ex: 'sad' });
+      const nu = is('f55', 'f56', 'f57') && f > A(55) - 6 ? stand('kyNurse', B3([1.8, -0.95]), face([1.8, -0.95], RF), { seed: 30, ex: 'stern', armL: 'relax', armR: 'open' }) : sit('kyNurse', B3(NURSEp), -25, SHB, { seed: 30, ex: 'sad' });
       if (!is('f55', 'f56', 'f57')) nu.head = [0, 8, 0]; else look(nu, NURSEp, RF, 34);
       const out = is('f57') && f > at(57, 0.05);
       const r = !out ? stand('kyRamon', B3(RF), 0, { seed: 9, ex: 'grin', armL: 'relax', armR: 'hold' }) : walk('kyRamon', at(57, 0.05), at(57, 0.45), [B3(RF), B3([0.75, -1.0]), B3([0.05, -0.2]), B3([0.05, 1.6])], { seed: 9, ex: 'sad', armLw: undefined, armRw: undefined, stride: 0.75 });
       if (!out) prop('landP', 'kyRamon', 'hand', 1, [0, 0.04, 0.08], { rx: -1.15, s: 1.0 });
       const inM = is('f51') && f < A(51) - 2;
       const m = inM ? walk('kyMarcoW', A(51) - 30, A(51) - 2, [B3([0.1, 0.9]), B3(MF)], { seed: 2, ex: 'stern', armLw: 'carry', armRw: 'carry', stride: 0.75, ry: face(MF, RF) }) : (is('f50', 'f50b') ? null : stand('kyMarcoW', B3(MF), face(MF, RF), { seed: 2, ex: 'stern', armL: 'carry', armR: 'carry' }));
-      const j = is('f50', 'f50b') ? null : is('f51') && f < A(51) + 24 ? walk('kyJerome', A(51) - 20, A(51) + 24, [B3([-0.2, 1.2]), B3(JF)], { seed: 4, ex: 'sad', armLw: 'hold', armRw: undefined, stride: 0.55, ry: face(JF, RF) }) : stand('kyJerome', B3(JF), face(JF, RF), { seed: 4, ex: 'sad', armL: 'hold', armR: 'relax' });
+      const j = is('f50', 'f50b') ? null : is('f51') && f < A(51) + 50 ? walk('kyJerome', A(51) - 4, A(51) + 52, [B3([0.15, 2.4]), B3([0.15, -0.5]), B3(JF)], { seed: 4, ex: 'sad', armLw: 'hold', armRw: undefined, stride: 0.55, ry: face(JF, RF) }) : stand('kyJerome', B3(JF), face(JF, RF), { seed: 4, ex: 'sad', armL: 'hold', armR: 'relax' });
       if (j) prop('crutch', 'kyJerome', 'hand', -1, [0, -0.7, 0.02], { s: 1.0 });
       if (m) { if (!is('f53') || f < at(53, 0.15)) prop('tinC', 'kyMarcoW', 'hand', 1, [-0.12, -0.05, 0.14], { s: 1.0 }); else { m.armR = 'holdHi'; m.armL = 'relax'; prop('tinC', 'kyMarcoW', 'hand', 1, [0, 0.02, 0.06], { s: 1.0 }); } if (!m.moving) look(m, MF, RF, 34); }
       if (j && !j.moving) look(j, JF, RF, 30);
@@ -408,7 +408,7 @@ export const actorsAt = (f) => {
       return done(); }
     if (is('f57b')) { const k = at(57, 0.7);
       if (f < k) { const r = walk('kyRamon', S.a, k, [B3([0.05, 1.6]), B3([0.2, 3.7]), B3([VAN[0] + 1.6, VAN[1] - 1.0])], { seed: 9, ex: 'sad', armLw: undefined, armRw: undefined, stride: 0.8 }); }
-      const nb = [['kkCr2', [-1.4, 2.8], 'cross', 'cross'], ['kkTatay', [-0.6, 3.0], 'hips', 'point'], ['kkM1', [0.25, 2.7], 'mouth', 'relax']].map(([c, p, l, r_], i) => { const o = stand(c, B3(p), 180, { seed: 21 + i, ex: 'stern', armL: l, armR: r_ }); const rr = L.find((q) => q.c === 'kyRamon'); look(o, p, rr ? [rr.x - X.bahay, rr.z] : [VAN[0], VAN[1]], 50); return o; });
+      const nb = [['kkCr2', [-1.4, 2.8], 'cross', 'cross'], ['kkTatay', [-0.6, 3.0], 'hips', 'point'], ['kkM1', [0.9, 2.85], 'mouth', 'relax']].map(([c, p, l, r_], i) => { const o = stand(c, B3(p), 180, { seed: 21 + i, ex: 'stern', armL: l, armR: r_ }); const rr = L.find((q) => q.c === 'kyRamon'); look(o, p, rr ? [rr.x - X.bahay, rr.z] : [VAN[0], VAN[1]], 50); return o; });
       return done(); }
 
     // ---- the new house: the tsinelas by the door ----
@@ -456,8 +456,8 @@ export const actorsAt = (f) => {
     if (nurseIn) { const u = is('s27') && f < at(27, 0.4) ? walk('kyNurse', A(27) - 30, at(27, 0.4), [Ho([1.5, 1.6]), Ho(NRS)], { seed: 30, ex: 'neutral', armLw: 'hold', armRw: undefined, stride: 0.7, ry: face(NRS, STL) }) : stand('kyNurse', Ho(NRS), face(NRS, STL), { seed: 30, ex: 'neutral', armL: 'hold', armR: 'relax' });
       prop('folder', 'kyNurse', 'hand', -1, [0, 0.02, 0.06], { s: 1.0 }); if (!u.moving) look(u, NRS, [0.7, -0.3], 30); if (is('s29')) { u.ex = 'smile'; u.armR = 'open'; } if (is('s27b')) { u.ex = 'sad'; u.armR = f % 80 < 40 ? 'open' : 'relax'; } }
     if (is('s27')) { const m = sit('kyMarco', Ho(STL), -90, 0.46, { seed: 2, ex: 'sad', armL: 'lap', armR: 'lap' }); look(m, STL, f > at(27, 0.2) ? NRS : BEDP, 50); return done(); }
-    if (is('s27b', 's28', 's29')) { const m = stand('kyMarco', Ho([0.7, -0.3]), face([0.7, -0.3], NRS), { seed: 2, ex: is('s28') ? 'shock' : 'sad', armL: 'relax', armR: 'relax' }); look(m, [0.7, -0.3], NRS, 30); if (is('s28')) { m.armR = 'open'; tremble(m, 0.4); } if (is('s29')) m.ex = 'shock'; return done(); }
-    if (is('s30', 's31')) { const go = is('s30') && f < at(30, 0.6); const m = go ? walk('kyMarco', A(30) - 4, at(30, 0.6), [Ho([0.7, -0.3]), Ho(WIN)], { seed: 2, ex: 'neutral', armLw: undefined, armRw: 'phone', stride: 0.6, ry: 10 }) : stand('kyMarco', Ho(WIN), 10, { seed: 2, ex: 'neutral', armL: 'relax', armR: 'phone' });
+    if (is('s27b', 's28', 's29')) { const m = stand('kyMarco', Ho([1.05, -0.15]), face([1.05, -0.15], NRS), { seed: 2, ex: is('s28') ? 'shock' : 'sad', armL: 'relax', armR: 'relax' }); look(m, [1.05, -0.15], NRS, 30); if (is('s28')) { m.armR = 'open'; tremble(m, 0.4); } if (is('s29')) m.ex = 'shock'; return done(); }
+    if (is('s30', 's31')) { const go = is('s30') && f < at(30, 0.6); const m = go ? walk('kyMarco', A(30) - 4, at(30, 0.6), [Ho([1.05, -0.15]), Ho([1.25, -0.6]), Ho(WIN)], { seed: 2, ex: 'neutral', armLw: undefined, armRw: 'phone', stride: 0.6, ry: 10 }) : stand('kyMarco', Ho(WIN), 10, { seed: 2, ex: 'neutral', armL: 'relax', armR: 'phone' });
       prop('phoneM', 'kyMarco', 'hand', 1, [0, 0.0, 0.03], { s: 1.0 }); if (is('s31')) { m.ex = 'smile'; m.head = [0, 6 + 4 * Math.sin(f * 0.07), 0]; } return done(); }
     const m = sit('kyMarco', Ho(STL), -90, 0.46, { seed: 2, ex: 'sad', armL: 'lap', armR: 'reach' }); look(m, STL, BEDP, 40); nn.armR = 'reach'; look(nn, BEDP, STL, 40);
     if (is('s32', 's32b')) { nn.ex = 'sad'; }
@@ -485,14 +485,14 @@ export const actorsAt = (f) => {
   if (set === 'site') { const Si = at_(X.site);
     if (is('w41')) { // memory: Jerome on the second-level slab, the fall
       const t0 = at(41, 0.18), t1 = at(41, 0.3); const k = ss(win(f, t0, t1));
-      const j = stand('kyJeromeS', Si([-0.6, lerp(-2.55, -1.6, k)], lerp(3.55, 0.05, k * k)), 0, { seed: 4, ex: f < t0 ? 'neutral' : 'shock', armL: f < t0 ? 'carry' : 'open', armR: f < t0 ? 'carry' : 'open', lean: f < t0 ? 0 : 0.5 * k });
+      const j = stand('kyJeromeS', Si([-0.6, lerp(-2.15, -1.6, k)], lerp(3.55, 0.05, k * k)), 0, { seed: 4, ex: f < t0 ? 'neutral' : 'shock', armL: f < t0 ? 'carry' : 'open', armR: f < t0 ? 'carry' : 'open', lean: f < t0 ? 0 : 0.5 * k });
       if (f < t0) prop('plank', 'kyJeromeS', 'hand', 1, [0, 0.05, 0.12], { s: 1.0, ry: 90 }); else add({ p: 'plank', at: Si([-0.3, lerp(-2.4, -1.2, k)], lerp(3.6, 0.03, k)), rz: 2 * k, ry: 90, s: 1.0 });
       if (f > t1) { j.mode = 'sit'; j.seatH = 0.05; j.ex = 'cry'; j.armL = 'reach'; j.armR = 'lap'; j.lean = 0; }
       return done(); }
-    const m = stand('kyMarcoE', Si([0.35, 0.9]), -20, { seed: 2, ex: 'smile', armL: 'hold', armR: 'point' }); prop('folder', 'kyMarcoE', 'hand', -1, [0, 0.02, 0.06], { s: 1.0 });
+    const m = stand('kyMarcoE', Si([-0.2, 1.7]), -20, { seed: 2, ex: 'smile', armL: 'hold', armR: 'point' }); prop('folder', 'kyMarcoE', 'hand', -1, [0, 0.02, 0.06], { s: 1.0 });
     const w1 = stand('kkCr1', Si([-1.0, -1.5]), 30, { seed: 31, ex: 'smile', mode: 'kneel', kneel: 1, lean: 0.2 }); work(w1);
     const w2 = stand('kkCl3', Si([1.6, -1.1]), -40, { seed: 32, ex: 'smile' }); w2.armR = [1.0 + 0.1 * Math.sin(f * 0.2), 0.1, 0.6]; w2.armL = [0.9, 0.12, 0.5];
-    look(m, [0.35, 0.9], [1.6, -1.1], 40); if (f % 110 < 55) m.armR = 'relax';
+    look(m, [-0.2, 1.7], [1.6, -1.1], 40); if (f % 110 < 55) m.armR = 'relax';
     return done(); }
 
   // ======================= THE GRADUATION =======================
@@ -503,17 +503,17 @@ export const actorsAt = (f) => {
     // Marco: up the stairs to the podium; then to the top of the stairs to meet Jerome
     const up = f < at(58, 0.95);
     const meet0 = at(59, 0.72), meet1 = at(59, 0.95);
-    const m = up ? walk('kyMarcoG', A(58) - 18, at(58, 0.95), [Hh([3.4, -3.3]), Hh([4.0, -3.75], 0.25), Hh([4.0, -4.95], DK), Hh([1.0, -5.95], DK), Hh([0, -5.95], DK)], { seed: 2, ex: 'smile', armLw: undefined, armRw: undefined, stride: 0.6, ry: 0 })
-      : f < meet0 ? stand('kyMarcoG', Hh([0, -5.95], DK), 0, { seed: 2, ex: 'smile', armL: 'counter', armR: 'counter' })
-        : walk('kyMarcoG', meet0, meet1, [Hh([0, -5.95], DK), Hh([2.85, -5.45], DK)], { seed: 2, ex: 'cry', armLw: undefined, armRw: 'hold', stride: 0.65, ry: 90 });
+    const m = up ? walk('kyMarcoG', A(58) - 18, at(58, 0.95), [Hh([3.4, -3.3]), Hh([4.0, -3.75], 0.25), Hh([4.0, -4.95], DK), Hh([1.0, -6.15], DK), Hh([0, -6.15], DK)], { seed: 2, ex: 'smile', armLw: undefined, armRw: undefined, stride: 0.6, ry: 0 })
+      : f < meet0 ? stand('kyMarcoG', Hh([0, -6.15], DK), 0, { seed: 2, ex: 'smile', armL: 'counter', armR: 'counter' })
+        : walk('kyMarcoG', meet0, meet1, [Hh([0, -6.15], DK), Hh([1.2, -6.1], DK), Hh([2.25, -6.05], DK)], { seed: 2, ex: 'cry', armLw: undefined, armRw: 'hold', stride: 0.65, ry: 90 });
     if (f >= meet0) prop('medalK', f > A(60) + 12 ? 'kyJeromeE' : 'kyMarcoG', f > A(60) + 12 ? 'neck' : 'hand', 1, f > A(60) + 12 ? [0, -0.3, 0.13] : [0, -0.02, 0.06], { s: 1.0 });
     else if (!up) add({ p: 'medalK', at: Hh([0.25, -5.75], 2.2), s: 1.0, rx: -1.3 });
     if (is('e59') && f < meet0) { m.ex = f > at(59, 0.4) ? 'cry' : 'smile'; m.armR = f % 90 < 45 ? 'open' : 'counter'; if (f > at(59, 0.55)) { m.armR = 'point'; } }
     // Jerome and Joy in the second row; Jerome walks up the stairs
     const climb0 = at(59, 0.7), climb1 = A(60) + 8;
     const j = f < climb0 ? sit('kyJeromeE', Hh([3.5, -1.5]), 180, 0.46, { seed: 4, ex: f > at(59, 0.5) ? 'cry' : 'smile', armL: 'lap', armR: 'lap' })
-      : f < climb1 ? walk('kyJeromeE', climb0, climb1, [Hh([3.5, -1.5]), Hh([3.7, -3.1]), Hh([4.0, -3.75], 0.25), Hh([4.0, -4.95], DK), Hh([3.55, -5.4], DK)], { seed: 4, ex: 'cry', armLw: undefined, armRw: undefined, stride: 0.55, ry: -90 })
-        : stand('kyJeromeE', Hh([3.55, -5.4], DK), -90, { seed: 4, ex: 'cry', armL: 'relax', armR: 'relax' });
+      : f < climb1 ? walk('kyJeromeE', climb0, climb1, [Hh([3.5, -1.95]), Hh([3.7, -3.1]), Hh([4.0, -3.75], 0.25), Hh([4.0, -4.95], DK), Hh([4.0, -5.95], DK), Hh([2.9, -5.95], DK)], { seed: 4, ex: 'cry', armLw: undefined, armRw: undefined, stride: 0.55, ry: -90 })
+        : stand('kyJeromeE', Hh([2.9, -5.95], DK), -90, { seed: 4, ex: 'cry', armL: 'relax', armR: 'relax' });
     const jo = sit('kyJoy', Hh([2.5, -1.5]), 180, 0.46, { seed: 8, ex: 'smile', armL: 'lap', armR: 'lap' }); if (f > at(59, 0.6)) { jo.ex = 'laugh'; jo.armL = jo.armR = f % 30 < 15 ? 'clap' : 'open'; }
     if (is('e59b')) { j.ex = 'cry'; j.armL = 'face'; tremble(j, 0.4); }
     if (is('e60')) { if (!j.moving) { j.ex = f > A(60) + 30 ? 'laugh' : 'cry'; j.armL = 'chest'; } if (!m.moving) { m.ry = 90; m.ex = 'cry'; m.armR = f < A(60) + 14 ? 'reach' : 'relax'; m.armL = f < A(60) + 14 ? 'reach' : 'relax'; } if (f > A(60) + 50 && !m.moving && !j.moving) { hug(m, j); } }
