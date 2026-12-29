@@ -1,0 +1,165 @@
+SA BAWAT UMAGA, IKAW - EPISODE 1: "KILALA KO PO BA KAYO?"
+SCRIPT PARA SA BOSES, hiwalay kada karakter. Ang [ ] ay emotion tags ng ElevenLabs v3.
+
+========== MIGO (binata, mga 25, mahinahon) -> migo.mp3 ==========
+[sad] [softly] May babaeng minahal ko. At araw-araw... kailangan kong magpakilala ulit sa kanya.
+[long pause]
+[calm] Ako si Migo. Tagaayos ng mga sirang radyo. Tahimik ang buhay ko. Mas sanay akong makinig kaysa magsalita.
+[long pause]
+[warm] Hanggang isang hapon, may babaeng pumasok sa talyer ko.
+[long pause]
+[shy] Iwan mo muna. Bukas, kakanta na ulit 'yan.
+[long pause]
+[shy] [quietly] Migo.
+[long pause]
+[warm] Tumawa siya. At parang may radyong biglang umandar sa loob ng dibdib ko.
+[long pause]
+[softly] Umulan noon, kaya hindi siya nakauwi agad. Habang naghihintay, napahuni ako ng lumang kanta.
+[long pause]
+[excited] Alina! Ayos na ang radyo mo!
+[long pause]
+[confused] Ako 'to. Si Migo. [worried] Kahapon lang, nandito ka.
+[long pause]
+[confused] Ano po ang ibig ninyong sabihin?
+[long pause]
+[sad] Sinubukan ko. Isang gabi. Pero paano mo kakalimutan ang taong nakalimot sa 'yo nang hindi niya gusto?
+[long pause]
+[nervous] [warm] Magandang umaga. Ako si Migo. Nag-aayos ako ng radyo.
+[long pause]
+[gentle] Oo. Dalawang beses na. Pero ayos lang. Puwede nating ulitin.
+[long pause]
+[gentle] Bawat sirang radyo, may himig pa rin sa loob. Kailangan lang ng taong matiyagang makikinig.
+[long pause]
+[warm] [confident] Eh di magpapakilala ulit ako. Araw-araw, kung kailangan.
+[long pause]
+[softly] Kaya bawat gabi, nagre-record ako ng isang tape para sa kanya.
+[long pause]
+[gentle] Alina, kung naririnig mo ito, ako si Migo. Kahapon, tumawa ka. At iyon ang pinakamagandang narinig ko.
+[long pause]
+[sad] Pitong araw. Pitong beses kaming nagkakilala. Pitong beses niya akong nakalimutan.
+[long pause]
+[mysterious] Hanggang sa ikawalong umaga.
+[long pause]
+[shocked] Sandali. 'Yang hinuhuni mo... [trembling] saan mo narinig 'yan?
+[long pause]
+[confused] Sa tatay ko po. Bago siya namatay sa dagat... dalawang taon na ang nakalipas.
+
+========== ALINA (dalaga, mga 23, masigla pero may lungkot) -> alina.mp3 ==========
+[hopeful] Kuya, maaayos pa ba 'to? Sa nanay ko po 'yan. [sad] Ayaw nang kumanta.
+[long pause]
+[excited] Talaga? Ako nga pala si Alina! Ikaw?
+[long pause]
+[laughs] Ang tipid mo namang magsalita, Migo!
+[long pause]
+[softly] Ang ganda ng himig na 'yan. [happy] Babalik ako bukas, Migo. Pangako!
+[long pause]
+[confused] Pasensya na po... [nervous] kilala ko po ba kayo?
+[long pause]
+[scared] Kahapon? Hindi ko po alam ang sinasabi ninyo.
+[long pause]
+[curious] Ako si Alina. Nagkita na ba tayo?
+[long pause]
+[surprised] Alam mo ang nangyayari sa akin? [softly] At bumalik ka pa rin?
+[long pause]
+[sad] [trembling] Paano kung bukas, hindi na naman kita kilala?
+[long pause]
+[happy] Magandang umaga po! Bukas na po ba kayo?
+[long pause]
+[confused] Hindi ko alam. [softly] Paggising ko... nandito na siya.
+
+========== ATE ROSA (babae, mga 38, pagod at nag-aalala) -> rosa.mp3 ==========
+[worried] Alina! Mauna ka na sa labas.
+[long pause]
+[sad] Huwag kang magalit sa kanya. Hindi niya kasalanan.
+[long pause]
+[sad] [slowly] Dalawang taon na ang nakalipas, naaksidente siya sa dagat. Mula noon, tuwing matutulog siya, nabubura ang buong araw niya.
+[long pause]
+[sad] [quietly] Paggising niya, wala na ang kahapon. Wala ka na rin.
+[long pause]
+[serious] Kaya kung mabuti kang tao... kalimutan mo na rin siya.
+[long pause]
+[shocked] Migo... [trembling] kanino mo natutunan ang kantang 'yan?
+[long pause]
+[gasps] [crying] Diyos ko... ikaw ang anak niya.
+
+
+========== BUONG KUWENTO, SUNOD-SUNOD (para sa pagbabasa lang) ==========
+
+(Tabing-dagat, dapithapon. Boses lang ni Migo.)
+MIGO: May babaeng minahal ko. At araw-araw... kailangan kong magpakilala ulit sa kanya.
+
+(Maliit na talyer ng radyo sa tabi ng dagat.)
+MIGO: Ako si Migo. Tagaayos ng mga sirang radyo. Tahimik ang buhay ko. Mas sanay akong makinig kaysa magsalita.
+
+(Pumasok si Alina, yakap ang lumang radyo.)
+MIGO: Hanggang isang hapon, may babaeng pumasok sa talyer ko.
+ALINA: Kuya, maaayos pa ba 'to? Sa nanay ko po 'yan. Ayaw nang kumanta.
+MIGO: Iwan mo muna. Bukas, kakanta na ulit 'yan.
+ALINA: Talaga? Ako nga pala si Alina! Ikaw?
+MIGO: Migo.
+ALINA: Ang tipid mo namang magsalita, Migo!
+
+(Tumawa si Alina. Napatigil si Migo.)
+MIGO: Tumawa siya. At parang may radyong biglang umandar sa loob ng dibdib ko.
+
+(Biglang umulan. Naghintay sila sa ilalim ng bubong.)
+MIGO: Umulan noon, kaya hindi siya nakauwi agad. Habang naghihintay, napahuni ako ng lumang kanta.
+ALINA: Ang ganda ng himig na 'yan. Babalik ako bukas, Migo. Pangako!
+
+(Kinabukasan. Tumutugtog na ang radyo.)
+MIGO: Alina! Ayos na ang radyo mo!
+
+(Nakatingin lang si Alina, parang sa estranghero.)
+ALINA: Pasensya na po... kilala ko po ba kayo?
+MIGO: Ako 'to. Si Migo. Kahapon lang, nandito ka.
+
+(Umatras si Alina.)
+ALINA: Kahapon? Hindi ko po alam ang sinasabi ninyo.
+
+(Dumating si Ate Rosa.)
+ROSA: Alina! Mauna ka na sa labas.
+ROSA: Huwag kang magalit sa kanya. Hindi niya kasalanan.
+MIGO: Ano po ang ibig ninyong sabihin?
+
+(Alaala: gabi, dagat, tumaob na bangka.)
+ROSA: Dalawang taon na ang nakalipas, naaksidente siya sa dagat. Mula noon, tuwing matutulog siya, nabubura ang buong araw niya.
+ROSA: Paggising niya, wala na ang kahapon. Wala ka na rin.
+ROSA: Kaya kung mabuti kang tao... kalimutan mo na rin siya.
+
+(Gabi. Mag-isa si Migo, katabi ang radyo.)
+MIGO: Sinubukan ko. Isang gabi. Pero paano mo kakalimutan ang taong nakalimot sa 'yo nang hindi niya gusto?
+
+(Umaga. Naghihintay si Migo sa harap ng bahay nila, may hawak na bulaklak.)
+MIGO: Magandang umaga. Ako si Migo. Nag-aayos ako ng radyo.
+ALINA: Ako si Alina. Nagkita na ba tayo?
+MIGO: Oo. Dalawang beses na. Pero ayos lang. Puwede nating ulitin.
+ALINA: Alam mo ang nangyayari sa akin? At bumalik ka pa rin?
+MIGO: Bawat sirang radyo, may himig pa rin sa loob. Kailangan lang ng taong matiyagang makikinig.
+ALINA: Paano kung bukas, hindi na naman kita kilala?
+MIGO: Eh di magpapakilala ulit ako. Araw-araw, kung kailangan.
+
+(Inilabas ni Migo ang lumang tape recorder.)
+MIGO: Kaya bawat gabi, nagre-record ako ng isang tape para sa kanya.
+
+(Nagsasalita si Migo sa recorder.)
+MIGO: Alina, kung naririnig mo ito, ako si Migo. Kahapon, tumawa ka. At iyon ang pinakamagandang narinig ko.
+
+(Mabilis na mga eksena: pitong umaga, pitong pagpapakilala.)
+MIGO: Pitong araw. Pitong beses kaming nagkakilala. Pitong beses niya akong nakalimutan.
+MIGO: Hanggang sa ikawalong umaga.
+
+(Pumasok si Alina, humuhuni ng kanta ni Migo.)
+ALINA: Magandang umaga po! Bukas na po ba kayo?
+
+(Nabitawan ni Migo ang hawak niya.)
+MIGO: Sandali. 'Yang hinuhuni mo... saan mo narinig 'yan?
+
+(Humawak si Alina sa dibdib.)
+ALINA: Hindi ko alam. Paggising ko... nandito na siya.
+
+(Nasa pinto si Ate Rosa, namumutla.)
+ROSA: Migo... kanino mo natutunan ang kantang 'yan?
+MIGO: Sa tatay ko po. Bago siya namatay sa dagat... dalawang taon na ang nakalipas.
+
+(Nahulog ang hawak ni Ate Rosa. BITIN.)
+ROSA: Diyos ko... ikaw ang anak niya.
