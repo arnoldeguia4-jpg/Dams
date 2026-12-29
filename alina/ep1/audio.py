@@ -130,10 +130,21 @@ def hum(bars,B,tr,limit,fem):                                                   
             a_=int((i*3+q)*B*SR); z_=min(N_,int((i*3+q+d)*B*SR))
             if a_<N_: f[a_:z_]=hz(x+tr); u=np.linspace(0,1,z_-a_); e[a_:z_]=np.minimum(1,u*(z_-a_)/SR/.09)*np.minimum(1,(1-u)*(z_-a_)/SR/.1)*.75+.25
     f[f==0]=f[f>0][-1]; f=lp(np.pad(f,(SR//2,SR//2),'edge'),7)[SR//2:SR//2+N_]; t=np.arange(N_)/SR
-    f*=1+.007*np.sin(2*np.pi*5.1*t)*np.minimum(1,t/.6); ph=2*np.pi*np.cumsum(f)/SR
-    x=sum(np.sin(k*ph)*(np.exp(-((k*f-260)/(230 if fem else 200))**2)+.10*np.exp(-((k*f-1050)/280)**2)+.05*np.exp(-((k*f-2200)/400)**2)) for k in range(1,16))
+    f*=1+(.007 if fem else .0035)*np.sin(2*np.pi*(5.1 if fem else 4.4)*t)*np.minimum(1,t/.6); ph=2*np.pi*np.cumsum(f)/SR
+    x=sum(np.sin(k*ph)*((np.exp(-((k*f-260)/230)**2) if fem else .8*np.exp(-((k*f-330)/330)**2)+.12*np.exp(-((k*f-750)/200)**2))+.10*np.exp(-((k*f-1050)/280)**2)+.05*np.exp(-((k*f-2200)/400)**2)) for k in range(1,16))
     x+=.02*bp(rng.standard_normal(N_),300,1800); return x*e*np.minimum(1,t/.15)*np.minimum(1,(limit-t)/.7).clip(0)
-hs=W['m7']['b']+.25; H1=hum(MEL[:4],.58,-12,W['a4']['a']-hs-.25,0); H2=hum(MEL[:3],.58,0,W['a10']['a']-c('hm')-.35,1)
+hs=W['m7']['b']+.25; 
+import sys; sys.path.insert(0,'work'); from hum import sing
+H1=sing('migo',(69.41,69.5),111,MEL[:4],.58,-24,W['a4']['a']-hs-.25); H2=sing('alina',(12.32,12.43),285,MEL[:3],.58,-12,W['a10']['a']-c('hm')-.35)
+def room(x,wet=.3):
+    ir=lp(noise(1.1),2600)*np.exp(-5.5*T(1.1)); ir/=np.sqrt((ir**2).sum()); L_=len(x)+len(ir); y=np.fft.irfft(np.fft.rfft(x,L_)*np.fft.rfft(ir,L_),L_); return np.pad(x,(0,len(ir)))+wet*y
+nz=lambda x:x/np.abs(x).max()
+S1=hum(MEL[:4],.58,-24,len(H1)/SR,0); S2=hum(MEL[:3],.58,-12,len(H2)/SR,1); k1=min(len(S1),len(H1)); k2=min(len(S2),len(H2))
+H1=room(nz(lp(H1[:k1],1800))+.15*nz(S1[:k1])); H2=room(nz(lp(H2[:k2],2800))+.12*nz(S2[:k2]))
+for i,b in enumerate(MEL[:4]):                                                     # a very soft piano follows the hum
+    for q,d,x in b: add(m,hs+(i*3+q)*.58,piano(x-12),.3)
+for i,b in enumerate(MEL[:2]):
+    for q,d,x in b: add(m,c('hm')+.15+(i*3+q)*.58,piano(x),.28)
 V=np.zeros(n); add(V,hs,H1/np.abs(H1).max()); add(V,c('hm')+.15,H2/np.abs(H2).max()*np.interp(T(len(H2)/SR+.001)[:len(H2)],[0,2.5],[.55,1]))
 def sea(d): t=T(d); x=noise(d); return (lp(x,700)*2.2*(.35+.65*np.sin(np.pi*t/5.2)**4)+bp(x,900,5000)*.6*np.sin(np.pi*(t/5.2-.08))**8)
 def rainy(d): x=noise(d); return (bp(x,900,8000)*.8+lp(x,500)*.8)*np.minimum(1,T(d)/.5)*np.minimum(1,(d-T(d))/.4).clip(0)
