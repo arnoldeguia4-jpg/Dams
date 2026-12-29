@@ -1,0 +1,8 @@
+frames/
+stills/
+node_modules/
+work/*.log
+out/*.wav
+work/s.mjs
+work/q
+voice/raw/
