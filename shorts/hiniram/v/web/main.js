@@ -170,6 +170,12 @@ window.renderFrame = (f) => {
     for (const a of acts) { if (!a.c || a.mode === 'walk' || a.mode === 'run') continue; for (const side of ['armL', 'armR']) { const cur = armPose(a[side] || 'relax'), sum = cur.map((v) => v), n0 = [1];
       let n = 1; for (const h of hist) { const b = h.find((x) => x.c === a.c); if (!b || b.mode === 'walk' || b.mode === 'run') continue; const q = armPose(b[side] || 'relax'); for (let i = 0; i < 4; i++) sum[i] = (sum[i] || 0) + (q[i] || 0); n++; }
       if (n > 1) a[side + 'v'] = [0, 1, 2, 3].map((i) => ((sum[i] || 0)) / n); } } }
+  // a standing/sitting character never snaps to a new facing: its turn is eased over the last ~9 frames (user, 2026-12-29)
+  if (!window.__noEase && !window.__noTurnEase && !window.__rawOnly) { const NB = 10, hist = []; for (let k = 1; k < NB; k++) if (f - k >= S.a) hist.push(actorsAt(f - k, H, CH));
+    for (const a of acts) { if (!a.c || a.ry == null) continue; let sx = Math.sin(a.ry * Math.PI / 180), cx = Math.cos(a.ry * Math.PI / 180), n = 1;
+      for (const h of hist) { const b = h.find((x) => x.c === a.c); if (!b || b.ry == null) continue; sx += Math.sin(b.ry * Math.PI / 180); cx += Math.cos(b.ry * Math.PI / 180); n++; }
+      if (n > 1) { const m = Math.atan2(sx, cx) * 180 / Math.PI; let dd = ((a.ry - m) % 360 + 540) % 360 - 180; if (Math.abs(dd) > 2) a.ry = a.ry - dd; } } }
+  window.__ry = acts.filter((a) => a.c).map((a) => [a.c, Math.round((a.ry || 0) * 10) / 10]);
   for (const a of acts) if (a.c && CH[a.c]) setPose(CH[a.c], { f, ...a });
   for (const a of acts) if (a.p && PR[a.p]) { const o = PR[a.p]; o.visible = true; o.rotation.set(a.rx || 0, (a.ry || 0) * Math.PI / 180, a.rz || 0); o.scale.setScalar(a.s || 1);
     if (a.on) { jointOf(a.on, a.part, a.side ?? 1).getWorldPosition(PV); const off = a.off || [0, -0.08, 0], cr = CH[a.on].root.rotation.y, c = Math.cos(cr), s_ = Math.sin(cr); o.position.set(PV.x + off[0] * c + off[2] * s_, PV.y + off[1], PV.z - off[0] * s_ + off[2] * c); if (a.follow) o.rotation.y += cr; } else if (a.at) o.position.set(...a.at);
@@ -202,7 +208,7 @@ window.renderFrame = (f) => {
   look.flash = L.flash || 0; Object.assign(look, T.look);
   Object.assign(look, { bloom: 0.28, rays: 0, dust: S.set === 'kbus' || S.set === 'kkalye' ? 0.1 : 0.3, warm: 0.12, time: f / 30, vig: 0.34 }, S.fx || {});
   if (L.fade) look.fade = Math.max(look.fade || 0, L.fade);
-  window.__cam = { pos: camera.position.toArray(), q: camera.quaternion.toArray(), shot: S.id };
+  window.__cam = { pos: camera.position.toArray(), q: camera.quaternion.toArray(), shot: S.id, ry: window.__ry };
   if (!window.__probe) renderAll();
   OG.drawImage(document.getElementById('c'), 0, 0); drawOverlays(OG, f, STORY.OVERLAYS || []);
   return true;
@@ -243,7 +249,7 @@ window.CH = CH; window.CAM = camera;
 window.ready = true;
 
 { const rf = window.renderFrame, K = 12, SG = 5;
-  window.renderFrame = (f) => { const S = shotAt(f), b = S.b ?? f, acc = { pos: [0, 0, 0], look: [0, 0, 0] }; let wsum = 0;
+  window.renderFrame = (f) => { if (window.__noSmooth) return rf(f); const S = shotAt(f), b = S.b ?? f, acc = { pos: [0, 0, 0], look: [0, 0, 0] }; let wsum = 0;
     window.__rawOnly = true;
     for (let k = -K; k <= K; k++) { const g = Math.min(b, Math.max(S.a, f + k)); rf(g); const w = Math.exp(-(k * k) / (2 * SG * SG)); wsum += w;
       for (let i = 0; i < 3; i++) { acc.pos[i] += w * window.__raw.pos[i]; acc.look[i] += w * window.__raw.look[i]; } }
