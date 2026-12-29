@@ -1,0 +1,376 @@
+25 ok gemini-3.5-flash-lite
+24 ok gemini-flash-lite-latest
+27 ok gemini-flash-lite-latest
+28 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+22 ok gemini-3.5-flash-lite
+21 ok gemini-flash-lite-latest
+30 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+23 gemini-flash-latest HTTP Error 503: Service Unavailable
+29 gemini-flash-latest HTTP Error 503: Service Unavailable
+23 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+29 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+26 ok gemini-flash-latest
+31 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+30 ok gemini-3.5-flash-lite
+23 ok gemini-3.5-flash-lite
+33 ok gemini-flash-lite-latest
+29 ok gemini-3.5-flash-lite
+34 ok gemini-3.5-flash-lite
+36 ok gemini-flash-lite-latest
+37 ok gemini-3.5-flash-lite
+38 gemini-flash-latest HTTP Error 503: Service Unavailable
+38 ok gemini-flash-lite-latest
+39 ok gemini-flash-lite-latest
+40 ok gemini-3.5-flash-lite
+41 gemini-flash-latest HTTP Error 429: Too Many Requests
+41 ok gemini-flash-lite-latest
+42 ok gemini-flash-lite-latest
+43 ok gemini-3.5-flash-lite
+44 gemini-flash-latest HTTP Error 429: Too Many Requests
+20 gemini-flash-latest The read operation timed out
+44 ok gemini-flash-lite-latest
+45 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+20 ok gemini-flash-lite-latest
+28 gemini-flash-latest The read operation timed out
+46 ok gemini-3.5-flash-lite
+45 ok gemini-3.5-flash-lite
+48 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+48 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+28 ok gemini-flash-lite-latest
+49 ok gemini-3.5-flash-lite
+32 gemini-flash-latest The read operation timed out
+31 gemini-flash-latest The read operation timed out
+35 gemini-flash-latest The read operation timed out
+32 ok gemini-flash-lite-latest
+51 ok gemini-flash-lite-latest
+31 ok gemini-flash-lite-latest
+52 ok gemini-3.5-flash-lite
+35 ok gemini-flash-lite-latest
+55 ok gemini-3.5-flash-lite
+54 ok gemini-flash-lite-latest
+57 ok gemini-flash-lite-latest
+58 ok gemini-3.5-flash-lite
+53 ok gemini-flash-latest
+60 ok gemini-flash-lite-latest
+61 ok gemini-3.5-flash-lite
+62 gemini-flash-latest HTTP Error 503: Service Unavailable
+62 ok gemini-flash-lite-latest
+63 ok gemini-flash-lite-latest
+64 ok gemini-3.5-flash-lite
+65 gemini-flash-latest HTTP Error 429: Too Many Requests
+48 ok gemini-flash-latest
+50 ok gemini-flash-latest
+66 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+67 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+65 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+66 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+67 gemini-flash-latest HTTP Error 429: Too Many Requests
+65 ok gemini-3.5-flash-lite
+67 ok gemini-flash-lite-latest
+47 gemini-flash-latest The read operation timed out
+69 ok gemini-flash-lite-latest
+70 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+47 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+70 gemini-flash-latest HTTP Error 429: Too Many Requests
+59 ok gemini-flash-latest
+70 ok gemini-flash-lite-latest
+47 ok gemini-3.5-flash-lite
+72 ok gemini-flash-lite-latest
+73 ok gemini-3.5-flash-lite
+75 ok gemini-flash-lite-latest
+56 gemini-flash-latest The read operation timed out
+76 ok gemini-3.5-flash-lite
+56 ok gemini-flash-lite-latest
+78 ok gemini-flash-lite-latest
+79 ok gemini-3.5-flash-lite
+74 ok gemini-flash-latest
+81 ok gemini-flash-lite-latest
+82 ok gemini-3.5-flash-lite
+83 gemini-flash-latest HTTP Error 503: Service Unavailable
+83 ok gemini-flash-lite-latest
+84 ok gemini-flash-lite-latest
+85 ok gemini-3.5-flash-lite
+86 gemini-flash-latest HTTP Error 429: Too Many Requests
+68 gemini-flash-latest The read operation timed out
+66 gemini-flash-latest The read operation timed out
+86 ok gemini-flash-lite-latest
+87 ok gemini-flash-lite-latest
+66 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+88 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+68 ok gemini-flash-lite-latest
+89 gemini-flash-latest HTTP Error 429: Too Many Requests
+88 gemini-flash-latest HTTP Error 429: Too Many Requests
+89 ok gemini-flash-lite-latest
+90 ok gemini-flash-lite-latest
+91 ok gemini-3.5-flash-lite
+92 gemini-flash-latest HTTP Error 429: Too Many Requests
+66 ok gemini-3.5-flash-lite
+71 gemini-flash-latest The read operation timed out
+88 ok gemini-flash-lite-latest
+94 ok gemini-3.5-flash-lite
+93 ok gemini-flash-lite-latest
+71 ok gemini-flash-lite-latest
+96 ok gemini-flash-lite-latest
+98 gemini-flash-latest HTTP Error 429: Too Many Requests
+97 ok gemini-3.5-flash-lite
+99 ok gemini-flash-lite-latest
+92 ok gemini-flash-lite-latest
+101 gemini-flash-latest HTTP Error 429: Too Many Requests
+100 ok gemini-3.5-flash-lite
+102 ok gemini-flash-lite-latest
+98 ok gemini-flash-lite-latest
+104 gemini-flash-latest HTTP Error 429: Too Many Requests
+103 ok gemini-3.5-flash-lite
+101 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+105 ok gemini-flash-lite-latest
+104 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+77 gemini-flash-latest The read operation timed out
+106 ok gemini-3.5-flash-lite
+101 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+77 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+104 ok gemini-3.5-flash-lite
+77 ok gemini-3.5-flash-lite
+109 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+101 gemini-flash-latest HTTP Error 429: Too Many Requests
+80 gemini-flash-latest The read operation timed out
+108 ok gemini-flash-lite-latest
+110 gemini-flash-latest HTTP Error 429: Too Many Requests
+109 gemini-flash-latest HTTP Error 429: Too Many Requests
+80 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+110 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+80 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+110 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+101 ok gemini-flash-lite-latest
+111 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+109 ok gemini-flash-lite-latest
+112 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+112 gemini-flash-latest HTTP Error 429: Too Many Requests
+111 ok gemini-3.5-flash-lite
+113 gemini-flash-latest HTTP Error 429: Too Many Requests
+110 gemini-flash-latest HTTP Error 429: Too Many Requests
+80 gemini-flash-latest HTTP Error 503: Service Unavailable
+113 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+112 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+113 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+110 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+112 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+80 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+113 gemini-flash-latest HTTP Error 429: Too Many Requests
+112 gemini-flash-latest HTTP Error 429: Too Many Requests
+110 ok gemini-3.5-flash-lite
+95 gemini-flash-latest The read operation timed out
+114 ok gemini-flash-lite-latest
+80 ok gemini-3.5-flash-lite
+113 ok gemini-flash-lite-latest
+116 gemini-flash-latest HTTP Error 429: Too Many Requests
+115 ok gemini-3.5-flash-lite
+117 ok gemini-flash-lite-latest
+119 gemini-flash-latest HTTP Error 429: Too Many Requests
+95 ok gemini-flash-lite-latest
+120 ok gemini-flash-lite-latest
+116 ok gemini-flash-lite-latest
+122 gemini-flash-latest HTTP Error 429: Too Many Requests
+118 ok gemini-3.5-flash-lite
+123 ok gemini-flash-lite-latest
+119 ok gemini-flash-lite-latest
+121 ok gemini-3.5-flash-lite
+125 gemini-flash-latest HTTP Error 429: Too Many Requests
+124 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+126 ok gemini-flash-lite-latest
+127 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+122 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+112 ok gemini-flash-lite-latest
+128 gemini-flash-latest HTTP Error 429: Too Many Requests
+124 gemini-flash-latest HTTP Error 429: Too Many Requests
+107 gemini-flash-latest The read operation timed out
+127 gemini-flash-latest HTTP Error 429: Too Many Requests
+128 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+122 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+107 ok gemini-flash-lite-latest
+129 ok gemini-flash-lite-latest
+125 ok gemini-flash-lite-latest
+124 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+130 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+131 gemini-flash-latest HTTP Error 429: Too Many Requests
+127 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+128 ok gemini-3.5-flash-lite
+130 gemini-flash-latest HTTP Error 429: Too Many Requests
+132 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+131 ok gemini-flash-lite-latest
+133 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+122 gemini-flash-latest HTTP Error 429: Too Many Requests
+124 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+133 gemini-flash-latest HTTP Error 429: Too Many Requests
+130 ok gemini-flash-lite-latest
+127 ok gemini-3.5-flash-lite
+135 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+132 ok gemini-3.5-flash-lite
+136 ok gemini-3.5-flash-lite
+137 gemini-flash-latest HTTP Error 429: Too Many Requests
+135 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+133 ok gemini-flash-lite-latest
+138 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+122 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+137 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+124 gemini-flash-latest HTTP Error 429: Too Many Requests
+134 gemini-flash-latest HTTP Error 503: Service Unavailable
+138 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+135 gemini-flash-latest HTTP Error 429: Too Many Requests
+134 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+138 gemini-flash-latest HTTP Error 429: Too Many Requests
+137 ok gemini-3.5-flash-lite
+139 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+134 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+135 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+139 gemini-flash-latest HTTP Error 429: Too Many Requests
+122 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+124 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+138 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+139 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+134 gemini-flash-latest HTTP Error 429: Too Many Requests
+135 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+122 gemini-flash-latest HTTP Error 429: Too Many Requests
+138 ok gemini-3.5-flash-lite
+140 gemini-flash-latest HTTP Error 429: Too Many Requests
+139 ok gemini-3.5-flash-lite
+141 ok gemini-flash-lite-latest
+124 ok gemini-3.5-flash-lite
+143 gemini-flash-latest HTTP Error 429: Too Many Requests
+142 ok gemini-3.5-flash-lite
+144 ok gemini-flash-lite-latest
+140 ok gemini-flash-lite-latest
+145 ok gemini-3.5-flash-lite
+146 gemini-flash-latest HTTP Error 429: Too Many Requests
+135 gemini-flash-latest HTTP Error 429: Too Many Requests
+147 ok gemini-flash-lite-latest
+134 ok gemini-flash-lite-latest
+148 ok gemini-3.5-flash-lite
+149 gemini-flash-latest HTTP Error 429: Too Many Requests
+150 ok gemini-flash-lite-latest
+143 ok gemini-flash-lite-latest
+152 gemini-flash-latest HTTP Error 429: Too Many Requests
+146 ok gemini-flash-lite-latest
+151 ok gemini-3.5-flash-lite
+154 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+153 ok gemini-flash-lite-latest
+149 ok gemini-flash-lite-latest
+152 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+156 ok gemini-flash-lite-latest
+157 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+122 ok gemini-flash-lite-latest
+158 gemini-flash-latest HTTP Error 429: Too Many Requests
+154 gemini-flash-latest HTTP Error 503: Service Unavailable
+157 gemini-flash-latest HTTP Error 429: Too Many Requests
+155 gemini-flash-latest HTTP Error 503: Service Unavailable
+152 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+135 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+158 ok gemini-flash-lite-latest
+159 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+155 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+154 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+157 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+159 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+152 gemini-flash-latest HTTP Error 429: Too Many Requests
+155 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+159 gemini-flash-latest HTTP Error 429: Too Many Requests
+157 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+154 ok gemini-3.5-flash-lite
+160 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+160 gemini-flash-latest HTTP Error 429: Too Many Requests
+155 gemini-flash-latest HTTP Error 429: Too Many Requests
+152 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+135 ok gemini-3.5-flash-lite
+161 gemini-flash-latest HTTP Error 429: Too Many Requests
+159 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+157 gemini-flash-latest HTTP Error 429: Too Many Requests
+160 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+161 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+155 ok gemini-flash-lite-latest
+162 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+161 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+159 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+160 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+152 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+162 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+157 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+161 gemini-flash-latest HTTP Error 429: Too Many Requests
+162 gemini-flash-latest HTTP Error 429: Too Many Requests
+160 gemini-flash-latest HTTP Error 429: Too Many Requests
+159 gemini-flash-latest HTTP Error 429: Too Many Requests
+152 gemini-flash-latest HTTP Error 429: Too Many Requests
+162 ok gemini-flash-lite-latest
+163 ok gemini-3.5-flash-lite
+164 gemini-flash-latest HTTP Error 429: Too Many Requests
+161 ok gemini-flash-lite-latest
+165 ok gemini-flash-lite-latest
+157 ok gemini-3.5-flash-lite
+167 gemini-flash-latest HTTP Error 429: Too Many Requests
+166 ok gemini-3.5-flash-lite
+164 ok gemini-flash-lite-latest
+168 ok gemini-flash-lite-latest
+170 gemini-flash-latest HTTP Error 429: Too Many Requests
+169 ok gemini-3.5-flash-lite
+167 ok gemini-flash-lite-latest
+159 ok gemini-flash-lite-latest
+171 ok gemini-flash-lite-latest
+173 gemini-flash-latest HTTP Error 429: Too Many Requests
+160 ok gemini-flash-lite-latest
+175 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+174 ok gemini-flash-lite-latest
+172 ok gemini-3.5-flash-lite
+176 gemini-flash-latest HTTP Error 429: Too Many Requests
+170 ok gemini-flash-lite-latest
+152 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+177 ok gemini-flash-lite-latest
+179 gemini-flash-latest HTTP Error 429: Too Many Requests
+173 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+175 gemini-flash-latest HTTP Error 429: Too Many Requests
+179 ok gemini-flash-lite-latest
+176 ok gemini-flash-lite-latest
+180 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+178 ok gemini-3.5-flash-lite
+181 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+182 gemini-flash-latest HTTP Error 429: Too Many Requests
+173 ok gemini-3.5-flash-lite
+183 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+180 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+175 ok gemini-flash-lite-latest
+184 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+181 gemini-flash-latest HTTP Error 429: Too Many Requests
+182 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+183 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+184 gemini-flash-latest HTTP Error 429: Too Many Requests
+180 gemini-flash-latest HTTP Error 429: Too Many Requests
+181 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+183 gemini-flash-latest HTTP Error 429: Too Many Requests
+184 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+152 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+182 ok gemini-3.5-flash-lite
+185 gemini-flash-latest HTTP Error 429: Too Many Requests
+180 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+181 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+185 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+184 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+183 ok gemini-flash-lite-latest
+186 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+186 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+185 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+180 gemini-3.5-flash-lite HTTP Error 429: Too Many Requests
+181 gemini-flash-latest HTTP Error 429: Too Many Requests
+186 gemini-flash-latest HTTP Error 429: Too Many Requests
+184 gemini-flash-latest HTTP Error 429: Too Many Requests
+185 gemini-flash-latest HTTP Error 429: Too Many Requests
+152 gemini-flash-latest HTTP Error 429: Too Many Requests
+186 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+180 gemini-flash-latest HTTP Error 429: Too Many Requests
+181 gemini-flash-lite-latest HTTP Error 429: Too Many Requests
+184 ok gemini-flash-lite-latest
+185 ok gemini-flash-lite-latest
+188 gemini-flash-latest HTTP Error 429: Too Many Requests
+188 ok gemini-flash-lite-latest
+187 ok gemini-3.5-flash-lite
+180 ok gemini-flash-lite-latest
+186 ok gemini-3.5-flash-lite
+181 ok gemini-3.5-flash-lite
+152 ok gemini-flash-lite-latest
+DONE 189 189
