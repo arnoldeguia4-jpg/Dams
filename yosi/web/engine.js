@@ -133,7 +133,7 @@ const cards = new Map();
 const mkCard = (id, cw, ch, opts) => {
   const c = document.createElement('canvas'); c.width = cw; c.height = ch;
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
-  const mat = new THREE.MeshBasicMaterial({ map: tex, alphaTest: opts.soft ? 0.02 : 0.5, transparent: !!opts.soft, depthWrite: !opts.soft, side: THREE.DoubleSide, fog: false });
+  const mat = new THREE.MeshBasicMaterial({ map: tex, alphaTest: opts.soft ? 0.001 : 0.5, transparent: !!opts.soft, depthWrite: !opts.soft, side: THREE.DoubleSide, fog: false });
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
   mesh.userData.nd = opts.soft ? null : ndCardMat(tex); if (opts.soft) mesh.userData.noND = true;
   mesh.castShadow = !opts.soft && !opts.noShadow;
