@@ -1,5 +1,6 @@
 # Original score (music box, felt piano, strings) + synthesized SFX -> out/music.wav, out/sfx.wav
 import numpy as np, wave, json
+from remap import R
 SR=48000; N=json.load(open('work/lines.json'))['total']; D=N/30; n=int(D*SR)+SR*2
 rng=np.random.default_rng(11); T=lambda s:np.arange(int(s*SR))/SR
 def add(b,t,x,g=1):
@@ -19,6 +20,7 @@ def strg(m,d):
     e=np.minimum(1,t/.7)*np.minimum(1,(d-t)/.9).clip(0); return x*e/4
 def curve(p): return np.interp(np.arange(n)/SR,[a for a,_ in p],[b for _,b in p])
 
+curveR=lambda p:curve([(R(t),v) for t,v in p])
 B=60/66; BAR=4*B      # slow kundiman-like ballad: piano + strings, music box for the childhood
 L=json.load(open('work/lines.json'))['lines']; AT={l['id']:l['a'] for l in L}; EN={l['id']:l['b'] for l in L}
 C={'Am':[45,57,60,64],'F':[41,57,60,65],'C':[48,55,60,64],'G':[43,59,62,67],'Dm':[38,57,62,65],'E7':[40,56,62,64],'Em':[40,55,59,64],'C/E':[40,55,60,67],'G7':[43,59,62,65]}
@@ -26,7 +28,7 @@ P={'A':['Am','F','C','G','Dm','Am','E7','Am'],'S':['F','G','C/E','Am','Dm','G','
 tune={'A':[[(0,76),(2,72)],[(0,69),(2,72)],[(0,67),(1.5,72),(2,76)],[(0,74)],[(0,77),(2,74)],[(0,72),(3,71)],[(0,68),(2,71)],[(0,69)]],
  'S':[[(0,69),(1,72),(2,77)],[(0,79),(2,74)],[(0,76),(1,79),(2,84)],[(0,81),(3,79)],[(0,77),(1,81),(2,86)],[(0,83),(2,79)],[(0,84),(2,79)],[(0,80),(2,76)]],
  'M':[[(0,79),(1.5,76),(2,72)],[(0,74),(2,79)],[(0,76),(1.5,79),(2,84)],[(0,81),(2,77)],[(0,79),(2,84)],[(0,81),(1,79),(2,77)],[(0,74),(2,71)],[(0,72)]]}
-X=[0,6.2,56.6,68.2,73.1,82.2,93.4,106.1,116,123.7,130.7,136.3,142.2,148.3]; K=['A','M','A','A','A','A','S','S','S','S','A','S','M','M']
+X=[R(q) for q in(0,6.2,56.6,68.2,73.1,82.2,93.4,106.1,116,123.7,130.7,136.3,142.2,148.3)]; K=['A','M','A','A','A','A','S','S','S','S','A','S','M','M']
 form=[]
 for q,(t0,k) in enumerate(zip(X,K)):
     e=X[q+1] if q+1<len(X) else D; t=t0;i=0
@@ -41,18 +43,18 @@ for t,k,i,d in form:
         if b<nb: add(pn,t+b*B,piano(ch[j]),.14)
     for m in ch: add(st,t-.15,strg(m,d+.9),.16)
     if k=='S': add(st,t-.1,strg(tune[k][i][0][1],d+.8),.16)
-bx*=curve([(0,0),(6,0),(6.3,1),(20,.8),(33,.7),(40,.2),(56,0),(82,0),(94,.4),(106,.1),(142,.5),(148,1),(163,1)])
-pn*=curve([(0,.5),(6,.5),(7,.4),(37,.7),(56,.6),(66,.3),(68,.8),(82,.6),(93.4,1),(116,1),(127,.8),(130.5,.3),(131.5,.0),(136,.1),(137,1),(163,1)])
-st*=curve([(0,1.3),(5.5,.8),(6.5,.35),(26,.5),(37,.5),(50,.7),(56.6,1),(65,1.7),(68.4,.7),(81,.6),(88,1.1),(93.4,.9),(104,1.3),(112,1.5),(116,1),(123.7,1.7),(129,1.8),(130.6,.4),(131.6,.05),(135.8,.12),(137,1.3),(148,1.2),(156,1),(163,1.2)])
+bx*=curveR([(0,0),(6,0),(6.3,1),(20,.8),(33,.7),(40,.2),(56,0),(82,0),(94,.4),(106,.1),(142,.5),(148,1),(163,1)])
+pn*=curveR([(0,.5),(6,.5),(7,.4),(37,.7),(56,.6),(66,.3),(68,.8),(82,.6),(93.4,1),(116,1),(127,.8),(130.5,.3),(131.5,.0),(136,.1),(137,1),(163,1)])
+st*=curveR([(0,1.3),(5.5,.8),(6.5,.35),(26,.5),(37,.5),(50,.7),(56.6,1),(65,1.7),(68.4,.7),(81,.6),(88,1.1),(93.4,.9),(104,1.3),(112,1.5),(116,1),(123.7,1.7),(129,1.8),(130.6,.4),(131.6,.05),(135.8,.12),(137,1.3),(148,1.2),(156,1),(163,1.2)])
 m=bx+pn+st
-for a,b in((0,4),(56.6,68)):   # low pulse under the fight
+for a,b in((0,R(4)),(R(56.6),R(68))):   # low pulse under the fight
     t=a
     while t<b: add(m,t,piano(33,1.4),.55); t+=B
 ir=T(2.4); ir=lp(rng.standard_normal(len(ir)),3800)*np.exp(-2.6*ir); ir/=np.sqrt((ir**2).sum()); Z=len(m)+len(ir); wet=np.fft.irfft(np.fft.rfft(m,Z)*np.fft.rfft(ir,Z),Z)[:len(m)]; m=m*.8+wet*.38
 m*=curve([(0,1),(D-2.5,1),(D-.1,0),(300,0)]); dk=np.ones(n); tt=np.arange(n)/SR
 for l in L: g=.5 if l['id'] in('kain','bayad','bahay','nay') else .62; dk=np.minimum(dk,np.interp(tt,[l['a']-.35,l['a']-.02,l['b'],l['b']+.5],[1,g,g,1]))
 m*=dk
-s=np.zeros(n); F=lambda f:f/30
+s=np.zeros(n); F=lambda f:R(f/30)
 def noise(d): return rng.standard_normal(int(d*SR))
 def whoosh(d=.4,a=400,b=2600): x=noise(d);t=T(d)/d; return (bp(x,a,b*.6)*(1-t)+bp(x,a*2,b*1.6)*t)*np.sin(np.pi*t)**2*2
 def pop(): t=T(.12); return np.sin(2*np.pi*(320*t+1500*t*t))*np.exp(-32*t)

@@ -1,5 +1,7 @@
 # word-by-word reveal inside each phrase, colour per speaker, Nunito Black -> work/captions.ass
 import json
+from remap import R
+END=json.load(open('work/lines.json'))['total']/30
 L=json.load(open('work/lines.json'))['lines']; COL={'paolo':'&HFFFFFF&','nanay':'&H5FDCFF&'}
 def ts(t): return f"{int(t//3600)}:{int(t%3600//60):02d}:{t%60:05.2f}"
 def wrap(ws):  # two balanced lines when long
@@ -26,9 +28,9 @@ for l in L:
                 elif j: s+=' '
                 s+=(r'{\alpha&H00&}' if j<k else r'{\alpha&H90&\t(0,90,\alpha&H00&)}' if j==k else r'{\alpha&HFF&}')+x['t']
             ev.append(f"Dialogue: 0,{ts(a)},{ts(b)},C,,0,0,0,,{{\\an5\\pos(540,{y})\\c{COL[l['who']]}}}{s}")
-ev.append(f"Dialogue: 1,{ts(6.45)},{ts(9.1)},B,,0,0,0,,{{\\an5\\pos(540,330)\\fad(200,250)}}20 TAON BAGO NITO")
-ev.append(f"Dialogue: 1,{ts(158.0)},{ts(162.2)},B,,0,0,0,,{{\\an5\\pos(540,1420)\\fad(300,250)}}May utang ka rin ba\\Nkay Nanay?")
-ev.append(f"Dialogue: 1,{ts(159.7)},{ts(162.2)},C,,0,0,0,,{{\\an5\\pos(540,1640)\\fad(300,250)}}Umuwi ka na.")
+ev.append(f"Dialogue: 1,{ts(R(6.45))},{ts(R(9.1))},B,,0,0,0,,{{\\an5\\pos(540,330)\\fad(200,250)}}20 TAON BAGO NITO")
+ev.append(f"Dialogue: 1,{ts(END-4.6)},{ts(END-.45)},B,,0,0,0,,{{\\an5\\pos(540,1420)\\fad(300,250)}}May utang ka rin ba\\Nkay Nanay?")
+ev.append(f"Dialogue: 1,{ts(END-2.9)},{ts(END-.45)},C,,0,0,0,,{{\\an5\\pos(540,1640)\\fad(300,250)}}Umuwi ka na.")
 open('work/captions.ass','w').write("""[Script Info]
 PlayResX: 1080
 PlayResY: 1920

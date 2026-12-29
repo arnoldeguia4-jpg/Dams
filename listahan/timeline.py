@@ -3,7 +3,10 @@ import json,re,wave,itertools,numpy as np
 from script import S
 SR=24000
 GAP={'tr1':.12,'tr2':.35,'ask':1.7,'pito':.55,'sulat':.7,'bday':1.0,'pas':.7,'work':1.0,'akin':.7,'butas':.7,'gabi':.8,'tr1b':.55,'tr2b':.45,'alis':1.5,'kahon':1.0,'mali':1.1,'utang':1.2,'pass':1.3,'bahay':1.0,'takbo':1.2,'nay':.7,'kain':2.6,'ako':1.6,'bayad':1.0,'dulo':1.6}
-HINT={'pass':[(2.6,3.2),(4.4,5),(6.8,7.4)],'dulo':[(.5,.9),(2.8,3.2),(4.7,5.2)]}
+HINT={}
+# pauses checked by hand (seconds in voice/<id>.wav): [first word, words in the chunk, start, end]
+FIX={'bayad':[(3,.09,1.69),(4,2.1,3.0)],'bahay':[(5,.08,1.67),(10,2.05,4.77)],'utang':[(4,.08,1.19),(2,1.92,2.66),(3,3.01,3.77),(3,4.27,6.22),(2,6.57,8.02),(4,8.28,9.61)],'ako':[(6,.08,2.39),(1,2.96,4.63)],
+'sulat':[(4,.08,1.25),(4,1.85,3.23)],'pito':[(5,.1,2.2),(2,2.86,3.89),(2,4.12,5.23),(5,5.79,7.51)],'nay':[(1,.09,1.25),(1,1.42,1.79),(4,1.97,4.0)],'ask':[(3,.08,2.19),(6,2.9,4.83)],'dulo':[(1,.1,1.21),(4,1.65,3.2),(3,3.73,4.38),(2,4.71,5.67)]}
 TAIL=7.0; order=[s[0] for s in S]; i=order.index('gabi'); order[i+1:i+1]=['tr1b','tr2b']; T={s[0]:s for s in S}
 def load(p):
     w=wave.open(p); return np.frombuffer(w.readframes(w.getnframes()),'<i2').astype(np.float64)/32768
@@ -31,6 +34,11 @@ def cut(id):
     for (s,j),c in zip(ed,ch):
         t=s; tot=sum(map(syl,c))
         for w in c: d=(j-s)*syl(w)/tot; W.append(dict(t=w,a=t/100,b=(t+d)/100)); t+=d
+    if id in FIX:
+        ws=[w for c in ch for w in c]; W=[]; k=0; assert sum(q[0] for q in FIX[id])==len(ws),id
+        for m,s0,s1 in FIX[id]:
+            c=ws[k:k+m]; k+=m; t=max(0,s0-a/100); tot=sum(map(syl,c)); d0=min(s1,b/100)-a/100-t
+            for w in c: d=d0*syl(w)/tot; W.append(dict(t=w,a=t,b=t+d)); t+=d
     act=x[np.abs(x)>.02]; x*=.12/np.sqrt((act**2).mean()); return x,W
 C={}; t=0; L=[]; clips=[]
 for id in order:

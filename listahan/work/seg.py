@@ -1,5 +1,5 @@
 import wave,numpy as np,sys
-w=wave.open('voice/user/in1.wav');x=np.frombuffer(w.readframes(w.getnframes()),'<i2')/32768.
+w=wave.open(sys.argv[2]);x=np.frombuffer(w.readframes(w.getnframes()),'<i2')/32768.
 e=np.sqrt((x[:len(x)//240*240].reshape(-1,240)**2).mean(1));th=.03*np.percentile(e,97);on=e>th
 S=[];s=None;q=0
 for i,v in enumerate(list(on)+[False]*200):
