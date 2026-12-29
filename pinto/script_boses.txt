@@ -1,0 +1,39 @@
+HUWAG MONG BUBUKSAN: SCRIPT PARA SA BOSES
+(Ang [ ] ay emotion tags para sa ElevenLabs v3. Huwag basahin ang mga ito kung tao ang magbabasa.)
+
+========== LENA (babae, mga 30 anyos) -> lena.mp3 ==========
+[scared] [whispers] Bakit, Marco? [trembling] Sino'ng nasa labas?
+[long pause]
+[softly] Limang taon na kaming kasal ni Marco. Mabait siya. Maalaga. [uneasy] Pero may isa siyang bawal.
+[long pause]
+[sad] Naaksidente raw ako noon. [quietly] Wala akong maalala bago kami ikasal.
+[long pause]
+[curious] Hanggang isang araw, may nahulog na litrato sa likod ng aparador.
+[long pause]
+[confused] Kami ni Marco. [gasps] At may batang babae... [trembling] yakap ko.
+[long pause]
+[slowly] Sa likod, may nakasulat. [whispers] Mama, Papa, at Mia.
+[long pause]
+[nervous] Marco... [trembling] sino si Mia?
+[long pause]
+[scared] [quietly] Kinagabihan, sinunog niya ang litrato. Pero may napansin ako.
+[long pause]
+[whispers] Sa litrato, may peklat si Marco sa kilay. [terrified] Ang asawa ko... wala.
+[long pause]
+[whispers] [scared] Tapos... may kumatok.
+[long pause]
+[suspicious] Sila? [voice breaking] Marco... paano mo nalamang dalawa sila?
+
+========== MARCO (lalaki, mga 35 anyos) -> marco.mp3 ==========
+[panicked] [shouting] Huwag mong bubuksan ang pinto!
+[long pause]
+[gentle] Mahal, kahit sino'ng kumatok sa gabi... [cold] [serious] huwag na huwag mong bubuksan.
+[long pause]
+[cold] Saan mo nakuha 'yan? [quietly] [threatening] Kalimutan mo na 'yan, Lena.
+[long pause]
+[panicked] [shouting] Lena, huwag! Hindi mo sila kilala!
+[long pause]
+[crying] [desperate] Lena... lumayo ka sa kanya. [voice breaking] Hindi ako 'yan.
+
+========== MIA (batang babae, mga 9 anyos) -> mia.mp3 ==========
+[crying] [scared] Mama? [sobbing] Mama, si Mia po 'to!
