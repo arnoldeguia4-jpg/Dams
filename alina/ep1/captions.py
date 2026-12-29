@@ -27,7 +27,7 @@ for l in L:
                 elif j: s+=' '
                 s+=(r'{\alpha&H00&}' if j<k else r'{\alpha&H90&\t(0,90,\alpha&H00&)}' if j==k else r'{\alpha&HFF&}')+x['t']
             ev.append(f"Dialogue: 0,{ts(a)},{ts(b)},C,,0,0,0,,{{\\an5\\pos(540,{y})\\c{COL[l['who']]}}}{s}")
-Q=json.load(open('work/cues.json')); t0=Q['ti']/30+.35; t1=Q['m2']/30-.35
+Q=json.load(open('work/cues.json')); t0=Q['ti']/30+.35; t1=(Q['ti']+76)/30
 FX=r'\fad(350,350)\t(0,500,\fscx100\fscy100)'
 ev.append(f"Dialogue: 1,{ts(t0)},{ts(t1)},B,,0,0,0,,{{\\an5\\pos(540,250)\\fs104\\c&H80E0FF&\\fscx85\\fscy85{FX}}}Sa Bawat Umaga,\\N{{\\fs150\\c&HFFFFFF&}}Ikaw")
 ev.append(f"Dialogue: 1,{ts(t0+.5)},{ts(t1)},B,,0,0,0,,{{\\an5\\pos(540,445)\\fs62\\c&HFFFFFF&\\fad(300,350)}}Episode 1")
