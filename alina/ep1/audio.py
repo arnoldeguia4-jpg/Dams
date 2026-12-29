@@ -140,12 +140,12 @@ def room(x,wet=.3):
     ir=lp(noise(1.1),2600)*np.exp(-5.5*T(1.1)); ir/=np.sqrt((ir**2).sum()); L_=len(x)+len(ir); y=np.fft.irfft(np.fft.rfft(x,L_)*np.fft.rfft(ir,L_),L_); return np.pad(x,(0,len(ir)))+wet*y
 nz=lambda x:x/np.abs(x).max()
 S1=hum(MEL[:4],.58,-24,len(H1)/SR,0); S2=hum(MEL[:3],.58,-12,len(H2)/SR,1); k1=min(len(S1),len(H1)); k2=min(len(S2),len(H2))
-H1=room(nz(lp(H1[:k1],1800))+.15*nz(S1[:k1])); H2=room(nz(lp(H2[:k2],2800))+.12*nz(S2[:k2]))
+H1=room(nz(lp(H1[:k1],900))+.45*nz(S1[:k1])); H2=room(nz(lp(H2[:k2],2800))+.12*nz(S2[:k2]))
 for i,b in enumerate(MEL[:4]):                                                     # a very soft piano follows the hum
-    for q,d,x in b: add(m,hs+(i*3+q)*.58,piano(x-12),.3)
+    for q,d,x in b: add(m,hs+(i*3+q)*.58,piano(x),.55)
 for i,b in enumerate(MEL[:2]):
     for q,d,x in b: add(m,c('hm')+.15+(i*3+q)*.58,piano(x),.28)
-V=np.zeros(n); add(V,hs,H1/np.abs(H1).max()); add(V,c('hm')+.15,H2/np.abs(H2).max()*np.interp(T(len(H2)/SR+.001)[:len(H2)],[0,2.5],[.55,1]))
+V=np.zeros(n); add(V,hs,.6*H1/np.abs(H1).max()); add(V,c('hm')+.15,H2/np.abs(H2).max()*np.interp(T(len(H2)/SR+.001)[:len(H2)],[0,2.5],[.55,1]))
 def sea(d): t=T(d); x=noise(d); return (lp(x,700)*2.2*(.35+.65*np.sin(np.pi*t/5.2)**4)+bp(x,900,5000)*.6*np.sin(np.pi*(t/5.2-.08))**8)
 def rainy(d): x=noise(d); return (bp(x,900,8000)*.8+lp(x,500)*.8)*np.minimum(1,T(d)/.5)*np.minimum(1,(d-T(d))/.4).clip(0)
 def cricket(d): t=T(d); return np.sin(2*np.pi*4300*t)*(np.sin(2*np.pi*27*t)>0)*(np.sin(2*np.pi*1.4*t)>.2)*np.minimum(1,t)*np.minimum(1,(d-t)).clip(0)
