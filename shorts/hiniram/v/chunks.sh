@@ -2,7 +2,7 @@
 # bash chunks.sh TOTAL [CHUNK]: render in chunks with 3 workers, encode each chunk to work/seg, delete its JPGs (low disk).
 cd "$(dirname "$0")"; TOTAL=$1; CH=${2:-1500}; mkdir -p work/seg frames logs out
 # faint "This video is owned by Dams Studio" on the right edge, baked into every segment (standing order 2026-12-17); WATERMARK=0 skips
-if [ "${WATERMARK:-1}" = "1" ]; then python3 watermark.py out/watermark.png >/dev/null; WM=(-i out/watermark.png -filter_complex "[0:v][1:v]overlay=0:0"); else WM=(); fi
+if [ "${WATERMARK:-0}" = "1" ]; then python3 watermark.py out/watermark.png >/dev/null; WM=(-i out/watermark.png -filter_complex "[0:v][1:v]overlay=0:0"); else WM=(); fi
 for ((s=0; s<TOTAL; s+=CH)); do
   e=$((s+CH-1)); [ $e -ge $TOTAL ] && e=$((TOTAL-1)); seg=work/seg/s$(printf %05d $s).mp4
   [ -f "$seg" ] && continue
