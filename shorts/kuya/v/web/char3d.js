@@ -2262,6 +2262,7 @@ const KYN = { h: 1.5, headR: 0.152, headS: [0.98, 1.03, 1], eyeK: 0.92, browK: 1
 const KYR = { h: 1.68, headR: 0.158, headS: [1.0, 1.02, 1], eyeK: 0.86, browK: 1.25, skin: '#c48a60', hair: 'neat', hairC: '#2a2428', iris: '#2a1a10', moustache: '#1e1a1a', belly: 1.14 };
 Object.assign(DEFS, {
   kyMarcoK: { h: 1.1, headR: 0.15, eyeK: 1.16, skin: '#b8805a', hair: 'messy', hairC: '#16120f', iris: '#2a1a10', torso: 'kyMarcoK', sleeve: '#f8f8f4', sleeveLen: 0.3, pants: 'shorts', pantsC: '#2a4a8a', shoe: '#c33a2c', slipper: true, thin: 0.95 },
+  kyMarcoKb: { h: 1.1, headR: 0.15, eyeK: 1.16, skin: '#b8805a', hair: 'messy', hairC: '#16120f', iris: '#2a1a10', torso: 'kyMarcoK', sleeve: '#f8f8f4', sleeveLen: 0.3, pants: 'shorts', pantsC: '#2a4a8a', shoe: '#2a5ab0', footK: 1.3, slipper: true, thin: 0.95 },
   kyJeromeK: { h: 1.45, headR: 0.152, eyeK: 1.04, skin: '#9a6440', hair: 'neat', hairC: '#141010', iris: '#2a1a10', torso: 'kyJeromeK', sleeve: '#b8402a', sleeveLen: 0.3, pants: 'shorts', pantsC: '#3a3a40', shoe: '#9a6440', thin: 0.92 },
   kyJeromeKs: { h: 1.45, headR: 0.152, eyeK: 1.04, skin: '#9a6440', hair: 'neat', hairC: '#141010', iris: '#2a1a10', torso: 'kyJeromeK', sleeve: '#b8402a', sleeveLen: 0.3, pants: 'shorts', pantsC: '#3a3a40', shoe: '#2a6ab0', slipper: true, thin: 0.92 },
   kyMarcoT: { h: 1.42, headR: 0.15, eyeK: 1.08, skin: '#b8805a', hair: 'messy', hairC: '#16120f', iris: '#2a1a10', torso: 'kyMarcoT', sleeve: '#3a8ad0', sleeveLen: 0.3, pants: 'shorts', pantsC: '#2a3040', shoe: '#2a6ab0', slipper: true, thin: 0.93 },

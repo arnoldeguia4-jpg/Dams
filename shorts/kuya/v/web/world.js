@@ -2874,7 +2874,15 @@ export const build = () => {
       R.board.visible = !!r.board; R.bHead.userData.gate = !!r.board;
       R.bike.visible = !!r.bike; if (r.bike) { R.bike.position.set(r.bike[0], 0, r.bike[1]); R.bike.rotation.y = (r.bike[2] || 0) * Math.PI / 180; R.bwheels[0].rotation.x = f * (r.spin ?? 0.08); } };
   }
+  { // Kuya: Marco's site sign; the stool by Nanay's bed
+    const G = group({ parent: root, x: X.site - 2.3, z: 1.5 }); G.rotation.y = 0.45;
+    const tx = ctex(1024, 560, (g, W, Hh) => { g.fillStyle = '#f2c41a'; g.fillRect(0, 0, W, Hh); g.fillStyle = '#1a1a1a'; for (let i = 0; i < 16; i++) g.fillRect(i * 70 - 20, 0, 34, 40); for (let i = 0; i < 16; i++) g.fillRect(i * 70 - 20, Hh - 40, 34, 40);
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#b8201a'; fitText(g, 'MAG-INGAT.', W / 2, 170, W * 0.84, 170); g.fillStyle = '#1a1a1a'; fitText(g, 'May naghihintay', W / 2, 320, W * 0.86, 110); fitText(g, 'sa inyo sa bahay.', W / 2, 430, W * 0.86, 110); });
+    const bd = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.82), new THREE.MeshBasicMaterial({ map: tx })); bd.position.set(0, 1.62, 0.03); G.add(bd); H.texts.push(bd);
+    tbox(1.58, 0.9, 0.04, toon('#5a4a3a'), { parent: G, y: 1.62 }); for (const sx of [-0.7, 0.7]) tbox(0.07, 1.6, 0.07, toon('#6a5a44'), { parent: G, x: sx, y: 0.8, z: -0.04 });
+    H.kySign = G; G.visible = false; }
   H.update = (w) => { H.kkUpdate(w);
+    if (H.kySign) H.kySign.visible = !!(w.ky && w.ky.sign); if (H.hospStool && w.ky && w.ky.stool) H.hospStool.visible = true;
     if (H.sbUpdate) H.sbUpdate(w);
     if (H.kw) { const K = H.kw, kw = w.kw || {}, f = w.f || 0;
       const pl = (m, v) => { m.visible = !!v; if (v) { m.position.set(v[0], v[3] || 0, v[1]); m.rotation.set(0, (v[2] || 0) * Math.PI / 180, 0); } };
