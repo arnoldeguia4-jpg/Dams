@@ -1,0 +1,21 @@
+S=[('tr1','marco','',"Huwag mong bubuksan ang pinto!"),('tr2','lena','',"Bakit, Marco? Sino'ng nasa labas?"),
+('kasal','lena','',"Limang taon na kaming kasal ni Marco. Mabait siya. Maalaga. Pero may isa siyang bawal."),
+('bawal','marco','',"Mahal, kahit sino'ng kumatok sa gabi... huwag na huwag mong bubuksan."),
+('aksi','lena','',"Naaksidente raw ako noon. Wala akong maalala bago kami ikasal."),
+('hulog','lena','',"Hanggang isang araw, may nahulog na litrato sa likod ng aparador."),
+('kami','lena','',"Kami ni Marco. At may batang babae... yakap ko."),
+('likod','lena','',"Sa likod, may nakasulat. Mama, Papa, at Mia."),
+('sino','lena','',"Marco... sino si Mia?"),('saan','marco','',"Saan mo nakuha 'yan? Kalimutan mo na 'yan, Lena."),
+('sunog','lena','',"Kinagabihan, sinunog niya ang litrato. Pero may napansin ako."),
+('peklat','lena','',"Sa litrato, may peklat si Marco sa kilay. Ang asawa ko... wala."),
+('katok','lena','',"Tapos... may kumatok."),
+('mama','mia','',"Mama? Mama, si Mia po 'to!"),('huwag','marco','',"Lena, huwag! Hindi mo sila kilala!"),
+('sila','lena','',"Sila? Marco... paano mo nalamang dalawa sila?"),('ako','marco','',"Lena... lumayo ka sa kanya. Hindi ako 'yan.")]
+# seconds in the user's recording: [words, start, end] per spoken chunk
+CH={'tr1':[(5,53.22,54.65)],'tr2':[(2,.16,1.17),(3,1.74,3.09)],'kasal':[(7,4.28,6.14),(2,6.8,7.49),(1,7.98,8.67),(5,9.36,11.3)],
+'bawal':[(1,55.43,55.9),(5,56.34,57.97),(5,58.44,60.01)],'aksi':[(4,12.39,13.8),(6,14.61,16.58)],'hulog':[(3,17.58,18.66),(8,18.87,21.29)],
+'kami':[(3,21.95,22.86),(4,23.77,25.07),(2,25.48,26.32)],'likod':[(2,27.2,27.97),(2,28.48,29.21),(1,29.96,30.42),(1,30.83,31.28),(2,31.71,32.32)],
+'sino':[(1,33.09,33.71),(3,34.16,35.16)],'saan':[(4,60.76,61.77),(5,62.35,63.75)],'sunog':[(1,35.78,36.69),(4,37.0,38.36),(4,38.96,40.03)],
+'peklat':[(2,40.72,41.59),(6,42.3,43.77),(3,44.41,45.32),(1,45.73,46.27)],'katok':[(1,46.92,47.49),(2,47.93,48.69)],
+'mama':[(1,72.24,72.83),(1,72.98,73.21),(4,73.48,75.05)],'huwag':[(2,64.38,65.31),(4,65.61,66.71)],'sila':[(1,49.28,49.76),(1,50.28,50.82),(5,51.28,52.81)],
+'ako':[(1,67.31,68.12),(4,68.32,69.43),(3,69.85,70.84)]}

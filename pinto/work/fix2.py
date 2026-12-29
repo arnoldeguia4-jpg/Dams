@@ -1,0 +1,15 @@
+s=open('web/story.js').read()
+def R(a,b):
+    global s
+    assert a in s,a[:60]; s=s.replace(a,b)
+R("[.45, -.06, 1.56, .3, -.05, 1.56, 0, 32, 2], [1, -.058, 1.592, .2, -.056, 1.592, 0, 20, 0]","[.45, -.08, 1.6, .3, -.055, 1.59, 0, 32, 2], [1, -.045, 1.616, .24, -.045, 1.612, 0, 22, 0]")
+R("[1, .0, .98, -.62, .0, .88, -.38, 25, 3]","[1, .0, .98, -.62, -.01, .865, -.38, 30, 3]")
+R("t1: .8, t2: .3 }], [s0, { sob: .4 }]]), ph: { at: 'le', hand: 1, off: [0, .16, .04], flip: 1 }","t1: .8, t2: .3 }], [s0, { sob: .4 }]]), ph: { at: 'le', hand: 2, off: [-.05, .06, .04], flip: 1 }")
+R("[.4, -1.2, 1.45, 2.6, .32, 1.35, 1.3, 46, 4]","[.3, -1.2, 1.45, 2.6, .52, 1.35, 1.5, 46, 4]")
+R("[.68, 1.75, 1.7, -.7, .15, 1.2, 1.4, 50, 5], [1, .75, 1.75, -1.75, .15, 1.1, 2.2, 48, -2]","[.68, 1.75, 1.7, -.9, .1, 1.2, .5, 50, 5], [1, .8, 1.75, -2.0, .15, 1.15, 1.6, 48, -2]")
+R("[.38, .7, 1.45, 1.1, .2, 1.25, 3.1, 46, -3]","[.38, .7, 1.45, .9, .02, 1.25, 3.1, 48, -3]")
+open('web/story.js','w').write(s)
+m=open('web/main.js').read()
+m=m.replace("wp(c.hands[0], [0, 0, 0])).add(V3(o.off)","wp(c.hands[o.hand - 1], [0, 0, 0])).add(V3(o.off)").replace("m.visible = true; if (o.at) {","m.visible = true; R.phM.color.setScalar({ photo: 1, day: 1, dusk: .85 }[s.light] ?? .7); if (o.at) {",1); open('web/main.js','w').write(m)
+w=open('web/world.js').read()
+w=w.replace("soft('#ffffff', H.phT, { spec: .1, rim: 0 })","H.phM = unlit('#ffffff', H.phT)").replace("H.car = group({ x: X + .6, z: -30 });","H.car = group({ x: X + .6, z: -30 }); H.car.scale.setScalar(1.45);"); open('web/world.js','w').write(w)
