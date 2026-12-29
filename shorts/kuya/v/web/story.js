@@ -110,7 +110,7 @@ SH2('s27', A(27) - 18, at(27, 0.45), 'hosp', HP, [1.4, 1.6, 2.2], [-0.2, 1.0, -0
 TKC('s27b', at(27, 0.45), 'hosp', HP, 'kyNurse', face(NRS, STL), 1, 0.48, 0.42, { deg: 30 });
 TKC('s28', A(28) - 6, 'hosp', HP, 'kyMarco', face(STL, NRS), -1, 0.44, 0.4, { deg: 30 });
 TKC('s29', A(29) - 4, 'hosp', HP, 'kyNurse', face(NRS, STL), -1, 0.46, 0.4, { deg: 30 });
-SH2('s30', A(30) - 4, Bn(30) + 4, 'hosp', HP, [0.0, 1.5, 1.2], [1.0, 1.25, -1.2], 44, [0.1, 1.48, 1.0], [1.0, 1.25, -1.2], 40);
+TKS('s30', A(30) - 4, 'hosp', HP, 'kyMarco', -25, 0.66, 0.56, { dy: -0.08, fov: 36 });
 TKS('s31', A(31) - 6, 'hosp', HP, 'kyMarco', 25, 0.44, 0.4, { dy: -0.1 });
 SH2('s32', A(32) - 8, at(32, 0.5), 'hosp', HP, [0.9, 1.4, 1.5], [0.05, 0.95, -0.6], 46, [0.8, 1.38, 1.3], [0.05, 0.95, -0.6], 42);
 TKC('s32b', at(32, 0.5), 'hosp', HP, 'kyNanayH', face(BEDP, STL), -1, 0.44, 0.4, { deg: 34 });
@@ -457,8 +457,8 @@ export const actorsAt = (f) => {
       prop('folder', 'kyNurse', 'hand', -1, [0, 0.02, 0.06], { s: 1.0 }); if (!u.moving) look(u, NRS, [0.7, -0.3], 30); if (is('s29')) { u.ex = 'smile'; u.armR = 'open'; } if (is('s27b')) { u.ex = 'sad'; u.armR = f % 80 < 40 ? 'open' : 'relax'; } }
     if (is('s27')) { const m = sit('kyMarco', Ho(STL), -90, 0.46, { seed: 2, ex: 'sad', armL: 'lap', armR: 'lap' }); look(m, STL, f > at(27, 0.2) ? NRS : BEDP, 50); return done(); }
     if (is('s27b', 's28', 's29')) { const m = stand('kyMarco', Ho([1.05, -0.15]), face([1.05, -0.15], NRS), { seed: 2, ex: is('s28') ? 'shock' : 'sad', armL: 'relax', armR: 'relax' }); look(m, [1.05, -0.15], NRS, 30); if (is('s28')) { m.armR = 'open'; tremble(m, 0.4); } if (is('s29')) m.ex = 'shock'; return done(); }
-    if (is('s30', 's31')) { const go = is('s30') && f < at(30, 0.6); const m = go ? walk('kyMarco', A(30) - 4, at(30, 0.6), [Ho([1.05, -0.15]), Ho([1.25, -0.6]), Ho(WIN)], { seed: 2, ex: 'neutral', armLw: undefined, armRw: 'phone', stride: 0.6, ry: 10 }) : stand('kyMarco', Ho(WIN), 10, { seed: 2, ex: 'neutral', armL: 'relax', armR: 'phone' });
-      prop('phoneM', 'kyMarco', 'hand', 1, [0, 0.0, 0.03], { s: 1.0 }); if (is('s31')) { m.ex = 'smile'; m.head = [0, 6 + 4 * Math.sin(f * 0.07), 0]; } return done(); }
+    if (is('s30', 's31')) { const go = false; const m = go ? walk('kyMarco', A(30) - 4, at(30, 0.6), [Ho([1.05, -0.15]), Ho([1.25, -0.6]), Ho(WIN)], { seed: 2, ex: 'neutral', armLw: undefined, armRw: 'phone', stride: 0.6, ry: 10 }) : stand('kyMarco', Ho(WIN), 10, { seed: 2, ex: 'neutral', armL: 'relax', armR: 'phone' });
+      prop('phoneM', 'kyMarco', 'hand', 1, [0, 0.0, 0.03], { s: 1.0 }); if (is('s30')) { m.head = [-6, -10 + 5 * Math.sin(f * 0.05), 0]; m.armR = f < at(30, 0.55) ? 'pocket' : 'phone'; } if (is('s31')) { m.ex = 'smile'; m.head = [0, 6 + 4 * Math.sin(f * 0.07), 0]; } return done(); }
     const m = sit('kyMarco', Ho(STL), -90, 0.46, { seed: 2, ex: 'sad', armL: 'lap', armR: 'reach' }); look(m, STL, BEDP, 40); nn.armR = 'reach'; look(nn, BEDP, STL, 40);
     if (is('s32', 's32b')) { nn.ex = 'sad'; }
     if (is('s33')) { m.ex = 'angry'; m.armR = 'lap'; m.armL = 'lap'; nn.ex = 'sad'; }

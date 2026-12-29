@@ -1,15 +1,24 @@
-[page] [.WebGL-0xa64003b9600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-frame 4600 done (1/200) 25.15 s/f
-[page] [.WebGL-0xa64003b9600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-[page] [.WebGL-0xa64003b9600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-[page] [.WebGL-0xa64003b9600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
-frame 4609 done (10/200) 8.54 s/f
-frame 4619 done (20/200) 7.52 s/f
-frame 4629 done (30/200) 7.52 s/f
-frame 4639 done (40/200) 7.41 s/f
-frame 4649 done (50/200) 7.42 s/f
-frame 4659 done (60/200) 7.23 s/f
-frame 4669 done (70/200) 7.24 s/f
-frame 4679 done (80/200) 7.36 s/f
-frame 4689 done (90/200) 7.51 s/f
-frame 4699 done (100/200) 7.52 s/f
+[page] [.WebGL-0xfc003c6200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+frame 5800 done (1/200) 17.77 s/f
+[page] [.WebGL-0xfc003c6200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[page] [.WebGL-0xfc003c6200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[page] [.WebGL-0xfc003c6200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+frame 5809 done (10/200) 8.22 s/f
+frame 5819 done (20/200) 8.13 s/f
+frame 5829 done (30/200) 8.38 s/f
+frame 5839 done (40/200) 8.16 s/f
+frame 5849 done (50/200) 8.16 s/f
+frame 5859 done (60/200) 8.20 s/f
+frame 5869 done (70/200) 8.31 s/f
+frame 5879 done (80/200) 8.20 s/f
+frame 5889 done (90/200) 8.14 s/f
+frame 5899 done (100/200) 7.99 s/f
+frame 5909 done (110/200) 7.86 s/f
+frame 5919 done (120/200) 7.78 s/f
+frame 5929 done (130/200) 7.87 s/f
+frame 5939 done (140/200) 8.04 s/f
+frame 5949 done (150/200) 8.04 s/f
+frame 5959 done (160/200) 8.09 s/f
+frame 5969 done (170/200) 7.99 s/f
+frame 5979 done (180/200) 7.96 s/f
+frame 5989 done (190/200) 7.89 s/f
