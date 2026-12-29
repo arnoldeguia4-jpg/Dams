@@ -181,8 +181,8 @@ export const lookAt = (f) => ({ flash: 0, fade: f > TT - 30 ? (f - (TT - 30)) / 
 
 // ===== overlays (one at a time) =====
 export const OVERLAYS = [
-  { a: at(5, 0.62) + 6, b: Bn(5) + 6, k: 'kkYear', text: 'HINIRAM KO LANG', sub: 'isang kwento ng Dams Studio', px: 104, y: 330 },
-  { a: A(6) - 8, b: at(6, 0.4), k: 'kkYear', text: '2004', y: 230 },
+  { a: at(5, 0.62) + 6, b: Bn(5) + 6, k: 'kkYear', text: 'HINIRAM KO LANG', sub: 'isang kwento ng Dams Studio', px: 66, subPx: 28, subDy: 58, y: 330 },
+  { a: A(6) - 8, b: at(6, 0.4), k: 'kkYear', text: '2004', px: 80, y: 230 },
   { a: at(6, 0.55) + 4, b: Bn(6), k: 'name', name: 'LITO', sub: 'ang batang laging may turnilyo', col: '#2f4e7a', y: 1640 },
   { a: A(8) + 4, b: at(8, 0.5), k: 'name', name: 'BEN', sub: 'ang matalik niyang kaibigan', col: '#d8642a', y: 1640 },
   { a: A(12) - 4, b: at(12, 0.5), k: 'chip', text: 'MAKALIPAS ANG 14 NA TAON', col: '#ffd88a', y: 200 },

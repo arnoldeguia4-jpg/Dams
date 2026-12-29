@@ -958,7 +958,7 @@ const kkLedgerK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#18140e');
     plain(g, r[0], x0 + 40, y, 40, '#24306a', 170, 'left', 'italic bold'); plain(g, r[1], x0 + 520, y, 46, '#24306a', 150, 'right', 'italic bold'); plain(g, '♪ ' + r[2], x0 + 560, y, 40, '#a83a5a', pw - 600, 'left', 'italic bold'); g.restore(); });
   g.restore(); };
 // a title / year card in the middle (soft, big)
-const kkYearK = (g, o, t, tl) => { const a = ss(t * 6) * ss((1 - t) * 6); g.save(); g.globalAlpha = a; g.translate(W / 2, o.y ?? 300); txt(g, o.text, 0, 0, o.px || 96, o.col || '#ffd88a', 900, { ow: 10 }); if (o.sub) plain(g, o.sub, 0, 90, 44, '#fbf2d8', 900, 'center', 'bold'); g.restore(); };
+const kkYearK = (g, o, t, tl) => { const a = ss(t * 6) * ss((1 - t) * 6); g.save(); g.globalAlpha = a; g.translate(W / 2, o.y ?? 300); txt(g, o.text, 0, 0, o.px || 96, o.col || '#ffd88a', 900, { ow: 0.14 }); if (o.sub) plain(g, o.sub, 0, o.subDy ?? 90, o.subPx ?? 44, '#fbf2d8', 900, 'center', 'bold'); g.restore(); };
 Object.assign(KIND, { kkCall: kkCallK, kkCass: kkCassK, kkLedger: kkLedgerK, kkYear: kkYearK });
 // "Hiniram Ko Lang": a printed list / a stack of remittance slips (title + rows [left, middle, right]), read only while it is on screen
 const hrListK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#18140e'); const z = 1 + 0.03 * ss(t); g.translate(W / 2, Hh / 2); g.scale(z, z); g.rotate(o.rot ?? -0.012); g.translate(-W / 2, -Hh / 2);
