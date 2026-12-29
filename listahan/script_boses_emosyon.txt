@@ -1,0 +1,50 @@
+ANG LISTAHAN NI NANAY: SCRIPT NA MAY EMOSYON BASE SA KILOS
+(Ang nasa [ ] ay emotion tags para sa ElevenLabs v3. Kung tao ang magbabasa, gabay lang ang mga ito at hindi binibigkas.)
+
+========== PAOLO -> paolo.mp3 ==========
+[shouting] [crying] Ayan na ang bayad ko! [voice breaking] Hindi na kita nanay!
+[long pause]
+[bitter] [quietly] Anong klaseng nanay... [hurt] ang naniningil sa sarili niyang anak?
+[long pause]
+[nostalgic] [softly] Pitong taong gulang ako noon. Bawat ulam, bawat notbuk... [disappointed] may isinusulat siya sa listahan.
+[long pause]
+[sad] Birthday ko, walang cake. [sighs] Pero siya, nagsusulat na naman.
+[long pause]
+[bitter] Kaya nang magkatrabaho ako, siningil niya ako. [scoffs] Limang libo, buwan-buwan.
+[long pause]
+[suspicious] Saan niya dinadala? [confused] Eh ang tsinelas niya... [softly] butas pa rin.
+[long pause]
+[angry] [through gritted teeth] Hanggang isang gabi, [trembling] napuno na ako.
+[long pause]
+[regretful] [sighs] Umalis ako. [quietly] Tatlong taon akong hindi umuwi.
+[long pause]
+[nervous] Tapos isang araw, may dumating na kahon. [whispers] Nasa loob... ang listahan.
+[long pause]
+[nervous] Binuksan ko. [shocked] Hindi pala utang ko ang nakasulat. [voice breaking] Utang niya... sa akin.
+[long pause]
+[sniffles] At sa huling pahina, may passbook. [gasps] Lahat ng perang ibinigay ko... [crying] nakapangalan sa akin.
+[long pause]
+[out of breath] [crying] Tumakbo ako pauwi.
+[long pause]
+[shouting] [desperate] Nay! [panting] Nay, nandito na po ako!
+[long pause]
+[sobbing] Ako po ang may utang, Nay. [voice breaking] Habambuhay.
+[long pause]
+[warmly] [happy] Ngayon, may bago kaming listahan. [softly] At ako na... ang nagsusulat.
+
+========== NANAY -> nanay.mp3 ==========
+[trembling] [holding back tears] Kulang pa 'yan, [softly] anak.
+[long pause]
+[serious] [quietly] Isusulat ko 'to, ha. [whispers] Para hindi ko makalimutan.
+[long pause]
+[gentle] [sad] Pasensya na, anak. [voice breaking] Ililista ko na lang.
+[long pause]
+[cold] [firm] Akin na ang pera, Paolo. [nervous] Huwag mo nang itanong kung saan.
+[long pause]
+[sad] [slowly] Utang ko kay Paolo. Isang cake, noong pito siya. [sniffles] Isang bagong sapatos. [crying] Isang yakap... noong napagalitan ko siya.
+[long pause]
+[smiling through tears] Pambili mo ng bahay, anak. [crying] Kulang pa 'yan... sa lahat ng utang ko sa 'yo.
+[long pause]
+[surprised] Paolo? [tenderly] Kumain ka na ba?
+[long pause]
+[crying] [relieved] Bayad na, anak. [tenderly] Umuwi ka na, eh.
