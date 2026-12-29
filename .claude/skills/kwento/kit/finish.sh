@@ -9,7 +9,7 @@ ffmpeg -y -v error -i out/mix.wav -af "volume=${G}dB,alimiter=limit=0.708:level=
 F=null
 [ -f work/phrases.json ] && [ "${CAPTIONS:-1}" = "1" ] && python3 captions.py && F="ass=work/captions.ass:fontsdir=fonts"
 # faint "This video is owned by Dams Studio" on the right edge (user's standing order 2026-12-17); WATERMARK=0 skips
-if [ "${WATERMARK:-0}" = "1" ]; then python3 watermark.py out/watermark.png >/dev/null; VF=(-vf "[in]$F[v];movie=out/watermark.png[wm];[v][wm]overlay=0:0[out]"); else VF=(-vf "$F"); fi
+if [ "${WATERMARK:-1}" = "1" ]; then python3 watermark.py out/watermark.png >/dev/null; VF=(-vf "[in]$F[v];movie=out/watermark.png[wm];[v][wm]overlay=0:0[out]"); else VF=(-vf "$F"); fi
 ffmpeg -y -v error -framerate 30 -i frames/f%04d.jpg -i out/final_audio.wav -map 0:v:0 -map 1:a:0 "${VF[@]}" -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p \
   -c:a aac -b:a 192k -shortest -metadata title="$TITLE" -movflags +faststart "out/$(echo "$TITLE" | tr ' ' '_').mp4"
 OUT="out/$(echo "$TITLE" | tr ' ' '_').mp4"
