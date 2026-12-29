@@ -57,72 +57,122 @@ def bang(): o=thud()*1.2; o=np.pad(o,(0,SR//2)); add(o,0,bp(noise(.2),200,2200)*
 F=lambda f:f/30
 J=json.load(open('work/lines.json')); L=J['lines']; C=json.load(open('work/cues.json')); W={l['id']:l for l in L}; wd=lambda i,k:W[i]['words'][k]['a']; en=lambda i:W[i]['b']
 sh={m.split(':')[0]:int(m.split(':')[1].split('-')[0]) for m in open('work/shots.txt').read().split()}
-# ---------------- light "kanto" comedy tune: ukulele chop, plucked bass, pizzicato melody, shaker ----------------
-B=60/112
-def pluck(m,d=.7,br=1.): t=T(d);f=hz(m);return sum(np.sin(2*np.pi*f*k*t)*np.exp(-(4+2.2*k)*t)/k**(1.2/br) for k in range(1,9))*np.minimum(1,t/.003)
-def bass(m,d=.5): t=T(d);f=hz(m);return (np.sin(2*np.pi*f*t)+.4*np.sin(4*np.pi*f*t))*np.exp(-5*t)*np.minimum(1,t/.006)
-def shk(): return bp(noise(.07),5000,11000)*np.exp(-50*T(.07))
-CH=[[48,60,64,67],[45,57,60,64],[41,57,60,65],[43,59,62,67]]*2
-MEL=[[(0,72),(1,76),(1.5,79),(3,76)],[(0,72),(1.5,69),(2.5,72)],[(0,69),(1,72),(1.5,77),(3,76)],[(0,74),(1,71),(2,67)],[(0,79),(.5,76),(1.5,72),(3,74)],[(0,76),(1.5,72),(2.5,69)],[(0,77),(1,76),(2,74),(3,72)],[(0,71),(1.5,74),(2.5,79)]]
+
+# ---------------- theme "Himig ni Lando" (our own melody), D major, 3/4 ----------------
+CHD=[[50,62,66,69],[43,62,67,71],[50,62,66,69],[45,61,64,69],[47,62,66,71],[43,62,67,71],[45,61,64,67],[50,62,66,69]]
+MEL=[[(0,2,69),(2,1,71)],[(0,2,74),(2,1,71)],[(0,1.5,69),(1.5,.5,66),(2,1,69)],[(0,3,64)],[(0,2,66),(2,1,69)],[(0,2,71),(2,1,74)],[(0,1,73),(1,1,71),(2,1,69)],[(0,3,62)]]
+SAD=[[47,59,62,66],[43,59,62,67],[40,59,64,67],[42,58,61,66]]
+c=lambda k:F(C[k])
+def pluck(m,d=1.4): t=T(d);f=hz(m);return sum(np.sin(2*np.pi*f*k*t)*np.exp(-(2.2+1.5*k)*t)/k**1.2 for k in range(1,9))*np.minimum(1,t/.003)
 m=np.zeros(n)
-def groove(a,b,mel=1,tr=0):
-    t=a;i=0
-    while t<b-.1:
-        ch=CH[i%8]
-        for k in range(4):
-            q=t+k*B
-            if q<b-.05:
-                add(m,q,bass(ch[0]-(5 if k%2 else 0)+tr),.55 if k%2==0 else .4)
-                for j,x in enumerate(ch[1:]): add(m,q+B/2+.012*j,pluck(x+12+tr,.35),.16)
-                for z in(0,.5): add(m,q+z*B,shk(),.13 if z else .08)
+def waltz(a,b,B=.6,mel=None,g=1.,comp='g',start=0):
+    t=a;i=start
+    while t<b-.2:
+        ch=CHD[i%8]; add(m,t,strg(ch[0],min(3*B+.8,b-t+.8)),.16*g)
+        for x in ch[1:3]: add(m,t,strg(x,min(3*B+.8,b-t+.8)),.05*g)
+        if comp:
+            for k in range(3):
+                if t+k*B<b-.1:
+                    for j,x in enumerate(ch[1:] if k else ch[:1]): add(m,t+k*B+.015*j,pluck(x) if comp=='g' else piano(x,2.4),(.17 if k else .34)*g*(1 if comp=='g' else .6))
         if mel:
-            for k,x in MEL[i%8]:
-                if t+k*B<b-.05: add(m,t+k*B,pluck(x+tr,.6,1.4),.42)
-        t+=4*B;i+=1
-A0=F(C['A0']); nJ=F(C['nJ']); pop_=F(C['pop']); end_=F(C['end'])
-groove(0,A0-.15,0,5); groove(A0,F(C['n5b']),1)
-for k in range(int((nJ-F(C['n5b']))/(B/2))): add(m,F(C['n5b'])+k*B/2,pluck(60+min(k,18),.3),.2+.02*k)      # climbing pizzicato while the coins pile up
-groove(nJ+.25,F(C['n7h']),0,5)
-for i,x in enumerate((60,64,67,72,76,79,84)): add(m,F(C['n7h'])+i*.05,box(x+12,1.8),.35)
-groove(F(C['n7h'])+.1,F(sh['b4']),1,5)
-t=F(sh['b4'])                                                            # sly walking bass for Berto's question
-k=0
-while t<F(C['pop'])-.1: add(m,t,bass([45,48,50,51,52,51,50,48][k%8]),.6); add(m,t+B/2,shk(),.1); t+=B; k+=1
-def wah(f0,d): t=T(d); f=f0*2**(-.9*t/d/12)*(1+.012*np.sin(2*np.pi*5.5*t)); ph=2*np.pi*np.cumsum(f)/SR; x=sum(np.sin(k*ph)/k**1.1*np.exp(-((k*f0-(500+500*np.abs(np.sin(2*np.pi*2.2*t))))/600)**2) for k in range(1,10)); return x*np.minimum(1,t/.03)*np.minimum(1,(d-t)/.12)
-for i,(f0,d) in enumerate(((311,.32),(294,.32),(277,.32),(262,1.0))): add(m,end_+.12+i*.36,wah(f0,d),.8)
-groove(end_+1.75,D-.2,1)
+            for q,d,x in MEL[i%8]:
+                if t+q*B<b-.15: add(m,t+q*B,(box(x+12) if mel=='b' else piano(x+(12 if mel=='P' else 0))),(.42 if mel=='b' else .5)*g)
+        t+=3*B;i+=1
+def sad(a,b,g=1.,p=1,step=2.6):
+    t=a;i=0
+    while t<b-.2:
+        ch=SAD[i%4]; L=min(step+1,b-t+1)
+        for x,v in zip(ch,(.2,.07,.07,.07)): add(m,t,strg(x,L),v*g)
+        if p:
+            for k,x in enumerate((ch[3]+12,ch[2]+12,ch[1]+12)): 
+                if t+.15+k*step/3.2<b: add(m,t+.15+k*step/3.2,piano(x),.34*g)
+        t+=step;i+=1
+def drone(a,b,g=1.):
+    for x,v in((35,.4),(42,.18),(47,.1)): add(m,a,strg(x,b-a+.6),v*g)
+sad(0,c('o1')-.1,.9); waltz(c('o1'),c('ti')-.1,.78,'p',.95,None,4)
+waltz(c('ti'),c('m6')-.1,.56,'b',.8); waltz(c('m6'),c('m7')-.1,.6,'P',1.15,'p'); waltz(c('m7'),c('hu')-3.4,.62,None,.7,'g')
+for k,ch in enumerate(CHD[:4]):                                                    # bare pad under the hum
+    for x in ch[:3]: add(m,W['m7']['b']+.2+k*1.74,strg(x,2.6),.06)
+waltz(c('a4'),c('nx')-.1,.6,'p',.9,'g',4)
+for i_,x in enumerate((62,66,69,74)): add(m,c('a5')-.1+i_*.02,piano(x-12),.0)
+sad(c('a5')+.2,c('r3')-.2,.95)
+drone(c('r3')-.2,c('r3b')-.2,1.2)
+t=c('r3b');j=0
+while t<c('r5')-.3:                                                                # her days, a music box that keeps losing notes
+    for q,d,x in MEL[j%8]:
+        if t+q*.72<c('r5')-.3 and rng.random()>(t-c('r3b'))/(c('r5')-c('r3b'))*.75: add(m,t+q*.72,box(x+12,2.6),.42)
+    for x in CHD[j%8][:2]: add(m,t,strg(x,3),.07)
+    t+=3*.72;j+=1
+sad(c('r5'),c('m12')-.3,1.0); waltz(c('m12'),c('a9')-.1,.6,'p',.85,'g'); sad(c('a9'),W['m15']['a']-.2,.9)
+waltz(W['m15']['a']-.1,c('m16')-.1,.64,'P',1.15,'p',4); waltz(c('m16'),c('D0')-.1,.72,'b',.85,None)
+waltz(c('D0'),c('m19')-.1,.3778*1.5,'P',1.25,'g'); waltz(c('m19'),c('hm')-.2,.7,None,.8,None,4)
+for k in(0,1):
+    for x in CHD[k][:3]: add(m,c('hm')+k*1.74,strg(x,2.6),.06)
+waltz(c('a10'),c('m20')-.05,.56,None,.7,'g')
+drone(F(C['DR'])+.4,c('r6'),.7)
+for k in range(5): add(m,c('m20b')+1.2+k*1.9,piano((66,65,62,61,59)[k]),.35)
+drone(c('r6'),c('z1'),1.0)
+t=c('r6');k=0
+while t<c('z1')-.3:                                                                # strings that climb, slowly
+    add(m,t,strg(59+k,2.6),.06+.012*k); add(m,t,strg(66+k,2.6),.03+.01*k); t+=1.45;k+=1
+for q,d,x in((0,2,69),(2,1,71),(3,2,74),(5,1,71)): add(m,c('m21b')+q*.62,box(x+12,2.4),.35)  # his tune, over his photograph
+for q,x in((0,57),(1.4,59),(2.1,62)): add(m,c('z1')+.3+q,strg(x-12,2.4),.3)
+drone(c('z1'),D-.6,1.3); add(m,c('z2')+.05,piano(38,3.4),.9); add(m,c('z2')+.05,piano(45,3.4),.5)
 dk=np.ones(n); tt=np.arange(n)/SR
-for l in L: dk=np.minimum(dk,np.interp(tt,[l['a']-.25,l['a']-.02,l['b'],l['b']+.35],[1,.6,.6,1]))
-m*=dk*np.interp(tt,[0,D-.5,D-.02,999],[1,1,0,0])
+for l in L: dk=np.minimum(dk,np.interp(tt,[l['a']-.3,l['a']-.02,l['b'],l['b']+.45],[1,.62,.62,1]))
+m*=dk*np.interp(tt,[0,.3,D-.7,D-.05,999],[.3,1,1,0,0])
 # ---------------- sound effects ----------------
 s=np.zeros(n)
-def tick2(): t=T(.06); return np.sin(2*np.pi*1500*t)*np.exp(-90*t)
-def boing(): t=T(.6); return np.sin(2*np.pi*np.cumsum(180+120*np.sin(2*np.pi*9*t)*np.exp(-4*t)+160*t)/SR)*np.exp(-5*t)
-def puff(): return bp(noise(.75),500,2600)*np.sin(np.pi*T(.75)/.75)**1.5
+def hum(bars,B,tr,limit,fem):                                                      # closed-mouth humming, synthetic
+    N_=int(limit*SR); f=np.zeros(N_); e=np.zeros(N_)
+    for i,b in enumerate(bars):
+        for q,d,x in b:
+            a_=int((i*3+q)*B*SR); z_=min(N_,int((i*3+q+d)*B*SR))
+            if a_<N_: f[a_:z_]=hz(x+tr); u=np.linspace(0,1,z_-a_); e[a_:z_]=np.minimum(1,u*(z_-a_)/SR/.09)*np.minimum(1,(1-u)*(z_-a_)/SR/.1)*.75+.25
+    f[f==0]=f[f>0][-1]; f=lp(np.pad(f,(SR//2,SR//2),'edge'),7)[SR//2:SR//2+N_]; t=np.arange(N_)/SR
+    f*=1+.007*np.sin(2*np.pi*5.1*t)*np.minimum(1,t/.6); ph=2*np.pi*np.cumsum(f)/SR
+    x=sum(np.sin(k*ph)*(np.exp(-((k*f-260)/(230 if fem else 200))**2)+.10*np.exp(-((k*f-1050)/280)**2)+.05*np.exp(-((k*f-2200)/400)**2)) for k in range(1,16))
+    x+=.02*bp(rng.standard_normal(N_),300,1800); return x*e*np.minimum(1,t/.15)*np.minimum(1,(limit-t)/.7).clip(0)
+hs=W['m7']['b']+.25; H1=hum(MEL[:4],.58,-12,W['a4']['a']-hs-.25,0); H2=hum(MEL[:3],.58,0,W['a10']['a']-c('hm')-.35,1)
+V=np.zeros(n); add(V,hs,H1/np.abs(H1).max()); add(V,c('hm')+.15,H2/np.abs(H2).max()*np.interp(T(len(H2)/SR+.001)[:len(H2)],[0,2.5],[.55,1]))
+def sea(d): t=T(d); x=noise(d); return (lp(x,700)*2.2*(.35+.65*np.sin(np.pi*t/5.2)**4)+bp(x,900,5000)*.6*np.sin(np.pi*(t/5.2-.08))**8)
+def rainy(d): x=noise(d); return (bp(x,900,8000)*.8+lp(x,500)*.8)*np.minimum(1,T(d)/.5)*np.minimum(1,(d-T(d))/.4).clip(0)
+def cricket(d): t=T(d); return np.sin(2*np.pi*4300*t)*(np.sin(2*np.pi*27*t)>0)*(np.sin(2*np.pi*1.4*t)>.2)*np.minimum(1,t)*np.minimum(1,(d-t)).clip(0)
 def bird(k): t=T(.16); return np.sin(2*np.pi*np.cumsum(2700+k*350+900*np.sin(2*np.pi*13*t))/SR)*np.sin(np.pi*t/.16)
-def ding(): return box(88,1.4)+.7*box(95,1.4)
-def scratch(): t=T(.16); return bp(noise(.16),1800,6500)*np.sin(np.pi*t/.16)
-def meow(): t=T(.55); f=np.interp(t,[0,.15,.55],[520,760,430]); ph=2*np.pi*np.cumsum(f)/SR; return sum(np.sin(k*ph)/k**1.2 for k in range(1,6))*np.sin(np.pi*t/.55)**.8
-for f in map(int,open('work/trs.txt').read().split(',')): add(s,F(f-4),whoosh(),.4)
-amb=lp(noise(D),900); s[:len(amb)]+=amb*.03
-for i in range(int(D/1.7)):
-    t=i*1.7+rng.random(); 
-    if not F(C['n5b'])-.3<t<nJ: [add(s,t+j*.19,bird(rng.integers(0,4)),.1) for j in range(rng.integers(1,4))]
-for t in((C['t0']+9)/30,nJ+.3): add(s,t,boing(),.7); add(s,t+.12,flutter(2.0),.5)
-add(s,F(C['t0'])+.3,hit(),.5); add(s,nJ+.3,hit(),.6)
-for i in('b1','b2','b3','b4'): add(s,F(C[i]+{'b1':10,'b2':8,'b3':12,'b4':12}[i]),puff(),.55)
-for t in(wd('b1',0),wd('b2',1),wd('n3',0),wd('n3',4),wd('b3',1),wd('n5',0),wd('n5',4),wd('n5',7),wd('n5',12)): add(s,t,pop(),.6)
-for t in(wd('n3',6),wd('n6',2),wd('tr',2)): add(s,t-.05,coin(1),.7); add(s,t+.05,ding(),.35)
-for a_,b_ in((C['n3'],C['n3b']),(C['n5'],C['n5b'])):
-    for f in range(a_+6,b_-4,8): add(s,F(f),tick2(),.28)
-q=F(C['n5b'])
-while q<F(C['n6'])-.1: add(s,q,coin(rng.random()*4),.22); q+=.055
-for i in range(6): add(s,F(C['n7h'])+.1+i*.07,pop(),.4)
-add(s,F(C['n7h'])+.75,chime(),.6); add(s,F(C['n7e']),whoosh(.4,300,1500),.5); add(s,wd('n8',0),thud(),.5)
-add(s,pop_,pop(),1.6); add(s,pop_+.02,bp(noise(.12),900,7000)*np.exp(-40*T(.12))*3,.7); add(s,pop_+.3,boing(),.3)
-f=W['n9']['a']-.1
-while f<D-.5: add(s,f,scratch(),.3); f+=.23
-add(s,D-1.15,meow(),.45)
-def save(p,x):
-    x=x[:int(D*SR)]; x=x/np.abs(x).max()*.8; w=wave.open(p,'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x*32767).astype('<i2').tobytes())
-save('out/music.wav',m); save('out/sfx.wav',s)
+def static(d): return bp(noise(d),1200,4500)*(rng.random(int(d*SR))>.3)*np.sin(np.pi*T(d)/d)**.5
+def tapeclick(): return click()+.6*np.pad(click(),(int(.05*SR),0))[:len(click())]
+def lap(a_,b_,x,g): add(s,a_,x(b_-a_),g)
+for a_,b_,g in((0,c('o1'),.05),(c('o1'),c('ti'),.17),(c('ti'),c('m7'),.05),(c('nx'),c('r3'),.05),(c('m19'),c('z1'),.05),(F(C['D0']+2*C['DL']),F(C['D0']+3*C['DL']),.12),(F(C['D0']+5*C['DL']),F(C['D0']+6*C['DL']),.12)): lap(a_,b_,sea,g)
+lap(c('m7')-.2,c('nx'),rainy,.13); lap(F(C['D0']+3*C['DL']),F(C['D0']+4*C['DL']),rainy,.12); lap(c('r3')-.1,c('r3b'),rainy,.22); lap(c('z2')-.05,D-.05,rainy,.26)
+for a_,b_ in((c('r3b'),c('r4')),(c('m11'),c('m12')),(c('m16'),c('D0'))): lap(a_,b_,cricket,.035)
+for a_,b_ in((c('ti'),c('m2')),(c('r4'),c('r5')),(c('m12'),c('m16')),(c('m19'),c('a10'))):
+    t=a_
+    while t<b_-.5: add(s,t,bird(rng.integers(0,4)),.09); add(s,t+.2,bird(rng.integers(0,4)),.07); t+=1.1+1.4*rng.random()
+for f in map(int,open('work/trs.txt').read().split(',')): add(s,F(f-4),whoosh(),.3)
+for f in C['bolts']: add(s,F(f),hit(),.6); add(s,F(f)+.05,thunder(),.9)
+for k in range(5): add(s,c('m2')+.4+k*.75,rattle(),.18)                             # tools
+add(s,c('m2b')+.5,static(1.7),.2); add(s,W['m2']['words'][15]['a'],chime(),.3)
+for a_,b_ in((c('m3'),c('a1')-.2),(c('m8'),c('a5')-.3),(c('r1'),c('r1')+.6),(c('r2'),c('r2')+1.7),(c('m12'),c('m12')+.9),(c('m14'),c('a9')-.2),(c('hm'),c('a10')-.2)):
+    t=a_+.15
+    while t<b_: add(s,t,step(),.28); t+=.42
+add(s,W['a2']['a']+.2,chime(),.35); add(s,c('m6b')+1.1,static(.3),.22); add(s,F(int(W['m6']['words'][7]['a']*30)),chime(),.45)
+for k in range(4): add(s,c('m6b')+1.4+k*.72,heart(),.55)
+for q,d,x in sum([[(i*3+a,b,z) for a,b,z in bar] for i,bar in enumerate(MEL[:2])],[]):   # the mended radio sings
+    y=box(x+5,1.0); add(s,c('nx')+.05+q*.36,bp(y,600,3200),.5)
+add(s,c('a5')+.05,static(.35),.25)
+for f in C['pops']: add(s,F(f),chime(),.3); add(s,F(f)+.05,bp(noise(.5),2500,9000)*np.exp(-7*T(.5)),.25)
+add(s,c('r4'),whoosh(.6,300,1500),.3)
+add(s,W['m15']['b'],cloth(.5),.4); add(s,W['m15']['b']+.3,chime(),.4)
+add(s,c('m16')+.25,tapeclick(),1.0); lap(c('m16')+.35,c('m17b'),lambda d:bp(noise(d),1800,5200)*.5+.4*np.sin(2*np.pi*98*T(d)),.05); add(s,W['m17']['b']+.45,tapeclick(),1.0)
+for k in range(7): add(s,F(C['D0']+k*C['DL'])+.1,pop(),.4); add(s,F(C['D0']+k*C['DL'])+.12,box(74+[0,2,4,5,7,9,11][k],1.2),.4)
+add(s,F(C['DR']+8),thud(),1.0); add(s,F(C['DR']+8),rattle(),.6); add(s,F(C['DR']+16),rattle(),.3)
+for a_,b_,g in((c('m20b')+.3,W['a11']['a'],.5),(c('r6'),W['r6']['b'],.5),(c('z1'),c('z2')-.2,.8)):
+    t=a_
+    while t<b_: add(s,t,heart(),g); t+=.86
+add(s,c('r6')-.1,hit(),.45); add(s,W['a11']['words'][5]['a'],chime(),.35)
+add(s,F(C['SP']+7),thud(),1.0); add(s,F(C['SP']+7),bang(),.35)
+for k in range(6): add(s,F(C['SP']+9)+k*.13,thud(),.35-.04*k)
+add(s,c('r7')+2.9,sob(),.25); add(s,c('z1')-.05,hit(),.8)
+def save(p,x,nm=1):
+    x=x[:int(D*SR)]; x=x/np.abs(x).max()*.8 if nm else x; w=wave.open(p,'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x*32767).astype('<i2').tobytes())
+save('out/music.wav',m); save('out/sfx.wav',s); save('out/hum.wav',V)
