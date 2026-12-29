@@ -159,8 +159,8 @@ const OG = document.getElementById('o').getContext('2d');
 window.renderFrame = (f) => {
   const S = shotAt(f), hid = hideFor(S), w = { f, ...worldAt(f) }, T = transAt(f, TRANSITIONS);
   const st0 = camFromKeys(S.cam, f), st = { ...st0, fov: st0.fov * T.fov, roll: (st0.roll || 0) + (T.roll || 0) };
-  let sh = T.shake ? [T.shake * Math.sin(f * 3.1), T.shake * Math.cos(f * 2.3)] : [0, 0];
-  for (const [at, amp] of S.kicks || []) { const k = kick(f, at, amp); sh = [sh[0] + k * 0.6, sh[1] + k]; }
+  // no camera shake at all (user, 2026-12-29): the camera only glides forward/back/sideways; kicks and shake are ignored
+  const sh = [0, 0];
   for (const k in CH) CH[k].root.visible = false; for (const k in PR) PR[k].visible = false;
   const acts = actorsAt(f, H, CH).concat(window.__extraActs || []);
   if (window.__poseOv) for (const a of acts) if (a.c === window.__poseOv.c) Object.assign(a, window.__poseOv);
@@ -187,6 +187,10 @@ window.renderFrame = (f) => {
     const push = Math.min(0.0006 * tIn, 0.07) * (S.noPush ? 0 : 1), hs = 0.012 * Math.min(2.5, Math.max(1, dist * 0.35));
     st.pos = [P[0] + dx * push + hs * Math.sin(f * 0.037 + 1), P[1] + dy * push + hs * 0.6 * Math.sin(f * 0.051 + 2), P[2] + dz * push + hs * Math.sin(f * 0.029 + 3)];
     st.look = [L[0] + hs * 0.4 * Math.sin(f * 0.031), L[1] + hs * 0.3 * Math.sin(f * 0.043 + 1), L[2] + hs * 0.4 * Math.sin(f * 0.027 + 2)]; }
+  // smooth camera (user, 2026-12-29: no shaking): the raw path is averaged over nearby frames of the same shot, so a head that
+  // snaps between poses can never jolt the camera; it only glides forward/back/sideways
+  window.__raw = { pos: [...st.pos], look: [...st.look] }; if (window.__rawOnly) return;
+  if (window.__camSmooth) { st.pos = window.__camSmooth.pos; st.look = window.__camSmooth.look; }
   setCam(st, sh);
   if (S.track) { camera.updateMatrixWorld(true); TXT.forEach((t) => { if (t !== H.notice && part(t)) t.userData.cut = true; else t.userData.cut = false; }); } else TXT.forEach((t) => { t.userData.cut = false; });
   applyLight(S.light || 'street', S.at || [0, 0, 2], null, 0, S.span || 9);
@@ -198,7 +202,8 @@ window.renderFrame = (f) => {
   look.flash = L.flash || 0; Object.assign(look, T.look);
   Object.assign(look, { bloom: 0.28, rays: 0, dust: S.set === 'kbus' || S.set === 'kkalye' ? 0.1 : 0.3, warm: 0.12, time: f / 30, vig: 0.34 }, S.fx || {});
   if (L.fade) look.fade = Math.max(look.fade || 0, L.fade);
-  renderAll();
+  window.__cam = { pos: camera.position.toArray(), q: camera.quaternion.toArray(), shot: S.id };
+  if (!window.__probe) renderAll();
   OG.drawImage(document.getElementById('c'), 0, 0); drawOverlays(OG, f, STORY.OVERLAYS || []);
   return true;
 };
@@ -236,3 +241,11 @@ window.TOTAL = TOTAL;
 window.hideReport = () => STORY.SHOTS.map((S) => S.id + ":" + [...hideFor(S)].join(",") + " " + hideFor(S).frac.map((v, k) => v > 0 ? k + "=" + v : "").filter(Boolean).join(" "));
 window.CH = CH; window.CAM = camera;
 window.ready = true;
+
+{ const rf = window.renderFrame, K = 12, SG = 5;
+  window.renderFrame = (f) => { const S = shotAt(f), b = S.b ?? f, acc = { pos: [0, 0, 0], look: [0, 0, 0] }; let wsum = 0;
+    window.__rawOnly = true;
+    for (let k = -K; k <= K; k++) { const g = Math.min(b, Math.max(S.a, f + k)); rf(g); const w = Math.exp(-(k * k) / (2 * SG * SG)); wsum += w;
+      for (let i = 0; i < 3; i++) { acc.pos[i] += w * window.__raw.pos[i]; acc.look[i] += w * window.__raw.look[i]; } }
+    window.__rawOnly = false; window.__camSmooth = { pos: acc.pos.map((v) => v / wsum), look: acc.look.map((v) => v / wsum) };
+    const r = rf(f); window.__camSmooth = null; return r; }; }
