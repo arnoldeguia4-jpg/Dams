@@ -80,8 +80,8 @@ TKC('k9', A(9) - 4, 'kkalye', DU, 'kyJeromeKs', 90, -1, 0.42, 0.36, { deg: 34 })
 SH2('k9b', at(9, 0.62), Bn(9) + 6, 'kkalye', DU, [0.75, 0.45, 2.0], [0.3, 0.12, 0.95], 36, [0.7, 0.42, 1.85], [0.3, 0.12, 0.95], 32);
 SH2('k10', A(10) - 4, Bn(10) + 4, 'kkalye', DU, [0.2, 1.15, 6.6], [0.0, 0.8, 2.0], 42, [0.2, 1.1, 6.0], [0.0, 0.8, 3.4], 40);
 // ANG PAG-ALIS: the night Jerome left for Manila
-SH2('p11', A(11) - 18, at(11, 0.5), 'bahay', HO, [-1.45, 1.6, -0.55], [0.3, 1.05, -2.8], 54, [-1.4, 1.58, -0.7], [0.3, 1.05, -2.8], 50, { night: true });
-TKC('p11b', at(11, 0.5), 'bahay', HO, 'kyNanay', 0, 1, 0.48, 0.42, { deg: 30, night: true });
+SH2('p11', A(11) - 18, at(11, 0.5), 'bahay', HO, [0.9, 1.65, -0.3], [-0.2, 1.0, -3.0], 54, [0.8, 1.62, -0.5], [-0.2, 1.0, -3.0], 50, { night: true });
+TKC('p11b', at(11, 0.5), 'bahay', HO, 'kyNanay', 0, -1, 0.48, 0.42, { deg: 30, night: true });
 TKC('p12', A(12) - 4, 'bahay', HO, 'kyJeromeY', face(JY, NY), 1, 0.46, 0.4, { deg: 32, night: true });
 TKC('p13', A(13) - 4, 'bahay', HO, 'kyNanay', 0, -1, 0.46, 0.4, { deg: 30, night: true });
 TW('p14', A(14) - 10, 'bahay', HO, 'kyJeromeY', 'kyMarcoT', 1, 2.2, 1.9, { fov: 40, dy: -0.3, night: true, skew: 15 });
@@ -98,7 +98,7 @@ TKC('t20', A(20) - 4, 'bahay', DY, 'kyRamon', face(PR_, PM), 1, 0.48, 0.42, { de
 SH2('t21', A(21) - 6, at(21, 0.5), 'bahay', HO, [0.6, 1.45, -0.6], [-0.35, 0.95, -2.2], 46, [0.5, 1.4, -0.8], [-0.35, 0.95, -2.2], 42, { night: true });
 TKS('t21b', at(21, 0.5), 'bahay', HO, 'kyMarcoT', -160, 0.46, 0.4, { night: true, dy: -0.1 });
 // ANG PAGLAKI: the dorm in Manila, the tin, Joy
-SH2('g22', A(22) - 18, at(22, 0.55), 'kwarto', NT, [0.1, 1.6, 1.4], [1.2, 0.95, -0.9], 50, [0.2, 1.55, 1.1], [1.2, 0.95, -0.9], 46, { night: true });
+TKS('g22', A(22) - 18, 'kwarto', NT, 'kyMarco', 10, 0.75, 0.62, { night: true, dy: -0.05, fov: 40 });
 TKS('g22b', at(22, 0.55), 'kwarto', NT, 'kyMarco', 30, 0.42, 0.38, { night: true, dy: -0.1 });
 TKS('g23', A(23) - 4, 'kwarto', NT, 'kyMarco', 30, 0.44, 0.4, { night: true, dy: -0.1 });
 SH2('g24', A(24) - 6, at(24, 0.45), 'bahay', DY, [0.9, 1.6, -0.5], [-0.6, 1.0, -3.0], 50, [0.75, 1.55, -0.75], [-0.6, 1.0, -3.0], 46);
@@ -442,7 +442,7 @@ export const actorsAt = (f) => {
 
   // ======================= THE DORM =======================
   if (set === 'kwarto') { const R = at_(X.kwarto);
-    const m = sit('kyMarco', R([0.95, -0.9]), 90, 0.46, { seed: 2, ex: 'neutral', armL: 'read', armR: 'read' }); m.head = [-14, -20, 0];
+    const m = sit('kyMarco', R([0.95, -0.9]), 90, 0.46, { seed: 2, ex: 'neutral', armL: 'read', armR: 'read' }); m.head = [-14, -6 + 4 * Math.sin(f * 0.05), 0];
     if (is('g22', 'g22b')) prop('ledger', 'kyMarco', 'hand', 1, [0, 0.02, 0.08], { rx: -1.1, s: 1.2 });
     if (is('g23')) { m.ry = 40; m.armR = 'phone'; m.armL = 'lap'; m.ex = f % 100 < 50 ? 'smile' : 'neutral'; m.head = [0, -8 + 6 * Math.sin(f * 0.06), 0]; prop('phoneM', 'kyMarco', 'hand', 1, [0, 0.0, 0.03], { s: 1.0, read: false }); }
     return done(); }

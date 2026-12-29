@@ -1,21 +1,15 @@
-[page] [.WebGL-0xf4003b2800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-frame 2200 done (1/200) 18.95 s/f
-[page] [.WebGL-0xf4003b2800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-[page] [.WebGL-0xf4003b2800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-[page] [.WebGL-0xf4003b2800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
-frame 2209 done (10/200) 10.06 s/f
-frame 2219 done (20/200) 10.07 s/f
-frame 2229 done (30/200) 9.76 s/f
-frame 2239 done (40/200) 9.37 s/f
-frame 2249 done (50/200) 9.01 s/f
-frame 2259 done (60/200) 8.40 s/f
-frame 2269 done (70/200) 7.85 s/f
-frame 2279 done (80/200) 8.01 s/f
-frame 2289 done (90/200) 7.88 s/f
-frame 2299 done (100/200) 8.00 s/f
-frame 2309 done (110/200) 7.98 s/f
-frame 2319 done (120/200) 7.98 s/f
-frame 2329 done (130/200) 8.01 s/f
-frame 2339 done (140/200) 8.10 s/f
-frame 2349 done (150/200) 8.08 s/f
-frame 2359 done (160/200) 8.34 s/f
+[page] [.WebGL-0xa64003b9600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+frame 4600 done (1/200) 25.15 s/f
+[page] [.WebGL-0xa64003b9600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[page] [.WebGL-0xa64003b9600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[page] [.WebGL-0xa64003b9600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+frame 4609 done (10/200) 8.54 s/f
+frame 4619 done (20/200) 7.52 s/f
+frame 4629 done (30/200) 7.52 s/f
+frame 4639 done (40/200) 7.41 s/f
+frame 4649 done (50/200) 7.42 s/f
+frame 4659 done (60/200) 7.23 s/f
+frame 4669 done (70/200) 7.24 s/f
+frame 4679 done (80/200) 7.36 s/f
+frame 4689 done (90/200) 7.51 s/f
+frame 4699 done (100/200) 7.52 s/f
