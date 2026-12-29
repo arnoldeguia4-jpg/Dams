@@ -1,0 +1,32 @@
+MAGKANO ANG YOSI MO, PRE? : SCRIPT PARA SA BOSES
+(Ang [ ] ay emotion tags para sa ElevenLabs v3. Tanggalin kung ibang model ang gamit.)
+
+========== NESTOR (hindi naninigarilyo) -> nestor.mp3 ==========
+[curious] Pre, magkano ang isang stick ng yosi?
+[long pause]
+[curious] Ilang taon ka nang nagyoyosi, pre?
+[long pause]
+[thinking] [slowly] Tatlong daan animnapu't lima, times sampu... [confident] three thousand six hundred fifty days!
+[long pause]
+[curious] Ilang yosi ang nauubos mo sa isang araw, pre?
+[long pause]
+[thinking] [muttering] Lima, times sampung piso... singkwenta kada araw. Three thousand six hundred fifty, times fifty...
+[long pause]
+[shocked] [shouting] One hundred eighty-two thousand five hundred?!
+[long pause]
+[excited] [proud] Pre! Kung ipinatayo mo sana ng bahay 'yan, may sarili ka nang bahay!
+[long pause]
+[proud] Hindi, pre! Kahit kailan!
+[long pause]
+[embarrassed] [nervous laugh] Ah... eh... [quietly] wala, pre. Nangungupahan lang.
+
+========== BERTO (naninigarilyo) -> berto.mp3 ==========
+[relaxed] Sampung piso, pre.
+[long pause]
+[relaxed] Mga ten years na, pre.
+[long pause]
+[casual] Mga lima, pre.
+[long pause]
+[chuckles] [calm] Ikaw, pre... naninigarilyo ka ba?
+[long pause]
+[teasing] [smug] Eh, nasaan ang bahay mo?
