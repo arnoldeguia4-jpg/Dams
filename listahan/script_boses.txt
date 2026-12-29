@@ -1,0 +1,52 @@
+ANG LISTAHAN NI NANAY: SCRIPT PARA SA BOSES
+(Huwag basahin ang numero at ang nasa panaklong. Tumigil ng 2 segundo pagkatapos ng bawat numero.)
+
+========== PAOLO (lalaki, mga 27 anyos) -> paolo.mp3 ==========
+P1.  (sumisigaw, umiiyak sa galit)
+     Ayan na ang bayad ko! Hindi na kita nanay!
+P2.  (nagkukuwento, masakit ang loob)
+     Anong klaseng nanay... ang naniningil sa sarili niyang anak?
+P3.  (nagkukuwento, inaalala ang pagkabata)
+     Pitong taong gulang ako noon. Bawat ulam, bawat notbuk... may isinusulat siya sa listahan.
+P4.  (malungkot, nagtatampo)
+     Birthday ko, walang cake. Pero siya, nagsusulat na naman.
+P5.  (mapait)
+     Kaya nang magkatrabaho ako, siningil niya ako. Limang libo, buwan-buwan.
+P6.  (nagtataka)
+     Saan niya dinadala? Eh ang tsinelas niya... butas pa rin.
+P7.  (nagpipigil ng galit)
+     Hanggang isang gabi, napuno na ako.
+P8.  (mabigat, nagsisisi)
+     Umalis ako. Tatlong taon akong hindi umuwi.
+P9.  (mahina, kinakabahan)
+     Tapos isang araw, may dumating na kahon. Nasa loob... ang listahan.
+P10. (gulat, nanginginig)
+     Binuksan ko. Hindi pala utang ko ang nakasulat. Utang niya... sa akin.
+P11. (naiiyak)
+     At sa huling pahina, may passbook. Lahat ng perang ibinigay ko... nakapangalan sa akin.
+P12. (hinihingal, umiiyak)
+     Tumakbo ako pauwi.
+P13. (sumisigaw, natatakot)
+     Nay! Nay, nandito na po ako!
+P14. (humahagulgol, nakaluhod)
+     Ako po ang may utang, Nay. Habambuhay.
+P15. (payapa, nakangiti)
+     Ngayon, may bago kaming listahan. At ako na... ang nagsusulat.
+
+========== NANAY (babae) -> nanay.mp3 ==========
+N1.  (matanda, mahina, nanginginig, nagpipigil ng luha)
+     Kulang pa 'yan, anak.
+N2.  (bata pa, seryoso, may itinatago)
+     Isusulat ko 'to, ha. Para hindi ko makalimutan.
+N3.  (bata pa, naaawa, malambing)
+     Pasensya na, anak. Ililista ko na lang.
+N4.  (malamig, matigas)
+     Akin na ang pera, Paolo. Huwag mo nang itanong kung saan.
+N5.  (binabasa ang sulat, mabagal, naiiyak)
+     Utang ko kay Paolo. Isang cake, noong pito siya. Isang bagong sapatos. Isang yakap... noong napagalitan ko siya.
+N6.  (matanda, nakangiti habang umiiyak)
+     Pambili mo ng bahay, anak. Kulang pa 'yan... sa lahat ng utang ko sa 'yo.
+N7.  (matanda, nagulat, malambing)
+     Paolo? Kumain ka na ba?
+N8.  (matanda, umiiyak sa tuwa)
+     Bayad na, anak. Umuwi ka na, eh.
