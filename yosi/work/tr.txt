@@ -1,0 +1,15 @@
+gemini-3.1-flash-lite
+0:00 - 0:02 | Male A | Pre, magkano ang isang stick ng yosi? | Neutral
+0:04 - 0:06 | Male A | Ilang taon ka nang nagyo-yosi, pre? | Neutral
+0:07 - 0:13 | Male A | Tatlong daan animnapu't lima times sampu... 3,650 days. | Neutral
+0:15 - 0:17 | Male A | Ilang yosi ang nauubos mo sa isang araw, pre? | Neutral
+0:18 - 0:26 | Male A | Lima times sampung piso, singkwenta kada araw. 3,650 times 50. | Neutral
+0:27 - 0:29 | Male A | 182,500? | Surprised
+0:30 - 0:34 | Male A | Pre, kung ipinatayo mo sana ng bahay 'yan, may sarili ka nang bahay! | Excited
+0:35 - 0:37 | Male A | Hindi, pre, kahit kailan! | Amused
+0:38 - 0:42 | Male A | Ah, eh, wala pre, nangungupahan lang. | Amused
+0:42 - 0:44 | Male A | Sampung piso, pre. | Neutral
+0:45 - 0:46 | Male A | Mga 10 years na, pre. | Neutral
+0:47 - 0:48 | Male A | Mga lima, pre. | Neutral
+0:49 - 0:52 | Male A | Ikaw, pre, naninigarilyo ka ba? | Curious
+0:53 - 0:54 | Male A | Eh, nasaan ang bahay mo? | Curious
