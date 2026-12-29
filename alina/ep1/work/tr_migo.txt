@@ -1,0 +1,21 @@
+gemini-3.1-flash-lite
+00:00-00:06 | male | May babaeng minahal ko at araw-araw kailangan kong magpakilala ulit sa kanya. | sad
+00:07-00:14 | male | Ako si Migo, taga-ayos ng mga sirang radyo. Tahimik ang buhay ko, masanay akong makinig kaysa magsalita. | neutral
+00:15-00:18 | male | Hanggang isang hapon, may babaeng pumasok sa talyer ko. | neutral
+00:19-00:22 | male | "Iwan mo muna, bukas kakanta na ulit yan." | happy
+00:23-00:24 | male | Migo! | happy
+00:24-00:28 | male | Tumawa siya at parang may radyom biglang umandar sa loob ng dibdib ko. | happy
+00:29-00:35 | male | Umulan non kaya hindi siya nakauwi agad. Habang naghihintay, napahuni ako ng lumang kanta. | neutral
+00:35-00:37 | male | "Alina! Ayos na ang radyo mo." | excited
+00:38-00:41 | male | "Ako to, si Migo. Kahapon lang nandito ka." | curious
+00:42-00:44 | male | "Ano po ang ibig ninyong sabihin?" | confused
+00:44-00:51 | male | Sinubukan ko, isang gabi. Pero paano mo kakalimutan ang taong nakalimot sa'yo nang hindi niya gusto? | sad
+00:52-00:55 | male | Magandang umaga, ako si Migo. Nag-aayos ako ng radyo. | neutral
+00:56-00:59 | male | Oo, dalawang beses na, pero ayos lang, pwede nating ulitin. | happy
+01:00-01:05 | male | Bawat sirang radyo, may himig pa rin sa loob. Kailangan lang ng taong matiyagang makikinig. | hopeful
+01:06-01:10 | male | Ede magpapakilala ulit ako, araw-araw kung kailangan. | happy
+01:10-01:14 | male | Kaya bawat gabi, nagre-record ako ng isang tape para sa kanya. | happy
+01:14-01:21 | male | "Alina, kung naririnig mo ito, ako si Migo. Kahapon tumawa ka at 'yun ang pinakamagandang narinig ko." | emotional
+01:22-01:29 | male | Pitong araw, pitong beses kaming nagkakilala, pitong beses niya ako nakalimutan hanggang sa ikawalong umaga. | sad
+01:30-01:33 | male | Sandali, yang hinuhuni mo, saan mo narinig yan? | confused
+01:33-01:38 | male | "Sa tatay ko po, bago siya namatay sa dagat, dalawang taon na ang nakalipas." | sad

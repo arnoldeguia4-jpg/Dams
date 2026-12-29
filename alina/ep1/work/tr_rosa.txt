@@ -1,0 +1,8 @@
+gemini-3.1-flash-lite
+0:00 - 0:02 | Female | Alina, mauna ka na sa labas. | Concerned
+0:03 - 0:06 | Female | Huwag kang magalit sa kanya, hindi niya kasalanan. | Calm
+0:08 - 0:11 | Female | Dalawang taon na ang nakalipas na aksidente siya sa dagat. | Sad
+0:12 - 0:17 | Female | Mula noon tuwing matutulog siya, nabubura ang buong araw niya. | Sad
+0:18 - 0:22 | Female | Pag-gising niya, wala na ang kahapon, wala ka na rin. | Sad
+0:23 - 0:26 | Female | Kaya kung mabuti kang tao, kalimutan mo na rin siya. | Calm
+0:27 - 0:34 | Female | Migo, kanino mo natutunan ang kantang yan? Diyos ko, ikaw ang anak niya. | Shocked

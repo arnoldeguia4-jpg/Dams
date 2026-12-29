@@ -1,0 +1,13 @@
+gemini-3.1-flash-lite
+0:0--0:5 | female | Kuya, maayos pa ba ito? Sa nanay ko po yan. Ayaw nang kumanta. | Sad
+0:6--0:9 | female | Talaga? Ako nga pala si Alina. Ikaw? | Excited
+0:10--0:12 | female | Ang tipid mo namang magsalita, Migo. | Amused
+0:13--0:15 | female | Ang ganda ng himig na 'yan. | Happy
+0:16--0:18 | female | Babalik ako bukas, Migo, pangako. | Sincere
+0:19--0:22 | female | Pasensya na po. Kilala ko po ba kayo? | Confused
+0:23--0:26 | female | Kahapon? Hindi ko po alam ang sinasabi ninyo. | Confused
+0:27--0:29 | female | Ako si Alina. Nagkita na ba tayo? | Curious
+0:30--0:33 | female | Alam mo ang nangyari sa akin at bumalik ka pa rin. | Emotional
+0:34--0:37 | female | Paano kung bukas hindi na naman kita kilala? | Anxious
+0:38--0:41 | female | Magandang umaga po! Bukas na po ba kayo? | Happy
+0:42--0:45 | female | Hindi ko alam. Pag gising ko, nandito na siya. | Sad
