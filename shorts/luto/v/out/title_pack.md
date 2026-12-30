@@ -37,7 +37,7 @@ Video by Dams Studio.
 
 ---
 
-# PART 2 (mga 2:55, ang finals, karma at ending)
+# PART 2 (mga 2:50, ang finals, karma at ending)
 
 ## 5 titles (with 5 hashtags each)
 
