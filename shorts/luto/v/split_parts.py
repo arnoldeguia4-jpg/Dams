@@ -43,10 +43,10 @@ def text_png(lines, out, badge=False):
     out_img.save(out)
 
 # ---------- end card picture ----------
-text_png([('ITUTULOY...', 150, (255, 214, 64), 560),
-          ('Mababawi kaya ni Celia', 76, (255, 255, 255), 760),
-          ('ang kuwaderno ni Nanay?', 76, (255, 255, 255), 850),
-          ('ABANGAN ANG PART 2!', 96, (255, 120, 80), 1180)], 'work/parts/card_text.png')
+text_png([('ITUTULOY...', 130, (255, 214, 64), int(os.environ.get('CARD_Y', 1220))),
+          ('Mababawi kaya ni Celia', 68, (255, 255, 255), int(os.environ.get('CARD_Y', 1220)) + 150),
+          ('ang kuwaderno ni Nanay?', 68, (255, 255, 255), int(os.environ.get('CARD_Y', 1220)) + 230),
+          ('ABANGAN ANG PART 2!', 88, (255, 120, 80), int(os.environ.get('CARD_Y', 1220)) + 380)], 'work/parts/card_text.png')
 text_png([('PART 2', 120, (255, 214, 64), 260)], 'work/parts/badge.png', badge=True)
 
 last = f'x/cliff/f{CUT - 1:04d}.jpg'
