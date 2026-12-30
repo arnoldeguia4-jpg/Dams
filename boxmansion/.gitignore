@@ -3,3 +3,5 @@ stills/
 out/*.wav
 work/*.log
 __pycache__/
+voice/user/
+voice.wav
