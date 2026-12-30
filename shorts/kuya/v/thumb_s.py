@@ -1,4 +1,4 @@
-# Thumbnails for "Hiniram Ko Lang": angry Lito at the rainy terminal + smiling Ben (inset).
+# Thumbnails for "Nasaan Ka Noon, Kuya?": angry Marco at the wake + sad Kuya Jerome in the rain (inset).
 # out/thumbnail_vertical.jpg (1080x1920) + out/thumbnail_youtube.jpg (1280x720). Never stretched: crops keep the aspect.
 import os
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance
@@ -23,25 +23,25 @@ def circle(src, box, size, ring=RED):
     out = Image.new('RGBA', (size + 28, size + 28), (0, 0, 0, 0)); d = ImageDraw.Draw(out)
     d.ellipse([0, 0, size + 27, size + 27], fill=INK); d.ellipse([6, 6, size + 21, size + 21], fill=ring)
     out.paste(c, (14, 14), m); return out
-FACE = tuple(int(v) for v in os.environ.get('FACE', '130,190,970,1030').split(','))   # the full table (square crop)
+FACE = tuple(int(v) for v in os.environ.get('FACE', '160,200,940,980').split(','))   # the full table (square crop)
 
 os.makedirs('out', exist_ok=True)
 # ---- vertical: hero pushed down 280 px (top band holds the title, never over his head); kiss inset bottom-right below his chin
-V = Image.new('RGBA', (1080, 1920), INK + (255,)); V.paste(HERO.crop((0, 0, 1080, 1620)), (0, 300))
+V = Image.new('RGBA', (1080, 1920), INK + (255,)); V.paste(HERO.crop((0, 260, 1080, 1880)), (0, 300))
 V = band(V, 0, 470, 255, 0); V = band(V, 1600, 1920, 0, 245)
 V.alpha_composite(circle(CARLA, FACE, 330, YEL), (700, 1240))
 d = ImageDraw.Draw(V)
-s = '"MAGNANAKAW KA, BEN!"'; text(d, (540, 110), s, fit(s, 120, 1010), WHITE, stroke=9)
-s = 'SIGAW KO SA KAIBIGAN KO'; text(d, (540, 245), s, fit(s, 120, 1000), YEL)
-d.rounded_rectangle([40, 1560, 470, 1640], 20, fill=RED, outline=INK, width=6); text(d, (255, 1602), 'HINIRAM KO LANG', fit('HINIRAM KO LANG', 60, 390), WHITE, stroke=5)
-s = 'PERO SIYA PALA ANG NAGLIGTAS SA AKIN'; text(d, (540, 1810), s, fit(s, 130, 1010), YEL)
+s = '"UMALIS KA, KUYA!"'; text(d, (540, 110), s, fit(s, 120, 1010), WHITE, stroke=9)
+s = 'PINALAYAS KO SA LAMAY NI NANAY'; text(d, (540, 245), s, fit(s, 120, 1000), YEL)
+d.rounded_rectangle([40, 1560, 470, 1640], 20, fill=RED, outline=INK, width=6); text(d, (255, 1602), 'NASAAN KA NOON?', fit('NASAAN KA NOON?', 60, 390), WHITE, stroke=5)
+s = 'HANGGANG NABASA KO ANG SULAT'; text(d, (540, 1810), s, fit(s, 130, 1010), YEL)
 V.convert('RGB').save('out/thumbnail_vertical.jpg', quality=92)
 # ---- YouTube: hero cropped (no stretching) on the left, dark panel on the right with the kiss inset and the text
 H = Image.new('RGBA', (1280, 720), INK + (255,))
 H.paste(HERO.crop((0, 200, 1080, 1415)).resize((640, 720)), (0, 0))
 H.alpha_composite(circle(CARLA, FACE, 280, YEL), (816, 18))
 d = ImageDraw.Draw(H)
-for k, (s_, sz, col, st) in enumerate([('"MAGNANAKAW', 70, WHITE, 6), ('KA, BEN!"', 70, WHITE, 6), ('PERO SIYA PALA', 70, YEL, 7), ('ANG NAGLIGTAS', 70, YEL, 7)]):
+for k, (s_, sz, col, st) in enumerate([('"UMALIS KA,', 70, WHITE, 6), ('KUYA!"', 70, WHITE, 6), ('HANGGANG NABASA', 70, YEL, 7), ('KO ANG SULAT', 70, YEL, 7)]):
     text(d, (960, 368 + k * 86), s_, fit(s_, sz, 600), col, stroke=st)
 H.convert('RGB').save('out/thumbnail_youtube.jpg', quality=92)
 print('out/thumbnail_vertical.jpg out/thumbnail_youtube.jpg')
