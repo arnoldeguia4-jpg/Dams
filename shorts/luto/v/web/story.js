@@ -252,7 +252,7 @@ export const actorsAt = (f) => {
   if (set === 'hall') { const Hh = at_(X.hall);
     AUD.forEach((c, i) => { const p = SEATS[i]; const o = sit(c, Hh(p), 180, 0.46, { seed: 40 + i, ex: 'neutral' }); o.head = [3 * Math.sin(f * 0.02 + i), 6, 0];
       if (f > A(52) && f < A(53)) o.ex = 'shock'; if (f > A(58) && f < A(62)) o.ex = 'shock'; if (f >= A(62)) o.ex = 'angry'; if (is('a1') || f > A(49) && f < A(50)) { o.ex = 'grin'; if ((f + i * 13) % 50 < 25) o.armL = o.armR = 'clap'; } });
-    const isl = is('n61', 'n62', 'n62b') ? stand('luIslawH', Hh(ISA), 180, { seed: 7, ex: 'angry', armL: 'relax', armR: 'point' }) : sit('luIslawH', Hh(ISA), 180, 0.46, { seed: 7, ex: 'sad' });
+    const isl = is('n61', 'n62', 'n62b') ? stand('luIslawH', Hh([ISA[0], ISA[1] + 0.55]), 180, { seed: 7, ex: 'angry', armL: 'relax', armR: 'point' }) : sit('luIslawH', Hh(ISA), 180, 0.46, { seed: 7, ex: 'sad' });
     if (is('n61')) { tremble(isl, 0.6); isl.armR = f % 70 < 40 ? 'point' : 'chest'; }
     const c = stand('luCeliaF', Hh(CS, DK), 0, { seed: 2, ex: 'neutral', armL: 'relax', armR: 'relax' });
     const a = stand('luAmandaG', Hh(AS, DK), 0, { seed: 5, ex: 'grin', armL: 'hips', armR: 'relax' });
@@ -292,13 +292,13 @@ export const actorsAt = (f) => {
       const isl = stand('luIslaw', K(IK), 0, { seed: 7, ex: 'neutral' }); work(isl, 0.6); isl.head = [0, 18, 0];
       if (!down) { const kid = sit('luCeliaK', K(SK), KID_RY, SKH, { seed: 3, ex: 'smile', armL: 'lap', armR: 'lap' }); look(kid, SK, PC, 40);
         if (is('b7')) { kid.armR = 'point'; look(p, PC, SK, 40); }
-        stand('luCook1', K([-0.55, -1.3]), 180, { seed: 8 }); work(L[L.length - 1], 0.8); }
+        stand('luCook1', K([0.75, -1.35]), 180, { seed: 8 }); work(L[L.length - 1], 0.8); }
       if (is('b6b', 'b8')) { p.armL = p.armR = 'read'; prop('book', 'luPacing', 'hand', 1, [0, 0.03, 0.07], { rx: -1.1, s: 1.0 }); p.head = [-6, 16, 0]; if (is('b8')) { p.ry = -40; look(p, PC, SK, 40); } }
       if (is('b9')) { p.ry = -30; look(p, PC, SK, 40); }
       if (is('b10') && !down) { const k = ss(win(f, at(10, 0.15), at(10, 0.45))); p.ex = 'sad'; p.armL = 'counter'; p.armR = 'face'; p.lean = 0.12 * k; p.head = [8 * Math.sin(f * 0.15) * k, 14 * k, 6 * k]; }
       if (down) { p.mode = 'kneel'; p.kneel = 1; p.ex = 'sleep'; p.armL = 'counter'; p.armR = 'relax'; p.head = [0, 30, 10]; p.lean = 0.2;
-        const ip = [-2.05, 0.5]; isl.x = K(ip)[0]; isl.z = ip[1]; isl.ry = face(ip, PC); isl.mode = 'kneel'; isl.kneel = 1; isl.armL = isl.armR = 'reach'; isl.ex = 'shock'; isl.head = [0, 10, 0];
-        stand('luCeliaK', K([-2.4, -0.3]), face([-2.4, -0.3], PC), { seed: 3, ex: 'cry', armL: 'reach', armR: 'face' }); }
+        const ip = [-2.1, 0.05]; isl.x = K(ip)[0]; isl.z = ip[1]; isl.ry = face(ip, PC); isl.mode = 'kneel'; isl.kneel = 1; isl.armL = isl.armR = 'reach'; isl.ex = 'shock'; isl.head = [0, 10, 0];
+        stand('luCeliaK', K([-0.8, -0.2]), face([-0.8, -0.2], PC), { seed: 3, ex: 'cry', armL: 'reach', armR: 'face' }); }
       if (is('b11')) { const am = walk('luAmandaY', A(11) - 8, A(11) + 20, [K(DR), K(AK)], { seed: 5, ex: 'angry', stride: 0.75, ry: face(AK, PC) }); if (!am.moving) { am.armR = f % 60 < 34 ? 'point' : 'open'; am.armL = 'hips'; look(am, AK, PC, 40); } }
       return done(); }
     // ---- the girl becomes a dishwasher ----
@@ -394,7 +394,7 @@ export const actorsAt = (f) => {
       return done(); }
     const inn = is('l38') && f < at(38, 0.6), gone = is('l38') && f < at(38, 0.2);
     const i = gone ? null : inn ? walk('luIslawH', at(38, 0.2), at(38, 0.6), [R([2.4, -0.7]), R(RI)], { seed: 7, ex: 'sad', stride: 0.55, ry: face(RI, RC) }) : stand('luIslawH', R(RI), face(RI, RC), { seed: 7, ex: 'sad', armL: 'chest', armR: 'relax' });
-    const cp = is('l38') ? [0.35, -0.4] : RC;
+    const cp = is('l38') ? [0.5, 0.0] : RC;
     const c = is('l38') ? stand('luCeliaP', R(cp), 90, { seed: 2, ex: 'shock' }) : sit('luCeliaP', R(RC), face(RC, RI), 0.48, { seed: 2, ex: 'sad', armL: 'lap', armR: 'lap' });
     const m = sit('luMika', R(RM), 20, 0.48, { seed: 6, ex: 'sad' }); look(m, RM, RI, 40);
     if (i && !i.moving) look(i, RI, RC, 30); look(c, cp, i ? RI : [1.7, -0.7], 40);
