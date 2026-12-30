@@ -1,0 +1,11 @@
+work/pc/
+work/patch/
+work/ptmp/
+work/seg_wm/
+work/seg/
+frames/
+out/*.mp4
+out/*.wav
+logs/
+stills/
+work/x.mp3

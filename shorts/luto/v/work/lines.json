@@ -1,0 +1,357 @@
+[
+{
+"id": 1,
+"spk": "CELIA",
+"text": "Labindalawang taon akong naghugas ng pinggan sa kusina ng babaeng nagnakaw ng luto ng nanay ko."
+},
+{
+"id": 2,
+"spk": "CELIA",
+"text": "Ngayong gabi, sa harap ng buong bansa, bubuksan na ang kahon."
+},
+{
+"id": 3,
+"spk": "AMANDA",
+"text": "Huwag! Huwag ninyong buksan 'yan!"
+},
+{
+"id": 4,
+"spk": "CELIA",
+"text": "At sa unang pagkakataon, nakita kong takot si Señora Amanda."
+},
+{
+"id": 5,
+"spk": "CELIA",
+"text": "Ako si Celia. Ang nanay ko, si Aling Pacing, ang kusinera ng \"Kusina ni Señora\" sa bayan namin."
+},
+{
+"id": 6,
+"spk": "CELIA",
+"text": "Bata pa ako, nakaupo na ako sa sako ng bigas sa sulok ng kusina, pinapanood siyang magluto. May lumang kuwaderno siyang laging nakaipit sa apron."
+},
+{
+"id": 7,
+"spk": "MIKA",
+"text": "Nay, ano po 'yang lagi n'yong sinusulat?"
+},
+{
+"id": 8,
+"spk": "CELIA",
+"text": "Ang sabi niya, \"Pamana ko 'to sa'yo, anak. Kapag wala na ako, ikaw na ang magluluto nito.\""
+},
+{
+"id": 9,
+"spk": "CELIA",
+"text": "Sa gilid ng bawat pahina, may maliit siyang drawing. Ako. Batang naka-ponytail, may hawak na sandok."
+},
+{
+"id": 10,
+"spk": "CELIA",
+"text": "Isang gabi ng Disyembre, nahilo si Nanay sa harap ng kalan. Puno ang restawran."
+},
+{
+"id": 11,
+"spk": "AMANDA",
+"text": "Mamaya na 'yan dalhin sa ospital! Sino'ng magluluto sa mga bisita ko?"
+},
+{
+"id": 12,
+"spk": "CELIA",
+"text": "Hatinggabi na nang maisakay siya sa traysikel. Hindi na siya umabot."
+},
+{
+"id": 13,
+"spk": "CELIA",
+"text": "Kinabukasan, hinanap ko ang kuwaderno niya sa kusina. Wala na."
+},
+{
+"id": 14,
+"spk": "AMANDA",
+"text": "Kawawa ka naman, iha. Dito ka na lang sa akin. Pero may utang ang nanay mo, ha? Sa gamot, sa ospital, sa libing."
+},
+{
+"id": 15,
+"spk": "CELIA",
+"text": "Sampung taong gulang ako nang maging tagahugas ako ng pinggan."
+},
+{
+"id": 16,
+"spk": "CELIA",
+"text": "Tuwing sahod, may kaltas. Tatlong daang piso. Nakasulat: \"Utang ni Pacing.\""
+},
+{
+"id": 17,
+"spk": "CELIA",
+"text": "Akala ko, isang taon lang. Labindalawang taon pala."
+},
+{
+"id": 18,
+"spk": "CELIA",
+"text": "Ilang buwan pagkamatay ni Nanay, sumikat ang restawran. Ang bagong ulam: \"Adobong Pamana ni Señora.\" Pumipila ang mga tao hanggang kanto."
+},
+{
+"id": 19,
+"spk": "CELIA",
+"text": "Hindi ko pa iyon natitikman. Bawal daw sa tagahugas ang ulam ng mga bisita."
+},
+{
+"id": 20,
+"spk": "CELIA",
+"text": "May anak na ako ngayon, si Mika, walong taon. Kami na lang dalawa."
+},
+{
+"id": 21,
+"spk": "MIKA",
+"text": "Nay, pwede po ba ako sa birthday ng apo ni Señora? Lahat po ng kaklase ko, imbitado."
+},
+{
+"id": 22,
+"spk": "CELIA",
+"text": "Isinama ko siya sa party. Hindi bilang bisita. Tagapulot ng kalat."
+},
+{
+"id": 23,
+"spk": "AMANDA",
+"text": "Sa kusina ang anak ng tagahugas! Nakakahiya sa mga bisita ko!"
+},
+{
+"id": 24,
+"spk": "MIKA",
+"text": "Nay... gutom na po ako."
+},
+{
+"id": 25,
+"spk": "CELIA",
+"text": "Kumuha ako ng tirang sarsa sa kawali para may ipang-ulam siya sa kanin. Tinikman ko muna kung mainit pa."
+},
+{
+"id": 26,
+"spk": "CELIA",
+"text": "At natigilan ako."
+},
+{
+"id": 27,
+"spk": "CELIA",
+"text": "Adobo sa gata, may dahon ng sili, at may tuyong kamias. Luto ni Nanay. Walang ibang nakakaalam ng kamias kundi kaming dalawa."
+},
+{
+"id": 28,
+"spk": "CELIA",
+"text": "Napatingin ako sa logo sa pinto. Batang naka-ponytail, may hawak na sandok."
+},
+{
+"id": 29,
+"spk": "CELIA",
+"text": "Kinabukasan, pumunta ako sa munisipyo."
+},
+{
+"id": 30,
+"spk": "EXTRA",
+"text": "Ma'am, naka-rehistro po ang resipe at ang logo sa pangalan ni Señora Amanda. Labindalawang taon na po."
+},
+{
+"id": 31,
+"spk": "CELIA",
+"text": "Labindalawang taon. Ilang linggo lang pagkamatay ni Nanay."
+},
+{
+"id": 32,
+"spk": "CELIA",
+"text": "Pagbalik ko, naghihintay na si Señora. Hawak niya ang bag ko."
+},
+{
+"id": 33,
+"spk": "AMANDA",
+"text": "Magnanakaw! Nawawala ang benta kahapon, nandito sa bag mo!"
+},
+{
+"id": 34,
+"spk": "CELIA",
+"text": "Ma'am, hindi ko po kinuha 'yan!"
+},
+{
+"id": 35,
+"spk": "AMANDA",
+"text": "Umalis ka na, bago kita ipakulong! At huwag na huwag kang lalapit sa restawran ko!"
+},
+{
+"id": 36,
+"spk": "CELIA",
+"text": "Alam na niya. At alam niyang alam ko na."
+},
+{
+"id": 37,
+"spk": "CELIA",
+"text": "Wala na akong trabaho. Naglako kami ni Mika ng kakanin sa palengke. Pinagtawanan kami ng mga dati kong katrabaho."
+},
+{
+"id": 38,
+"spk": "CELIA",
+"text": "Isang gabi, may kumatok sa amin. Si Mang Islaw, ang dating katulong ni Nanay sa kusina."
+},
+{
+"id": 39,
+"spk": "ISLAW",
+"text": "Celia, iha... labindalawang taon na akong hindi makatulog."
+},
+{
+"id": 40,
+"spk": "ISLAW",
+"text": "Nakita ko noong gabing 'yon. Kinuha ni Amanda ang kuwaderno sa apron ng nanay mo, habang nakahandusay pa siya sa sahig."
+},
+{
+"id": 41,
+"spk": "ISLAW",
+"text": "Sabi niya, kapag nagsalita ako, sisante ako. At wala nang tatanggap sa isang matanda."
+},
+{
+"id": 42,
+"spk": "CELIA",
+"text": "Mang Islaw, nasaan po ang kuwaderno?"
+},
+{
+"id": 43,
+"spk": "ISLAW",
+"text": "Nasa kahong bakal sa opisina niya. Ilalabas niya 'yon sa finals ng \"Lutong Pamana\" sa TV, bilang pamana raw ng lola niya."
+},
+{
+"id": 44,
+"spk": "ISLAW",
+"text": "Pagkatapos ng finals, ibebenta na niya ang resipe sa isang malaking kompanya. Sampung milyon."
+},
+{
+"id": 45,
+"spk": "CELIA",
+"text": "Isang linggo na lang."
+},
+{
+"id": 46,
+"spk": "CELIA",
+"text": "Si Mang Islaw ang nagpatala sa akin bilang huling hamon sa kampeon."
+},
+{
+"id": 47,
+"spk": "MIKA",
+"text": "Nay, ako po ang maghihiwa ng sibuyas. Kaya ko po 'to."
+},
+{
+"id": 48,
+"spk": "CELIA",
+"text": "Gabi-gabi, inulit ko ang luto ni Nanay. Walang kuwaderno. Alaala lang ng mga kamay niya."
+},
+{
+"id": 49,
+"spk": "EXTRA",
+"text": "Magandang gabi, Pilipinas! Ang kampeon, si Señora Amanda at ang kanyang Adobong Pamana! At ang hamon... isang tagahugas ng pinggan?"
+},
+{
+"id": 50,
+"spk": "AMANDA",
+"text": "Ikaw? Ang hinugasan mo ngang pinggan, may mantika pa."
+},
+{
+"id": 51,
+"spk": "CELIA",
+"text": "Hindi ako sumagot. Nagluto ako."
+},
+{
+"id": 52,
+"spk": "EXTRA",
+"text": "Magkapareho ang lasa! Hindi ko makilala kung alin ang alin!"
+},
+{
+"id": 53,
+"spk": "AMANDA",
+"text": "Kaya ipapakita ko ang ebidensya. Ang kuwaderno ng lola ko! Buksan ang kahon!"
+},
+{
+"id": 54,
+"spk": "CELIA",
+"text": "Bago po ninyo buksan, may itatanong ako. Sa unang pahina ng kuwaderno, ano po ang nakasulat?"
+},
+{
+"id": 55,
+"spk": "AMANDA",
+"text": "Ah... ang pangalan ng lola ko, siyempre!"
+},
+{
+"id": 56,
+"spk": "CELIA",
+"text": "Ang nakasulat po: \"Para sa anak kong si Celia. Huwag mong kalilimutan ang kamias. Nanay Pacing.\""
+},
+{
+"id": 57,
+"spk": "AMANDA",
+"text": "Huwag! Huwag ninyong buksan 'yan!"
+},
+{
+"id": 58,
+"spk": "CELIA",
+"text": "Pero nakabukas na ang kahon. Inilapit ng kamera ang unang pahina."
+},
+{
+"id": 59,
+"spk": "EXTRA",
+"text": "\"Para sa anak kong si Celia...\""
+},
+{
+"id": 60,
+"spk": "CELIA",
+"text": "At sa gilid, may drawing. Batang naka-ponytail, may hawak na sandok."
+},
+{
+"id": 61,
+"spk": "ISLAW",
+"text": "Ako ang saksi! Kinuha niya 'yan sa naghihingalong kusinera!"
+},
+{
+"id": 62,
+"spk": "CELIA",
+"text": "Kinansela ng kompanya ang sampung milyon nang gabi ring iyon. Isa-isang lumapit ang mga dating kusinera ni Amanda. Hindi lang pala ang luto ni Nanay ang ninakaw niya."
+},
+{
+"id": 63,
+"spk": "CELIA",
+"text": "Inilapag ko sa korte ang mga payslip ko. Isang daan at apatnapu't apat. Iisa ang nakasulat: \"Utang ni Pacing.\" Walang utang si Nanay. Kahit kailan."
+},
+{
+"id": 64,
+"spk": "CELIA",
+"text": "Isinara ang restawran. Naubos ang yaman niya sa mga kaso. Ibinalik sa akin ang resipe, ang pangalan, at ang logo."
+},
+{
+"id": 65,
+"spk": "CELIA",
+"text": "Makalipas ang isang taon, binuksan ko ang Kusina ni Pacing."
+},
+{
+"id": 66,
+"spk": "MIKA",
+"text": "Nay! Ang haba po ng pila! Hanggang kanto!"
+},
+{
+"id": 67,
+"spk": "CELIA",
+"text": "Sa gitna ng kusina, hindi sa sulok, may sako ng bigas. Doon nakaupo si Mika, may hawak na sandok, nanonood sa akin."
+},
+{
+"id": 68,
+"spk": "CELIA",
+"text": "At sa dingding, nakasabit ang lumang apron ni Nanay."
+},
+{
+"id": 69,
+"spk": "CELIA",
+"text": "Isang tanghali, may matandang babae sa pila. Lumang damit. Walang alahas. Si Amanda."
+},
+{
+"id": 70,
+"spk": "AMANDA",
+"text": "Isang order lang... ng adobo."
+},
+{
+"id": 71,
+"spk": "CELIA",
+"text": "Ito po, Ma'am. Libre na. Utang ni Pacing."
+}
+]
