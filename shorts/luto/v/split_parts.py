@@ -113,11 +113,11 @@ run('ffmpeg', '-y', '-v', 'error', '-i', SRC, '-i', 'work/parts/card.mp4', '-i',
     '-map', '[v]', '-map', '2:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p',
     '-c:a', 'aac', '-b:a', '192k', '-metadata', 'title=Luto ni Nanay - Part 1', '-movflags', '+faststart',
     'out/Luto_ni_Nanay_Part1.mp4')
-run('ffmpeg', '-y', '-v', 'error', '-i', SRC, '-loop', '1', '-framerate', str(FPS), '-i', 'work/parts/badge.png',
-    '-i', 'work/parts/p2.wav', '-filter_complex',
+run('ffmpeg', '-y', '-v', 'error', '-t', f'{t_hook:.4f}', '-i', SRC, '-loop', '1', '-framerate', str(FPS), '-i', 'work/parts/badge.png',
+    '-i', 'work/parts/p2.wav', '-ss', f'{P2 / FPS:.4f}', '-i', SRC, '-filter_complex',
     f"[1:v]format=rgba,fade=in:st=0.2:d=0.4:alpha=1,fade=out:st=3.4:d=0.5:alpha=1,trim=end=4[bd];"
     f"[0:v]trim=end_frame={HOOK},setpts=PTS-STARTPTS[h];[h][bd]overlay=0:0:eof_action=pass[hb];"
-    f"[0:v]trim=start_frame={P2},setpts=PTS-STARTPTS[r];[hb][r]concat=n=2:v=1:a=0[v]",
+    f"[3:v]setpts=PTS-STARTPTS[r];[hb][r]concat=n=2:v=1:a=0[v]",
     '-map', '[v]', '-map', '2:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p',
     '-c:a', 'aac', '-b:a', '192k', '-shortest', '-metadata', 'title=Luto ni Nanay - Part 2', '-movflags', '+faststart',
     'out/Luto_ni_Nanay_Part2.mp4')
