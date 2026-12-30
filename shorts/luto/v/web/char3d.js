@@ -155,6 +155,9 @@ const MOUTHS = {
   open: (g) => { g.beginPath(); g.ellipse(128, 160, 15, 13, 0, 0, 7); g.fillStyle = '#5a1e22'; g.fill(); g.stroke(); g.fillStyle = '#e46a72'; g.beginPath(); g.ellipse(128, 167, 9, 5, 0, 0, 7); g.fill(); },
   talkA: (g) => { g.beginPath(); g.moveTo(104, 152); g.quadraticCurveTo(128, 186, 152, 152); g.quadraticCurveTo(128, 160, 104, 152); g.fillStyle = '#5a1e22'; g.fill(); g.stroke(); },
   talkS: (g) => { g.beginPath(); g.moveTo(110, 156); g.quadraticCurveTo(128, 172, 146, 156); g.quadraticCurveTo(128, 160, 110, 156); g.fillStyle = '#5a1e22'; g.fill(); g.stroke(); },
+  // frown-open talk shapes (sad / angry / crying speakers): the corners go down, never a smile while shouting or crying
+  talkNS: (g) => { g.beginPath(); g.moveTo(112, 164); g.quadraticCurveTo(128, 150, 144, 164); g.quadraticCurveTo(128, 170, 112, 164); g.fillStyle = '#5a1e22'; g.fill(); g.stroke(); },
+  talkNA: (g) => { g.beginPath(); g.moveTo(104, 170); g.quadraticCurveTo(128, 136, 152, 170); g.quadraticCurveTo(128, 182, 104, 170); g.fillStyle = '#5a1e22'; g.fill(); g.stroke(); },
   talkO: (g) => { g.beginPath(); g.ellipse(128, 158, 10, 11, 0, 0, 7); g.fillStyle = '#5a1e22'; g.fill(); g.stroke(); },
   wobble: (g) => { g.beginPath(); g.moveTo(104, 160); for (let i = 1; i <= 6; i++) g.lineTo(104 + i * 8, 160 + (i % 2 ? -4 : 3)); g.stroke(); },
   laugh: (g) => { g.beginPath(); g.moveTo(92, 144); g.quadraticCurveTo(128, 206, 164, 144); g.closePath(); g.fillStyle = '#5a1e22'; g.fill(); g.stroke(); g.fillStyle = '#fff'; g.fillRect(100, 146, 56, 9); g.fillStyle = '#e46a72'; g.beginPath(); g.ellipse(128, 174, 14, 7, 0, 0, 7); g.fill(); },
@@ -178,7 +181,12 @@ const drawFace = (g, ex, talk, skin) => {
   if (E.tears) { g.fillStyle = 'rgba(120,190,255,0.85)'; for (const x of [70, 186]) { g.beginPath(); g.moveTo(x, 122); g.quadraticCurveTo(x - 8, 150, x, 160); g.quadraticCurveTo(x + 8, 150, x, 122); g.fill(); } }
   g.strokeStyle = '#4a1e1e'; g.lineWidth = 6; g.lineCap = 'round'; g.lineJoin = 'round';
   // talk: 1 small, 2 open A, 3 round O, 4 closed between words (keeps a smile/sad shape, never a grin/laugh/open)
-  let m = E.mouth; if (talk) m = ['', 'talkS', 'talkA', 'talkO', ['smile', 'sad', 'neutral'].includes(m) ? m : 'neutral'][talk] || m;
+  // shocked speakers scream (round / wide open); sad, angry, crying speakers talk with the corners down
+  const NEG = ['angry', 'sad', 'cry', 'hungry', 'moved', 'stern'];
+  let m = E.mouth;
+  if (talk) m = ex === 'shock' ? ['', 'talkO', 'open', 'talkO', 'open'][talk] || m
+    : NEG.includes(ex) ? ['', 'talkNS', 'talkNA', 'talkO', ['sad', 'neutral', 'wobble'].includes(m) ? m : 'sad'][talk] || m
+    : ['', 'talkS', 'talkA', 'talkO', ['smile', 'sad', 'neutral'].includes(m) ? m : 'neutral'][talk] || m;
   g.save(); g.translate(0, 46); MOUTHS[m](g); g.restore();
 };
 

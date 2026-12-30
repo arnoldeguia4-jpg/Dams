@@ -1,7 +1,7 @@
 #!/bin/bash
 # bash patch_seg.sh: splice re-rendered frames (work/patch/fNNNN.jpg) into the finished 600-frame segments in work/seg.
 # Each touched segment is decoded, the new frames (watermark added) replace the old ones, and it is re-encoded. Old seg kept as .bak until OK.
-set -e; cd "$(dirname "$0")"; CH=600; TMP=work/ptmp
+set -e; cd "$(dirname "$0")"; CH=${CH:-1500}; TMP=work/ptmp
 for seg in work/seg/s*.mp4; do
   s=$((10#$(basename "$seg" .mp4 | tr -d s))); e=$((s+CH-1))
   hits=$(ls work/patch | awk -v s=$s -v e=$e '{f=substr($0,2,length($0)-5)+0; if(f>=s&&f<=e)c++} END{print c+0}')
