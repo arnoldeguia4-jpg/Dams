@@ -1,22 +1,6 @@
-[page] [.WebGL-0xd140036b800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-frame 6000 done (1/200) 13.33 s/f
-[page] [.WebGL-0xd140036b800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-[page] [.WebGL-0xd140036b800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-[page] [.WebGL-0xd140036b800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
-frame 6009 done (10/200) 7.60 s/f
-frame 6019 done (20/200) 7.77 s/f
-frame 6029 done (30/200) 7.62 s/f
-frame 6039 done (40/200) 7.56 s/f
-frame 6049 done (50/200) 7.76 s/f
-frame 6059 done (60/200) 8.06 s/f
-frame 6069 done (70/200) 8.44 s/f
-frame 6079 done (80/200) 8.75 s/f
-frame 6089 done (90/200) 8.92 s/f
-frame 6099 done (100/200) 8.95 s/f
-frame 6109 done (110/200) 8.90 s/f
-frame 6119 done (120/200) 9.03 s/f
-frame 6129 done (130/200) 9.11 s/f
-frame 6139 done (140/200) 9.05 s/f
-frame 6149 done (150/200) 9.12 s/f
-frame 6159 done (160/200) 9.21 s/f
-frame 6169 done (170/200) 9.19 s/f
+[page] [.WebGL-0x94003c2800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+frame 11400 done (1/200) 11.76 s/f
+[page] [.WebGL-0x94003c2800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[page] [.WebGL-0x94003c2800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[page] [.WebGL-0x94003c2800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+frame 11409 done (10/200) 5.05 s/f
