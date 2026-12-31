@@ -24,6 +24,8 @@ for id,gap,k,ph in S:
     L.append(dict(id=id,who=WHO[k],a=W[0]['a'],b=W[-1]['b'],words=W)); clips.append((t,x)); t+=len(x)/SR
 N=int(round((t+TAIL)*30)); buf=np.zeros(int(N/30*SR)+SR)
 for s,x in clips: i=int(s*SR); buf[i:i+len(x)]+=x
+zb=L[-1]['b']+.13
+for q,g in ((.05,.8),(1.2,.6),(2.3,.35)): i=int((zb+q)*SR); x=clips[10][1][:max(0,len(buf)-i)]; buf[i:i+len(x)]+=g*x   # the user's own laugh returns, softer, in the last shot
 buf=buf[:int(N/30*SR)]; buf*=min(1,.85/np.abs(buf).max())
 w=wave.open('voice.wav','wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((buf*32767).astype('<i2').tobytes())
 lx=clips[10][1]; w=wave.open('work/laugh.wav','wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(lx/np.abs(lx).max()*.8,-1,1)*32767).astype('<i2').tobytes())

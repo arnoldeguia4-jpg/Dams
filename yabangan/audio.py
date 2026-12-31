@@ -130,7 +130,6 @@ add(s,c('sh'),rotor(c('k1')-c('sh'),.15,1.3),1.); add(s,c('k1'),rotor(D-c('k1'),
 add(s,W['1c']['a']-.05,hit(),.7); add(s,W['2c']['a']-.05,hit(),.7); add(s,c('z1')+1.1,cheer(2.4),.35); add(s,c('z1')+1.7,thud(),.5)
 # the user's own recorded laugh returns, softer, under the last shot
 w_=wave.open('work/laugh.wav'); lg=np.frombuffer(w_.readframes(w_.getnframes()),'<i2')/32768; lg=np.interp(np.arange(len(lg)*2)/2,np.arange(len(lg)),lg)
-for t0,g in ((c('z1')+.1,1.6),(c('z1')+1.3,1.25),(c('z1')+2.45,.8)): add(s,t0,lg,g)
 for nm,b in(('music',m),('sfx',s)):
     b=np.nan_to_num(b)[:int(D*SR)]; b=b/np.abs(b).max()*.8
     w=wave.open(f'out/{nm}.wav','wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((b*32767).astype('<i2').tobytes())
