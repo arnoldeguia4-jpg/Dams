@@ -1,0 +1,111 @@
+[Script Info]
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Nunito Black,104,&H00FFFFFF,&H00FFFFFF,&H00180C16,&H60000000,0,0,0,0,100,100,0,0,1,9,5,5,30,30,40,1
+Style: B,Nunito Black,96,&H00FFFFFF,&H00FFFFFF,&H00180C16,&H60000000,0,0,0,0,100,100,0,0,1,10,5,5,30,30,40,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:02.77,0:00:03.12,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H3A9CFF&}ALAM {\c&HFFFFFF&}MO {\c&HFFFFFF&}PRE,
+Dialogue: 0,0:00:03.12,0:00:03.30,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}ALAM {\c&H3A9CFF&}MO {\c&HFFFFFF&}PRE,
+Dialogue: 0,0:00:03.30,0:00:03.84,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}ALAM {\c&HFFFFFF&}MO {\c&H3A9CFF&}PRE,
+Dialogue: 0,0:00:03.90,0:00:04.51,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H3A9CFF&}ASENSADO {\c&HFFFFFF&}NA
+Dialogue: 0,0:00:04.51,0:00:04.66,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}ASENSADO {\c&H3A9CFF&}NA
+Dialogue: 0,0:00:04.66,0:00:05.12,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H3A9CFF&}TALAGA {\c&HFFFFFF&}ANG {\c&HFFFFFF&}ANAK
+Dialogue: 0,0:00:05.12,0:00:05.27,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}TALAGA {\c&H3A9CFF&}ANG {\c&HFFFFFF&}ANAK
+Dialogue: 0,0:00:05.27,0:00:05.57,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}TALAGA {\c&HFFFFFF&}ANG {\c&H3A9CFF&}ANAK
+Dialogue: 0,0:00:05.57,0:00:06.08,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H3A9CFF&}KO!
+Dialogue: 0,0:00:06.26,0:00:06.82,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H3A9CFF&}ENGINEER {\c&HFFFFFF&}NA
+Dialogue: 0,0:00:06.82,0:00:07.00,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}ENGINEER {\c&H3A9CFF&}NA
+Dialogue: 0,0:00:07.00,0:00:07.19,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H3A9CFF&}SIYA {\c&HFFFFFF&}NGAYON,
+Dialogue: 0,0:00:07.19,0:00:07.67,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}SIYA {\c&H3A9CFF&}NGAYON,
+Dialogue: 0,0:00:07.67,0:00:07.86,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H3A9CFF&}AT {\c&HFFFFFF&}BINILHAN
+Dialogue: 0,0:00:07.86,0:00:08.44,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}AT {\c&H3A9CFF&}BINILHAN
+Dialogue: 0,0:00:08.44,0:00:08.63,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H3A9CFF&}NIYA {\c&HFFFFFF&}NG
+Dialogue: 0,0:00:08.63,0:00:08.83,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}NIYA {\c&H3A9CFF&}NG
+Dialogue: 0,0:00:08.83,0:00:09.60,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H3A9CFF&}MAMAHALING
+Dialogue: 0,0:00:09.60,0:00:09.98,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H3A9CFF&}KOTSE {\c&HFFFFFF&}ANG
+Dialogue: 0,0:00:09.98,0:00:10.18,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}KOTSE {\c&H3A9CFF&}ANG
+Dialogue: 0,0:00:10.18,0:00:10.56,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H3A9CFF&}GIRLFRIEND
+Dialogue: 0,0:00:10.56,0:00:11.12,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H3A9CFF&}NIYA!
+Dialogue: 0,0:00:11.37,0:00:11.58,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&HFFC85A&}ANG {\c&HFFFFFF&}ANAK {\c&HFFFFFF&}KO
+Dialogue: 0,0:00:11.58,0:00:12.00,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}ANG {\c&HFFC85A&}ANAK {\c&HFFFFFF&}KO
+Dialogue: 0,0:00:12.00,0:00:12.21,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}ANG {\c&HFFFFFF&}ANAK {\c&HFFC85A&}KO
+Dialogue: 0,0:00:12.21,0:00:12.63,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&HFFC85A&}NAMAN {\c&HFFFFFF&}PRE,
+Dialogue: 0,0:00:12.63,0:00:13.21,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}NAMAN {\c&HFFC85A&}PRE,
+Dialogue: 0,0:00:13.28,0:00:14.04,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&HFFC85A&}PROFESSIONAL
+Dialogue: 0,0:00:14.04,0:00:14.42,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&HFFC85A&}DOCTOR {\c&HFFFFFF&}NA!
+Dialogue: 0,0:00:14.42,0:00:14.98,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}DOCTOR {\c&HFFC85A&}NA!
+Dialogue: 0,0:00:15.12,0:00:15.61,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&HFFC85A&}NAKARAANG
+Dialogue: 0,0:00:15.61,0:00:15.93,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&HFFC85A&}LINGGO {\c&HFFFFFF&}LANG,
+Dialogue: 0,0:00:15.93,0:00:16.15,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}LINGGO {\c&HFFC85A&}LANG,
+Dialogue: 0,0:00:16.15,0:00:16.64,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&HFFC85A&}BINILHAN {\c&HFFFFFF&}NIYA
+Dialogue: 0,0:00:16.64,0:00:16.80,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}BINILHAN {\c&HFFC85A&}NIYA
+Dialogue: 0,0:00:16.80,0:00:16.96,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&HFFC85A&}NG {\c&HFFFFFF&}HELICOPTER
+Dialogue: 0,0:00:16.96,0:00:17.61,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}NG {\c&HFFC85A&}HELICOPTER
+Dialogue: 0,0:00:17.61,0:00:17.78,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&HFFC85A&}ANG {\c&HFFFFFF&}GIRLFRIEND
+Dialogue: 0,0:00:17.78,0:00:18.10,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}ANG {\c&HFFC85A&}GIRLFRIEND
+Dialogue: 0,0:00:18.10,0:00:18.62,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&HFFC85A&}NIYA!
+Dialogue: 0,0:00:19.07,0:00:19.38,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H3A9CFF&}IKAW {\c&HFFFFFF&}PRE,
+Dialogue: 0,0:00:19.38,0:00:19.89,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}IKAW {\c&H3A9CFF&}PRE,
+Dialogue: 0,0:00:20.00,0:00:20.25,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H3A9CFF&}ANO {\c&HFFFFFF&}NA {\c&HFFFFFF&}ANG
+Dialogue: 0,0:00:20.25,0:00:20.37,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}ANO {\c&H3A9CFF&}NA {\c&HFFFFFF&}ANG
+Dialogue: 0,0:00:20.37,0:00:20.50,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}ANO {\c&HFFFFFF&}NA {\c&H3A9CFF&}ANG
+Dialogue: 0,0:00:20.50,0:00:20.75,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H3A9CFF&}NAABOT {\c&HFFFFFF&}NG {\c&HFFFFFF&}ANAK
+Dialogue: 0,0:00:20.75,0:00:20.87,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}NAABOT {\c&H3A9CFF&}NG {\c&HFFFFFF&}ANAK
+Dialogue: 0,0:00:20.87,0:00:21.12,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}NAABOT {\c&HFFFFFF&}NG {\c&H3A9CFF&}ANAK
+Dialogue: 0,0:00:21.12,0:00:21.59,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H3A9CFF&}MO?
+Dialogue: 0,0:00:22.19,0:00:22.54,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H7AF08A&}NAGING {\c&HFFFFFF&}BAKLA
+Dialogue: 0,0:00:22.54,0:00:22.89,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}NAGING {\c&H7AF08A&}BAKLA
+Dialogue: 0,0:00:22.89,0:00:23.07,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H7AF08A&}ANG {\c&HFFFFFF&}ANAK {\c&HFFFFFF&}KO
+Dialogue: 0,0:00:23.07,0:00:23.42,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}ANG {\c&H7AF08A&}ANAK {\c&HFFFFFF&}KO
+Dialogue: 0,0:00:23.42,0:00:23.59,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}ANG {\c&HFFFFFF&}ANAK {\c&H7AF08A&}KO
+Dialogue: 0,0:00:23.59,0:00:24.13,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H7AF08A&}PRE.
+Dialogue: 0,0:00:24.17,0:00:24.34,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H7AF08A&}SA {\c&HFFFFFF&}GAY {\c&HFFFFFF&}BAR {\c&HFFFFFF&}SIYA
+Dialogue: 0,0:00:24.34,0:00:24.51,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}SA {\c&H7AF08A&}GAY {\c&HFFFFFF&}BAR {\c&HFFFFFF&}SIYA
+Dialogue: 0,0:00:24.51,0:00:24.67,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}SA {\c&HFFFFFF&}GAY {\c&H7AF08A&}BAR {\c&HFFFFFF&}SIYA
+Dialogue: 0,0:00:24.67,0:00:24.84,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}SA {\c&HFFFFFF&}GAY {\c&HFFFFFF&}BAR {\c&H7AF08A&}SIYA
+Dialogue: 0,0:00:24.84,0:00:25.68,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H7AF08A&}NAGTATRABAHO
+Dialogue: 0,0:00:25.68,0:00:26.21,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H7AF08A&}NGAYON.
+Dialogue: 0,0:00:27.01,0:00:27.55,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&HFFC85A&}PASENSYA {\c&HFFFFFF&}NA
+Dialogue: 0,0:00:27.55,0:00:27.73,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}PASENSYA {\c&HFFC85A&}NA
+Dialogue: 0,0:00:27.73,0:00:28.27,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&HFFC85A&}PRE.
+Dialogue: 0,0:00:28.27,0:00:28.79,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&HFFC85A&}SIGURO
+Dialogue: 0,0:00:28.79,0:00:29.30,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&HFFC85A&}DISMAYADO {\c&HFFFFFF&}KA {\c&HFFFFFF&}SA
+Dialogue: 0,0:00:29.30,0:00:29.47,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}DISMAYADO {\c&HFFC85A&}KA {\c&HFFFFFF&}SA
+Dialogue: 0,0:00:29.47,0:00:29.64,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}DISMAYADO {\c&HFFFFFF&}KA {\c&HFFC85A&}SA
+Dialogue: 0,0:00:29.64,0:00:29.99,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&HFFC85A&}ANAK {\c&HFFFFFF&}MO {\c&HFFFFFF&}NGAYON.
+Dialogue: 0,0:00:29.99,0:00:30.16,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}ANAK {\c&HFFC85A&}MO {\c&HFFFFFF&}NGAYON.
+Dialogue: 0,0:00:30.16,0:00:30.69,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}ANAK {\c&HFFFFFF&}MO {\c&HFFC85A&}NGAYON.
+Dialogue: 0,0:00:31.04,0:00:32.21,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H7AF08A&}DISMAYADO?
+Dialogue: 0,0:00:32.36,0:00:32.93,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H7AF08A&}HINDI {\c&HFFFFFF&}AH!
+Dialogue: 0,0:00:32.93,0:00:33.56,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}HINDI {\c&H7AF08A&}AH!
+Dialogue: 0,0:00:33.56,0:00:33.72,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H7AF08A&}PROUD {\c&HFFFFFF&}PA {\c&HFFFFFF&}NGA
+Dialogue: 0,0:00:33.72,0:00:33.89,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}PROUD {\c&H7AF08A&}PA {\c&HFFFFFF&}NGA
+Dialogue: 0,0:00:33.89,0:00:34.05,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}PROUD {\c&HFFFFFF&}PA {\c&H7AF08A&}NGA
+Dialogue: 0,0:00:34.05,0:00:34.74,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H7AF08A&}AKO!
+Dialogue: 0,0:00:34.89,0:00:35.26,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H7AF08A&}KASI {\c&HFFFFFF&}DALAWA {\c&HFFFFFF&}ANG
+Dialogue: 0,0:00:35.26,0:00:35.81,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}KASI {\c&H7AF08A&}DALAWA {\c&HFFFFFF&}ANG
+Dialogue: 0,0:00:35.81,0:00:36.00,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}KASI {\c&HFFFFFF&}DALAWA {\c&H7AF08A&}ANG
+Dialogue: 0,0:00:36.00,0:00:36.37,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H7AF08A&}BOYFRIEND {\c&HFFFFFF&}NIYA.
+Dialogue: 0,0:00:36.37,0:00:36.92,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}BOYFRIEND {\c&H7AF08A&}NIYA.
+Dialogue: 0,0:00:37.12,0:00:37.29,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H7AF08A&}YUNG {\c&HFFFFFF&}ISA,
+Dialogue: 0,0:00:37.29,0:00:37.83,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}YUNG {\c&H7AF08A&}ISA,
+Dialogue: 0,0:00:37.83,0:00:38.28,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H7AF08A&}BINILHAN {\c&HFFFFFF&}SIYA
+Dialogue: 0,0:00:38.28,0:00:38.43,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}BINILHAN {\c&H7AF08A&}SIYA
+Dialogue: 0,0:00:38.43,0:00:38.58,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H7AF08A&}NG {\c&HFFFFFF&}MAMAHALING
+Dialogue: 0,0:00:38.58,0:00:39.18,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}NG {\c&H7AF08A&}MAMAHALING
+Dialogue: 0,0:00:39.18,0:00:39.83,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H7AF08A&}KOTSE.
+Dialogue: 0,0:00:40.18,0:00:40.35,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H7AF08A&}YUNG {\c&HFFFFFF&}ISA {\c&HFFFFFF&}NAMAN,
+Dialogue: 0,0:00:40.35,0:00:40.69,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}YUNG {\c&H7AF08A&}ISA {\c&HFFFFFF&}NAMAN,
+Dialogue: 0,0:00:40.69,0:00:41.20,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}YUNG {\c&HFFFFFF&}ISA {\c&H7AF08A&}NAMAN,
+Dialogue: 0,0:00:41.20,0:00:41.60,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H7AF08A&}BINIGYAN {\c&HFFFFFF&}SIYA
+Dialogue: 0,0:00:41.60,0:00:41.74,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}BINIGYAN {\c&H7AF08A&}SIYA
+Dialogue: 0,0:00:41.74,0:00:41.87,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H7AF08A&}NG {\c&HFFFFFF&}HELICOPTER!
+Dialogue: 0,0:00:41.87,0:00:42.76,C,,0,0,0,,{\an5\pos(540,1470)}{\c&HFFFFFF&}NG {\c&H7AF08A&}HELICOPTER!
+Dialogue: 0,0:00:45.88,0:00:46.63,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&H3A9CFF&}HA?!
+Dialogue: 0,0:00:46.70,0:00:47.87,C,,0,0,0,,{\an5\pos(540,1470)\fscx82\fscy82\t(0,80,\fscx104\fscy104)\t(80,130,\fscx100\fscy100)}{\c&HFFC85A&}ANO?!
+Dialogue: 1,0:00:00.00,0:00:02.25,B,,0,0,0,,{\an5\pos(540,330)\fscx70\fscy70\t(0,120,\fscx104\fscy104)\t(120,180,\fscx100\fscy100)\fad(0,120)}KANINONG ANAK\N{\c&H4AD8FF&\fs132}ANG PANALO?
