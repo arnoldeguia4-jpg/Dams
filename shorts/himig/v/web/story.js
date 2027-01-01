@@ -34,7 +34,7 @@ const SH2 = (id, a, b, set, light, p0, l0, v0, p1, l1, v1, o = {}) => { const T 
 // ===== places (local [x, z] in each set) =====
 // hall: stage deck top 1.07 (z -8.2..-5.0); Himig at the mic (0, -6.15); Ma'am Gina stage left; the audience faces -z; Nestor behind the mixer at the back (3.2, 5.15) facing -z;
 // the side aisle by the stage steps: Dory (5.3, -3.25), Nestor comes to (5.3, -1.9), Himig comes down the steps to (4.65, -2.45)
-const DK = 1.07, HM = [0, -6.15], GN = [-1.75, -5.75], NM = [3.2, 5.15], DS = [-1.5, -2.6], D2 = [5.3, -3.25], N2 = [5.3, -1.9], H2 = [4.65, -2.45];
+const DK = 1.07, HM = [0, -6.15], GN = [-1.75, -5.75], NM = [3.2, 5.15], DS = [-1.5, -2.6], D2 = [5.3, -3.25], N2 = [5.3, -1.9], H2 = [5.0, -2.35];
 const AUD = ['kkCr1', 'kkCr2', 'kkCr3', 'kkCr4', 'kkM1', 'kkM2', 'kkCl2', 'kkCl3', 'hrStud1', 'hrStud2', 'hmKid1', 'luGuest1', 'luGuest2', 'hmKid2'];
 const SEATS = [[-3.5, -2.6], [-2.5, -2.6], [1.5, -2.6], [2.5, -2.6], [3.5, -2.6], [-3.5, -1.5], [-2.5, -1.5], [-1.5, -1.5], [1.5, -1.5], [2.5, -1.5], [3.5, -1.5], [-2.5, -0.4], [1.5, -0.4], [-1.5, -0.4]];
 // kpista: deck top 0.8 (z -3.4..-0.8), the singer at the mic (0.05, -1.7), young Nestor with the guitar (-1.15, -1.95); the crowd below at z 0.6..2.2 facing -z
@@ -114,7 +114,7 @@ SH2('e33', A(33) - 4, Bn(33), 'house', HO, [0.65, 1.55, 3.4], [0.65, 1.1, 0.0], 
 TKC('e34', A(34) - 4, 'house', HO, 'lzH', 90, -1, 0.42, 0.36, { ...MEM2, night: true });
 TKC('e35', A(35) - 4, 'house', HO, 'nsWet', face(NH, SL), 1, 0.44, 0.4, { ...MEM2, night: true });
 SH2('e36', A(36) - 4, Bn(36), 'house', HO, [-0.5, 1.4, -1.3], [-1.0, 1.0, 0.5], 50, [-0.55, 1.4, -1.15], [-1.0, 1.0, 0.5], 46, { ...MEM2, night: true });
-SH2('e37', A(37) - 10, Bn(37) + 6, 'house', HO, [1.75, 1.5, 1.9], [-0.4, 1.15, 0.4], 50, [1.6, 1.48, 1.7], [0.6, 1.15, 0.6], 48, MEM2);
+SH2('e37', A(37) - 10, Bn(37) + 6, 'house', HO, [-0.4, 1.5, 1.55], [0.4, 1.15, 0.35], 52, [-0.2, 1.5, 1.5], [1.8, 1.15, 0.7], 50, MEM2);
 // ANG PANGALAWANG ASAWA
 SH2('f38', A(38) - 18, at(38, 0.6), 'lorna', HO, [-1.6, 1.6, 3.4], [-1.9, 1.3, 0.7], 44, [-1.75, 1.55, 2.9], [-1.9, 1.3, 0.7], 40, MEM2);
 TKC('f38b', at(38, 0.6), 'lorna', HO, 'marga', face([-1.3, 0.95], [-2.45, 0.9]), 1, 0.44, 0.4, MEM2);
@@ -158,7 +158,7 @@ TKS('i68', A(68) - 4, 'kwarto', HO, 'nsT', -20, 0.44, 0.4, { night: true, dy: -0
 TKS('i69', A(69) - 4, 'kwarto', HO, 'nsT', 15, 0.42, 0.36, { night: true, dy: -0.08 });
 TKS('i70', A(70) - 4, 'kwarto', HO, 'nsT', -15, 0.44, 0.4, { night: true, dy: -0.08 });
 TKS('i70b', at(70, 0.72), 'kwarto', HO, 'nsT', 20, 0.4, 0.34, { night: true, dy: -0.08 });
-SH2('i71', A(71) - 10, Bn(71) + 6, 'lorna', HO, [-0.1, 1.6, 3.3], [-0.1, 1.05, -0.3], 60, [-0.05, 1.58, 3.1], [-0.05, 1.05, -0.3], 58, { night: true });
+SH2('i71', A(71) - 10, Bn(71) + 6, 'lorna', HO, [-0.3, 1.6, 4.2], [-0.3, 1.05, -0.2], 60, [-0.25, 1.58, 4.0], [-0.25, 1.05, -0.2], 58, { night: true });
 // ANG PANADERYA (now)
 SH2('j72', A(72) - 18, at(72, 0.55), 'bakery', DY, [0.15, 1.9, 5.2], [0, 1.75, -1.2], 54, [0.12, 1.85, 4.4], [0, 1.75, -1.2], 52);
 TKC('j72b', at(72, 0.55), 'bakery', DY, 'lzP', 0, 1, 0.46, 0.4);
@@ -291,7 +291,7 @@ export const actorsAt = (f) => {
     // Dory in the front row, then by the side aisle
     if (!side) { const d = sit('dory', Hh(DS), 180, 0.46, { seed: 5, ex: 'smile' }); d.head = [0, 6, 0]; if (clap) clapper(d, 3); if (clap || is('a4', 'a5', 'a5b')) d.ex = 'moved'; }
     else { const DP = pre('h') ? [5.95, -2.7] : D2; const d = stand('dory', Hh(DP), pre('h') ? -60 : 0, { seed: 5, ex: 'neutral', armL: 'hold', armR: 'relax' }); prop('bag', 'dory', 'hand', -1, [0, -0.06, 0.03], { s: 0.6 }); look(d, DP, N2, 30);
-      const n = is('g47') ? walk('nsT', A(47) + 6, Bn(47) - 4, [Hh([4.2, 4.5]), Hh([5.2, 1.5]), Hh(N2)], { seed: 2, ex: 'sad', stride: 0.62, ry: 180 }) : stand('nsT', Hh(N2), 180, { seed: 2, ex: 'sad', armL: 'relax', armR: 'relax' });
+      const n = is('g47') ? walk('nsT', A(47) + 6, Bn(47) - 4, [Hh([4.0, 3.9]), Hh([5.2, 3.3]), Hh([5.3, 1.5]), Hh(N2)], { seed: 2, ex: 'sad', stride: 0.62, ry: 180 }) : stand('nsT', Hh(N2), 180, { seed: 2, ex: 'sad', armL: 'relax', armR: 'relax' });
       if (!n.moving) look(n, N2, D2, 30);
       if (is('g49')) { n.ex = 'shock'; n.armR = 'open'; tremble(n, 0.6); }
       if (is('g50')) { d.ex = 'stern'; d.armR = 'chest'; }
@@ -389,7 +389,7 @@ export const actorsAt = (f) => {
     if (is('c15')) { stand('lzH', Hs([0.75, -1.1]), -70, { seed: 5, ex: 'sad', armL: 'relax', armR: [1.2, 0.15, 0.35] }); return done(); }
     if (is('c16', 'c16b')) { const lz = stand('lzH', Hs(LK), 0, { seed: 5, ex: 'sad' }); stir(lz); lz.head = [0, 20, 0]; add({ p: 'champH', at: [X.house + 0.55, 0.75, -0.42], s: 1.2 });
       const n = sit('nsH', Hs(SR), -90, 0.45, { seed: 2, ex: 'neutral' }); eat(n); n.head = [0, 14, 0]; return done(); }
-    if (is('c18')) { const n = walk('nsH', A(18) + 4, Bn(18) - 10, [Hs([0.3, 0.7]), Hs([1.4, 0.75]), Hs(DOOR)], { seed: 2, ex: 'neutral', stride: 0.7, ry: 90 }); prop('guitar', 'nsH', 'spine', 1, [0.05, -0.05, -0.2], { rz: 0.5, s: 1.0 });
+    if (is('c18')) { const n = walk('nsH', A(18) + 4, Bn(18) - 10, [Hs([0.1, 0.35]), Hs([1.45, 0.35]), Hs(DOOR)], { seed: 2, ex: 'neutral', stride: 0.7, ry: 90 }); prop('guitar', 'nsH', 'spine', 1, [0.05, -0.05, -0.2], { rz: 0.5, s: 1.0 });
       const lz = stand('lzH', Hs(LK), 0, { seed: 5, ex: 'sad', armL: 'counter', armR: 'counter' }); look(lz, LK, [n.x - X.house, n.z], 50); return done(); }
     if (pre('c')) { const lz = stand('lzH', Hs(LH), face(LH, NH), { seed: 5, ex: 'smile', armL: 'relax', armR: 'relax' }); const n = stand('nsH', Hs(NH), face(NH, LH), { seed: 2, ex: 'neutral', armL: 'relax', armR: 'relax' });
       prop('guitar', 'nsH', 'spine', 1, [0.05, -0.05, -0.2], { rz: 0.5, s: 1.0 }); look(lz, LH, NH, 30); look(n, NH, LH, 30);
@@ -404,9 +404,9 @@ export const actorsAt = (f) => {
       if (envOnTable) add({ p: 'envW', at: [X.house + 0.82, 0.752, -0.1], ry: 20, s: 1.2 });
       if (is('e36')) { const lz = stand('lzH', Hs([-1.0, 0.55]), 180, { seed: 5, ex: 'sad' }); work(lz, 0.5); lz.head = [0, 22, 0]; add({ p: 'caseH', at: [X.house - 1.0, 0.47, 0.1], ry: 0, s: 1.0 });
         const n = stand('nsWet', Hs(NH), face(NH, [-1.0, 0.55]), { seed: 2, ex: 'stern', armL: 'cross', armR: 'cross' }); look(n, NH, [-1.0, 0.55], 20); return done(); }
-      if (is('e37')) { walk('nsH', A(37) + 10, Bn(37) - 6, [Hs([-0.6, 0.6]), Hs([1.4, 0.75]), Hs(DOOR)], { seed: 2, ex: 'sad', stride: 0.7, ry: 90, armRw: 'carry' }); prop('duffelH', 'nsH', 'hand', 1, [0, -0.2, 0.02], { s: 0.9 }); return done(); }
+      if (is('e37')) { walk('nsH', A(37) + 10, Bn(37) - 6, [Hs([0.0, 0.35]), Hs([1.45, 0.35]), Hs(DOOR)], { seed: 2, ex: 'sad', stride: 0.7, ry: 90, armRw: 'carry' }); prop('duffelH', 'nsH', 'hand', 1, [0, -0.2, 0.02], { s: 0.9 }); return done(); }
       const lz = sit('lzH', Hs(SL), 90, 0.45, { seed: 5, ex: 'smile', armL: 'counter', armR: 'lap' });
-      const n = is('e27') ? walk('nsWet', A(27) + 6, Bn(27) - 10, [Hs([1.95, 0.72]), Hs(NH)], { seed: 2, ex: 'sad', stride: 0.5, ry: face(NH, SL) }) : stand('nsWet', Hs(NH), face(NH, SL), { seed: 2, ex: 'stern', armL: 'relax', armR: 'relax' });
+      const n = is('e27') ? walk('nsWet', A(27) + 6, Bn(27) - 10, [Hs([1.8, 0.72]), Hs(NH)], { seed: 2, ex: 'sad', stride: 0.5, ry: face(NH, SL) }) : stand('nsWet', Hs(NH), face(NH, SL), { seed: 2, ex: 'stern', armL: 'relax', armR: 'relax' });
       if (!n.moving) look(n, NH, SL, 30); look(lz, SL, NH, 50); n.head[2] += 4 * Math.sin(f * 0.04); n.lean = 0.04 + 0.02 * Math.sin(f * 0.03);
       if (is('e29')) { lz.ex = 'smile'; lz.armR = 'reach'; }
       if (is('e30')) { n.ex = 'stern'; n.armR = 'open'; lz.ex = 'neutral'; }
@@ -434,9 +434,9 @@ export const actorsAt = (f) => {
       const m = stand('marga', Lo(MA), face(MA, NA), { seed: 5, ex: 'smile', armL: 'hold', armR: 'relax' }); prop('bag', 'marga', 'hand', -1, [0, -0.06, 0.03], { s: 0.6 }); look(n, NA, MA, 30); look(m, MA, NA, 30); look(c, CA, NA, 40);
       if (is('f39')) { c.armR = 'point'; c.ex = 'grin'; look(c, CA, MA, 40); }
       return done(); }
-    if (is('i71')) { const K = [0.6, -0.1]; const n = walk('nsT', at(71, 0.45), Bn(71) + 4, [Lo(K), Lo([1.6, 1.0]), Lo([2.2, 3.2])], { seed: 2, ex: 'stern', stride: 0.7, ry: 180, armR: 'reach' }); prop('duffelH', 'nsT', 'hand', -1, [0, -0.2, 0.02], { s: 0.9 });
+    if (is('i71')) { const K = [0.6, 0.45]; const n = walk("nsT", at(71, 0.45), Bn(71) + 4, [Lo(K), Lo([1.45, 0.45]), Lo([1.95, 1.3]), Lo([2.2, 3.2])], { seed: 2, ex: 'stern', stride: 0.7, ry: 180, armR: 'reach' }); prop('duffelH', 'nsT', 'hand', -1, [0, -0.2, 0.02], { s: 0.9 });
       if (f > at(71, 0.35)) add({ p: 'keyH', at: [X.lorna + 0.55, 0.79, -0.32], s: 1.2 }); else { n.armR = 'offer'; prop('keyH', 'nsT', 'hand', 1, [0, -0.02, 0.05], { s: 1.2 }); }
-      const c = stand('hmCoraN', Lo([-0.85, 0.25]), face([-0.85, 0.25], K), { seed: 4, ex: 'shock', armL: 'chest', armR: 'relax' }); look(c, [-0.85, 0.25], [n.x - X.lorna, n.z], 40); return done(); }
+      const c = stand('hmCoraN', Lo([-1.2, 0.6]), face([-1.2, 0.6], K), { seed: 4, ex: 'shock', armL: 'chest', armR: 'relax' }); look(c, [-1.2, 0.6], [n.x - X.lorna, n.z], 40); return done(); }
     // Sunday lunch
     const lz = sit('lzH', Lo(CL), 0, 0.46, { seed: 5, ex: 'sad', armL: 'counter', armR: 'lap' }); const n = sit('nsH', Lo(CN), 0, 0.46, { seed: 2, ex: 'neutral' }); eat(n); n.head = [0, 12, 0];
     const c = sit('hmCora', Lo(CC), 0, 0.46, { seed: 4, ex: 'grin', armL: 'counter', armR: 'counter' }); if (!is('d24')) { const h = sit('hmBro', Lo(CH_), 180, 0.46, { seed: 8, ex: 'smile' }); eat(h); }
