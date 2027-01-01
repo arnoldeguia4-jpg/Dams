@@ -1,0 +1,14 @@
+work/pc/
+work/vw/
+work/patch/
+work/seg/
+work/parts/
+work/*.wav
+frames/
+stills/
+x/
+logs/
+out/*.mp4
+out/*.wav
+out/qa_sheet.jpg
+voices/
