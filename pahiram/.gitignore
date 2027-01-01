@@ -5,3 +5,5 @@ out/*.wav
 work/*.log
 out/tmp_cc.mp4
 voice.wav
+work/seg/
+out/*.mp4
