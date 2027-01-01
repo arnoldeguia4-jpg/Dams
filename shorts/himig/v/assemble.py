@@ -1,4 +1,4 @@
-# Build the dialogue track for "Luto ni Nanay" from the per-voice ElevenLabs files (work/cuts.json), never re-timed;
+# Build the dialogue track for "Himig" from the per-voice ElevenLabs files (work/cuts.json), never re-timed;
 # levels matched per voice. Writes work/voice.wav, work/timing.json, web/timing.js, web/mouth.js.
 import json, subprocess, numpy as np, wave, os
 SR = 48000; FPS = 30
@@ -18,9 +18,9 @@ PHONE = 'highpass=f=320,lowpass=f=3400,acompressor=threshold=0.1:ratio=3'   # th
 HALL = PHONE + ',aecho=0.8:0.7:90|180:0.35|0.2'   # the voice message on the church speakers
 TAPE = 'highpass=f=180,lowpass=f=5200,acompressor=threshold=0.15:ratio=2,aecho=0.6:0.4:35:0.15'
 LETTER = 'highpass=f=120,aecho=0.8:0.55:55|110:0.18|0.1'   # Nanay's letter, read in Marco's head
-FX = {}
+FX = {66: LETTER, 68: LETTER, 70: LETTER, 74: 'volume=0.45,lowpass=f=2600,aecho=0.8:0.6:60|120:0.3|0.2'}
 # 0.85 s before a new scene, longer breaths after the big lines
-gap_after = {1: 0.4, 2: 0.5, 3: 0.6, 4: 1.2, 9: 0.9, 11: 0.5, 12: 0.7, 13: 0.9, 15: 0.5, 17: 0.6, 19: 0.9, 23: 0.6, 24: 0.5, 25: 0.4, 26: 0.7, 27: 0.6, 28: 0.9, 31: 0.6, 33: 0.4, 35: 0.6, 36: 0.9, 37: 0.85, 40: 0.5, 44: 0.5, 45: 0.9, 48: 0.9, 50: 0.4, 52: 0.6, 55: 0.4, 56: 0.6, 57: 0.4, 58: 0.4, 59: 0.6, 60: 0.9, 61: 0.6, 63: 0.6, 64: 0.9, 66: 0.4, 68: 0.9, 69: 0.5, 70: 0.6}
+gap_after = {1: 0.5, 2: 0.4, 3: 0.4, 4: 0.6, 5: 0.6, 6: 1.1, 12: 0.5, 13: 0.4, 14: 0.9, 18: 0.5, 21: 0.9, 24: 0.6, 26: 0.9, 32: 0.9, 33: 0.5, 35: 0.7, 36: 0.6, 37: 0.9, 41: 0.6, 42: 0.6, 43: 0.9, 44: 0.5, 45: 0.9, 49: 0.4, 50: 0.9, 51: 0.5, 53: 0.4, 55: 0.6, 56: 0.9, 59: 0.6, 60: 0.5, 61: 0.9, 62: 0.5, 64: 0.6, 66: 0.6, 68: 0.6, 70: 0.9, 71: 0.9, 73: 0.3, 74: 0.5, 75: 0.5, 76: 0.5, 78: 0.5, 80: 0.5, 81: 0.6, 82: 0.9, 85: 0.6}
 DEF_GAP = 0.32
 def clip(a, b, v):
     x = SRC[v][int(a * SR):int(b * SR)].copy() * 10 ** (GAIN[v] / 20); n = int(0.012 * SR)
