@@ -1,7 +1,7 @@
-// "Luto ni Nanay": shots, cameras, actors and overlays keyed to timing.js (30 fps). CELIA narrates; AMANDA, ISLAW, MIKA and the extras talk.
-// Sets: hall (the TV studio "Lutong Pamana"), hotelK (the kitchen of Kusina ni Señora), open (the restaurant front), sala (Amanda's house),
-// party (the apo's birthday), muni (the munisipyo), lako (the street where Celia sells kakanin), rent (the barong-barong), brgy (the court),
-// karin (Kusina ni Pacing inside). The camera only glides (no shake). Close-ups sit on the face side of whoever talks.
+// "Himig": shots, cameras, actors and overlays keyed to timing.js (30 fps). NESTOR narrates; LIZA, DORY, HIMIG, CORA (also Marga and Ma'am Gina) talk.
+// Sets: hall (the school covered court, "ARAW NG PAMILYA"), kpista (the pista stage, flashback), bakery (the panaderya then and now), plaza (night bench),
+// church (both weddings), house (Nestor and Liza's house), hosp (the clinic), lorna (Ate Cora's house), condo (Marga's house), kwarto (the old room at Ate Cora's),
+// garden (the Saturday guitar lessons). The camera only glides (no shake). Close-ups sit on the face side of whoever talks.
 import { ss, win, clamp, lerp } from './engine.js';
 import { LT, TOTAL as TT } from './timing.js';
 import { X } from './world.js';
@@ -29,201 +29,217 @@ const path = (f, fa, fb, pts, strideM = 1.1, lin = false) => {
   return { x: lerp(a[0], b[0], u), y: lerp(a[1], b[1], u), z: lerp(a[2], b[2], u), ry: face(a, b), phase: s / strideM, s, moving: f > fa && f < fb };
 };
 const at3 = (x0) => (p) => [x0 + p[0], p[1], p[2]];
-const TW = (id, a, set, light, c1, c2, s2, d0, d1, o = {}) => { const sh = { id, a, set, light, cam: [C(a, [0, 1, 0], [0, 1, 0], o.fov || 40)], at: [X[set], 0, 0], span: 12, ...o };
-  sh.track = (f) => { const t = ss(win(f, sh.a, sh.b)); return { c: c1, c2, s2, part: 'head', lo: [0, o.dy ?? -0.15, 0], off: [0, 0, 0], dist: lerp(d0, d1, t), up: o.up ?? 0.05, skew: o.skew || 0, mix: o.mix ?? 0.5, fov: o.fov || 40 }; };
-  SHOTS_.push(sh); };
 const SH2 = (id, a, b, set, light, p0, l0, v0, p1, l1, v1, o = {}) => { const T = at3(X[set]); SH(id, a, set, light, [C(a, T(p0), T(l0), v0), C(b, T(p1 || p0), T(l1 || l0), v1 || v0)], o); };
 
 // ===== places (local [x, z] in each set) =====
-// hall: the stage deck top 1.07 (z -8.2..-5.0); Amanda's station x -1.55 and Celia's x 1.55 (z -6.55), the cooks stand behind them at z -7.2 facing +z;
-// the steel box on its stand (0, -5.45); the host by the box; audience chairs face -z (x -4.5 + c, z -2.6 + r * 1.1, seat 0.46; c 4/5 is the aisle)
-const DK = 1.07, CS = [1.55, -7.2], AS = [-1.55, -7.2], HS = [0.75, -5.65], JS = [-0.8, -5.75], ISA = [-1.5, -1.5];
-const AUD = ['kkCr1', 'kkCr2', 'kkCr3', 'kkCr4', 'kkM1', 'kkM2', 'kkCl2', 'kkCl3', 'hrStud1', 'hrStud2', 'hrStud3', 'gM2', 'luGuest1', 'luGuest2'];
-const SEATS = [[-3.5, -2.6], [-2.5, -2.6], [-1.5, -2.6], [1.5, -2.6], [2.5, -2.6], [3.5, -2.6], [-3.5, -1.5], [-2.5, -1.5], [1.5, -1.5], [2.5, -1.5], [3.5, -1.5], [-2.5, -0.4], [1.5, -0.4], [-1.5, -0.4]];
-// hotelK: the cook island (-1.5, 0.95) — the cook at (-1.5, 0.38) facing +z; the sink island (1.55, 0.95) — the washer at (1.55, 0.38) facing +z;
-// the rice sack (-2.45, -0.55) seat 0.42; the kitchen door with the logo on the right wall (3.12, z 1.9); the prep table (0, -0.35) — Islaw behind it at z -1.05
-const PC = [-1.5, 0.38], SK = [-2.45, -0.55], SKH = 0.44, SN = [1.55, 0.38], DR = [2.75, 1.95], IK = [-0.45, -1.05], AK = [0.35, 1.7], CJ = [1.75, 1.95];
-const KID_RY = face(SK, PC);
-// sala (Amanda's house): Amanda and the girl in black in front of the sofa
-const SA = [0.55, 0.15], SC = [-0.1, 0.45];
-// muni: the counter z -0.55 (top 1.07): the clerk behind it, Celia in front
-const MC = [0.1, -1.1], MCe = [0.1, 0.15];
-// lako: the sidewalk z -1.75 (street at +z)
-const LC = [2.0, -0.9], LM = [1.4, -0.8];
-// rent: the bed (top 0.48) along the back wall; the door on the right wall (x 1.73, z -1.1..-0.28); the kitchen table (1.05, 0.25) with the kalan; the bangkito (1.05, -0.5)
-const RC = [-0.2, -0.6], RM = [-0.95, -0.7], RI = [0.95, -0.55], RCk = [0.35, 0.12], RMk = [1.05, -0.5];
-// party: the house front at z -4, guests in the yard
-const PCe = [0.85, 0.4], PMi = [0.25, 0.55], PA = [-0.55, -0.6], PAp = [-1.05, -0.9];
-// brgy (court): the judge at the head chair; Celia and Amanda on both sides of the long table
-const CJd = [0, -2.2], CCe = [-0.78, 0.2], CAm = [0.78, 0.2];
-// open: the storefront glass z -3.2 (door gap x -0.6..0.6), the sidewalk, the queue at z -1.25 facing -x
-const QUEUE = [[1.4, -1.25], [2.1, -1.25], [2.8, -1.3], [3.5, -1.2], [4.2, -1.25], [4.9, -1.3], [5.6, -1.2], [6.3, -1.25]];
-// karin: the counter z -1.35 (top 0.95), the cook behind it at z -1.95; the sack (-2.3, -0.45); the old apron framed on the back wall (2.0, -2.4)
-const KCe = [0.3, -1.95], KAm = [0.3, -0.8], KMi = [-2.3, -0.45];
+// hall: stage deck top 1.07 (z -8.2..-5.0); Himig at the mic (0, -6.15); Ma'am Gina stage left; the audience faces -z; Nestor behind the mixer at the back (3.2, 5.15) facing -z;
+// the side aisle by the stage steps: Dory (5.3, -3.25), Nestor comes to (5.3, -1.9), Himig comes down the steps to (4.65, -2.45)
+const DK = 1.07, HM = [0, -6.15], GN = [-1.75, -5.75], NM = [3.2, 5.15], DS = [-1.5, -2.6], D2 = [5.3, -3.25], N2 = [5.3, -1.9], H2 = [4.65, -2.45];
+const AUD = ['kkCr1', 'kkCr2', 'kkCr3', 'kkCr4', 'kkM1', 'kkM2', 'kkCl2', 'kkCl3', 'hrStud1', 'hrStud2', 'hmKid1', 'luGuest1', 'luGuest2', 'hmKid2'];
+const SEATS = [[-3.5, -2.6], [-2.5, -2.6], [1.5, -2.6], [2.5, -2.6], [3.5, -2.6], [-3.5, -1.5], [-2.5, -1.5], [-1.5, -1.5], [1.5, -1.5], [2.5, -1.5], [3.5, -1.5], [-2.5, -0.4], [1.5, -0.4], [-1.5, -0.4]];
+// kpista: deck top 0.8 (z -3.4..-0.8), the singer at the mic (0.05, -1.7), young Nestor with the guitar (-1.15, -1.95); the crowd below at z 0.6..2.2 facing -z
+const PK = 0.8, PN = [-1.15, -1.95], PS = [0.05, -1.7];
+// bakery: the counter z -0.6 (top 0.9); the seller behind it at (0, -1.2) facing +z; the buyer in front (-0.35, 0.22); the oven corner (1.55, -1.25)
+const LB = [0, -1.2], NB = [-0.35, 0.22], OV = [1.55, -1.25];
+// plaza: the bench at (-4.6, 1.2) facing +x
+const NP = [-4.55, 0.8], LP = [-4.55, 1.6];
+// church: the couple at the altar steps face each other, the priest on the platform
+const GR = [0.42, -4.55], BR = [-0.42, -4.55], PR_ = [0, -5.45];
+// house: the table (0.6, -0.3) top 0.745; stools (-0.1, -0.3) and (1.3, -0.3) seat 0.45; the front door on the right wall (2.12, 0.75); the calendar (0.15, 1.6, -1.6)
+const SL = [-0.1, -0.3], SR = [1.3, -0.3], LH = [0.15, 0.55], NH = [1.4, 0.62], DOOR = [1.9, 0.72], LK = [0.6, -0.9];
+// hosp (clinic): the bed (-0.4, -0.3) top 0.62; the patient sits on its edge (0.12, -0.25) facing +x; the doctor (1.05, -0.15)
+const HB = [0.12, -0.25], HD = [1.3, -0.1];
+// lorna (Ate Cora's): the long table (0.2, -0.6): back-row seats z -1.22 (face +z), front-row seats z 0.02 (face -z) at x -0.6 / 0.2 / 1.0
+const CL = [-0.6, -1.22], CN = [0.2, -1.22], CC = [1.0, -1.22], CH_ = [1.0, 0.02];
+// condo (Marga's house): the sofa (-1.2, -1.3) seat 0.43
+const MS = [-1.2, -1.2], MM = [0.55, 0.15];
+// kwarto: the aparador on the left wall (-1.62, 0.55) facing +x; the bed (-0.7, -1.15) top 0.46
+const KA = [-1.0, 0.5], KC = [0.95, 0.95], KB = [-0.45, -0.55];
+// garden: the two stools (-0.55, -0.45) and (0.55, -0.45) seat 0.45; the house door (2.2, -2.45)
+const GN_ = [-0.55, 0.7], GH = [0.55, 0.7], GL = [2.2, -2.35];
 
-const DY = 'day', NT = 'night', HO = 'home', HL = 'hall', KT = 'mall', FL = 'flash', MK = 'mkt', DU = 'dusk';
+const DY = 'day', NT = 'night', HO = 'home', HL = 'hall';
 const MEM = { mem: true, fx: { sat: 0.55, warm: 0.4, vig: 0.5 } };
+const MEM2 = { mem: true, fx: { sat: 0.78, warm: 0.22, vig: 0.35 } };
 
 // ===== shots =====
-// HOOK: the finals of "Lutong Pamana"; the steel box
-SH2('a1', 0, at(1, 0.5), 'hall', HL, [0.3, 2.0, 2.4], [0, 2.0, -6.5], 50, [0.3, 2.05, 1.2], [0, 2.0, -6.5], 46, { night: true });
-TKS('a1b', at(1, 0.5), 'hall', HL, 'luCeliaF', 15, 0.5, 0.42, { night: true });
-SH2('a2', A(2) - 4, at(2, 0.6), 'hall', HL, [0.55, 2.55, -3.9], [0, 2.2, -5.45], 34, [0.45, 2.45, -4.3], [0, 2.18, -5.45], 30, { night: true });
-TKS('a2b', at(2, 0.6), 'hall', HL, 'luHost', -40, 0.46, 0.4, { night: true });
-TKC('a3', A(3) - 4, 'hall', HL, 'luAmandaG', 0, 1, 0.44, 0.38, { night: true });
-TKS('a4', A(4) - 4, 'hall', HL, 'luCeliaF', -20, 0.46, 0.4, { night: true });
-// ANG KUWADERNO NI NANAY (12 years ago): the kitchen, the rice sack, the notebook
-SH2('b5', A(5) - 18, at(5, 0.5), 'hotelK', FL, [0.6, 1.7, 4.6], [-1.3, 1.1, 0.0], 50, [0.4, 1.65, 3.9], [-1.4, 1.1, 0.0], 46, MEM);
-TKC('b5b', at(5, 0.5), 'hotelK', FL, 'luPacing', 0, -1, 0.46, 0.4, MEM);
-SH2('b6', A(6) - 4, at(6, 0.5), 'hotelK', FL, [-0.15, 1.35, 0.5], [-2.0, 0.85, -0.25], 50, [-0.3, 1.3, 0.45], [-2.1, 0.82, -0.3], 46, MEM);
-TKC('b6b', at(6, 0.5), 'hotelK', FL, 'luPacing', -30, -1, 0.42, 0.38, MEM);
-TKS('b7', A(7) - 4, 'hotelK', FL, 'luCeliaK', KID_RY, 0.4, 0.36, { ...MEM, dy: -0.08 });
-TKC('b8', A(8) - 4, 'hotelK', FL, 'luPacing', -40, 1, 0.44, 0.4, MEM);
-SH2('b9', A(9) - 4, Bn(9) + 6, 'hotelK', FL, [-0.9, 1.45, 2.6], [-2.0, 1.0, -0.1], 44, [-1.0, 1.4, 2.3], [-2.0, 1.0, -0.1], 40, MEM);
-SH2('b10', A(10) - 18, at(10, 0.45), 'hotelK', FL, [0.4, 1.75, 4.8], [-0.6, 1.1, -0.4], 52, [0.3, 1.7, 4.3], [-1.0, 1.05, 0.0], 48, MEM);
-SH2('b10b', at(10, 0.45), A(11) - 9, 'hotelK', FL, [0.45, 1.3, 0.45], [-1.6, 0.6, 0.3], 48, [0.35, 1.25, 0.45], [-1.7, 0.6, 0.3], 44, MEM);
-TKC('b11', A(11) - 8, 'hotelK', FL, 'luAmandaY', face(AK, PC), 1, 0.46, 0.4, MEM);
-SH2('c12', A(12) - 14, Bn(12) + 8, 'open', NT, [1.9, 1.35, 3.6], [0.1, 1.0, -1.6], 46, [1.6, 1.3, 3.0], [0.1, 0.95, -1.6], 42, { ...MEM, night: true });
-SH2('b13', A(13) - 10, Bn(13) + 6, 'hotelK', FL, [-0.2, 1.35, 3.4], [-1.5, 0.95, 0.6], 46, [-0.4, 1.3, 3.0], [-1.6, 0.95, 0.6], 42, MEM);
-// ANG UTANG: Amanda's sweet trap; the girl becomes a dishwasher; the payslip
-SH2('d14', A(14) - 10, at(14, 0.5), 'sala', HO, [0.3, 1.4, 2.7], [0.25, 1.1, 0.3], 42, [0.3, 1.38, 2.3], [0.25, 1.1, 0.3], 38, MEM);
-TKC('d14b', at(14, 0.5), 'sala', HO, 'luAmandaY', face(SA, SC), 1, 0.46, 0.4, MEM);
-TKC('e15', A(15) - 6, 'hotelK', FL, 'luCeliaKW', 0, 1, 0.48, 0.42, { ...MEM, dy: -0.06 });
-SH2('e16', A(16) - 4, Bn(16) + 6, 'hotelK', FL, [2.1, 1.3, 2.0], [1.5, 0.95, 0.6], 40, [2.0, 1.28, 1.8], [1.5, 0.95, 0.6], 36, MEM);
-TKC('e17', A(17) - 6, 'hotelK', FL, 'luCeliaKW', 0, -1, 0.46, 0.42, { ...MEM, dy: -0.06 });
-TKC('g17', at(17, 0.5), 'hotelK', KT, 'luCelia', 0, -1, 0.46, 0.42);
-SH2('f18', A(18) - 10, at(18, 0.5), 'open', DY, [0.8, 1.7, 7.6], [0.1, 2.9, -3.0], 52, [0.7, 1.65, 7.0], [0.1, 2.9, -3.0], 50);
-SH2('f18b', at(18, 0.5), Bn(18) + 6, 'open', DY, [-0.6, 1.5, 2.2], [3.2, 1.6, -1.6], 46, [-0.4, 1.5, 2.0], [3.6, 1.6, -1.6], 44);
-TKC('g19', A(19) - 8, 'hotelK', KT, 'luCelia', 0, 1, 0.5, 0.44);
-// ANG TIRANG SARSA (now): Mika at the door; the party; the sack; the sauce; the logo
-SH2('g20', A(20) - 18, at(20, 0.5), 'hotelK', KT, [0.2, 1.55, 4.8], [2.2, 1.05, 1.3], 48, [0.3, 1.5, 4.3], [2.3, 1.0, 1.4], 44);
-TKC('g21', at(20, 0.5), 'hotelK', KT, 'luMika', face(DR, SN), -1, 0.42, 0.38, { dy: -0.06 });
-SH2('h22', A(22) - 10, at(22, 0.55), 'party', DY, [1.6, 1.55, 4.8], [0.0, 1.0, -0.4], 48, [1.3, 1.5, 4.0], [0.2, 1.0, -0.2], 44);
-TKC('h23', at(22, 0.55), 'party', DY, 'luAmanda', face(PA, PMi), 1, 0.46, 0.4);
-TKS('h23b', at(23, 0.75), 'party', DY, 'luMika', face(PMi, PA), 0.42, 0.38, { dy: -0.04 });
-TKS('g24', A(24) - 10, 'hotelK', KT, 'luMika', KID_RY, 0.42, 0.38, { dy: -0.06 });
-TKC('g25', A(25) - 4, 'hotelK', KT, 'luCelia', 0, -1, 0.46, 0.4);
-TKS('g26', A(26) - 2, 'hotelK', KT, 'luCelia', 10, 0.38, 0.34);
-SH2('g27', A(27) - 4, at(27, 0.45), 'hotelK', KT, [-1.7, 1.5, 1.75], [-1.9, 1.0, 0.95], 34, [-1.75, 1.42, 1.55], [-1.9, 1.0, 0.95], 30);
-TKS('g27b', at(27, 0.45), 'hotelK', KT, 'luCelia', -15, 0.38, 0.34);
-SH2('g28', A(28) - 4, at(28, 0.6), 'hotelK', KT, [1.75, 1.5, 1.45], [3.09, 1.45, 1.9], 34, [2.1, 1.48, 1.6], [3.09, 1.45, 1.9], 28);
-TKC('g28b', at(28, 0.6), 'hotelK', KT, 'luCelia', 40, 1, 0.42, 0.38);
-// ANG MAGNANAKAW: the munisipyo; the bag
-SH2('i29', A(29) - 18, Bn(29) + 4, 'muni', DY, [1.7, 1.6, 2.8], [0.0, 1.2, -0.8], 48, [1.5, 1.6, 2.3], [0.0, 1.2, -0.8], 44);
-TKC('i30', A(30) - 4, 'muni', DY, 'luClerk', 0, -1, 0.46, 0.4);
-TKC('i31', A(31) - 4, 'muni', DY, 'luCeliaP', 180, 1, 0.46, 0.4);
-SH2('j32', A(32) - 14, at(32, 0.6), 'hotelK', KT, [0.2, 1.6, 4.6], [1.0, 1.1, 1.6], 48, [0.4, 1.55, 4.0], [1.0, 1.1, 1.7], 44);
-TKC('j33', at(32, 0.6), 'hotelK', KT, 'luAmanda', face(AK, CJ), -1, 0.46, 0.4);
-TKC('j34', A(34) - 4, 'hotelK', KT, 'luCelia', face(CJ, AK), 1, 0.44, 0.38);
-TKC('j35', A(35) - 4, 'hotelK', KT, 'luAmanda', face(AK, CJ), -1, 0.44, 0.38);
-SH2('j36', A(36) - 6, Bn(36) + 8, 'hotelK', KT, [-0.4, 1.55, 4.4], [1.6, 1.1, 2.2], 46, [-0.2, 1.5, 4.0], [2.0, 1.0, 3.0], 44);
-// ANG SAKSI: the kakanin on the street; Mang Islaw at night
-SH2('k37', A(37) - 18, at(37, 0.5), 'lako', MK, [2.9, 1.5, 3.0], [2.6, 1.0, -1.0], 48, [2.8, 1.45, 2.6], [2.6, 1.0, -1.0], 44);
-TKC('k37b', at(37, 0.5), 'lako', MK, 'luCeliaP', 10, -1, 0.46, 0.4);
-SH2('l38', A(38) - 18, at(38, 0.55), 'rent', NT, [1.4, 1.5, 2.0], [0.2, 1.1, -0.6], 50, [1.3, 1.45, 1.7], [0.3, 1.1, -0.6], 46, { night: true });
-TKC('l39', at(38, 0.55), 'rent', NT, 'luIslawH', face(RI, RC), -1, 0.46, 0.4, { night: true });
-TKC('l40', A(40) - 4, 'rent', NT, 'luIslawH', face(RI, RC), -1, 0.42, 0.38, { night: true });
-TKC('l41', A(41) - 4, 'rent', NT, 'luIslawH', face(RI, RC), 1, 0.44, 0.4, { night: true, deg: 20 });
-TKC('l42', A(42) - 4, 'rent', NT, 'luCeliaP', face(RC, RI), -1, 0.42, 0.38, { night: true });
-TKC('l43', A(43) - 4, 'rent', NT, 'luIslawH', face(RI, RC), -1, 0.44, 0.4, { night: true });
-TKC('l44', A(44) - 4, 'rent', NT, 'luIslawH', face(RI, RC), -1, 0.4, 0.36, { night: true, deg: 34 });
-TKS('l45', A(45) - 4, 'rent', NT, 'luCeliaP', face(RC, RI) - 25, 0.4, 0.36, { night: true });
-// ANG PAGHAHANDA: the little kitchen at night
-SH2('m46', A(46) - 18, at(46, 0.6), 'rent', NT, [1.55, 1.45, 2.0], [0.7, 1.0, -0.1], 48, [1.5, 1.42, 1.8], [0.75, 1.0, -0.1], 44, { night: true });
-TKS('m47', at(46, 0.6), 'rent', NT, 'luMika', 15, 0.42, 0.38, { night: true, dy: -0.06 });
-TKC('m48', A(48) - 4, 'rent', NT, 'luCeliaP', 90, -1, 0.46, 0.4, { night: true, deg: 40 });
-// ANG FINALS
-SH2('n49', A(49) - 18, at(49, 0.5), 'hall', HL, [-0.8, 1.9, 2.8], [0.0, 2.1, -6.5], 50, [-0.6, 2.0, 1.6], [0.2, 2.1, -6.0], 46, { night: true });
-TKS('n49b', at(49, 0.5), 'hall', HL, 'luHost', 10, 0.48, 0.42, { night: true });
-TKC('n50', A(50) - 4, 'hall', HL, 'luAmandaG', 0, 1, 0.46, 0.4, { night: true });
-SH2('n51', A(51) - 4, Bn(51) + 8, 'hall', HL, [2.7, 3.0, -4.2], [1.55, 2.5, -7.0], 44, [2.5, 2.95, -4.6], [1.55, 2.5, -7.0], 40, { night: true });
-TKC('n52', A(52) - 4, 'hall', HL, 'luJudge', 20, 1, 0.46, 0.4, { night: true });
-TKC('n53', A(53) - 4, 'hall', HL, 'luAmandaG', 0, 1, 0.44, 0.4, { night: true });
-TKC('n54', A(54) - 4, 'hall', HL, 'luCeliaF', 0, -1, 0.44, 0.4, { night: true });
-TKC('n55', A(55) - 4, 'hall', HL, 'luAmandaG', 0, 1, 0.42, 0.38, { night: true });
-TKS('n56', A(56) - 4, 'hall', HL, 'luCeliaF', -15, 0.42, 0.36, { night: true });
-TKC('n57', A(57) - 4, 'hall', HL, 'luAmandaG', 0, 1, 0.42, 0.38, { night: true, deg: 36 });
-SH2('n58', A(58) - 4, Bn(58) + 4, 'hall', HL, [0.6, 2.6, -4.0], [0, 2.2, -5.45], 34, [0.45, 2.5, -4.4], [0, 2.2, -5.45], 30, { night: true });
-TKS('n60', at(60, 0.9), 'hall', HL, 'luCeliaF', 10, 0.44, 0.4, { night: true });
-TKS('n61', A(61) - 6, 'hall', HL, 'luIslawH', 180, 0.5, 0.44, { night: true, dy: -0.1 });
-SH2('n62', A(62) - 6, at(62, 0.5), 'hall', HL, [-1.5, 1.85, -2.6], [-1.55, 2.1, -7.2], 52, [-1.5, 1.85, -3.0], [-1.55, 2.1, -7.2], 48, { night: true });
-TKC('n62b', at(62, 0.5), 'hall', HL, 'luAmandaG', 0, -1, 0.46, 0.42, { night: true });
-// KARMA: the court; the closed restaurant
-SH2('o63', A(63) - 14, Bn(63) + 6, 'brgy', DY, [0.2, 1.75, 3.4], [0.0, 1.0, -0.8], 50, [0.1, 1.7, 2.8], [0.0, 1.0, -0.6], 46);
-SH2('p64', A(64) - 6, Bn(64) + 8, 'open', DU, [2.6, 1.55, 4.6], [0.4, 1.6, -2.2], 48, [2.2, 1.5, 3.9], [0.1, 1.6, -2.4], 44);
-// KUSINA NI PACING (a year later)
-SH2('q65', A(65) - 18, at(65, 0.6), 'open', DY, [0.6, 1.7, 7.8], [0.1, 2.9, -3.0], 52, [0.5, 1.65, 7.2], [0.1, 2.9, -3.0], 50);
-TKS('q66', at(65, 0.6), 'open', DY, 'luMika', 20, 0.44, 0.4, { dy: -0.04 });
-SH2('r67', A(67) - 10, at(67, 0.6), 'karin', DY, [0.0, 1.6, 3.8], [0.0, 1.55, -1.5], 54, [0.0, 1.58, 3.4], [0.0, 1.55, -1.5], 52);
-TKS('r67b', at(67, 0.6), 'karin', DY, 'luMika', face(KMi, KCe), 0.42, 0.38, { dy: -0.04 });
-SH2('r68', A(68) - 4, Bn(68) + 6, 'karin', DY, [1.6, 1.5, -0.7], [2.0, 1.5, -2.4], 38, [1.75, 1.5, -1.0], [2.0, 1.5, -2.4], 32);
-SH2('q69', A(69) - 10, Bn(69) + 4, 'open', DY, [1.6, 1.5, 1.2], [4.9, 1.35, -1.3], 40, [2.0, 1.48, 1.0], [4.9, 1.35, -1.3], 36);
-TKC('r70', A(70) - 6, 'karin', DY, 'luAmandaO', 180, 1, 0.44, 0.4);
-TKC('r71', A(71) - 4, 'karin', DY, 'luCeliaE', 0, -1, 0.44, 0.4);
-SH2('r71b', at(71, 0.85), TT, 'karin', DY, [0.2, 1.7, 3.0], [-0.6, 1.0, -1.2], 50, [0.2, 1.75, 3.6], [-0.6, 1.05, -1.2], 52);
+// HOOK: the Family Day program, Nestor at the mixer
+SH2('a1', 0, at(1, 0.5), 'hall', HL, [0.3, 3.0, 7.6], [0.1, 2.4, -5.0], 50, [0.25, 2.8, 6.4], [0.1, 2.4, -5.0], 48);
+TKS('a1b', at(1, 0.5), 'hall', HL, 'nsT', 180 + 25, 0.5, 0.42);
+SH2('a2', A(2) - 4, at(2, 0.62), 'hall', HL, [1.0, 2.1, -0.4], [1.0, 1.95, -6.2], 50, [0.6, 2.1, -1.2], [0.3, 1.95, -6.2], 46);
+TKS('a2b', at(2, 0.62), 'hall', HL, 'himig', 15, 0.46, 0.4, { dy: -0.06 });
+TKC('a3', A(3) - 4, 'hall', HL, 'gina', 30, 1, 0.44, 0.38);
+TKS('a4', A(4) - 4, 'hall', HL, 'himig', 0, 0.42, 0.36, { dy: -0.05 });
+SH2('a5', A(5) - 4, at(5, 0.5), 'hall', HL, [2.2, 1.75, 3.6], [3.2, 1.5, 5.1], 40, [2.45, 1.7, 3.9], [3.2, 1.5, 5.1], 34);
+TKS('a5b', at(5, 0.5), 'hall', HL, 'nsT', 180 - 25, 0.44, 0.38);
+TKS('a6', A(6) - 6, 'hall', HL, 'dory', 180 + 15, 0.46, 0.4, { dy: -0.1 });
+SH2('a6b', at(6, 0.6), A(7) - 20, 'hall', HL, [0.2, 2.1, -1.0], [0, 2.0, -6.2], 46, [0.2, 2.05, -1.8], [0, 2.0, -6.2], 42);
+// ANG KANTA (16 years ago): the pista band, the panaderya, the plaza, the wedding, the song at home
+SH2('b7', A(7) - 18, at(7, 0.55), 'kpista', NT, [2.6, 2.0, 4.6], [-0.4, 1.7, -2.0], 50, [2.2, 1.9, 3.8], [-0.6, 1.75, -2.0], 46, { ...MEM, night: true });
+TKS('b7b', at(7, 0.55), 'kpista', NT, 'nsY', 40, 0.48, 0.42, { ...MEM, night: true });
+SH2('b8', A(8) - 4, at(8, 0.55), 'bakery', DY, [0.0, 1.75, 3.4], [0, 1.6, -0.8], 56, [0.0, 1.72, 3.0], [0, 1.6, -0.8], 56, MEM);
+TKC('b8b', at(8, 0.55), 'bakery', DY, 'lzY', 0, -1, 0.46, 0.4, MEM);
+TKC('b9', A(9) - 4, 'bakery', DY, 'lzY', 0, 1, 0.44, 0.38, MEM);
+TKC('b10', A(10) - 4, 'bakery', DY, 'nsY', 180, -1, 0.44, 0.4, MEM);
+SH2('b11', A(11) - 14, at(11, 0.6), 'plaza', NT, [-1.9, 1.3, 1.35], [-4.55, 0.95, 1.2], 48, [-2.3, 1.28, 1.3], [-4.55, 0.95, 1.2], 44, { ...MEM, night: true });
+TKS('b11b', at(11, 0.6), 'plaza', NT, 'nsY', 75 + 15, 0.44, 0.4, { ...MEM, night: true, dy: -0.08 });
+TKS('b12', A(12) - 4, 'plaza', NT, 'lzYo', 108 - 20, 0.42, 0.37, { ...MEM, night: true, dy: -0.08 });
+SH2('b13', A(13) - 14, Bn(13) + 6, 'church', DY, [0.15, 1.6, -0.6], [0, 1.45, -4.8], 46, [0.15, 1.58, -1.6], [0, 1.45, -4.8], 40, MEM);
+SH2('b14', A(14) - 10, at(14, 0.5), 'house', HO, [0.6, 1.5, 2.0], [0.6, 1.2, -0.6], 46, [0.6, 1.45, 1.6], [0.6, 1.2, -0.6], 42, MEM);
+TKS('b14b', at(14, 0.5), 'house', HO, 'lzH', -20, 0.44, 0.38, { ...MEM, dy: -0.08 });
+// APAT NA TAON: the calendar, the silent mornings, the clinic, the Thursday
+SH2('c15', A(15) - 18, Bn(15) + 4, 'house', HO, [0.45, 1.5, 1.2], [0.45, 1.42, -1.55], 50, [0.45, 1.5, 0.9], [0.45, 1.45, -1.55], 46, MEM2);
+SH2('c16', A(16) - 4, at(16, 0.55), 'house', HO, [0.6, 1.5, 2.0], [0.6, 1.15, -0.5], 46, [0.55, 1.45, 1.6], [0.6, 1.15, -0.5], 42, MEM2);
+TKS('c16b', at(16, 0.55), 'house', HO, 'lzH', 10, 0.44, 0.38, { ...MEM2, dy: -0.08 });
+SH2('c17', A(17) - 10, Bn(17), 'hosp', DY, [0.8, 1.5, 2.3], [0.8, 1.2, -0.25], 58, [0.8, 1.48, 2.05], [0.8, 1.2, -0.25], 56, MEM2);
+SH2('c18', A(18) - 4, Bn(18), 'house', HO, [-0.7, 1.5, 2.0], [1.3, 1.2, 0.3], 48, [-0.4, 1.5, 1.8], [1.6, 1.2, 0.4], 44, MEM2);
+TKC('c19', A(19) - 4, 'house', HO, 'lzH', face(LH, NH), -1, 0.44, 0.38, MEM2);
+TKC('c20', A(20) - 4, 'house', HO, 'nsH', face(NH, LH), 1, 0.44, 0.38, MEM2);
+TKC('c21', A(21) - 4, 'house', HO, 'lzH', face(LH, NH), -1, 0.4, 0.36, MEM2);
+// SI ATE CORA: Sunday lunch
+SH2('d22', A(22) - 18, Bn(22), 'lorna', HO, [0.3, 1.9, 3.2], [0.2, 1.0, -1.0], 50, [0.3, 1.8, 2.6], [0.2, 1.0, -1.0], 46, MEM2);
+TKC('d23', A(23) - 4, 'lorna', HO, 'hmCora', 0, -1, 0.44, 0.38, MEM2);
+TKS('d23b', at(23, 0.72), 'lorna', HO, 'lzH', 15, 0.42, 0.38, { ...MEM2, dy: -0.08 });
+SH2('d24', A(24) - 4, Bn(24), 'lorna', HO, [0.6, 1.32, 0.95], [0.6, 1.05, -1.22], 48, [0.6, 1.3, 0.75], [0.6, 1.05, -1.22], 44, MEM2);
+TKS('d25', A(25) - 4, 'lorna', HO, 'nsH', 10, 0.44, 0.4, { ...MEM2, dy: -0.08 });
+SH2('d26', A(26) - 4, Bn(26) + 6, 'lorna', HO, [-0.4, 1.3, 0.0], [-0.6, 1.0, -1.22], 36, [-0.45, 1.25, -0.25], [-0.6, 1.0, -1.22], 32, MEM2);
+// ANG GABING PINAALIS KO SIYA: rain, the champorado, the envelope
+SH2('e27', A(27) - 18, Bn(27) + 4, 'house', HO, [-0.6, 1.55, 2.1], [1.6, 1.3, 0.6], 48, [-0.3, 1.5, 1.8], [1.4, 1.3, 0.5], 44, { ...MEM2, night: true });
+SH2('e28', A(28) - 4, Bn(28), 'house', HO, [0.62, 1.35, 0.9], [0.62, 0.78, -0.3], 44, [0.6, 1.25, 0.6], [0.62, 0.78, -0.3], 38, { ...MEM2, night: true });
+TKC('e29', A(29) - 4, 'house', HO, 'lzH', 90, -1, 0.44, 0.38, { ...MEM2, night: true });
+TKC('e30', A(30) - 4, 'house', HO, 'nsWet', face(NH, SL), 1, 0.44, 0.4, { ...MEM2, night: true });
+TKC('e31', A(31) - 4, 'house', HO, 'lzH', 90, -1, 0.4, 0.36, { ...MEM2, night: true });
+TKC('e32', A(32) - 4, 'house', HO, 'nsWet', face(NH, SL), 1, 0.42, 0.36, { ...MEM2, night: true });
+SH2('e33', A(33) - 4, Bn(33), 'house', HO, [0.65, 1.55, 3.4], [0.65, 1.1, 0.0], 52, [0.62, 1.52, 3.1], [0.65, 1.1, 0.0], 50, { ...MEM2, night: true });
+TKC('e34', A(34) - 4, 'house', HO, 'lzH', 90, -1, 0.42, 0.36, { ...MEM2, night: true });
+TKC('e35', A(35) - 4, 'house', HO, 'nsWet', face(NH, SL), 1, 0.44, 0.4, { ...MEM2, night: true });
+SH2('e36', A(36) - 4, Bn(36), 'house', HO, [-0.5, 1.4, -1.3], [-1.0, 1.0, 0.5], 50, [-0.55, 1.4, -1.15], [-1.0, 1.0, 0.5], 46, { ...MEM2, night: true });
+SH2('e37', A(37) - 10, Bn(37) + 6, 'house', HO, [1.75, 1.5, 1.9], [-0.4, 1.15, 0.4], 50, [1.6, 1.48, 1.7], [0.6, 1.15, 0.6], 48, MEM2);
+// ANG PANGALAWANG ASAWA
+SH2('f38', A(38) - 18, at(38, 0.6), 'lorna', HO, [-1.6, 1.6, 3.4], [-1.9, 1.3, 0.7], 44, [-1.75, 1.55, 2.9], [-1.9, 1.3, 0.7], 40, MEM2);
+TKC('f38b', at(38, 0.6), 'lorna', HO, 'marga', face([-1.3, 0.95], [-2.45, 0.9]), 1, 0.44, 0.4, MEM2);
+TKC('f39', A(39) - 4, 'lorna', HO, 'hmCora', face([-1.9, 0.45], [-2.45, 0.9]), 1, 0.44, 0.38, MEM2);
+SH2('f40', A(40) - 14, Bn(40) + 2, 'church', DY, [0.15, 1.6, -0.6], [0, 1.45, -4.8], 46, [0.15, 1.58, -1.6], [0, 1.45, -4.8], 40, MEM2);
+SH2('f41', A(41) - 4, Bn(41) + 4, 'condo', HO, [-0.2, 1.55, 3.0], [-0.2, 1.0, -1.0], 56, [-0.2, 1.52, 2.8], [-0.25, 1.0, -1.0], 54, MEM2);
+SH2('f42', A(42) - 10, at(42, 0.55), 'hosp', DY, [0.8, 1.5, 2.3], [0.8, 1.2, -0.2], 58, [0.8, 1.48, 2.05], [0.8, 1.2, -0.2], 56, MEM2);
+TKS('f42b', at(42, 0.55), 'hosp', DY, 'nsM', 90 + 25, 0.44, 0.36, { ...MEM2, dy: -0.08 });
+TKC('f43', A(43) - 4, 'condo', HO, 'marga', face(MM, MS), 1, 0.44, 0.38, MEM2);
+TKS('f44', A(44) - 4, 'condo', HO, 'nsM', 20, 0.44, 0.38, { ...MEM2, dy: -0.08 });
+SH2('f45', A(45) - 4, Bn(45) + 6, 'condo', HO, [0.4, 1.7, 3.0], [-0.3, 1.0, -0.6], 52, [0.3, 1.75, 3.4], [-0.3, 1.0, -0.6], 54, MEM2);
+// ANG BATANG KUMAKANTA (now)
+SH2('g46', A(46) - 18, at(46, 0.5), 'hall', HL, [0.3, 2.2, -0.6], [0, 2.05, -6.2], 44, [0.25, 2.15, -1.8], [0, 2.05, -6.2], 38);
+TKS('g46b', at(46, 0.5), 'hall', HL, 'nsT', 180 + 20, 0.44, 0.38);
+SH2('g47', A(47) - 4, Bn(47), 'hall', HL, [4.1, 1.6, -1.2], [5.0, 1.35, 2.6], 46, [4.2, 1.6, -1.0], [5.2, 1.35, 0.0], 46);
+TKC('g48', A(48) - 4, 'hall', HL, 'dory', 0, 1, 0.46, 0.4);
+TKC('g49', A(49) - 4, 'hall', HL, 'nsT', 180, 1, 0.44, 0.38);
+TKC('g50', A(50) - 4, 'hall', HL, 'dory', 0, -1, 0.44, 0.38);
+TKS('g51', A(51) - 4, 'hall', HL, 'nsT', 180 - 15, 0.46, 0.34);
+TKC('g52', A(52) - 4, 'hall', HL, 'dory', 0, 1, 0.42, 0.38);
+TKC('g53', A(53) - 4, 'hall', HL, 'nsT', 180, -1, 0.42, 0.36);
+TKC('g54', A(54) - 4, 'hall', HL, 'dory', 0, -1, 0.42, 0.36);
+SH2('g55', A(55) - 4, Bn(55), 'hall', HL, [2.0, 1.6, -2.55], [5.3, 1.42, -2.55], 48, [2.3, 1.6, -2.55], [5.3, 1.42, -2.55], 46);
+TKS('g56', A(56) - 4, 'hall', HL, 'nsT', 180 + 30, 0.42, 0.36);
+// "SABI PO NI MAMA…"
+SH2('h57', A(57) - 18, Bn(57), 'hall', HL, [3.4, 1.5, -0.6], [4.9, 1.0, -2.3], 46, [3.6, 1.45, -1.0], [4.95, 1.0, -2.3], 42);
+TKS('h58', A(58) - 4, 'hall', HL, 'nsT', face(N2, H2) - 30, 0.44, 0.38, { dy: -0.08 });
+TKS('h59', A(59) - 4, 'hall', HL, 'himig', face(H2, N2) + 30, 0.44, 0.38, { dy: -0.06 });
+TKS('h60', A(60) - 4, 'hall', HL, 'himig', face(H2, N2) - 25, 0.42, 0.36, { dy: -0.06 });
+TKS('h61', A(61) - 4, 'hall', HL, 'nsT', face(N2, H2) - 30, 0.42, 0.36, { dy: -0.08 });
+SH2('h61b', at(61, 0.62), Bn(61) + 8, 'hall', HL, [2.9, 1.5, 0.2], [4.6, 1.0, -2.4], 46, [2.8, 1.55, 0.6], [4.5, 1.0, -2.6], 48);
+// ANG TATLONG SULAT
+SH2('i62', A(62) - 18, at(62, 0.6), 'kwarto', HO, [-1.15, 1.55, 1.6], [-1.1, 1.35, 0.3], 68, [-1.15, 1.55, 1.55], [-1.1, 1.35, 0.3], 64, { night: true });
+TKS('i62b', at(62, 0.6), 'kwarto', HO, 'nsT', 40, 0.44, 0.38, { night: true, dy: -0.06 });
+TKC('i63', A(63) - 4, 'kwarto', HO, 'hmCoraN', face(KC, KA), 1, 0.44, 0.38, { night: true });
+TKC('i64', A(64) - 4, 'kwarto', HO, 'nsT', face(KA, KC), -1, 0.42, 0.36, { night: true });
+SH2('i65', A(65) - 8, Bn(65) + 2, 'kwarto', HO, [-0.2, 1.3, 1.3], [-0.45, 0.85, -0.5], 42, [-0.25, 1.25, 1.0], [-0.45, 0.85, -0.5], 38, { night: true });
+TKS('i66', A(66) - 4, 'kwarto', HO, 'nsT', 20, 0.44, 0.4, { night: true, dy: -0.08 });
+SH2('i67', A(67) - 4, Bn(67) + 2, 'kwarto', HO, [0.05, 1.3, 1.05], [-0.45, 0.9, -0.45], 40, [0.0, 1.28, 0.9], [-0.45, 0.9, -0.45], 38, { night: true });
+TKS('i68', A(68) - 4, 'kwarto', HO, 'nsT', -20, 0.44, 0.4, { night: true, dy: -0.08 });
+TKS('i69', A(69) - 4, 'kwarto', HO, 'nsT', 15, 0.42, 0.36, { night: true, dy: -0.08 });
+TKS('i70', A(70) - 4, 'kwarto', HO, 'nsT', -15, 0.44, 0.4, { night: true, dy: -0.08 });
+TKS('i70b', at(70, 0.72), 'kwarto', HO, 'nsT', 20, 0.4, 0.34, { night: true, dy: -0.08 });
+SH2('i71', A(71) - 10, Bn(71) + 6, 'lorna', HO, [-0.1, 1.6, 3.3], [-0.1, 1.05, -0.3], 60, [-0.05, 1.58, 3.1], [-0.05, 1.05, -0.3], 58, { night: true });
+// ANG PANADERYA (now)
+SH2('j72', A(72) - 18, at(72, 0.55), 'bakery', DY, [0.15, 1.9, 5.2], [0, 1.75, -1.2], 54, [0.12, 1.85, 4.4], [0, 1.75, -1.2], 52);
+TKC('j72b', at(72, 0.55), 'bakery', DY, 'lzP', 0, 1, 0.46, 0.4);
+TKC('j73', A(73) - 4, 'bakery', DY, 'lzP', 0, -1, 0.44, 0.4);
+TKS('j74', A(74) - 4, 'bakery', DY, 'nsT', 180 - 35, 0.48, 0.4);
+TKC('j75', A(75) - 4, 'bakery', DY, 'lzP', 0, 1, 0.44, 0.4);
+TKC('j76', A(76) - 4, 'bakery', DY, 'nsT', 180, -1, 0.44, 0.38);
+TKC('j77', A(77) - 4, 'bakery', DY, 'lzP', 0, 1, 0.44, 0.38);
+TKC('j78', A(78) - 4, 'bakery', DY, 'lzP', 0, -1, 0.42, 0.36);
+SH2('j79', A(79) - 14, Bn(79), 'bakery', DY, [0.2, 1.55, 3.4], [0.2, 1.15, -0.4], 48, [0.2, 1.5, 3.0], [0.2, 1.15, -0.4], 44);
+TKC('j80', A(80) - 4, 'bakery', DY, 'lzP', 0, 1, 0.44, 0.38);
+TKS('j81', A(81) - 4, 'bakery', DY, 'himigC', face([0.55, 0.35], NB) + 30, 0.42, 0.36, { dy: -0.06 });
+TKS('j82', A(82) - 4, 'bakery', DY, 'nsT', face(NB, [0.55, 0.35]) - 30, 0.42, 0.36, { dy: -0.08 });
+SH2('j82b', at(82, 0.7), A(83) - 20, 'bakery', DY, [0.1, 1.5, 2.6], [0.1, 1.05, -0.2], 46, [0.1, 1.55, 3.0], [0.1, 1.05, -0.2], 48);
+// WAKAS: Saturday guitar lessons
+SH2('k83', A(83) - 18, at(83, 0.6), 'garden', DY, [0.3, 1.75, 4.8], [0.3, 1.1, -0.8], 54, [0.25, 1.65, 4.2], [0.2, 1.05, -0.8], 52);
+TKS('k84', at(83, 0.6), 'garden', DY, 'himigC', -55 + 15, 0.44, 0.38, { dy: -0.06 });
+TKS('k84b', at(84, 0.5), 'garden', DY, 'nsT', 55 - 15, 0.44, 0.38, { dy: -0.08 });
+SH2('k85', A(85) - 4, Bn(85), 'garden', DY, [0.0, 1.35, 3.0], [0.0, 0.95, 0.6], 46, [0.0, 1.45, 3.4], [0.0, 0.95, 0.5], 48);
+TKS('k86', A(86) - 4, 'garden', DY, 'himigC', -55 + 20, 0.42, 0.36, { dy: -0.06 });
+TKS('k87', A(87) - 4, 'garden', DY, 'nsT', 55 - 20, 0.42, 0.38, { dy: -0.08 });
+SH2('k87b', at(87, 0.6), TT, 'garden', DY, [0.9, 1.6, 3.6], [0.7, 1.15, -0.6], 48, [1.0, 1.9, 5.0], [0.7, 1.3, -0.8], 50);
 
 export const SHOTS = SHOTS_;
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
 SHOTS.forEach((s, i) => { s.b = i + 1 < SHOTS.length ? SHOTS[i + 1].a - 1 : TOTAL; });
 SHOTS.forEach((s) => { if (!s.track && s.cam.length === 2) s.cam[1].f = Math.max(s.cam[1].f, s.b); });
 
-const IR = [5, 14, 20, 29, 37, 49, 63, 65];
-export const TRANSITIONS = [...IR.map((n) => [A(n) - 18, 'iris']), [A(12) - 14, 'iris'], [A(13) - 10, 'iris'], [A(22) - 10, 'iris'], [A(24) - 10, 'iris'], [A(32) - 14, 'iris'], [A(38) - 18, 'iris'], [A(46) - 18, 'iris']].sort((a, b) => a[0] - b[0]);
+const IR = [7, 15, 22, 27, 38, 46, 62, 72, 83];
+export const TRANSITIONS = [...IR.map((n) => [A(n) - 18, 'iris']), [A(11) - 14, 'iris'], [A(13) - 14, 'iris'], [A(14) - 10, 'iris'], [A(17) - 10, 'iris'], [A(40) - 14, 'iris'], [A(41) - 4, 'iris'], [A(42) - 10, 'iris'], [A(43) - 4, 'iris'], [A(71) - 10, 'iris']].sort((a, b) => a[0] - b[0]);
 export const lookAt = (f) => ({ flash: 0, fade: f > TT - 30 ? (f - (TT - 30)) / 30 : 0 });
 
 // ===== overlays (one at a time) =====
 export const OVERLAYS = [
-  { a: at(4, 0.55), b: Bn(4) + 16, k: 'kkYear', text: 'LUTO NI NANAY', sub: 'isang kwento ng Dams Studio', px: 70, subPx: 28, subDy: 58, y: 330 },
-  { a: A(5) - 8, b: at(5, 0.4), k: 'chip', text: 'LABINDALAWANG TAON NA ANG NAKARAAN', col: '#ffd88a', y: 200 },
-  { a: at(5, 0.55), b: Bn(5), k: 'name', name: 'ALING PACING', sub: 'kusinera, nanay ni Celia', col: '#7a5a3a', y: 1640 },
-  { a: at(7, 0.1), b: Bn(7), k: 'name', name: 'CELIA', sub: 'noong bata pa', col: '#d8a020', y: 1640 },
-  { a: at(9, 0.2), b: Bn(9) + 4, k: 'luBook', lines: [], girl: true },
-  { a: at(11, 0.1), b: Bn(11), k: 'name', name: 'SEÑORA AMANDA', sub: 'may-ari ng restawran', col: '#7a1e3a', y: 1640 },
-  { a: A(16) + 2, b: Bn(16) + 4, k: 'luPay', n: 1 },
-  { a: A(20) - 14, b: at(20, 0.35), k: 'chip', text: 'NGAYON', col: '#ffd88a', y: 200 },
-  { a: at(21, 0.15), b: at(21, 0.75), k: 'name', name: 'MIKA', sub: 'anak ni Celia, 8 taon', col: '#e888a4', y: 1640 },
-  { a: at(30, 0.25), b: Bn(30) + 10, k: 'luReg' },
-  { a: at(39, 0.1), b: at(39, 0.85), k: 'name', name: 'MANG ISLAW', sub: 'dating katulong ni Pacing', col: '#5a6a3a', y: 1640 },
-  { a: A(49) - 14, b: at(49, 0.3), k: 'chip', text: 'ANG GRAND FINALS', col: '#ffd88a', y: 200 },
-  { a: at(58, 0.35), b: at(60, 0.88), k: 'luBook', tv: true, lines: ['Para sa anak kong si Celia.', 'Huwag mong kalilimutan', 'ang kamias.', '— Nanay Pacing'], girlAt: 0.72, circle: true },
-  { a: at(63, 0.35), b: Bn(63) + 6, k: 'luPay', n: 144 },
-  { a: A(65) - 14, b: at(65, 0.45), k: 'chip', text: 'MAKALIPAS ANG ISANG TAON', col: '#ffd88a', y: 200 },
-  { a: at(71, 0.9), b: TT, k: 'end', text: 'WAKAS', sub: 'Salamat sa panonood!', y: 320 },
+  { a: at(2, 0.66), b: Bn(2), k: 'name', name: 'HIMIG', sub: 'grade six, 11 taon', col: '#e8a030', y: 1640 },
+  { a: at(6, 0.1), b: at(6, 0.5), k: 'name', name: 'ALING DORY', sub: 'ang dati kong biyenan', col: '#6a4a7a', y: 1640 },
+  { a: at(6, 0.62), b: A(7) - 22, k: 'kkYear', text: 'HIMIG', sub: 'isang kwento ng Dams Studio', px: 70, subPx: 28, subDy: 58, y: 330 },
+  { a: A(7) - 8, b: at(7, 0.4), k: 'chip', text: 'LABING-ANIM NA TAON NA ANG NAKARAAN', col: '#ffd88a', y: 200 },
+  { a: at(7, 0.6), b: Bn(7), k: 'name', name: 'NESTOR', sub: 'gitarista ng banda ng pistahan', col: '#2a3a6a', y: 1640 },
+  { a: at(8, 0.6), b: Bn(8), k: 'name', name: 'LIZA', sub: 'anak ng panadera', col: '#c8643a', y: 1640 },
+  { a: at(22, 0.3), b: Bn(22), k: 'name', name: 'ATE CORA', sub: 'ate ni Nestor', col: '#c8186a', y: 1640 },
+  { a: at(38, 0.62), b: Bn(38), k: 'name', name: 'MARGA', sub: 'taga-bangko', col: '#1e3a5a', y: 1640 },
+  { a: at(40, 0.15), b: Bn(40), k: 'chip', text: 'ISANG TAON… LIMA… SAMPU…', col: '#ffd88a', y: 200 },
+  { a: A(46) - 14, b: at(46, 0.35), k: 'chip', text: 'NGAYON', col: '#ffd88a', y: 200 },
+  { a: at(52, 0.3), b: Bn(52) + 6, k: 'hmUSc' },
+  { a: A(66) - 2, b: Bn(66) + 6, k: 'hmLetter', img: 'us', lines: ['Nasa loob ang ultrasound.', 'Magiging tatay ka na.', 'Alam kong galit ka,', 'pero umuwi ka lang,', 'at kalilimutan ko ang lahat.'], sign: '— Liza' },
+  { a: A(68) - 2, b: Bn(68) + 6, k: 'hmLetter', img: 'baby', lines: ['Isinilang ko na siya. Babae.', 'Himig ang pangalan niya,', 'galing sa kanta mo.', 'Kamukha mo siya', 'kapag nakasimangot.'], sign: '— Liza' },
+  { a: A(70) - 2, b: at(70, 0.72) - 1, k: 'hmLetter', lines: ['Ito na ang huli kong sulat.', "Hindi ko siya itatago sa'yo.", 'Pero hindi na kita hihintayin.', 'Kapag narinig mo siyang kumanta,', 'sana malaman mong hindi ako', 'ang hindi nagsalita.', 'Ikaw ang hindi nakinig.'], sign: '— Liza' },
+  { a: at(87, 0.66), b: TT, k: 'end', text: 'WAKAS', sub: 'Salamat sa panonood!', y: 320 },
 ];
 
 // ===== world state =====
 export const worldAt = (f) => { const S = shotAt(f), id = S.id, set = S.set; const nt = !!S.night; const is = (...k) => k.includes(id), pre = (p) => id.startsWith(p);
-  const lu = { on: set === 'hotelK', fire: true, bubbles: true, dishes: true, kawaliK: true, tv: set === 'hall', boxOpen: false, boxK: 0, plates: false, tvFire: true,
-    court: set === 'brgy', pile: set === 'brgy', karin: set === 'karin', rentK: pre('m'), rentDoor: 0, open: null, tarp: false };
-  if (pre('b') || pre('e')) lu.bubbles = pre('e');
-  if (is('b13')) lu.fire = false;
-  if (set === 'hall') { const op = f >= A(58) - 2; lu.boxOpen = op; lu.boxK = op ? ss(win(f, A(58) - 2, A(58) + 30)) : 0; lu.plates = f >= A(52) - 30; if (pre('a')) { lu.boxOpen = false; lu.plates = false; } }
-  if (pre('l')) lu.rentDoor = is('l38') ? ss(win(f, A(38) - 6, at(38, 0.3))) * (1 - ss(win(f, at(38, 0.7), Bn(38) + 10))) : 0;
-  if (set === 'open') { lu.open = is('p64') ? 'closed' : pre('q') ? 'pac' : 'sen'; lu.tarp = !is('p64'); }
-  const mr = { home: true, karin: true, arch: false, rope: set === 'open' && !is('c12', 'p64'), ribbon: false, tarp: false, aptNoX: true };
+  const lu = { on: false, fire: false, bubbles: false, dishes: false, kawaliK: false, tv: false, boxOpen: false, boxK: 0, plates: false, tvFire: false,
+    court: false, pile: false, karin: false, rentK: false, rentDoor: 0, open: null, tarp: false };
+  const hm = { hall: set === 'hall', music: is('a2b', 'a4', 'a5', 'g46', 'g46b') ? 1 : 0.3, pista: set === 'kpista', bakery: set === 'bakery' ? (pre('b') ? 'dory' : 'him') : null,
+    cal: set === 'house' && (pre('c') || pre('b')), coraTab: set === 'lorna' && !pre('f'), apar: set === 'kwarto', apOpen: is('i62') ? ss(win(f, A(62) - 10, A(62) + 20)) : (is('i62b') ? 1 : 0),
+    envTaken: is('i62') ? f > at(62, 0.55) : pre('i'), stools: set === 'garden', condoSpk: (set === 'condo' && !is('f41')) || is('f45') };
+  const mr = { home: true, karin: true, arch: false, rope: false, ribbon: false, tarp: false, aptNoX: true };
   const bg = { smoke: false, grill: false, open: true, jar: false, plate: false, oath: false, gard: false, resto: false, kitJar: false, kitSign: false };
-  return { rain: 0, rainX: X[set] || 0, rainZ: 5.3, kwDay: set === 'lako', wind: 0.1, kw: {}, sb: { sun: false, sabay: false, flip: null, spill: false, car: null, stall: false }, f,
+  return { rain: 0, rainX: X[set] || 0, rainZ: 5.3, kwDay: false, wind: 0.1, kw: {}, sb: { sun: false, sabay: false, flip: null, spill: false, car: null, stall: false }, f,
     kk: { bubbles: false, labaNight: false, flood: false, bus: [0, 0], radiosOn: false, bits: false, pandesal: false, candleLit: false, pansit: false, adobo: false, noteT: false, puddle: false, noChair: false, flat: false, noRinse: false, basket: false, officeNight: false },
-    hr: { talyer: 'old', board: false, bike: null, spin: 0.03 }, lu,
+    hr: { talyer: 'old', board: false, bike: null, spin: 0.03 }, lu, hm,
     flood: false, coins: false, bread: false, garland: false, letter: false, cupDoor: false, deskCup: false, cat: null, kits: null, cart: null, cart2: null, spill: false, baonGate: false,
     trike: null, houseDay: !nt, motor: [900, 0, 0, 0], anak: { car: null, carDoor: [0, 0], door: 0, court: false, fday: false }, bench: 1, jeep: null, cake: false, phoneStand: null,
     sopas: false, envs: false, money: false, coinsH: false, tinShelf: false, tinTable: false, fish: true, tarps: false, nbStall: false, medalWall: false, sick: false,
-    party: set === 'party', banner2: false, noBanner: true, banner3: false, bday: set === 'party', kakanin: false, school: true, trikeY: null, motorY: null, chairY: false, clothT: 0,
+    party: false, banner2: false, noBanner: true, banner3: false, bday: false, kakanin: false, school: true, trikeY: null, motorY: null, chairY: false, clothT: 0,
     night: nt, salaDoor: 0, cases: false, chairSala: false, papers: false, broken: false, chairStudio: false, sacks: false,
     stairOpen: 0, boxIn: false, boxT: null, dining: null, toyBox: false, rec: false, tvOn: false, nbFloor: false, deedCT: false, sigCT: false, carY: null,
-    rcptB: false, boxB: false, rcptT: false, wb: null, alas: { handUp: false, plugged: true, mday: false, noFront: false }, kal: {}, sg: { stall: false, banP: false, kakTag: false }, ks: { door: 0 },
+    rcptB: false, boxB: false, rcptT: false, wb: null, alas: { handUp: false, plugged: true, mday: false, noFront: true }, kal: {}, sg: { stall: false, banP: false, kakTag: false }, ks: { door: 0 },
     pw: { tree: false, noX: true, door: 0, bag: false, mugs: false, dark: false }, pk: { parol: false, xl: false, noTree: true, boxOut: true, door: 1, gate: 0, plates: false, food: false, feast: false, wake: false, van: null, ap: 0 },
-    lp: null, ub: { flood: false }, mv: { pillow: true, bake: true, t1cups: false, t1ens: false }, mr, ps: { line: false, bench: false }, bg, ky: { sign: false, stool: false },
+    lp: null, ub: { flood: false }, mv: { pillow: true, bake: false, t1cups: false, t1ens: false }, mr, ps: { line: false, bench: false }, bg, ky: { sign: false, stool: false },
     lampK: S.lampK ?? (nt ? 1.1 : 0.5) }; };
 
 // ===== actors =====
-// lip-sync: dialogue only (Celia's narration has no mouth)
-const SPK = { 34: 'celia', 42: 'celia', 54: 'celia', 56: 'celia', 71: 'celia',
-  3: 'amanda', 11: 'amanda', 14: 'amanda', 23: 'amanda', 33: 'amanda', 35: 'amanda', 50: 'amanda', 53: 'amanda', 55: 'amanda', 57: 'amanda', 70: 'amanda',
-  39: 'islaw', 40: 'islaw', 41: 'islaw', 43: 'islaw', 44: 'islaw', 61: 'islaw',
-  7: 'luCeliaK', 21: 'luMika', 24: 'luMika', 47: 'luMika', 66: 'luMika',
-  30: 'luClerk', 49: 'luHost', 52: 'luJudge', 59: 'luHost' };
-const base = (c) => (c === 'luCeliaK' ? c : c.startsWith('luCeliaK') ? 'kidB' : c.startsWith('luCelia') ? 'celia' : c.startsWith('luAmanda') ? 'amanda' : c.startsWith('luIslaw') ? 'islaw' : c);
+// lip-sync: dialogue only (Nestor's narration has no mouth; the letters 66/68/70 and the humming 74 have none either)
+const SPK = { 10: 'nestor', 20: 'nestor', 30: 'nestor', 32: 'nestor', 35: 'nestor', 49: 'nestor', 53: 'nestor', 58: 'nestor', 64: 'nestor', 76: 'nestor', 82: 'nestor',
+  9: 'liza', 12: 'liza', 14: 'liza', 19: 'liza', 21: 'liza', 29: 'liza', 31: 'liza', 34: 'liza', 75: 'liza', 77: 'liza', 78: 'liza', 80: 'liza',
+  50: 'dory', 52: 'dory', 54: 'dory', 55: 'dory', 4: 'himig', 57: 'himig', 59: 'himig', 60: 'himig', 79: 'himig', 81: 'himig', 86: 'himig',
+  23: 'cora', 24: 'cora', 39: 'cora', 63: 'cora', 43: 'marga', 3: 'gina' };
+const base = (c) => (c.startsWith('ns') ? 'nestor' : c.startsWith('lz') ? 'liza' : c.startsWith('himig') ? 'himig' : c.startsWith('hmCora') ? 'cora' : c.startsWith('marga') ? 'marga' : c);
 const talking = (c, f) => { const b = base(c); for (const id in SPK) if (SPK[id] === b && f >= A(+id) && f <= Bn(+id)) return true; return false; };
 export const actorsAt = (f) => {
   const S = shotAt(f), id = S.id, set = S.set, L = [];
@@ -243,186 +259,233 @@ export const actorsAt = (f) => {
     return L; };
   const is = (...k) => k.includes(id), pre = (p) => id.startsWith(p);
   const at_ = (x0) => (p, y = 0) => [x0 + p[0], y, p[1]];
-  const drop = (pred) => { const i = L.findIndex(pred); if (i >= 0) L.splice(i, 1); };
   const tremble = (o, k = 1) => { o.head = [o.head[0] + 1.5 * k * Math.sin(f * 0.9), o.head[1] + 1.2 * k * Math.sin(f * 1.3), o.head[2]]; return o; };
   const work = (o, k = 1) => { const w = f * 0.2 + (o.seed || 0); o.armR = [0.95 + 0.15 * k * Math.sin(w), 0.1, 0.55 + 0.35 * k * Math.sin(w + 1.1)]; o.armL = [0.8 + 0.1 * k * Math.sin(w * 0.7 + 2), 0.12, 0.5 + 0.2 * Math.sin(w * 0.6)]; return o; };
   const stir = (o) => { const w = f * 0.16 + (o.seed || 0); o.armR = [0.9 + 0.12 * Math.sin(w), 0.12 + 0.1 * Math.cos(w), 0.6 + 0.12 * Math.sin(w * 2)]; o.armL = 'counter'; return o; };
+  const eat = (o) => { const w = (f + (o.seed || 0) * 17) % 90; o.armR = w < 30 ? [0.55 + 0.5 * ss(w / 30), 0.1, 1.2 + 0.9 * ss(w / 30)] : w < 45 ? [0.62, 0.1, 2.15] : [1.05 - 0.5 * ss((w - 45) / 45), 0.1, 2.1 - 0.9 * ss((w - 45) / 45)]; o.armL = 'counter'; return o; };
+  // guitar across the player's body: the neck to the player's left, the right hand strums
+  const strum = (o, k = 1, gp = 'guitar') => { const w = f * 0.5 + (o.seed || 0); o.armR = [0.7, 0.05, 1.35 + 0.18 * k * Math.sin(w)]; o.armL = [1.05, 0.55, 0.55]; prop(gp, o.c, 'spine', 1, [0.0, 0.02, 0.2], { rz: 1.25, s: 1.0 }); return o; };
+  const clapper = (o, i) => { if ((f + i * 13) % 50 < 25) o.armL = o.armR = 'clap'; o.ex = 'grin'; return o; };
 
-  // ======================= THE TV STUDIO =======================
+  // ======================= THE SCHOOL COURT (now) =======================
   if (set === 'hall') { const Hh = at_(X.hall);
-    AUD.forEach((c, i) => { const p = SEATS[i]; const o = sit(c, Hh(p), 180, 0.46, { seed: 40 + i, ex: 'neutral' }); o.head = [3 * Math.sin(f * 0.02 + i), 6, 0];
-      if (f > A(52) && f < A(53)) o.ex = 'shock'; if (f > A(58) && f < A(62)) o.ex = 'shock'; if (f >= A(62)) o.ex = 'angry'; if (is('a1') || f > A(49) && f < A(50)) { o.ex = 'grin'; if ((f + i * 13) % 50 < 25) o.armL = o.armR = 'clap'; } });
-    const isl = is('n61', 'n62', 'n62b') ? stand('luIslawH', Hh([ISA[0], ISA[1] + 0.55]), 180, { seed: 7, ex: 'angry', armL: 'relax', armR: 'point' }) : sit('luIslawH', Hh(ISA), 180, 0.46, { seed: 7, ex: 'sad' });
-    if (is('n61')) { tremble(isl, 0.6); isl.armR = f % 70 < 40 ? 'point' : 'chest'; }
-    const c = stand('luCeliaF', Hh(CS, DK), 0, { seed: 2, ex: 'neutral', armL: 'relax', armR: 'relax' });
-    const a = stand('luAmandaG', Hh(AS, DK), 0, { seed: 5, ex: 'grin', armL: 'hips', armR: 'relax' });
-    const h = stand('luHost', Hh(HS, DK), -90, { seed: 9, ex: 'grin', armL: 'hold', armR: 'relax' }); prop('micH', 'luHost', 'hand', -1, [0, 0.02, 0.04], { s: 1.0 });
-    const showJ = f >= A(52) - 30 && !pre('a');
-    const j = showJ ? stand('luJudge', Hh(JS, DK), 20, { seed: 11, ex: 'neutral', armL: 'hold', armR: 'mouth' }) : null;
-    if (j) { prop('plateA', 'luJudge', 'hand', -1, [0, 0.0, 0.08], { s: 1.0 }); prop('sandok', 'luJudge', 'hand', 1, [0, 0.06, 0.02], { s: 0.8 }); j.armR = f % 60 < 30 ? 'mouth' : 'relax'; }
-    look(c, CS, [0, -5.45]); look(a, AS, [0, -5.45]);
-    // the hook = the moment before the box opens (same as line 57)
-    if (pre('a')) { h.armR = 'reach'; h.ex = 'neutral'; c.ex = 'neutral';
-      if (f > A(3) - 4) { a.ex = 'shock'; a.armR = 'reach'; a.armL = 'reach'; tremble(a, 0.8); look(a, AS, [0, -5.45], 40); h.ex = 'shock'; h.armR = 'relax'; look(h, HS, AS, 40); }
-      if (is('a4')) c.ex = 'sad'; }
-    if (is('n49', 'n49b')) { h.ry = 0; h.armR = f % 80 < 40 ? 'open' : 'point'; h.head = breath(f, 9); h.ex = 'grin'; if (f > at(49, 0.7)) { h.ex = 'shock'; look(h, HS, CS, 40); } }
-    if (is('n50')) { a.ex = 'grin'; a.armR = 'point'; a.armL = 'hips'; look(a, AS, CS, 40); c.ex = 'neutral'; }
-    if (is('n51')) { stir(c); c.head = [-4, 22, 0]; c.ex = 'neutral'; stir(a); prop('sandok', 'luCeliaF', 'hand', 1, [0, -0.02, 0.03], { s: 1.0 }); }
-    if (is('n52')) { j.ex = 'shock'; j.armR = 'open'; look(j, JS, f % 120 < 60 ? AS : CS, 22); }
-    if (is('n53')) { a.ex = 'grin'; a.armR = 'point'; look(a, AS, [0, -5.45], 40); }
-    if (is('n54')) { c.ex = 'angry'; c.armR = 'open'; look(c, CS, AS, 40); a.ex = 'neutral'; }
-    if (is('n55')) { a.ex = 'shock'; a.armL = 'chest'; a.armR = 'relax'; look(a, AS, CS, 40); if (f > at(55, 0.4)) { a.ex = 'grin'; a.armR = 'open'; } }
-    if (is('n56')) { c.ex = 'sad'; c.armR = 'chest'; look(c, CS, AS, 40); }
-    if (is('n57')) { a.ex = 'shock'; a.armR = 'reach'; a.armL = 'reach'; tremble(a, 0.9); look(a, AS, [0, -5.45], 40); h.armR = 'reach'; }
-    if (is('n58')) { h.armR = 'reach'; h.armL = 'reach'; h.ex = 'shock'; drop((o) => o.p === 'micH'); }
-    if (is('n60')) { c.ex = 'sad'; c.armL = c.armR = 'chest'; tremble(c, 0.3); }
-    if (f >= A(61) - 6) { a.ex = 'shock'; look(a, AS, ISA, 50); tremble(a, 0.7); a.armL = 'face'; a.armR = 'relax'; c.ex = 'sad'; look(c, CS, ISA, 40); }
-    if (is('n62', 'n62b')) { [['luCook1', [-2.45, -4.75], 'point'], ['luCook2', [-0.55, -4.8], 'cross']].forEach(([k, p, ar], i) => { stand(k, Hh(p), face(p, AS), { seed: 30 + i, ex: 'angry', armL: ar === 'cross' ? 'cross' : 'relax', armR: ar }); });
-      a.ex = 'shock'; a.armL = 'face'; look(a, AS, [-1.4, -4.4], 50); }
+    const clap = is('a1', 'a3', 'a6', 'a6b') || (is('g46') && f > at(46, 0.35));
+    AUD.forEach((c, i) => { const p = SEATS[i]; const o = sit(c, Hh(p), 180, 0.46, { seed: 40 + i, ex: 'smile' }); o.head = [3 * Math.sin(f * 0.02 + i), 6, 0]; if (clap) clapper(o, i); });
+    const side = (pre('g') && !is('g46', 'g46b')) || pre('h');
+    // Nestor at the mixer with the headphones (they fall on line 5)
+    if (!side) { const n = stand('nsT', Hh(NM), 180, { seed: 2, ex: 'neutral', armL: 'counter', armR: 'counter' }); n.head = [0, 16, 0];
+      const drop = is('a5', 'a5b') ? f > at(5, 0.12) : pre('a6') || is('g46', 'g46b');
+      if (!drop) prop('hp', 'nsT', 'head', 1, [0, 0.05, 0], { s: 1.0 }); else add({ p: 'hp', at: [X.hall + 3.0, 0.8, 4.62], ry: 20, s: 1.0 });
+      if (pre('a1')) { n.ex = 'sad'; n.armR = [0.9, 0.1, 0.6 + 0.1 * Math.sin(f * 0.1)]; }
+      if (is('a2', 'a2b', 'a3', 'a4')) { n.head = [0, 8, 0]; n.ex = 'neutral'; }
+      if (is('a5', 'a5b')) { n.ex = 'shock'; n.armL = n.armR = f > at(5, 0.12) ? 'relax' : 'reach'; tremble(n, 0.6); n.head = [0, -4, 0]; }
+      if (is('a6', 'a6b')) { n.ex = 'shock'; look(n, NM, DS, 40); }
+      if (is('g46', 'g46b')) { n.ex = 'cry'; n.armL = 'counter'; n.armR = 'chest'; tremble(n, 0.4); n.head = [0, 4, 0]; } }
+    // Himig on stage (walks in on line 2, sings 4 and 46); Ma'am Gina with the mic
+    if (pre('a') || is('g46', 'g46b')) { const h = is('a2') ? walk('himig', A(2) + 20, at(2, 0.55), [Hh([3.2, -6.3], DK), Hh(HM, DK)], { seed: 6, ex: 'smile', stride: 0.55, ry: 0 })
+        : stand('himig', Hh(HM, DK), 0, { seed: 6, ex: 'smile', armL: 'relax', armR: 'relax' });
+      prop('micH2', 'himig', 'hand', 1, [0, 0.03, 0.05], { rx: -0.35, s: 1.0 }); h.armR = [0.8, 0.12, 1.95];
+      if (is('a4', 'a5', 'a5b', 'a6', 'a6b', 'a2b', 'g46', 'g46b')) { h.ex = 'smile'; h.armL = f % 160 < 80 ? 'open' : 'chest'; h.head = [6 * Math.sin(f * 0.03), -4, 4 * Math.sin(f * 0.02)]; }
+      if (is('a1')) h.x = X.hall + 6;
+      stand('gina', Hh(GN, DK), 30, { seed: 9, ex: 'grin', armL: 'hold', armR: is('a3') ? (f % 80 < 40 ? 'open' : 'point') : 'relax' }); prop('micH', 'gina', 'hand', -1, [0, 0.02, 0.04], { s: 1.0 }); }
+    // Dory in the front row, then by the side aisle
+    if (!side) { const d = sit('dory', Hh(DS), 180, 0.46, { seed: 5, ex: 'smile' }); d.head = [0, 6, 0]; if (clap) clapper(d, 3); if (clap || is('a4', 'a5', 'a5b')) d.ex = 'moved'; }
+    else { const DP = pre('h') ? [5.95, -2.7] : D2; const d = stand('dory', Hh(DP), pre('h') ? -60 : 0, { seed: 5, ex: 'neutral', armL: 'hold', armR: 'relax' }); prop('bag', 'dory', 'hand', -1, [0, -0.06, 0.03], { s: 0.6 }); look(d, DP, N2, 30);
+      const n = is('g47') ? walk('nsT', A(47) + 6, Bn(47) - 4, [Hh([4.2, 4.5]), Hh([5.2, 1.5]), Hh(N2)], { seed: 2, ex: 'sad', stride: 0.62, ry: 180 }) : stand('nsT', Hh(N2), 180, { seed: 2, ex: 'sad', armL: 'relax', armR: 'relax' });
+      if (!n.moving) look(n, N2, D2, 30);
+      if (is('g49')) { n.ex = 'shock'; n.armR = 'open'; tremble(n, 0.6); }
+      if (is('g50')) { d.ex = 'stern'; d.armR = 'chest'; }
+      if (is('g51')) { n.ex = 'shock'; n.armL = 'chest'; tremble(n, 0.5); }
+      if (is('g52')) { d.ex = 'stern'; d.armR = 'open'; n.ex = 'shock'; }
+      if (is('g53')) { n.ex = 'cry'; n.armL = n.armR = 'open'; tremble(n, 0.6); }
+      if (is('g54')) { d.ex = 'angry'; d.armR = 'point'; n.ex = 'shock'; }
+      if (is('g55')) { d.ex = 'sad'; d.armR = 'relax'; n.ex = 'cry'; n.armL = 'chest'; }
+      if (is('g56')) { n.ex = 'cry'; n.armL = 'chest'; n.head = [0, 14, 0]; tremble(n, 0.4); }
+      // Himig comes down from the stage with her medal
+      if (pre('h')) { const kneel = !is('h57') || f > at(57, 0.75);
+        const leave = is('h61b') && f > at(61, 0.66);
+        const hi = is('h57') ? walk('himig', A(57) - 14, at(57, 0.35), [Hh([4.0, -4.7], DK * 0.75), Hh([4.0, -3.6]), Hh(H2)], { seed: 6, ex: 'grin', stride: 0.5, ry: face(H2, N2) })
+          : leave ? walk('himig', at(61, 0.66), Bn(61), [Hh(H2), Hh([5.4, -2.75])], { seed: 6, ex: 'smile', stride: 0.45, ry: face([5.4, -2.75], N2) })
+            : stand('himig', Hh(H2), face(H2, N2), { seed: 6, ex: 'smile', armL: 'relax', armR: 'relax' });
+        prop('medalH', 'himig', 'spine', 1, [0, 0.0, 0.13], { s: 1.0 });
+        if (!hi.moving && !leave) { look(hi, H2, N2, 30); hi.head[1] += kneel ? 0 : -14; }
+        n.ry = face(N2, H2); n.head = headTo(N2, n.ry, H2, f, 2); n.head[1] += kneel ? 0 : 18; if (kneel) { n.mode = 'kneel'; n.kneel = is('h57') ? ss(win(f, at(57, 0.75), Bn(57))) : 1; }
+        if (is('h57')) { hi.ex = 'grin'; if (!hi.moving) hi.armR = f % 60 < 30 ? 'open' : 'point'; n.ex = 'moved'; }
+        if (is('h58')) { n.ex = 'cry'; n.armR = 'reach'; hi.ex = 'smile'; }
+        if (is('h59')) { hi.ex = 'grin'; hi.armR = 'chest'; hi.armL = 'relax'; n.ex = 'cry'; }
+        if (is('h60')) { hi.ex = 'smile'; hi.armR = 'open'; hi.head[1] += 6; n.ex = 'cry'; tremble(n, 0.5); }
+        if (is('h61', 'h61b')) { n.ex = 'cry'; n.armL = 'chest'; tremble(n, 0.6); if (leave && !hi.moving) hi.armR = 'wave'; }
+        d.ex = is('h61', 'h61b') ? 'moved' : 'neutral'; look(d, DP, H2, 40); } }
     return done(); }
 
-  // ======================= THE KITCHEN OF KUSINA NI SEÑORA =======================
-  if (set === 'hotelK') { const K = at_(X.hotelK);
-    // ---- 12 years ago ----
-    if (pre('b')) {
-      if (is('b13')) { const k = walk('luCeliaKB', A(13) - 10, at(13, 0.4), [K([2.4, 1.9]), K([0.2, 0.45]), K([-1.5, 0.35])], { seed: 3, ex: 'sad', stride: 0.5, ry: 0 }); if (f > at(13, 0.6)) k.ry = 0;
-        if (!k.moving) { k.armL = k.armR = 'reach'; k.head = [20 * Math.sin(f * 0.05), 16, 0]; k.ex = f > at(13, 0.8) ? 'sad' : 'shock'; } return done(); }
-      const down = f >= at(10, 0.45);
-      const p = stand('luPacing', K(PC), 0, { seed: 4, ex: 'smile' }); stir(p);
-      const isl = stand('luIslaw', K(IK), 0, { seed: 7, ex: 'neutral' }); work(isl, 0.6); isl.head = [0, 18, 0];
-      if (!down) { const kid = sit('luCeliaK', K(SK), KID_RY, SKH, { seed: 3, ex: 'smile', armL: 'lap', armR: 'lap' }); look(kid, SK, PC, 40);
-        if (is('b7')) { kid.armR = 'point'; look(p, PC, SK, 40); }
-        stand('luCook1', K([0.75, -1.35]), 180, { seed: 8 }); work(L[L.length - 1], 0.8); }
-      if (is('b6b', 'b8')) { p.armL = p.armR = 'read'; prop('book', 'luPacing', 'hand', 1, [0, 0.03, 0.07], { rx: -1.1, s: 1.0 }); p.head = [-6, 16, 0]; if (is('b8')) { p.ry = -40; look(p, PC, SK, 40); } }
-      if (is('b9')) { p.ry = -30; look(p, PC, SK, 40); }
-      if (is('b10') && !down) { const k = ss(win(f, at(10, 0.15), at(10, 0.45))); p.ex = 'sad'; p.armL = 'counter'; p.armR = 'face'; p.lean = 0.12 * k; p.head = [8 * Math.sin(f * 0.15) * k, 14 * k, 6 * k]; }
-      if (down) { p.mode = 'kneel'; p.kneel = 1; p.ex = 'sleep'; p.armL = 'counter'; p.armR = 'relax'; p.head = [0, 30, 10]; p.lean = 0.2;
-        const ip = [-2.1, 0.05]; isl.x = K(ip)[0]; isl.z = ip[1]; isl.ry = face(ip, PC); isl.mode = 'kneel'; isl.kneel = 1; isl.armL = isl.armR = 'reach'; isl.ex = 'shock'; isl.head = [0, 10, 0];
-        stand('luCeliaK', K([-0.8, -0.2]), face([-0.8, -0.2], PC), { seed: 3, ex: 'cry', armL: 'reach', armR: 'face' }); }
-      if (is('b11')) { const am = walk('luAmandaY', A(11) - 8, A(11) + 20, [K(DR), K(AK)], { seed: 5, ex: 'angry', stride: 0.75, ry: face(AK, PC) }); if (!am.moving) { am.armR = f % 60 < 34 ? 'point' : 'open'; am.armL = 'hips'; look(am, AK, PC, 40); } }
+  // ======================= THE PISTA (flashback) =======================
+  if (set === 'kpista') { const K = at_(X.kpista);
+    const n = stand('nsY', K(PN, PK), 20, { seed: 2, ex: 'grin' }); strum(n);
+    const s = stand('hmBand1', K(PS, PK), 0, { seed: 8, ex: 'grin', armL: 'hold', armR: f % 120 < 60 ? 'open' : 'relax' }); s.head = breath(f, 8);
+    const crowd = [['kkCr1', [-1.6, 0.7]], ['kkM1', [-0.5, 0.9]], ['kkCr2', [0.6, 0.6]], ['luGuest1', [-2.2, 1.6]], ['kkM2', [1.2, 1.7]], ['kkCl2', [-1.0, 2.2]], ['hrStud1', [0.2, 2.0]]];
+    crowd.forEach(([c, p], i) => { const o = stand(c, K(p), 180, { seed: 30 + i, ex: 'grin' }); o.head = [4 * Math.sin(f * 0.05 + i), 10, 0]; if ((f + i * 17) % 90 < 45) o.armL = o.armR = i % 2 ? 'wave' : 'clap'; });
+    const lz = stand('lzYo', K([1.75, 1.0]), face([1.75, 1.0], PN), { seed: 5, ex: 'smile', armL: 'hold', armR: 'relax' }); look(lz, [1.75, 1.0], PN, 30);
+    if (is('b7b')) { n.ex = 'smile'; look(n, PN, [1.75, 1.0], 40); }
+    return done(); }
+
+  // ======================= THE PANADERYA =======================
+  if (set === 'bakery') { const B = at_(X.bakery);
+    if (pre('b')) { const lz = stand('lzY', B(LB), 0, { seed: 5, ex: 'smile', armL: 'counter', armR: 'counter' });
+      const n = is('b8') ? walk('nsY', A(8) - 4, at(8, 0.45), [B([-1.0, 2.4]), B(NB)], { seed: 2, ex: 'smile', stride: 0.7, ry: 180 }) : stand('nsY', B(NB), 180, { seed: 2, ex: 'smile', armL: 'relax', armR: 'relax' });
+      if (!n.moving) look(n, NB, LB, 30); look(lz, LB, NB, 30);
+      if (is('b9', 'b8b')) { lz.ex = 'grin'; lz.armR = 'offer'; prop('supotB', 'lzY', 'hand', 1, [0, -0.12, 0.05], { s: 1.0 }); lz.head[2] += 6; }
+      if (is('b10')) { n.ex = 'laugh'; n.armR = 'relax'; n.armL = 'offer'; prop('supotB', 'nsY', 'hand', -1, [0, -0.12, 0.05], { s: 1.0 }); n.head[1] += 8; lz.ex = 'laugh'; lz.armR = 'chest'; }
+      stand('kkCr3', B([1.6, 0.9]), face([1.6, 0.9], LB), { seed: 30, ex: 'smile', armL: 'hold', armR: 'relax' });
       return done(); }
-    // ---- the girl becomes a dishwasher ----
-    if (pre('e')) { const k = stand('luCeliaKW', K(SN), 0, { seed: 3, ex: 'sad' }); work(k, 0.7); k.head = [0, 20, 0];
-      const isl = stand('luIslaw', K(IK), 0, { seed: 7, ex: 'sad' }); work(isl, 0.5); isl.head = [0, 18, 0];
+    // now: "Panaderya ni Himig", the queue, Liza in her "D" apron
+    const Q = [['kkCr1', [1.2, 0.4]], ['kkM1', [1.6, 1.2]], ['luGuest2', [2.1, 0.5]], ['kkCl3', [-1.5, 0.6]]];
+    Q.forEach(([c, p], i) => { if ((pre('j8') || is('j79')) && i === 0) return; const o = stand(c, B(p), face(p, LB), { seed: 30 + i, ex: 'smile', armL: i % 2 ? 'hold' : 'relax' }); if (i === 0) prop('supotB2', c, 'hand', -1, [0, -0.12, 0.05], { s: 1.0 }); look(o, p, LB, 30); });
+    const inKit = is('j74') && f < at(74, 0.55);
+    const lz = is('j74') && !inKit ? walk('lzP', at(74, 0.55), Bn(74) - 2, [B(OV), B([0.9, -1.2]), B(LB)], { seed: 5, ex: 'neutral', stride: 0.55, ry: 0 })
+      : inKit ? stand('lzP', B(OV), 90, { seed: 5, ex: 'smile' }) : stand('lzP', B(LB), 0, { seed: 5, ex: 'smile', armL: 'counter', armR: 'counter' });
+    if (inKit) { work(lz, 0.6); lz.head = [0, 14, 0]; }
+    const showN = !is('j72', 'j72b', 'j73') || (is('j73') && f > at(73, 0.5));
+    if (is('j72', 'j72b')) { lz.armR = f % 90 < 45 ? 'offer' : 'counter'; lz.ex = 'grin'; look(lz, LB, [1.2, 0.4], 30); if (lz.armR === 'offer') prop('supotB', 'lzP', 'hand', 1, [0, -0.12, 0.05], { s: 1.0 }); }
+    if (is('j73')) { lz.ex = 'grin'; lz.armR = 'point'; look(lz, LB, [1.6, 1.2], 30); }
+    if (showN) { const n = stand('nsT', B(NB), 180, { seed: 2, ex: 'sad', armL: 'relax', armR: 'relax' });
+      if (is('j74')) { n.ex = 'moved'; look(n, NB, OV, 50); n.head[1] -= 4; }
+      else if (!pre('j8') && !is('j79')) look(n, NB, LB, 30);
+      if (is('j75')) { lz.ex = 'neutral'; look(lz, LB, NB, 30); n.ex = 'sad'; }
+      if (is('j76')) { n.ex = 'cry'; n.armL = n.armR = 'chest'; tremble(n, 0.4); look(lz, LB, NB, 30); lz.ex = 'neutral'; }
+      if (is('j77')) { lz.ex = 'smile'; lz.armR = 'chest'; look(lz, LB, NB, 30); }
+      if (is('j78')) { lz.ex = 'stern'; lz.armR = 'point'; look(lz, LB, NB, 30); }
+      // Himig runs in from the street
+      if (is('j79', 'j80', 'j81', 'j82', 'j82b')) { const HP = [0.55, 0.35];
+        const hi = is('j79') ? walk('himigC', A(79) - 12, at(79, 0.55), [B([1.0, 3.4]), B(HP)], { seed: 6, ex: 'grin', stride: 0.6, run: true, ry: face(HP, LB) })
+          : stand('himigC', B(HP), face(HP, NB), { seed: 6, ex: 'smile', armL: 'relax', armR: 'relax' });
+        if (is('j79') && !hi.moving) { hi.armR = 'point'; hi.ex = 'grin'; look(hi, HP, LB, 30); }
+        look(lz, LB, HP, 30); n.ex = 'moved'; look(n, NB, HP, 40);
+        if (is('j80')) { lz.ex = 'smile'; lz.armR = 'offer'; look(lz, LB, f > at(80, 0.5) ? NB : HP, 30); look(hi, HP, NB, 30); }
+        if (is('j81')) { hi.ex = 'shock'; hi.armL = hi.armR = 'chest'; look(hi, HP, NB, 30); hi.head[1] -= 10; }
+        if (is('j82', 'j82b')) { n.ry = face(NB, HP); n.mode = 'kneel'; n.kneel = ss(win(f, A(82) - 4, A(82) + 14)); n.ex = 'cry'; n.armL = n.armR = 'reach'; n.head = headTo(NB, n.ry, HP, f, 2); hi.ex = f > at(82, 0.6) ? 'cry' : 'moved'; hi.armL = hi.armR = f > at(82, 0.6) ? 'reach' : 'chest'; lz.ex = 'moved'; } } }
+    return done(); }
+
+  // ======================= THE PLAZA (flashback, night) =======================
+  if (set === 'plaza') { const P = at_(X.plaza);
+    const n = sit('nsY', P(NP), 75, 0.45, { seed: 2, ex: 'smile' }); strum(n, 0.8);
+    const lz = sit('lzYo', P(LP), 108, 0.45, { seed: 5, ex: 'smile', armL: 'lap', armR: 'lap' }); look(lz, LP, NP, 40); look(n, NP, LP, 40);
+    if (is('b12')) { lz.ex = 'moved'; lz.armR = 'chest'; }
+    return done(); }
+
+  // ======================= THE CHURCH (weddings) =======================
+  if (set === 'church') { const Ch = at_(X.church); const first = pre('b');
+    const g = stand(first ? 'nsWed' : 'nsWed2', Ch(GR), -90, { seed: 2, ex: first ? 'grin' : 'smile' }); const b = stand(first ? 'lzW' : 'margaW', Ch(BR), 90, { seed: 5, ex: first ? 'grin' : 'neutral', armL: 'hold', armR: 'hold' });
+    prop('bqH', first ? 'lzW' : 'margaW', 'hand', 1, [0.0, -0.06, 0.08], { s: 0.8 });
+    g.armR = f % 140 < 70 ? 'offer' : 'relax'; look(g, GR, BR, 30); look(b, BR, GR, 30);
+    stand('pari', Ch(PR_, 0.3), 0, { seed: 9, ex: 'smile', armL: 'hold', armR: f % 120 < 60 ? 'open' : 'relax' });
+    const G_ = first ? ['dory', 'kkCr1', 'kkM1', 'luGuest1', 'kkCl2', 'hrStud2'] : ['hmCora', 'hmBro', 'kkCr2', 'luGuest2', 'kkM2', 'hmKid3'];
+    [[-1.7, -3.2], [-2.6, -3.2], [1.7, -3.2], [2.6, -3.2], [-1.7, -2.2], [1.7, -2.2]].forEach((p, i) => { const o = sit(G_[i], Ch(p), 180, 0.45, { seed: 40 + i, ex: 'smile' }); o.head = [0, 6, 0]; });
+    return done(); }
+
+  // ======================= NESTOR AND LIZA'S HOUSE =======================
+  if (set === 'house') { const Hs = at_(X.house);
+    if (is('b14', 'b14b')) { const lz = stand('lzH', Hs(LK), 0, { seed: 5, ex: 'smile' }); stir(lz); lz.head = [0, 12, 0]; add({ p: 'champH', at: [X.house + 0.55, 0.75, -0.42], s: 1.2 });
+      const n = sit('nsH', Hs(SR), -90, 0.45, { seed: 2, ex: 'smile', armL: 'counter', armR: 'lap' }); look(n, SR, LK, 40); if (is('b14b')) { lz.head = [10 * Math.sin(f * 0.03), 8, 6 * Math.sin(f * 0.02)]; } return done(); }
+    if (is('c15')) { stand('lzH', Hs([0.75, -1.1]), -70, { seed: 5, ex: 'sad', armL: 'relax', armR: [1.2, 0.15, 0.35] }); return done(); }
+    if (is('c16', 'c16b')) { const lz = stand('lzH', Hs(LK), 0, { seed: 5, ex: 'sad' }); stir(lz); lz.head = [0, 20, 0]; add({ p: 'champH', at: [X.house + 0.55, 0.75, -0.42], s: 1.2 });
+      const n = sit('nsH', Hs(SR), -90, 0.45, { seed: 2, ex: 'neutral' }); eat(n); n.head = [0, 14, 0]; return done(); }
+    if (is('c18')) { const n = walk('nsH', A(18) + 4, Bn(18) - 10, [Hs([0.3, 0.7]), Hs([1.4, 0.75]), Hs(DOOR)], { seed: 2, ex: 'neutral', stride: 0.7, ry: 90 }); prop('guitar', 'nsH', 'spine', 1, [0.05, -0.05, -0.2], { rz: 0.5, s: 1.0 });
+      const lz = stand('lzH', Hs(LK), 0, { seed: 5, ex: 'sad', armL: 'counter', armR: 'counter' }); look(lz, LK, [n.x - X.house, n.z], 50); return done(); }
+    if (pre('c')) { const lz = stand('lzH', Hs(LH), face(LH, NH), { seed: 5, ex: 'smile', armL: 'relax', armR: 'relax' }); const n = stand('nsH', Hs(NH), face(NH, LH), { seed: 2, ex: 'neutral', armL: 'relax', armR: 'relax' });
+      prop('guitar', 'nsH', 'spine', 1, [0.05, -0.05, -0.2], { rz: 0.5, s: 1.0 }); look(lz, LH, NH, 30); look(n, NH, LH, 30);
+      if (is('c19')) { lz.ex = 'smile'; lz.armR = 'reach'; lz.armL = 'chest'; }
+      if (is('c20')) { n.ex = 'angry'; n.armR = 'open'; n.armL = 'hips'; lz.ex = 'sad'; }
+      if (is('c21')) { lz.ex = 'sad'; lz.armL = 'chest'; lz.head[1] += 12; n.ex = 'stern'; }
       return done(); }
-    // ---- now ----
-    const cel = (c = 'luCelia') => { const o = stand(c, K(SN), 0, { seed: 2, ex: 'neutral' }); work(o, 0.7); o.head = [0, 18, 0]; return o; };
-    if (is('g17', 'g19')) { const c = cel(); const isl = stand('luIslaw', K(IK), 0, { seed: 7 }); work(isl, 0.5); isl.head = [0, 18, 0];
-      const ck = stand('luCook1', K(PC), 0, { seed: 8 }); stir(ck); prop('sandok', 'luCook1', 'hand', 1, [0, -0.02, 0.03], { s: 1.0 });
-      if (is('g19')) { const w = walk('luCook2', A(19) - 8, Bn(19), [K([-0.6, 1.5]), K([2.75, 1.9])], { seed: 9, armLw: 'carry', armRw: 'carry', stride: 0.7 }); prop('plateA', 'luCook2', 'hand', 1, [-0.12, 0.0, 0.14], { s: 1.0 });
-        c.ex = 'sad'; c.armL = c.armR = 'counter'; look(c, SN, [w.x - X.hotelK, w.z], 50); }
-      return done(); }
-    if (is('g20', 'g21')) { const c = cel(); const m = stand('luMika', K(DR), face(DR, SN), { seed: 6, ex: 'smile', armL: 'relax', armR: 'relax' }); look(m, DR, SN, 30);
-      if (is('g21')) { m.armR = 'chest'; m.armL = 'open'; c.armL = c.armR = 'counter'; look(c, SN, DR, 50); c.ex = 'smile'; }
-      const ck = stand('luCook1', K(PC), 0, { seed: 8 }); stir(ck); return done(); }
-    if (pre('g')) {
-      const m = sit('luMika', K(SK), KID_RY, SKH, { seed: 6, ex: 'sad', armL: 'lap', armR: 'lap' }); m.head = [0, 12, 0]; if (is('g24')) { m.armL = 'chest'; look(m, SK, PC, 30); }
-      const c = stand('luCelia', K(PC), 0, { seed: 2, ex: 'neutral', armL: 'counter', armR: 'counter' }); look(c, PC, SK, 40);
-      if (is('g25')) { const t = f > at(25, 0.5); c.armR = t ? 'mouth' : 'reach'; prop('sandok', 'luCelia', 'hand', 1, [0, -0.02, 0.03], { s: 1.0 }); c.head = t ? [0, 0, 0] : [-10, 26, 0]; }
-      if (is('g26', 'g27', 'g27b')) { c.ex = 'shock'; c.armR = 'relax'; c.armL = 'mouth'; c.head = breath(f, 2); tremble(c, is('g26') ? 0.3 : 0.8); if (is('g27b')) c.ex = 'sad'; }
-      if (is('g28', 'g28b')) { c.ry = 40; c.ex = 'shock'; look(c, PC, [3.1, 1.9], 50); c.armL = c.armR = 'relax'; tremble(c, 0.4); }
-      return done(); }
-    // ---- the frame-up ----
-    if (pre('j')) {
-      const inn = is('j32') && f < at(32, 0.5);
-      const c = is('j36') ? walk('luCelia', A(36) - 6, Bn(36) + 8, [K(CJ), K([2.3, 2.4]), K([2.5, 4.4])], { seed: 2, ex: 'angry', stride: 0.75 })
-        : inn ? walk('luCelia', A(32) - 14, at(32, 0.5), [K([2.6, 4.2]), K([2.2, 2.6]), K(CJ)], { seed: 2, ex: 'neutral', stride: 0.75, ry: face(CJ, AK) })
-          : stand('luCelia', K(CJ), face(CJ, AK), { seed: 2, ex: 'shock', armL: 'relax', armR: 'relax' });
-      const a = stand('luAmanda', K(AK), face(AK, CJ), { seed: 5, ex: 'angry', armL: 'hold', armR: 'relax' }); look(a, AK, [c.x - X.hotelK, c.z], 40);
-      prop('bag', 'luAmanda', 'hand', -1, [0, -0.06, 0.03], { s: 0.65 });
-      if (!c.moving) look(c, CJ, AK, 40);
-      if (is('j33')) { a.armR = 'holdHi'; prop('money', 'luAmanda', 'hand', 1, [0, 0.03, 0.05], { s: 1.0 }); }
-      if (is('j34')) { c.ex = 'cry'; c.armL = c.armR = 'chest'; a.ex = 'angry'; }
-      if (is('j35')) { a.ex = 'angry'; a.armR = 'point'; look(a, AK, CJ, 50); c.ex = 'cry'; }
-      if (is('j36')) { a.ex = 'grin'; a.armL = 'hold'; a.armR = 'hips'; }
-      const isl = stand('luIslaw', K(IK), 0, { seed: 7, ex: 'sad' }); look(isl, IK, AK, 40);
+    // the night of the envelope
+    if (pre('e')) { const night = !is('e37');
+      if (night && !is('e36')) { add({ p: 'champH', at: [X.house + 0.4, 0.75, -0.3], s: 1.2 }); add({ p: 'tuyo', at: [X.house + 0.62, 0.755, -0.22], s: 1.2 }); }
+      const envOnTable = night && (is('e27', 'e28', 'e29', 'e30', 'e31', 'e32') || (is('e33') && f < at(33, 0.3)));
+      if (envOnTable) add({ p: 'envW', at: [X.house + 0.82, 0.752, -0.1], ry: 20, s: 1.2 });
+      if (is('e36')) { const lz = stand('lzH', Hs([-1.0, 0.55]), 180, { seed: 5, ex: 'sad' }); work(lz, 0.5); lz.head = [0, 22, 0]; add({ p: 'caseH', at: [X.house - 1.0, 0.47, 0.1], ry: 0, s: 1.0 });
+        const n = stand('nsWet', Hs(NH), face(NH, [-1.0, 0.55]), { seed: 2, ex: 'stern', armL: 'cross', armR: 'cross' }); look(n, NH, [-1.0, 0.55], 20); return done(); }
+      if (is('e37')) { walk('nsH', A(37) + 10, Bn(37) - 6, [Hs([-0.6, 0.6]), Hs([1.4, 0.75]), Hs(DOOR)], { seed: 2, ex: 'sad', stride: 0.7, ry: 90, armRw: 'carry' }); prop('duffelH', 'nsH', 'hand', 1, [0, -0.2, 0.02], { s: 0.9 }); return done(); }
+      const lz = sit('lzH', Hs(SL), 90, 0.45, { seed: 5, ex: 'smile', armL: 'counter', armR: 'lap' });
+      const n = is('e27') ? walk('nsWet', A(27) + 6, Bn(27) - 10, [Hs([1.95, 0.72]), Hs(NH)], { seed: 2, ex: 'sad', stride: 0.5, ry: face(NH, SL) }) : stand('nsWet', Hs(NH), face(NH, SL), { seed: 2, ex: 'stern', armL: 'relax', armR: 'relax' });
+      if (!n.moving) look(n, NH, SL, 30); look(lz, SL, NH, 50); n.head[2] += 4 * Math.sin(f * 0.04); n.lean = 0.04 + 0.02 * Math.sin(f * 0.03);
+      if (is('e29')) { lz.ex = 'smile'; lz.armR = 'reach'; }
+      if (is('e30')) { n.ex = 'stern'; n.armR = 'open'; lz.ex = 'neutral'; }
+      if (is('e31')) { lz.ex = 'shock'; lz.armR = 'chest'; }
+      if (is('e32')) { n.ex = 'angry'; n.armR = 'point'; lz.ex = 'shock'; }
+      const holdE = is('e34', 'e35') || (is('e33') && f >= at(33, 0.3));
+      if (holdE) { lz.armL = lz.armR = 'read'; prop('envW', 'lzH', 'hand', 1, [-0.05, 0.02, 0.06], { rx: -1.2, s: 1.2 }); lz.ex = 'sad'; }
+      if (is('e35')) { n.ex = 'stern'; n.ry = face(NH, SL) + 60 * ss(win(f, A(35), Bn(35))); n.armL = n.armR = 'relax'; }
       return done(); }
     return done(); }
 
-  // ======================= THE RESTAURANT FRONT =======================
-  if (set === 'open') { const O = at_(X.open);
-    if (is('c12')) { const k = stand('luCeliaKB', O([0.3, -1.7]), 20, { seed: 3, ex: 'cry', armL: 'face', armR: 'relax' }); tremble(k, 0.4);
-      stand('luIslaw', O([0.85, -1.85]), face([0.85, -1.85], [0.3, -1.7]), { seed: 7, ex: 'sad', armL: 'relax', armR: 'reach' }); return done(); }
-    if (is('p64')) { walk('luAmanda', A(64) - 6, Bn(64) + 8, [O([0.0, -2.6]), O([0.4, -1.4]), O([5.5, -1.0])], { seed: 5, ex: 'sad', stride: 0.6, armLw: 'hold' }); prop('bag', 'luAmanda', 'hand', -1, [0, -0.06, 0.03], { s: 1.0 }); return done(); }
-    const Q = ['kkCr1', 'kkM1', 'kkCr2', 'luGuest1', 'kkM2', 'kkCr3', 'luGuest2', 'kkCl2'];
-    QUEUE.forEach((p, i) => { if (is('q69') && i === 4) return; const o = stand(Q[i], O(p), -90, { seed: 20 + i, ex: i % 3 ? 'smile' : 'neutral', armL: i % 2 ? 'cross' : 'relax' }); if ((f + i * 40) % 200 < 70) look(o, p, [p[0] - 1, p[1] + 1], 40); });
-    if (is('q69')) { const a = stand('luAmandaO', O(QUEUE[4]), -90, { seed: 5, ex: 'sad', armL: 'chest', armR: 'relax' }); a.head = [0, 22, 0]; }
-    if (pre('q') && !is('q69')) { const m = stand('luMika', O([-0.8, -1.5]), 25, { seed: 6, ex: 'laugh', armL: 'relax', armR: 'relax' }); if (is('q66')) { m.armL = m.armR = f % 40 < 20 ? 'wave' : 'open'; m.ry = 15; }
-      const c = stand('luCeliaE', O([0.2, -2.7]), 0, { seed: 2, ex: 'smile' }); look(c, [0.2, -2.7], [-0.8, -1.5], 40); }
-    if (pre('f')) { stand('luCook2', O([-0.3, -2.75]), 30, { seed: 9, ex: 'smile', armL: 'hold', armR: 'wave' }); prop('plateA', 'luCook2', 'hand', -1, [0, 0, 0.08], { s: 1.0 }); }
+  // ======================= THE CLINIC =======================
+  if (set === 'hosp') { const Ho = at_(X.hosp);
+    const who = pre('c') ? 'lzH' : 'nsM'; const p = sit(who, Ho(HB), 90, 0.62, { seed: 5, ex: 'sad', armL: 'lap', armR: 'lap' }); look(p, HB, HD, 30);
+    const d = stand('hmDoc', Ho(HD), -90, { seed: 9, ex: 'neutral', armL: 'read', armR: 'relax' }); prop('clipH', 'hmDoc', 'hand', -1, [0.02, 0.04, 0.06], { rx: -0.9, s: 1.0 }); look(d, HD, HB, 30);
+    if (pre('c')) { d.armR = f % 100 < 50 ? 'open' : 'relax'; p.head[1] += 8; }
+    if (is('f42')) { d.armR = f > at(42, 0.2) ? 'open' : 'relax'; p.ex = f > at(42, 0.3) ? 'shock' : 'neutral'; }
+    if (is('f42b')) { p.ex = 'shock'; p.armL = 'chest'; tremble(p, 0.5); }
     return done(); }
 
-  // ======================= AMANDA'S HOUSE (12 years ago) =======================
-  if (set === 'sala') { const Sa = at_(X.sala);
-    const a = stand('luAmandaY', Sa(SA), -45, { seed: 5, ex: 'smile', armL: 'relax', armR: f % 120 < 70 ? 'reach' : 'relax' }); look(a, SA, SC, 40);
-    const k = stand('luCeliaKB', Sa(SC), 15, { seed: 3, ex: 'sad', armL: 'relax', armR: 'relax' }); look(k, SC, SA, 40); k.head[1] += 10;
-    if (f > at(14, 0.45)) { a.ex = 'grin'; a.armR = 'point'; a.armL = 'hips'; k.ex = 'shock'; }
-    return done(); }
-
-  // ======================= THE BIRTHDAY PARTY =======================
-  if (set === 'party') { const P = at_(X.party);
-    const g = [['kkCr4', [-2.0, -0.2]], ['kkCl3', [-2.6, 0.4]], ['hrStud1', [1.9, -0.9]], ['hrStud2', [2.5, -0.4]], ['luGuest1', [-1.6, 1.2]], ['luGuest2', [2.0, 1.1]]];
-    g.forEach(([c, p], i) => { const o = stand(c, P(p), face(p, PA), { seed: 30 + i, ex: is('h23', 'h23b') ? 'shock' : 'smile', armL: i % 2 ? 'hold' : 'relax' }); look(o, p, is('h22') ? [p[0] + 1, p[1]] : PMi, 40); });
-    const c = stand('luCelia', P(PCe), -30, { seed: 2, ex: 'neutral', armL: 'reach', armR: 'hold' }); c.head = [0, 22, 0]; prop('sack', 'luCelia', 'hand', 1, [0, -0.08, 0.02], { s: 0.8 });
-    const m = stand('luMika', P(PMi), face(PMi, PA), { seed: 6, ex: 'smile', armL: 'relax', armR: 'reach' }); if (is('h22')) { m.ry = 20; m.head = [0, 20, 0]; m.ex = 'neutral'; }
-    const a = stand('luAmanda', P(PA), face(PA, PMi), { seed: 5, ex: 'grin', armL: 'hips' }); const ap = stand('luApo', P(PAp), face(PAp, PMi), { seed: 12, ex: 'smile' });
-    if (is('h23', 'h23b')) { a.ex = 'angry'; a.armR = 'point'; look(a, PA, PMi, 40); m.ex = is('h23b') ? 'cry' : 'shock'; m.armR = 'relax'; m.armL = 'chest'; c.ex = 'sad'; look(c, PCe, PMi, 50); ap.ex = 'grin'; }
-    return done(); }
-
-  // ======================= THE MUNISIPYO =======================
-  if (set === 'muni') { const M = at_(X.muni);
-    const k = stand('luClerk', M(MC), 0, { seed: 11, ex: 'neutral', armL: 'counter', armR: 'counter' }); look(k, MC, MCe, 30);
-    const c = is('i29') ? walk('luCeliaP', A(29) - 18, Bn(29), [M([1.3, 2.0]), M(MCe)], { seed: 2, ex: 'neutral', stride: 0.7, ry: 180 }) : stand('luCeliaP', M(MCe), 180, { seed: 2, ex: 'neutral', armL: 'counter', armR: 'relax' });
-    if (is('i30')) { k.ex = 'sad'; k.armR = f % 80 < 40 ? 'open' : 'counter'; }
-    if (is('i31')) { c.ex = 'shock'; c.armL = 'mouth'; tremble(c, 0.5); }
-    return done(); }
-
-  // ======================= SELLING KAKANIN ON THE STREET =======================
-  if (set === 'lako') { const Lk = at_(X.lako);
-    const c = stand('luCeliaP', Lk(LC), 10, { seed: 2, ex: 'sad', armL: 'carry', armR: 'carry' }); prop('bilao', 'luCeliaP', 'hand', 1, [-0.12, 0.02, 0.16], { s: 1.0 });
-    stand('luMika', Lk(LM), 20, { seed: 6, ex: 'sad', armL: 'relax', armR: f % 90 < 45 ? 'wave' : 'relax' });
-    [['luCook1', [3.35, -0.7]], ['luCook2', [3.9, -1.05]]].forEach(([k, p], i) => { const o = stand(k, Lk(p), face(p, LC), { seed: 30 + i, ex: 'laugh', armL: i ? 'mouth' : 'hips', armR: 'point' }); look(o, p, LC, 30); });
-    look(c, LC, [3.6, -0.9], 50); c.head[1] += 10;
-    return done(); }
-
-  // ======================= THE BARONG-BARONG =======================
-  if (set === 'rent') { const R = at_(X.rent);
-    if (pre('m')) { const c = stand('luCeliaP', R(RCk), 90, { seed: 2, ex: 'neutral' }); stir(c); prop('sandok', 'luCeliaP', 'hand', 1, [0, -0.02, 0.03], { s: 1.0 }); c.head = [0, 18, 0];
-      const m = stand('luMika', R(RMk, 0.32), 15, { seed: 6, ex: 'stern', armL: 'counter', armR: 'counter' }); work(m, 0.5); m.head = [0, 22, 0]; prop('knife', 'luMika', 'hand', 1, [0, 0.0, 0.04], { s: 0.8, rx: -1.4 });
-      if (is('m47')) { m.ex = 'smile'; look(m, RMk, RCk, 40); }
-      if (is('m48')) { c.ex = 'sad'; c.head = [0, 22, 0]; }
+  // ======================= ATE CORA'S HOUSE =======================
+  if (set === 'lorna') { const Lo = at_(X.lorna);
+    if (pre('f')) { const NA = [-2.45, 0.9], CA = [-1.9, 0.45], MA = [-1.3, 0.95];
+      const n = stand('nsM', Lo(NA), face(NA, MA), { seed: 2, ex: 'smile', armL: 'relax', armR: 'relax' }); const c = stand('hmCora', Lo(CA), face(CA, NA), { seed: 4, ex: 'grin', armL: 'hips', armR: 'open' });
+      const m = stand('marga', Lo(MA), face(MA, NA), { seed: 5, ex: 'smile', armL: 'hold', armR: 'relax' }); prop('bag', 'marga', 'hand', -1, [0, -0.06, 0.03], { s: 0.6 }); look(n, NA, MA, 30); look(m, MA, NA, 30); look(c, CA, NA, 40);
+      if (is('f39')) { c.armR = 'point'; c.ex = 'grin'; look(c, CA, MA, 40); }
       return done(); }
-    const inn = is('l38') && f < at(38, 0.6), gone = is('l38') && f < at(38, 0.2);
-    const i = gone ? null : inn ? walk('luIslawH', at(38, 0.2), at(38, 0.6), [R([2.4, -0.7]), R(RI)], { seed: 7, ex: 'sad', stride: 0.55, ry: face(RI, RC) }) : stand('luIslawH', R(RI), face(RI, RC), { seed: 7, ex: 'sad', armL: 'chest', armR: 'relax' });
-    const cp = is('l38') ? [0.5, 0.0] : RC;
-    const c = is('l38') ? stand('luCeliaP', R(cp), 90, { seed: 2, ex: 'shock' }) : sit('luCeliaP', R(RC), face(RC, RI), 0.48, { seed: 2, ex: 'sad', armL: 'lap', armR: 'lap' });
-    const m = sit('luMika', R(RM), 20, 0.48, { seed: 6, ex: 'sad' }); look(m, RM, RI, 40);
-    if (i && !i.moving) look(i, RI, RC, 30); look(c, cp, i ? RI : [1.7, -0.7], 40);
-    if (i && !is('l38')) { i.armR = f % 90 < 45 ? 'open' : 'chest'; tremble(i, 0.5); }
-    if (is('l40')) { i.ex = 'sad'; i.armL = 'face'; c.ex = 'shock'; }
-    if (is('l41')) { i.head[1] += 16; }
-    if (is('l42')) { c.ex = 'stern'; c.armR = 'reach'; }
-    if (is('l43', 'l44')) { i.ex = 'stern'; i.armR = 'point'; }
-    if (is('l45')) { c.ex = 'stern'; }
+    if (is('i71')) { const K = [0.6, -0.1]; const n = walk('nsT', at(71, 0.45), Bn(71) + 4, [Lo(K), Lo([1.6, 1.0]), Lo([2.2, 3.2])], { seed: 2, ex: 'stern', stride: 0.7, ry: 180, armR: 'reach' }); prop('duffelH', 'nsT', 'hand', -1, [0, -0.2, 0.02], { s: 0.9 });
+      if (f > at(71, 0.35)) add({ p: 'keyH', at: [X.lorna + 0.55, 0.79, -0.32], s: 1.2 }); else { n.armR = 'offer'; prop('keyH', 'nsT', 'hand', 1, [0, -0.02, 0.05], { s: 1.2 }); }
+      const c = stand('hmCoraN', Lo([-0.85, 0.25]), face([-0.85, 0.25], K), { seed: 4, ex: 'shock', armL: 'chest', armR: 'relax' }); look(c, [-0.85, 0.25], [n.x - X.lorna, n.z], 40); return done(); }
+    // Sunday lunch
+    const lz = sit('lzH', Lo(CL), 0, 0.46, { seed: 5, ex: 'sad', armL: 'counter', armR: 'lap' }); const n = sit('nsH', Lo(CN), 0, 0.46, { seed: 2, ex: 'neutral' }); eat(n); n.head = [0, 12, 0];
+    const c = sit('hmCora', Lo(CC), 0, 0.46, { seed: 4, ex: 'grin', armL: 'counter', armR: 'counter' }); if (!is('d24')) { const h = sit('hmBro', Lo(CH_), 180, 0.46, { seed: 8, ex: 'smile' }); eat(h); }
+    look(lz, CL, [0.2, -0.6], 30); lz.head[1] += 10;
+    [['hmKid1', 0], ['hmKid2', 70], ['hmKid3', 140]].forEach(([k, o], i) => { const T = 240, u = ((f + o) % T) / T, fw = u < 0.5, t = fw ? u * 2 : (1 - u) * 2, z = 1.0 + 0.25 * i, x = -2.2 + 4.6 * ss(t);
+      add({ c: k, x: X.lorna + x, y: 0, z, ry: fw ? 90 : -90, mode: 'run', phase: x / 0.9, seed: 50 + i, ex: 'laugh', armL: 'relax', armR: 'relax', head: [0, 0, 0] }); });
+    if (is('d23')) { c.ex = 'grin'; c.armR = 'point'; look(c, CC, CL, 50); lz.ex = 'sad'; }
+    if (is('d23b')) { lz.ex = 'sad'; lz.head[1] += 8; c.ex = 'laugh'; c.armR = 'chest'; }
+    if (is('d24')) { c.ex = 'stern'; c.armR = 'open'; c.lean = 0.1; look(c, CC, CN, 60); n.ex = 'sad'; }
+    if (is('d25')) { n.ex = 'sad'; n.armR = 'counter'; n.head = [0, 18, 0]; lz.ex = 'sad'; }
+    if (is('d26')) { lz.ex = 'cry'; lz.head = [0, 18, 0]; }
     return done(); }
 
-  // ======================= THE COURT =======================
-  if (set === 'brgy') { const B = at_(X.brgy);
-    sit('luJudge', B(CJd), 0, 0.46, { seed: 11, ex: 'stern', armL: 'counter', armR: 'counter' });
-    const c = sit('luCeliaP', B(CCe), 90, 0.46, { seed: 2, ex: 'stern', armL: 'counter', armR: f > at(63, 0.2) ? 'reach' : 'counter' });
-    const a = sit('luAmanda', B(CAm), -90, 0.46, { seed: 5, ex: 'sad', armL: 'lap', armR: 'face' }); a.head = [0, 18, 0];
-    [['kkCr1', [-2.0, 1.6]], ['kkM1', [2.0, 1.6]], ['luCook1', [-2.5, 0.9]], ['luCook2', [2.5, 0.9]]].forEach(([k, p], i) => { stand(k, B(p), face(p, [0, 0.2]), { seed: 30 + i, ex: 'stern', armL: 'cross', armR: 'cross' }); });
-    look(c, CCe, CJd, 50);
+  // ======================= MARGA'S HOUSE =======================
+  if (set === 'condo') { const Co = at_(X.condo);
+    const n = sit('nsM', Co(MS), 0, 0.43, { seed: 2, ex: 'sad', armL: 'lap', armR: 'lap' }); n.head = [0, 14, 0];
+    if (is('f41')) { const m = stand('marga', Co([0.75, -1.0]), -45, { seed: 5, ex: 'neutral', armL: 'cross', armR: 'cross' }); m.head = [0, 6, 0]; return done(); }
+    if (is('f45')) { walk('marga', A(45) - 4, Bn(45), [Co(MM), Co([0.2, 1.4]), Co([-0.2, 3.2])], { seed: 5, ex: 'stern', stride: 0.7, ry: 180, armRw: 'carry' }); prop('caseH', 'marga', 'hand', 1, [0, -0.3, 0.02], { s: 0.9 }); return done(); }
+    const m = stand('marga', Co(MM), face(MM, MS), { seed: 5, ex: 'stern', armL: 'relax', armR: 'carry' }); prop('caseH', 'marga', 'hand', 1, [0, -0.3, 0.02], { s: 0.9 }); look(m, MM, MS, 30); look(n, MS, MM, 30);
+    if (is('f43')) { m.ex = 'angry'; m.armL = f % 90 < 45 ? 'point' : 'relax'; n.ex = 'shock'; }
+    if (is('f44')) { n.ex = 'cry'; n.armL = 'chest'; n.head[1] += 10; }
     return done(); }
 
-  // ======================= KUSINA NI PACING =======================
-  if (set === 'karin') { const Kr = at_(X.karin);
-    const c = stand('luCeliaE', Kr(KCe), 0, { seed: 2, ex: 'smile' }); stir(c); c.head = [0, 14, 0];
-    const m = sit('luMika', Kr(KMi), face(KMi, KCe), 0.44, { seed: 6, ex: 'smile', armL: 'lap', armR: 'hold' }); prop('sandok', 'luMika', 'hand', 1, [0, 0.02, 0.03], { s: 0.8 }); look(m, KMi, KCe, 40);
-    [['kkCr4', [-1.2, 0.2]], ['kkCl3', [1.25, 0.2]], ['hrStud3', [1.25, 1.1]]].forEach(([k, p], i) => { sit(k, Kr(p), p[1] < 0.6 ? 0 : 180, 0.45, { seed: 40 + i, ex: 'smile', armL: 'counter', armR: 'counter' }); });
-    if (is('r70', 'r71', 'r71b')) { const a = stand('luAmandaO', Kr(KAm), 180, { seed: 5, ex: 'sad', armL: 'chest', armR: 'relax' }); a.head = [0, 16, 0]; c.armL = 'relax'; c.armR = 'relax'; look(c, KCe, KAm, 30);
-      if (is('r71', 'r71b')) { c.armR = 'offer'; c.armL = 'offer'; c.ex = 'smile'; prop('plateA', 'luCeliaE', 'hand', 1, [-0.1, 0.0, 0.12], { s: 1.0 }); if (f > at(71, 0.7)) { a.ex = 'moved'; a.head = breath(f, 5); } }
-      if (is('r71b')) { m.ex = 'laugh'; } }
-    if (is('r67b')) m.ex = 'laugh';
+  // ======================= THE OLD ROOM AT ATE CORA'S =======================
+  if (set === 'kwarto') { const Kw = at_(X.kwarto);
+    if (is('i62', 'i62b')) { const found = is('i62b') || f > at(62, 0.55); const n = stand('nsT', Kw(KA), found ? 20 : -90, { seed: 2, ex: found ? 'shock' : 'stern' });
+      if (!found) { n.armL = n.armR = 'reach'; n.head = [8 * Math.sin(f * 0.1), 12, 0]; } else { n.armL = n.armR = 'read'; prop('envW3', 'nsT', 'hand', 1, [-0.05, 0.02, 0.06], { rx: -1.2, s: 1.2 }); tremble(n, 0.5); }
+      return done(); }
+    if (is('i63', 'i64')) { const n = stand('nsT', Kw(KA), face(KA, KC), { seed: 2, ex: 'angry', armL: 'read', armR: 'relax' }); prop('envW3', 'nsT', 'hand', -1, [0.05, 0.02, 0.06], { rx: -1.2, s: 1.2 });
+      const c = stand('hmCoraN', Kw(KC), face(KC, KA), { seed: 4, ex: 'angry', armL: 'hips', armR: 'point' }); look(c, KC, KA, 30); look(n, KA, KC, 30);
+      if (is('i63')) { c.armR = f % 80 < 40 ? 'point' : 'chest'; n.ex = 'shock'; }
+      if (is('i64')) { n.ex = 'angry'; n.armR = f % 70 < 35 ? 'open' : 'point'; tremble(n, 0.5); c.ex = 'shock'; c.armR = 'chest'; }
+      return done(); }
+    // reading the letters on the bed
+    const n = sit('nsT', Kw(KB), 0, 0.46, { seed: 2, ex: 'sad', armL: 'read', armR: 'read' }); n.head = [0, 18, 0];
+    if (is('i67')) prop('photoB', 'nsT', 'hand', 1, [-0.04, 0.03, 0.07], { rx: -1.0, s: 1.2 }); else prop('paperH', 'nsT', 'hand', 1, [-0.06, 0.04, 0.08], { rx: -1.05, s: 1.0 });
+    add({ p: 'envW3', at: [X.kwarto - 0.05, 0.47, -0.75], ry: 30, s: 1.2 });
+    if (is('i66', 'i68')) n.ex = 'moved';
+    if (is('i69', 'i70')) { n.ex = 'cry'; tremble(n, 0.4); }
+    if (is('i70b')) { n.ex = 'cry'; n.armL = 'chest'; n.armR = 'lap'; n.head = [0, 10, 0]; tremble(n, 0.6); }
+    return done(); }
+
+  // ======================= THE GARDEN (Saturday lessons) =======================
+  if (set === 'garden') { const Gd = at_(X.garden);
+    const n = sit('nsT', Gd(GN_), 55, 0.45, { seed: 2, ex: 'smile' }); strum(n, 0.6, 'guitar');
+    const h = sit('himigC', Gd(GH), -55, 0.45, { seed: 6, ex: 'grin' }); strum(h, 1, 'guitar2');
+    look(n, GN_, GH, 40); look(h, GH, GN_, 40);
+    const lz = stand('lzP', Gd(GL), -25, { seed: 5, ex: 'smile', armL: 'cross', armR: 'cross' }); look(lz, GL, [0, 0.7], 30);
+    if (is('k84', 'k86')) h.ex = 'laugh';
+    if (is('k87', 'k87b')) n.ex = 'moved';
     return done(); }
   return done(); };

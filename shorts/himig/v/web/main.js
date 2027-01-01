@@ -2,6 +2,7 @@
 import { THREE, camera, applyLight, LIGHTS, look, renderAll, setCam, camFromKeys, kick } from './engine.js';
 import { mkWatchH, mkWheelP, mkWrench, build, mkRadioS, mkPandesalC, mkChamp, mkCassette, mkTrophy, mkLabaBasin, mkThermos, mkDiploma, mkPlate, mkLaptop, mkMilkTea, mkPhone, mkPaper, mkBag, mkMic, mkBox, mkEnvelope, mkBill, mkKey, mkPlank, mkFolder, mkSuitcase, mkLetter, mkReceipt, mkMoney, mkTatayBox, mkBilao, mkGiftNice, mkHammer, mkFrame, mkHandset, mkBunny, mkShoebox, mkTape, mkToyJeep, mkBottle, mkCone, mkDoll, mkShopBag, mkDrawing, mkCardF, mkGoldBag, mkMilk, mkBimpo, mkDnaEnv, mkBaby, mkWallet, mkCane, mkFishball, mkUmbrellaY, mkSackP, mkRingS, mkRingBox, mkTicket, mkSupotS, mkCanS, mkCash, mkGBox, mkBouquet, mkFlute, mkDuffel, mkBall, mkHelmet } from './world.js';
 import { drawOverlays } from './ov.js';
+import { mkHeadphones, mkEnvW, mkPaperH, mkTuyo, mkSupotB, mkClip, mkPhotoB, mkMugH } from './himig_world.js';
 import { mkKawali, mkSandok, mkBook, mkSteelBox, mkPaySlip, mkPayPile, mkPlateA, mkKnife, mkMicH } from './luto_world.js';
 import { makeChar, setPose, holdPhone, armPose } from './char3d.js';
 import * as STORY from './story.js';
@@ -35,6 +36,7 @@ Object.assign(DEFS, { gM2: { ...DEFS.gM, skin: '#c48a5e', hair: 'messy' }, gF2: 
 for (const k of ['kkPaoY', 'kkPaoT', 'kkPaoE', 'kkPaoF', 'kkPaoR', 'kkBata', 'kkBataS', 'kkRosaY', 'kkRosaYs', 'kkRosa', 'kkRosaO', 'kkRosaOn', 'kkRosaH', 'kkHost', 'kkClass', 'kkCl2', 'kkCl3', 'kkNurse', 'kkTess', 'kkDJ', 'kkCash', 'kkTatay', 'kkCr1', 'kkCr2', 'kkCr3', 'kkCr4', 'kkKid', 'kkM1', 'kkM2', 'kkPaoC', 'kkPaoEh', 'kkPaoYd']) CH[k] = makeChar(k);
 for (const k of ['kyMarcoKb', 'gM3', 'gM2', 'gF3', 'liaGrad', 'rinaGrad', 'trinaGrad', 'kyMarcoK', 'kyJeromeK', 'kyJeromeKs', 'kyMarcoT', 'kyJeromeY', 'kyMarco', 'kyMarcoW', 'kyMarcoG', 'kyMarcoE', 'kyMarcoC', 'kyJerome', 'kyJeromeC', 'kyJeromeS', 'kyJeromeH', 'kyJeromeE', 'kyNanay', 'kyNanayO', 'kyNanayH', 'kyRamon', 'kyJoy', 'kyJoyT', 'kyNurse', 'kyEmcee', 'kkCr2', 'kkCr3', 'kkM1', 'kkM2', 'kkCl2', 'kkCl3', 'kkCr1', 'kkCr4', 'kkTatay', 'kkKid']) if (!CH[k] && DEFS[k]) CH[k] = makeChar(k);
 for (const k of ['hrLitoK', 'hrBenK', 'hrLito', 'hrLitoN', 'hrLitoH', 'hrLitoB', 'hrBen', 'hrBenT', 'hrBenH', 'hrBenE', 'hrCora', 'hrCoraH', 'hrCoraO', 'hrCoraE', 'hrAgent', 'hrDoc', 'hrBining', 'hrStud1', 'hrStud2', 'hrStud3', 'kkCr1', 'kkCl3', 'kkKid', 'kkCl2', 'kkCr3', 'kkTatay']) if (!CH[k] && DEFS[k]) CH[k] = makeChar(k);
+for (const k of ['nsY','nsH','nsWet','nsWed','nsWed2','nsM','nsT','lzY','lzYo','lzW','lzH','lzP','dory','himig','himigC','hmCora','hmCoraN','marga','margaW','gina','hmDoc','hmKid1','hmKid2','hmKid3','hmBro','hmBand1']) if (!CH[k] && DEFS[k]) CH[k] = makeChar(k);
 for (const k of ['luCelia','luCeliaP','luCeliaF','luCeliaE','luCeliaK','luCeliaKB','luCeliaKW','luPacing','luAmanda','luAmandaY','luAmandaG','luAmandaO','luIslaw','luIslawH','luMika','luHost','luClerk','luJudge','luCook1','luCook2','luGuest1','luGuest2','luApo']) if (!CH[k] && DEFS[k]) CH[k] = makeChar(k);
 import { scene } from './engine.js';
 const mkCupN = (parent) => { const p = new THREE.Group(); parent.add(p); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.04, 0.1, 16), new THREE.MeshToonMaterial({ color: '#f2f2ee' })); c.position.y = 0.05; p.add(c); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.025, 16), new THREE.MeshToonMaterial({ color: '#d83a2a' })); b.position.y = 0.075; p.add(b); return p; };
@@ -120,6 +122,7 @@ const mkGuitar = (parent) => { const p = new THREE.Group(); parent.add(p); const
   p.visible = false; return p; };
 Object.assign(PR, { guitar: mkGuitar(scene), medalN: mkMedalN(scene), basinT: mkBasinT(scene), clothesN: mkClothesN(scene), clothesN2: mkClothesN(scene), badgeN: mkBadgeN(scene), giftI: mkGBox(scene), duffelN: mkDuffel(scene), helmetN: mkHelmet(scene) });
 
+Object.assign(PR, { hp: mkHeadphones(scene), envW: mkEnvW(scene), envW3: mkEnvW(scene, 3), envW2: mkEnvW(scene), paperH: mkPaperH(scene), paperH2: mkPaperH(scene), tuyo: mkTuyo(scene), supotB: mkSupotB(scene), supotB2: mkSupotB(scene), clipH: mkClip(scene), photoB: mkPhotoB(scene), mugH: mkMugH(scene), mugH2: mkMugH(scene), guitar2: mkGuitar(scene), micH2: mkMicH(scene), keyH: mkKey(scene), duffelH: mkDuffel(scene), caseH: mkSuitcase(scene, '#5a2a3a'), bqH: mkBouquet(scene), medalH: mkMedalN(scene), champH: mkChamp(scene) });
 // "Sabay Tayong Uuwi": the kabibe on a red string, a puto, the fish basin a fisherman carries
 const mkShellP = (parent) => { const p = new THREE.Group(); parent.add(p); const sh = new THREE.Mesh(new THREE.SphereGeometry(0.045, 16, 8, 0, Math.PI * 2, 0, Math.PI * 0.5), T3('#f6d8c4')); sh.scale.set(1, 0.35, 0.9); sh.rotation.x = Math.PI / 2; p.add(sh);
   for (let k = -2; k <= 2; k++) { const r = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.08, 0.006), T3('#d8a888')); r.position.set(k * 0.014, 0.0, 0.012); r.rotation.z = k * 0.28; p.add(r); }
@@ -169,7 +172,7 @@ for (const k in PR) PR[k].visible = false;
 const PV = new THREE.Vector3(), PV2 = new THREE.Vector3();
 const jointOf = (c, part, side = 1) => { const r = CH[c].rig; if (part === 'head') return r.head; if (part === 'neck') return r.neck; if (part === 'spine') return r.spine; if (part === 'foot') return r.legs.find((l) => l.s === side).ft; if (part === 'sh') return r.arms.find((a) => a.s === side).sh; if (part === 'el') return r.arms.find((a) => a.s === side).el; return r.arms.find((a) => a.s === side).hand; };
 
-const TXT = [...H.texts];
+const TXT = [...H.texts]; window.__TXT = TXT;
 const camState = (S, f) => { const T = transAt(f, TRANSITIONS), st0 = camFromKeys(S.cam, f); return { ...st0, fov: st0.fov * T.fov, roll: (st0.roll || 0) + (T.roll || 0) }; };
 const V3 = new THREE.Vector3();
 const part = (m) => { m.updateWorldMatrix(true, false); const p = m.geometry.parameters; let inn = 0, out = 0;

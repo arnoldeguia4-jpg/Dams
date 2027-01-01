@@ -1008,3 +1008,25 @@ const luBookK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, o.tv ? '#0a0e
   if (o.tv) { g.save(); g.fillStyle = '#c8202a'; rr(g, 70, 200, 260, 90, 16); g.fill(); plain(g, '● LIVE', 200, 262, 52, '#ffffff', 240, 'center', 'bold'); plain(g, 'LUTONG PAMANA', W - 90, 262, 46, '#f2d270', 560, 'right', 'bold'); g.restore(); }
   g.restore(); };
 Object.assign(KIND, { luPay: luPayK, luReg: luRegK, luBook: luBookK });
+// ===== "Himig" inserts =====
+// the ultrasound print (grey fan with the little bean), used in the letter and when Dory tells about the envelope
+const hmUS = (g, x, y, w, h) => { g.save(); g.fillStyle = '#0c0c10'; g.fillRect(x, y, w, h); g.beginPath(); g.moveTo(x + w / 2, y + h * 0.08); g.arc(x + w / 2, y + h * 0.08, h * 0.85, Math.PI * 0.28, Math.PI * 0.72); g.closePath();
+  const gr = g.createRadialGradient(x + w / 2, y + h * 0.1, 10, x + w / 2, y + h * 0.1, h * 0.85); gr.addColorStop(0, '#5a5a60'); gr.addColorStop(1, '#2a2a30'); g.fillStyle = gr; g.fill();
+  g.fillStyle = '#0a0a0e'; g.beginPath(); g.ellipse(x + w / 2, y + h * 0.55, w * 0.2, h * 0.16, 0.2, 0, 7); g.fill(); g.fillStyle = '#c8c8cc'; g.beginPath(); g.ellipse(x + w / 2 + 4, y + h * 0.56, w * 0.08, h * 0.07, 0.6, 0, 7); g.fill(); g.beginPath(); g.arc(x + w / 2 - w * 0.06, y + h * 0.5, w * 0.045, 0, 7); g.fill();
+  g.fillStyle = '#e8e8ec'; g.font = `bold ${Math.round(h * 0.06)}px Arial`; g.textAlign = 'left'; g.fillText('9 WKS', x + 14, y + h * 0.1); g.textAlign = 'right'; g.fillText('BABY', x + w - 14, y + h - 18); g.restore(); };
+const hmBaby = (g, x, y, w, h) => { g.save(); g.fillStyle = '#fbfbf8'; g.fillRect(x, y, w, h); g.fillStyle = '#f6d8e2'; g.fillRect(x + 16, y + 16, w - 32, h - 90); g.fillStyle = '#fbf2f6'; g.beginPath(); g.ellipse(x + w / 2, y + h * 0.62, w * 0.34, h * 0.2, 0, 0, 7); g.fill();
+  g.fillStyle = '#e8b890'; g.beginPath(); g.arc(x + w / 2, y + h * 0.38, w * 0.2, 0, 7); g.fill(); g.strokeStyle = '#3a2a22'; g.lineWidth = 4; for (const s of [-1, 1]) { g.beginPath(); g.arc(x + w / 2 + s * w * 0.07, y + h * 0.37, w * 0.03, 0.2, Math.PI - 0.2); g.stroke(); }
+  g.beginPath(); g.arc(x + w / 2, y + h * 0.44, w * 0.04, 0.3, Math.PI - 0.3); g.stroke(); g.fillStyle = '#5a4a52'; g.font = `italic bold ${Math.round(h * 0.07)}px Arial`; g.textAlign = 'center'; g.fillText('Himig ♡', x + w / 2, y + h - 30); g.restore(); };
+// a letter in Liza's hand: the lines write themselves; o.img = 'us' | 'baby' clipped to the paper's top corner
+const hmLetterK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#14100c'); const z = 1 + 0.03 * ss(t); g.translate(W / 2, Hh / 2); g.scale(z, z); g.rotate(-0.01); g.translate(-W / 2, -Hh / 2);
+  const x0 = 100, y0 = o.img ? 620 : 470, pw = W - 200, ph = o.img ? 1000 : 1060; g.fillStyle = 'rgba(0,0,0,0.35)'; rr(g, x0 + 14, y0 + 18, pw, ph, 10); g.fill(); g.fillStyle = '#fbf6ea'; rr(g, x0, y0, pw, ph, 10); g.fill();
+  g.strokeStyle = 'rgba(200,120,140,0.25)'; g.lineWidth = 3; for (let y = y0 + 150; y < y0 + ph - 30; y += 84) { g.beginPath(); g.moveTo(x0 + 30, y); g.lineTo(x0 + pw - 30, y); g.stroke(); }
+  plain(g, o.head || 'Nestor,', x0 + 60, y0 + 100, 56, '#7a2a3a', pw - 120, 'left', 'italic bold');
+  const L = o.lines || []; L.forEach((ln, i) => { const k = ss((t * (L.length + 1.2) - i - 0.2) * 2.2); if (k <= 0) return; g.save(); g.globalAlpha *= k; plain(g, ln, x0 + 60, y0 + 190 + i * 84, 48, '#2a2a5a', pw - 120, 'left', 'italic bold'); g.restore(); });
+  if (o.sign) { const k = ss((t - 0.8) * 6); if (k > 0) { g.save(); g.globalAlpha *= k; plain(g, o.sign, x0 + pw - 60, y0 + ph - 60, 50, '#7a2a3a', 500, 'right', 'italic bold'); g.restore(); } }
+  if (o.img) { const k = backE(ss((t - 0.05) * 5)); g.save(); g.translate(W / 2, 360); g.rotate(0.03); g.scale(k, k); g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(-250, -200, 500, 400); if (o.img === 'us') hmUS(g, -260, -210, 500, 400); else hmBaby(g, -200, -230, 400, 460); g.restore(); }
+  g.restore(); };
+// the ultrasound alone (line 52): a big print in the middle
+const hmUSK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#0e0c12'); const k = 0.92 + 0.08 * backE(ss(t * 4)); g.translate(W / 2, Hh / 2 - 60); g.scale(k * 1.5, k * 1.5); g.rotate(-0.03);
+  g.fillStyle = '#fbfbf8'; g.fillRect(-290, -250, 580, 540); hmUS(g, -270, -230, 540, 440); plain(g, 'Agosto • 9 linggo', 0, 255, 30, '#3a3a44', 520, 'center', 'italic bold'); g.restore(); };
+Object.assign(KIND, { hmLetter: hmLetterK, hmUSc: hmUSK });

@@ -1,6 +1,7 @@
 // "Ang Sukli ni Rico": 3D sets far apart on x (family house, room, office, resto, graduation hall, wedding reception, bakery). Fronts face +z.
 import { THREE, scene, toon, unlit, tbox, cyl, sph, cone, plane, group } from './engine.js';
 import { buildLu, luUpdate } from './luto_world.js';
+import { buildHm, hmUpdate } from './himig_world.js';
 
 const ctex = (w, h, draw, rep = null) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); draw(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; } return t; };
 const noise = (g, w, h, n, cols, sz = 3) => { for (let i = 0; i < n; i++) { g.fillStyle = cols[i % cols.length]; g.fillRect(Math.random() * w, Math.random() * h, sz, sz); } };
@@ -2883,6 +2884,7 @@ export const build = () => {
     tbox(1.58, 0.9, 0.04, toon('#5a4a3a'), { parent: G, y: 1.62 }); for (const sx of [-0.7, 0.7]) tbox(0.07, 1.6, 0.07, toon('#6a5a44'), { parent: G, x: sx, y: 0.8, z: -0.04 });
     H.kySign = G; G.visible = false; }
   buildLu(H, root, X);
+  buildHm(H, root, X);
   H.update = (w) => { H.kkUpdate(w);
     if (H.kySign) H.kySign.visible = !!(w.ky && w.ky.sign); if (H.hospStool && w.ky && w.ky.stool) H.hospStool.visible = true;
     if (H.sbUpdate) H.sbUpdate(w);
@@ -3048,6 +3050,7 @@ export const build = () => {
       B.rSmoke.children.forEach((c, i) => { const t = ((f * 0.55 + i * 7.1) % 60) / 60; c.position.set(0.45 * Math.sin(i * 2.3), 0.95 + t * 1.4, 0.2 * t); c.scale.setScalar(0.5 + 1.7 * t); c.material.opacity = 0.4 * (1 - t) * Math.min(1, t * 6); }); }
     if (H.hrUpdate) H.hrUpdate(w);
     luUpdate(H, w);
+    hmUpdate(H, w);
   };
   return H;
 };
