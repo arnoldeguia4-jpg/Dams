@@ -74,7 +74,7 @@ Ang linya 74 ay inuulit ng linya 14 (kanta), kaya hindi na kailangang i-record u
 ## ANG PANGALAWANG ASAWA
 *(Simbahan, simpleng kasal. Pagkatapos ay bahay nila ni Marga: malinis, tahimik, walang laruan.)*
 **38 NESTOR:** [narrating] Makalipas ang isang taon, ipinakilala sa akin ni Ate Cora si Marga. Maganda, may trabaho sa bangko, at sabi ni Ate, "galing sa pamilyang mabunga."
-**39 CORA:** [proud] O, 'di ba? 'Yan ang babae. Bibigyan ka niyan ng apo ko.
+**39 CORA:** [proud] O, 'di ba? 'Yan ang babae. Bibigyan ka niyan ng pamangkin ko.
 **40 NESTOR:** [narrating] Ikinasal kami. Isang taon. Lima. Sampu.
 **41 NESTOR:** [narrating, hollow] Walang dumating na anak.
 **42 NESTOR:** [narrating, shocked] Hanggang sa, sa wakas, nagpatingin ako. Sa unang pagkakataon sa buhay ko. At sinabi ng doktor na ako pala… ako pala ang may problema. Halos imposible raw akong magkaanak. Himala na raw kung mangyari.
@@ -325,7 +325,7 @@ I-record ang bawat karakter nang sunod-sunod ayon sa numero. Maglagay ng maiklin
 
 [whispering to Nestor, sharp] Nestor, baog 'yang asawa mo. Hanggang kailan ka maghihintay? Tumatanda ka na.
 
-[proud] O, 'di ba? 'Yan ang babae. Bibigyan ka niyan ng apo ko.
+[proud] O, 'di ba? 'Yan ang babae. Bibigyan ka niyan ng pamangkin ko.
 
 [cold, bitter] Sampung taon, Nestor. Sampung taon ako naghintay. Hindi mo ako mabigyan ng anak.
 
