@@ -1,0 +1,665 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,RubikCap,76,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,8,0,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.86,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Hiniram niya
+Dialogue: 0,0:00:00.86,0:00:01.82,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ang motor ko.
+Dialogue: 0,0:00:02.12,0:00:03.32,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Isang beses.
+Dialogue: 0,0:00:03.60,0:00:04.52,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Lima.
+Dialogue: 0,0:00:04.89,0:00:06.15,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Labing-siyam.
+Dialogue: 0,0:00:06.55,0:00:07.15,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Nang tumanggi
+Dialogue: 0,0:00:07.15,0:00:07.63,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}na ako,
+Dialogue: 0,0:00:07.63,0:00:08.31,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}pinagbintangan
+Dialogue: 0,0:00:08.31,0:00:08.91,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}niya akong
+Dialogue: 0,0:00:08.91,0:00:09.64,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}nanagasa ng
+Dialogue: 0,0:00:09.64,0:00:10.27,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}matanda.
+Dialogue: 0,0:00:10.94,0:00:11.71,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Pero may isang
+Dialogue: 0,0:00:11.71,0:00:12.30,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}bagay siyang
+Dialogue: 0,0:00:12.30,0:00:12.89,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}naiwan sa
+Dialogue: 0,0:00:12.89,0:00:13.49,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ilalim ng
+Dialogue: 0,0:00:13.49,0:00:14.11,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}upuan.
+Dialogue: 0,0:00:14.68,0:00:15.68,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Isang pirasong
+Dialogue: 0,0:00:15.68,0:00:16.29,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}papel.
+Dialogue: 0,0:00:16.83,0:00:17.28,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Singkwenta
+Dialogue: 0,0:00:17.28,0:00:17.96,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}pesos lang ang
+Dialogue: 0,0:00:17.96,0:00:18.62,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}halaga.
+Dialogue: 0,0:00:19.18,0:00:20.07,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Ako si Andoy
+Dialogue: 0,0:00:20.07,0:00:20.57,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Salonga,
+Dialogue: 0,0:00:20.57,0:00:21.21,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}dalawampu't
+Dialogue: 0,0:00:21.21,0:00:21.91,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}tatlong taong
+Dialogue: 0,0:00:21.91,0:00:22.39,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}gulang.
+Dialogue: 0,0:00:22.39,0:00:23.68,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Delivery rider.
+Dialogue: 0,0:00:23.68,0:00:24.36,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Tatlong taon
+Dialogue: 0,0:00:24.36,0:00:24.70,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}akong
+Dialogue: 0,0:00:24.70,0:00:25.33,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}nag-deliver
+Dialogue: 0,0:00:25.33,0:00:25.87,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}gamit ang
+Dialogue: 0,0:00:25.87,0:00:26.62,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}bisikleta.
+Dialogue: 0,0:00:26.62,0:00:27.65,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Umulan,
+Dialogue: 0,0:00:27.65,0:00:28.67,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}umaraw,
+Dialogue: 0,0:00:28.67,0:00:29.39,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}padyak.
+Dialogue: 0,0:00:29.39,0:00:30.10,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Bawat kita,
+Dialogue: 0,0:00:30.10,0:00:30.85,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}may hulog sa
+Dialogue: 0,0:00:30.85,0:00:31.41,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}lata ng
+Dialogue: 0,0:00:31.41,0:00:31.96,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}biskwit.
+Dialogue: 0,0:00:32.22,0:00:32.87,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Isa lang ang
+Dialogue: 0,0:00:32.87,0:00:33.48,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}pangarap ko.
+Dialogue: 0,0:00:33.48,0:00:34.38,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Ang magkaroon
+Dialogue: 0,0:00:34.38,0:00:35.13,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ng sariling
+Dialogue: 0,0:00:35.13,0:00:35.86,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}motor.
+Dialogue: 0,0:00:35.86,0:00:36.65,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Si Nanay,
+Dialogue: 0,0:00:36.65,0:00:37.70,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}labandera.
+Dialogue: 0,0:00:37.70,0:00:38.36,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Tuwing gabi,
+Dialogue: 0,0:00:38.36,0:00:39.03,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}palihim din
+Dialogue: 0,0:00:39.03,0:00:39.36,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}siyang
+Dialogue: 0,0:00:39.36,0:00:40.17,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}naghuhulog sa
+Dialogue: 0,0:00:40.17,0:00:40.92,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}lata ko.
+Dialogue: 0,0:00:40.92,0:00:41.93,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Akala niya,
+Dialogue: 0,0:00:41.93,0:00:43.15,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}hindi ko alam.
+Dialogue: 0,0:00:43.15,0:00:43.82,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Kaya noong
+Dialogue: 0,0:00:43.82,0:00:44.15,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Marso,
+Dialogue: 0,0:00:44.15,0:00:45.01,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}nabili ko rin
+Dialogue: 0,0:00:45.01,0:00:45.63,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}siya.
+Dialogue: 0,0:00:45.63,0:00:46.94,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Segunda mano.
+Dialogue: 0,0:00:46.94,0:00:47.46,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Pula.
+Dialogue: 0,0:00:47.46,0:00:48.47,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}May gasgas sa
+Dialogue: 0,0:00:48.47,0:00:49.06,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}gilid.
+Dialogue: 0,0:00:49.06,0:00:50.07,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Pero akin.
+Dialogue: 0,0:00:50.07,0:00:51.07,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Pinangalanan ko
+Dialogue: 0,0:00:51.07,0:00:51.77,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}siyang Pulang
+Dialogue: 0,0:00:51.77,0:00:52.66,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Kabayo.
+Dialogue: 0,0:00:52.66,0:00:53.40,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Umiyak si
+Dialogue: 0,0:00:53.40,0:00:54.14,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Nanay.
+Dialogue: 0,0:00:54.14,0:00:55.15,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Ako rin.
+Dialogue: 0,0:00:55.15,0:00:56.20,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Konti lang.
+Dialogue: 0,0:00:56.20,0:00:56.84,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Dumoble ang
+Dialogue: 0,0:00:56.84,0:00:57.46,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}kita ko.
+Dialogue: 0,0:00:57.46,0:00:58.45,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Nakakabili na
+Dialogue: 0,0:00:58.45,0:00:59.35,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}kami ng ulam
+Dialogue: 0,0:00:59.35,0:00:59.90,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}na hindi
+Dialogue: 0,0:00:59.90,0:01:00.74,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}sardinas.
+Dialogue: 0,0:01:00.74,0:01:01.29,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Hanggang sa
+Dialogue: 0,0:01:01.29,0:01:01.99,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}dumating si
+Dialogue: 0,0:01:01.99,0:01:02.85,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Tito Rolly.
+Dialogue: 0,0:01:02.85,0:01:03.69,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Kapatid siya ni
+Dialogue: 0,0:01:03.69,0:01:04.18,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Nanay.
+Dialogue: 0,0:01:04.18,0:01:04.94,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Malaki ang
+Dialogue: 0,0:01:04.94,0:01:05.31,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}tiyan,
+Dialogue: 0,0:01:05.31,0:01:06.07,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}makintab ang
+Dialogue: 0,0:01:06.07,0:01:06.62,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}sapatos,
+Dialogue: 0,0:01:06.62,0:01:07.43,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}at laging may
+Dialogue: 0,0:01:07.43,0:01:08.19,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}toothpick sa
+Dialogue: 0,0:01:08.19,0:01:08.93,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}bibig.
+Dialogue: 0,0:01:08.93,0:01:09.99,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Pamangkin!
+Dialogue: 0,0:01:09.99,0:01:10.76,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Ang ganda naman
+Dialogue: 0,0:01:10.76,0:01:11.69,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ng motor mo!
+Dialogue: 0,0:01:11.69,0:01:12.63,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Pahiram nga.
+Dialogue: 0,0:01:12.63,0:01:13.33,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Diyan lang sa
+Dialogue: 0,0:01:13.33,0:01:13.86,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}kanto."
+Dialogue: 0,0:01:14.25,0:01:14.75,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Nag-alangan
+Dialogue: 0,0:01:14.75,0:01:15.45,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ako.
+Dialogue: 0,0:01:15.45,0:01:16.23,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Pero ngumiti
+Dialogue: 0,0:01:16.23,0:01:16.55,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}siya,
+Dialogue: 0,0:01:16.55,0:01:17.48,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}sabay akbay.
+Dialogue: 0,0:01:17.48,0:01:18.50,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Pamilya naman
+Dialogue: 0,0:01:18.50,0:01:18.92,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}tayo,
+Dialogue: 0,0:01:18.92,0:01:19.75,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}'di ba?"
+Dialogue: 0,0:01:19.75,0:01:20.93,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Ibinigay ko ang
+Dialogue: 0,0:01:20.93,0:01:21.75,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}susi.
+Dialogue: 0,0:01:21.75,0:01:22.68,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Ang kanto pala
+Dialogue: 0,0:01:22.68,0:01:23.04,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}niya,
+Dialogue: 0,0:01:23.04,0:01:23.92,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}nasa kabilang
+Dialogue: 0,0:01:23.92,0:01:24.28,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}bayan.
+Dialogue: 0,0:01:24.28,0:01:25.05,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Gabi na siya
+Dialogue: 0,0:01:25.05,0:01:25.76,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}bumalik.
+Dialogue: 0,0:01:25.76,0:01:26.24,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Ubos ang
+Dialogue: 0,0:01:26.24,0:01:27.03,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}gasolina.
+Dialogue: 0,0:01:27.03,0:01:27.94,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Pasensya na,
+Dialogue: 0,0:01:27.94,0:01:28.60,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}pamangkin.
+Dialogue: 0,0:01:28.60,0:01:29.21,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Nagmamadali
+Dialogue: 0,0:01:29.21,0:01:29.83,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}lang ako!"
+Dialogue: 0,0:01:30.22,0:01:30.94,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Akala ko,
+Dialogue: 0,0:01:30.94,0:01:31.67,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}isang beses
+Dialogue: 0,0:01:31.67,0:01:32.67,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}lang iyon.
+Dialogue: 0,0:01:32.67,0:01:33.76,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Nagkamali ako.
+Dialogue: 0,0:01:34.16,0:01:34.99,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Kinabukasan,
+Dialogue: 0,0:01:34.99,0:01:36.17,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}pahiram ulit.
+Dialogue: 0,0:01:36.17,0:01:37.41,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}May lamay daw.
+Dialogue: 0,0:01:37.41,0:01:38.28,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Sa ikatlong
+Dialogue: 0,0:01:38.28,0:01:38.71,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}araw,
+Dialogue: 0,0:01:38.71,0:01:39.73,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}may binyag.
+Dialogue: 0,0:01:39.73,0:01:40.66,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Sa ikaapat,
+Dialogue: 0,0:01:40.66,0:01:41.80,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}may lamay ulit.
+Dialogue: 0,0:01:41.80,0:01:42.47,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Iyong namatay,
+Dialogue: 0,0:01:42.47,0:01:43.18,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}siya rin iyong
+Dialogue: 0,0:01:43.18,0:01:43.84,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}namatay noong
+Dialogue: 0,0:01:43.84,0:01:44.32,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}una.
+Dialogue: 0,0:01:44.66,0:01:44.96,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Minsan,
+Dialogue: 0,0:01:44.96,0:01:45.81,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ibinalik niya
+Dialogue: 0,0:01:45.81,0:01:46.45,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ang motor na
+Dialogue: 0,0:01:46.45,0:01:46.92,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}puno ng
+Dialogue: 0,0:01:46.92,0:01:47.64,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}balahibo ng
+Dialogue: 0,0:01:47.64,0:01:48.26,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}manok.
+Dialogue: 0,0:01:48.26,0:01:49.29,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Galing pala sa
+Dialogue: 0,0:01:49.29,0:01:49.83,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}sabong.
+Dialogue: 0,0:01:49.83,0:01:50.28,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Minsan,
+Dialogue: 0,0:01:50.28,0:01:51.23,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}may gasgas na
+Dialogue: 0,0:01:51.23,0:01:51.99,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}bago.
+Dialogue: 0,0:01:51.99,0:01:52.91,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Dati na iyan,"
+Dialogue: 0,0:01:52.91,0:01:53.80,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}sabi niya.
+Dialogue: 0,0:01:53.80,0:01:54.21,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}At sa
+Dialogue: 0,0:01:54.21,0:01:55.08,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}labing-siyam na
+Dialogue: 0,0:01:55.08,0:01:55.65,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}beses na
+Dialogue: 0,0:01:55.65,0:01:56.52,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}hiniram niya,
+Dialogue: 0,0:01:56.52,0:01:57.44,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ni isang patak
+Dialogue: 0,0:01:57.44,0:01:58.31,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ng gasolina,
+Dialogue: 0,0:01:58.31,0:01:59.02,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}hindi siya
+Dialogue: 0,0:01:59.02,0:02:00.03,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}nagpakarga.
+Dialogue: 0,0:02:00.03,0:02:00.35,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Tuwing
+Dialogue: 0,0:02:00.35,0:02:01.12,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}sisingilin ko
+Dialogue: 0,0:02:01.12,0:02:01.43,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}siya,
+Dialogue: 0,0:02:01.43,0:02:02.25,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}iisa lang ang
+Dialogue: 0,0:02:02.25,0:02:03.02,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}sagot niya.
+Dialogue: 0,0:02:03.02,0:02:03.85,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Pamilya naman
+Dialogue: 0,0:02:03.85,0:02:04.20,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}tayo,
+Dialogue: 0,0:02:04.20,0:02:04.79,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}'di ba?"
+Dialogue: 0,0:02:05.14,0:02:05.74,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Isang hapon,
+Dialogue: 0,0:02:05.74,0:02:06.61,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ibinalik niya
+Dialogue: 0,0:02:06.61,0:02:07.26,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ang motor na
+Dialogue: 0,0:02:07.26,0:02:08.04,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}basag ang ilaw
+Dialogue: 0,0:02:08.04,0:02:08.64,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}sa harap.
+Dialogue: 0,0:02:08.64,0:02:09.40,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Dalawang libo't
+Dialogue: 0,0:02:09.40,0:02:10.21,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}limang daan ang
+Dialogue: 0,0:02:10.21,0:02:11.09,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}pagawa.
+Dialogue: 0,0:02:11.09,0:02:11.86,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Tatlong araw
+Dialogue: 0,0:02:11.86,0:02:12.63,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}akong hindi
+Dialogue: 0,0:02:12.63,0:02:13.66,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}nakabiyahe.
+Dialogue: 0,0:02:13.66,0:02:15.32,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Tatlong araw,
+Dialogue: 0,0:02:15.32,0:02:17.54,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}sardinas ulit.
+Dialogue: 0,0:02:17.54,0:02:18.24,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Kaya noong
+Dialogue: 0,0:02:18.24,0:02:18.60,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Linggo,
+Dialogue: 0,0:02:18.60,0:02:19.60,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}habang kumakain
+Dialogue: 0,0:02:19.60,0:02:20.16,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ang buong
+Dialogue: 0,0:02:20.16,0:02:20.66,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}pamilya,
+Dialogue: 0,0:02:20.66,0:02:21.57,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}hinanda ko na
+Dialogue: 0,0:02:21.57,0:02:22.77,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ang sarili ko.
+Dialogue: 0,0:02:22.77,0:02:23.35,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Pamangkin,
+Dialogue: 0,0:02:23.35,0:02:24.16,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}pahiram ng
+Dialogue: 0,0:02:24.16,0:02:24.76,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}motor."
+Dialogue: 0,0:02:25.55,0:02:26.32,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Huminga ako
+Dialogue: 0,0:02:26.32,0:02:27.15,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}nang malalim.
+Dialogue: 0,0:02:27.48,0:02:27.99,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Tito,
+Dialogue: 0,0:02:27.99,0:02:29.50,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}pasensya na po.
+Dialogue: 0,0:02:29.78,0:02:30.41,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Hindi na po
+Dialogue: 0,0:02:30.41,0:02:31.26,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}puwede.
+Dialogue: 0,0:02:31.26,0:02:31.90,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Iyon po ang
+Dialogue: 0,0:02:31.90,0:02:32.81,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}hanapbuhay ko."
+Dialogue: 0,0:02:33.34,0:02:34.09,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Tumigil ang
+Dialogue: 0,0:02:34.09,0:02:34.69,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}lahat.
+Dialogue: 0,0:02:34.69,0:02:35.26,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Pati ang
+Dialogue: 0,0:02:35.26,0:02:35.97,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}kutsara ni
+Dialogue: 0,0:02:35.97,0:02:36.33,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Lola,
+Dialogue: 0,0:02:36.33,0:02:37.20,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}nakabitin sa
+Dialogue: 0,0:02:37.20,0:02:37.76,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}hangin.
+Dialogue: 0,0:02:38.16,0:02:39.79,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Tapos tumawa si
+Dialogue: 0,0:02:39.79,0:02:40.87,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Tito Rolly.
+Dialogue: 0,0:02:40.87,0:02:42.37,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Malakas.
+Dialogue: 0,0:02:42.37,0:02:43.64,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Aba!
+Dialogue: 0,0:02:43.64,0:02:44.32,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Nagkamotor
+Dialogue: 0,0:02:44.32,0:02:44.54,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}lang,
+Dialogue: 0,0:02:44.54,0:02:45.49,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}lumaki na ang
+Dialogue: 0,0:02:45.49,0:02:46.16,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ulo!
+Dialogue: 0,0:02:46.16,0:02:46.76,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Noong sanggol
+Dialogue: 0,0:02:46.76,0:02:46.94,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ka,
+Dialogue: 0,0:02:46.94,0:02:47.41,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}sino ang
+Dialogue: 0,0:02:47.41,0:02:48.13,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}bumibili ng
+Dialogue: 0,0:02:48.13,0:02:48.81,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}gatas mo?"
+Dialogue: 0,0:02:49.23,0:02:49.86,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Tumingin ako
+Dialogue: 0,0:02:49.86,0:02:50.46,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}kay Nanay.
+Dialogue: 0,0:02:50.73,0:02:51.54,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Umiling siya.
+Dialogue: 0,0:02:51.86,0:02:52.52,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Hindi raw si
+Dialogue: 0,0:02:52.52,0:02:53.03,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Tito.
+Dialogue: 0,0:02:53.50,0:02:54.20,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Pero nakatingin
+Dialogue: 0,0:02:54.20,0:02:54.73,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}na sa akin
+Dialogue: 0,0:02:54.73,0:02:55.26,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ang lahat ng
+Dialogue: 0,0:02:55.26,0:02:56.14,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}tiyahin ko.
+Dialogue: 0,0:02:56.14,0:02:56.90,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}May umirap.
+Dialogue: 0,0:02:56.90,0:02:58.29,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}May bumulong.
+Dialogue: 0,0:02:58.29,0:02:59.01,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Ang damot
+Dialogue: 0,0:02:59.01,0:02:59.67,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}naman."
+Dialogue: 0,0:03:00.19,0:03:01.03,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Umalis si Tito
+Dialogue: 0,0:03:01.03,0:03:01.56,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Rolly.
+Dialogue: 0,0:03:01.56,0:03:02.48,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Pero bago siya
+Dialogue: 0,0:03:02.48,0:03:02.92,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}lumabas,
+Dialogue: 0,0:03:02.92,0:03:03.66,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}tumingin siya
+Dialogue: 0,0:03:03.66,0:03:04.51,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}sa motor ko.
+Dialogue: 0,0:03:04.82,0:03:05.74,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Matagal.
+Dialogue: 0,0:03:06.12,0:03:07.09,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Hindi ko alam,
+Dialogue: 0,0:03:07.09,0:03:07.85,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}noong isang
+Dialogue: 0,0:03:07.85,0:03:08.83,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}linggo pa pala,
+Dialogue: 0,0:03:08.83,0:03:09.75,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}nagpagawa na
+Dialogue: 0,0:03:09.75,0:03:10.35,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}siya ng
+Dialogue: 0,0:03:10.35,0:03:11.62,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}sariling susi.
+Dialogue: 0,0:03:11.62,0:03:12.23,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Dumating ang
+Dialogue: 0,0:03:12.23,0:03:12.95,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Sabado.
+Dialogue: 0,0:03:12.95,0:03:14.14,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Nilagnat ako.
+Dialogue: 0,0:03:14.14,0:03:14.75,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Maaga akong
+Dialogue: 0,0:03:14.75,0:03:15.31,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}natulog.
+Dialogue: 0,0:03:15.61,0:03:16.31,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Halos wala nang
+Dialogue: 0,0:03:16.31,0:03:16.97,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}gasolina ang
+Dialogue: 0,0:03:16.97,0:03:17.61,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}motor ko.
+Dialogue: 0,0:03:17.87,0:03:18.50,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Sabi ko,
+Dialogue: 0,0:03:18.50,0:03:19.57,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}bukas na lang.
+Dialogue: 0,0:03:20.02,0:03:20.82,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Kinaumagahan,
+Dialogue: 0,0:03:20.82,0:03:21.59,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}nandoon pa rin
+Dialogue: 0,0:03:21.59,0:03:22.36,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}siya sa harap
+Dialogue: 0,0:03:22.36,0:03:23.03,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ng bahay.
+Dialogue: 0,0:03:23.39,0:03:24.45,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Pero may mali.
+Dialogue: 0,0:03:24.45,0:03:25.14,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Baluktot ang
+Dialogue: 0,0:03:25.14,0:03:26.12,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}manibela.
+Dialogue: 0,0:03:26.12,0:03:26.88,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}At sa gulong,
+Dialogue: 0,0:03:26.88,0:03:27.28,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}may mga
+Dialogue: 0,0:03:27.28,0:03:28.13,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}nakadikit na
+Dialogue: 0,0:03:28.13,0:03:29.24,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}balat ng itlog.
+Dialogue: 0,0:03:29.61,0:03:30.27,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Hinawakan ko
+Dialogue: 0,0:03:30.27,0:03:30.90,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ang isa.
+Dialogue: 0,0:03:31.23,0:03:32.33,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Balut.
+Dialogue: 0,0:03:32.33,0:03:33.12,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Bago pa ako
+Dialogue: 0,0:03:33.12,0:03:33.82,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}makapag-isip,
+Dialogue: 0,0:03:33.82,0:03:34.43,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}may humintong
+Dialogue: 0,0:03:34.43,0:03:35.04,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}sasakyan ng
+Dialogue: 0,0:03:35.04,0:03:35.83,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}pulis sa harap
+Dialogue: 0,0:03:35.83,0:03:36.14,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}namin.
+Dialogue: 0,0:03:36.14,0:03:36.78,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Ikaw ba ang
+Dialogue: 0,0:03:36.78,0:03:37.37,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}may-ari ng
+Dialogue: 0,0:03:37.37,0:03:38.14,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}motor na ito?"
+Dialogue: 0,0:03:38.14,0:03:38.94,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Opo.
+Dialogue: 0,0:03:38.94,0:03:39.99,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Bakit po?"
+Dialogue: 0,0:03:39.99,0:03:40.46,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Kagabi,
+Dialogue: 0,0:03:40.46,0:03:41.31,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}alas onse y
+Dialogue: 0,0:03:41.31,0:03:41.64,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}kinse,
+Dialogue: 0,0:03:41.64,0:03:42.58,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}may nasagasaang
+Dialogue: 0,0:03:42.58,0:03:43.24,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}matanda sa
+Dialogue: 0,0:03:43.24,0:03:43.76,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}kanto ng
+Dialogue: 0,0:03:43.76,0:03:44.23,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}palengke.
+Dialogue: 0,0:03:44.23,0:03:45.34,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Tinakbuhan.
+Dialogue: 0,0:03:45.34,0:03:46.30,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Motor mo ang
+Dialogue: 0,0:03:46.30,0:03:46.94,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}nakita."
+Dialogue: 0,0:03:46.94,0:03:47.98,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Nanlamig ako.
+Dialogue: 0,0:03:47.98,0:03:49.28,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Si Lola Pasing.
+Dialogue: 0,0:03:49.28,0:03:50.20,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Pitumpu't isang
+Dialogue: 0,0:03:50.20,0:03:50.96,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}taong gulang.
+Dialogue: 0,0:03:50.96,0:03:51.82,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Nagtitinda ng
+Dialogue: 0,0:03:51.82,0:03:52.17,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}balut
+Dialogue: 0,0:03:52.17,0:03:52.83,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}gabi-gabi.
+Dialogue: 0,0:03:52.83,0:03:53.80,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Bali ang binti
+Dialogue: 0,0:03:53.80,0:03:54.18,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}niya.
+Dialogue: 0,0:03:54.18,0:03:55.09,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Wasak ang
+Dialogue: 0,0:03:55.09,0:03:55.91,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}kariton.
+Dialogue: 0,0:03:55.91,0:03:57.05,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Suki ako ni
+Dialogue: 0,0:03:57.05,0:03:57.94,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Lola Pasing.
+Dialogue: 0,0:03:57.94,0:03:58.77,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Dinala nila ang
+Dialogue: 0,0:03:58.77,0:03:59.37,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}motor ko sa
+Dialogue: 0,0:03:59.37,0:03:59.76,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}presinto.
+Dialogue: 0,0:03:59.76,0:04:00.45,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Sinabi ko ang
+Dialogue: 0,0:04:00.45,0:04:00.83,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}totoo.
+Dialogue: 0,0:04:00.83,0:04:01.87,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}May sakit ako.
+Dialogue: 0,0:04:01.87,0:04:02.62,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Tulog ako.
+Dialogue: 0,0:04:02.62,0:04:03.30,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Si Nanay lang
+Dialogue: 0,0:04:03.30,0:04:04.19,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ang saksi ko.
+Dialogue: 0,0:04:04.49,0:04:05.01,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"May iba bang
+Dialogue: 0,0:04:05.01,0:04:05.60,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}gumagamit ng
+Dialogue: 0,0:04:05.60,0:04:06.18,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}motor mo?"
+Dialogue: 0,0:04:06.49,0:04:07.51,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Si Tito Rolly
+Dialogue: 0,0:04:07.51,0:04:07.98,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}po."
+Dialogue: 0,0:04:08.24,0:04:08.94,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Tinawagan nila
+Dialogue: 0,0:04:08.94,0:04:09.56,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}si Tito.
+Dialogue: 0,0:04:09.56,0:04:10.63,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Dumating siya,
+Dialogue: 0,0:04:10.63,0:04:11.52,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}bagong ligo,
+Dialogue: 0,0:04:11.52,0:04:12.68,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}may toothpick.
+Dialogue: 0,0:04:12.68,0:04:13.54,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Ako?
+Dialogue: 0,0:04:13.54,0:04:13.92,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Naku,
+Dialogue: 0,0:04:13.92,0:04:14.47,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Sarhento,
+Dialogue: 0,0:04:14.47,0:04:15.29,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}hindi ko na
+Dialogue: 0,0:04:15.29,0:04:16.38,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}hinihiram iyan.
+Dialogue: 0,0:04:16.38,0:04:16.97,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Ayaw na ngang
+Dialogue: 0,0:04:16.97,0:04:17.64,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}magpahiram ng
+Dialogue: 0,0:04:17.64,0:04:18.37,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}batang iyan!
+Dialogue: 0,0:04:18.37,0:04:18.98,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Tanungin ninyo
+Dialogue: 0,0:04:18.98,0:04:19.37,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ang buong
+Dialogue: 0,0:04:19.37,0:04:19.93,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}pamilya!"
+Dialogue: 0,0:04:20.23,0:04:21.29,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}At totoo iyon.
+Dialogue: 0,0:04:21.29,0:04:22.00,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Nandoon silang
+Dialogue: 0,0:04:22.00,0:04:22.59,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}lahat noong
+Dialogue: 0,0:04:22.59,0:04:23.55,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}tumanggi ako.
+Dialogue: 0,0:04:23.55,0:04:24.51,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Ang sarili kong
+Dialogue: 0,0:04:24.51,0:04:25.04,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}pagtanggi,
+Dialogue: 0,0:04:25.04,0:04:25.84,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}iyon pa ang
+Dialogue: 0,0:04:25.84,0:04:26.74,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ginamit niya
+Dialogue: 0,0:04:26.74,0:04:27.89,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}laban sa akin.
+Dialogue: 0,0:04:28.28,0:04:29.08,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Noong gabing
+Dialogue: 0,0:04:29.08,0:04:29.48,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}iyon,
+Dialogue: 0,0:04:29.48,0:04:30.29,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}tumunog ang
+Dialogue: 0,0:04:30.29,0:04:31.16,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}group chat ng
+Dialogue: 0,0:04:31.16,0:04:31.73,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}pamilya.
+Dialogue: 0,0:04:31.73,0:04:32.63,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Apatnapu't
+Dialogue: 0,0:04:32.63,0:04:33.12,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}pitong
+Dialogue: 0,0:04:33.12,0:04:33.99,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}miyembro.
+Dialogue: 0,0:04:33.99,0:04:34.78,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Si Tito Rolly
+Dialogue: 0,0:04:34.78,0:04:35.36,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ang unang
+Dialogue: 0,0:04:35.36,0:04:36.14,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}nag-post.
+Dialogue: 0,0:04:36.14,0:04:36.94,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Ipagdasal
+Dialogue: 0,0:04:36.94,0:04:38.06,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}natin si Andoy.
+Dialogue: 0,0:04:38.06,0:04:39.01,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Nakasagasa ng
+Dialogue: 0,0:04:39.01,0:04:39.49,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}matanda,
+Dialogue: 0,0:04:39.49,0:04:40.35,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}tapos ako pa
+Dialogue: 0,0:04:40.35,0:04:41.50,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ang itinuturo."
+Dialogue: 0,0:04:41.88,0:04:42.72,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Sunod-sunod ang
+Dialogue: 0,0:04:42.72,0:04:43.40,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}mensahe.
+Dialogue: 0,0:04:43.66,0:04:44.88,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Nakakahiya."
+Dialogue: 0,0:04:44.88,0:04:45.79,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Kaya pala ayaw
+Dialogue: 0,0:04:45.79,0:04:46.66,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}magpahiram."
+Dialogue: 0,0:04:46.66,0:04:47.22,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Tanggalin na
+Dialogue: 0,0:04:47.22,0:04:47.99,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}iyan dito."
+Dialogue: 0,0:04:48.44,0:04:48.96,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}At tinanggal
+Dialogue: 0,0:04:48.96,0:04:49.85,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}nga nila ako.
+Dialogue: 0,0:04:50.30,0:04:51.39,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Pati si Nanay.
+Dialogue: 0,0:04:51.95,0:04:52.78,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Kinabukasan,
+Dialogue: 0,0:04:52.78,0:04:53.81,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}sinuspinde ako
+Dialogue: 0,0:04:53.81,0:04:54.74,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}sa trabaho.
+Dialogue: 0,0:04:55.26,0:04:56.10,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Tatlong taon
+Dialogue: 0,0:04:56.10,0:04:57.32,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}akong pumadyak.
+Dialogue: 0,0:04:57.64,0:04:58.67,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Isang gabi
+Dialogue: 0,0:04:58.67,0:04:58.97,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}lang,
+Dialogue: 0,0:04:58.97,0:04:59.90,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}nawala.
+Dialogue: 0,0:05:00.51,0:05:01.36,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Narinig ko si
+Dialogue: 0,0:05:01.36,0:05:01.70,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Nanay,
+Dialogue: 0,0:05:01.70,0:05:02.50,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}naglalaba sa
+Dialogue: 0,0:05:02.50,0:05:03.03,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}dilim.
+Dialogue: 0,0:05:03.32,0:05:04.32,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Umiiyak.
+Dialogue: 0,0:05:04.60,0:05:05.12,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Anak,
+Dialogue: 0,0:05:05.12,0:05:06.69,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}baka akuin na
+Dialogue: 0,0:05:06.69,0:05:07.51,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}lang natin.
+Dialogue: 0,0:05:07.51,0:05:08.22,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Kapatid ko
+Dialogue: 0,0:05:08.22,0:05:08.78,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}siya."
+Dialogue: 0,0:05:09.14,0:05:09.79,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Hinawakan ko
+Dialogue: 0,0:05:09.79,0:05:10.21,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ang kamay
+Dialogue: 0,0:05:10.21,0:05:10.90,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}niyang puno ng
+Dialogue: 0,0:05:10.90,0:05:11.37,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}sabon.
+Dialogue: 0,0:05:11.69,0:05:11.98,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Nay,
+Dialogue: 0,0:05:11.98,0:05:12.98,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}kapatid mo
+Dialogue: 0,0:05:12.98,0:05:13.88,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}siya.
+Dialogue: 0,0:05:13.88,0:05:14.60,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Pero anak mo
+Dialogue: 0,0:05:14.60,0:05:15.07,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ako."
+Dialogue: 0,0:05:15.35,0:05:16.07,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Kinabukasan,
+Dialogue: 0,0:05:16.07,0:05:16.97,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}pinayagan nila
+Dialogue: 0,0:05:16.97,0:05:17.79,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}akong kunin ang
+Dialogue: 0,0:05:17.79,0:05:18.47,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}mga gamit ko
+Dialogue: 0,0:05:18.47,0:05:19.40,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}sa motor.
+Dialogue: 0,0:05:19.40,0:05:20.07,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Binuksan ko ang
+Dialogue: 0,0:05:20.07,0:05:20.59,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ilalim ng
+Dialogue: 0,0:05:20.59,0:05:21.30,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}upuan.
+Dialogue: 0,0:05:21.30,0:05:22.24,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Kapote.
+Dialogue: 0,0:05:22.24,0:05:23.40,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Basahan.
+Dialogue: 0,0:05:23.40,0:05:23.82,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Lumang
+Dialogue: 0,0:05:23.82,0:05:24.71,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}guwantes.
+Dialogue: 0,0:05:24.71,0:05:25.83,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}At isang maliit
+Dialogue: 0,0:05:25.83,0:05:26.63,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}na papel na
+Dialogue: 0,0:05:26.63,0:05:27.80,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}hindi sa akin.
+Dialogue: 0,0:05:28.10,0:05:28.71,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Resibo ng
+Dialogue: 0,0:05:28.71,0:05:29.61,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}gasolinahan.
+Dialogue: 0,0:05:29.91,0:05:30.63,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Binasa ko ang
+Dialogue: 0,0:05:30.63,0:05:31.12,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}petsa.
+Dialogue: 0,0:05:31.37,0:05:32.38,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Sabado.
+Dialogue: 0,0:05:32.38,0:05:33.46,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Binasa ko ang
+Dialogue: 0,0:05:33.46,0:05:33.88,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}oras.
+Dialogue: 0,0:05:33.88,0:05:34.60,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Alas diyes
+Dialogue: 0,0:05:34.60,0:05:35.11,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}singkwenta'y
+Dialogue: 0,0:05:35.11,0:05:35.88,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}dos ng gabi.
+Dialogue: 0,0:05:35.88,0:05:36.55,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Singkwenta
+Dialogue: 0,0:05:36.55,0:05:37.29,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}pesos na
+Dialogue: 0,0:05:37.29,0:05:38.30,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}gasolina.
+Dialogue: 0,0:05:38.30,0:05:38.73,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}At sa
+Dialogue: 0,0:05:38.73,0:05:39.76,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}pinakailalim,
+Dialogue: 0,0:05:39.76,0:05:40.88,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}may nakasulat.
+Dialogue: 0,0:05:41.19,0:05:42.37,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Points card.
+Dialogue: 0,0:05:42.37,0:05:43.01,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Rolando
+Dialogue: 0,0:05:43.01,0:05:44.05,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Dimaano.
+Dialogue: 0,0:05:44.31,0:05:45.01,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Dalawang
+Dialogue: 0,0:05:45.01,0:05:45.62,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}puntos.
+Dialogue: 0,0:05:45.62,0:05:46.44,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Nanginig ang
+Dialogue: 0,0:05:46.44,0:05:47.09,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}kamay ko.
+Dialogue: 0,0:05:47.09,0:05:47.84,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Labing-siyam na
+Dialogue: 0,0:05:47.84,0:05:48.45,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}beses niyang
+Dialogue: 0,0:05:48.45,0:05:49.07,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}hiniram ang
+Dialogue: 0,0:05:49.07,0:05:49.55,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}motor ko.
+Dialogue: 0,0:05:49.55,0:05:50.21,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Hindi siya
+Dialogue: 0,0:05:50.21,0:05:50.82,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}nagpakarga
+Dialogue: 0,0:05:50.82,0:05:51.80,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}kahit kailan.
+Dialogue: 0,0:05:51.80,0:05:52.69,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Ang nag-iisang
+Dialogue: 0,0:05:52.69,0:05:53.27,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}beses na
+Dialogue: 0,0:05:53.27,0:05:54.16,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}nagbayad siya,
+Dialogue: 0,0:05:54.16,0:05:55.26,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ginamit pa niya
+Dialogue: 0,0:05:55.26,0:05:55.99,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ang sarili
+Dialogue: 0,0:05:55.99,0:05:56.57,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}niyang card.
+Dialogue: 0,0:05:56.57,0:05:57.26,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Para lang sa
+Dialogue: 0,0:05:57.26,0:05:57.71,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}dalawang
+Dialogue: 0,0:05:57.71,0:05:58.24,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}puntos.
+Dialogue: 0,0:05:58.49,0:05:59.04,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Ipinatawag
+Dialogue: 0,0:05:59.04,0:05:59.67,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}kaming lahat sa
+Dialogue: 0,0:05:59.67,0:06:00.30,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}presinto.
+Dialogue: 0,0:06:00.30,0:06:01.07,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Nandoon ang mga
+Dialogue: 0,0:06:01.07,0:06:01.82,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}tiyahin ko.
+Dialogue: 0,0:06:01.82,0:06:02.87,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Nandoon si Lola
+Dialogue: 0,0:06:02.87,0:06:03.23,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Pasing,
+Dialogue: 0,0:06:03.23,0:06:04.18,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}naka-wheelchair,
+Dialogue: 0,0:06:04.18,0:06:04.93,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}may benda ang
+Dialogue: 0,0:06:04.93,0:06:05.70,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}binti.
+Dialogue: 0,0:06:05.70,0:06:06.27,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Si Tito Rolly
+Dialogue: 0,0:06:06.27,0:06:06.68,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ang unang
+Dialogue: 0,0:06:06.68,0:06:07.61,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}nagsalita.
+Dialogue: 0,0:06:07.61,0:06:08.16,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Sarhento,
+Dialogue: 0,0:06:08.16,0:06:08.92,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}tapusin na
+Dialogue: 0,0:06:08.92,0:06:09.83,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}natin ito.
+Dialogue: 0,0:06:09.83,0:06:10.38,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Bata pa siya.
+Dialogue: 0,0:06:10.38,0:06:11.70,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Patatawarin ko
+Dialogue: 0,0:06:11.70,0:06:12.61,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}siya."
+Dialogue: 0,0:06:12.61,0:06:13.82,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Patatawarin.
+Dialogue: 0,0:06:13.82,0:06:14.51,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Ako.
+Dialogue: 0,0:06:14.85,0:06:15.33,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Tumingin sa
+Dialogue: 0,0:06:15.33,0:06:15.71,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}akin ang
+Dialogue: 0,0:06:15.71,0:06:16.47,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}sarhento.
+Dialogue: 0,0:06:16.47,0:06:16.81,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Andoy,
+Dialogue: 0,0:06:16.81,0:06:17.35,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ano ang
+Dialogue: 0,0:06:17.35,0:06:18.37,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}masasabi mo?"
+Dialogue: 0,0:06:18.70,0:06:19.12,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Hindi ako
+Dialogue: 0,0:06:19.12,0:06:19.93,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}nagsalita.
+Dialogue: 0,0:06:19.93,0:06:20.55,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Inilapag ko
+Dialogue: 0,0:06:20.55,0:06:21.21,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}lang ang resibo
+Dialogue: 0,0:06:21.21,0:06:21.82,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}sa mesa.
+Dialogue: 0,0:06:22.14,0:06:22.77,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Tahimik ang
+Dialogue: 0,0:06:22.77,0:06:23.88,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}buong presinto.
+Dialogue: 0,0:06:23.88,0:06:24.61,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Bentilador lang
+Dialogue: 0,0:06:24.61,0:06:25.70,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ang maririnig.
+Dialogue: 0,0:06:25.70,0:06:26.36,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Binasa ng
+Dialogue: 0,0:06:26.36,0:06:27.18,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}sarhento.
+Dialogue: 0,0:06:27.18,0:06:28.51,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Dahan-dahan.
+Dialogue: 0,0:06:29.18,0:06:30.39,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Sabado.
+Dialogue: 0,0:06:30.85,0:06:32.01,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Alas diyes
+Dialogue: 0,0:06:32.01,0:06:32.85,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}singkwenta'y
+Dialogue: 0,0:06:32.85,0:06:33.38,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}dos.
+Dialogue: 0,0:06:33.76,0:06:34.60,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Rolando
+Dialogue: 0,0:06:34.60,0:06:35.90,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Dimaano."
+Dialogue: 0,0:06:36.46,0:06:37.15,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Nahulog ang
+Dialogue: 0,0:06:37.15,0:06:37.84,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}toothpick ni
+Dialogue: 0,0:06:37.84,0:06:38.53,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Tito Rolly.
+Dialogue: 0,0:06:38.53,0:06:39.64,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Peke iyan!
+Dialogue: 0,0:06:39.64,0:06:40.71,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Nawala ang card
+Dialogue: 0,0:06:40.71,0:06:40.95,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ko!
+Dialogue: 0,0:06:40.95,0:06:41.59,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Kahit sino,
+Dialogue: 0,0:06:41.59,0:06:42.05,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}puwedeng
+Dialogue: 0,0:06:42.05,0:06:43.27,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}gumamit niyan!"
+Dialogue: 0,0:06:43.27,0:06:43.93,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Tumayo siya.
+Dialogue: 0,0:06:43.93,0:06:45.27,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Pinagpapawisan.
+Dialogue: 0,0:06:45.27,0:06:45.91,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Kinuha niya ang
+Dialogue: 0,0:06:45.91,0:06:46.43,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}sumbrero niya.
+Dialogue: 0,0:06:46.43,0:06:47.63,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Aalis na ako.
+Dialogue: 0,0:06:47.63,0:06:48.48,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Pasensya na.
+Dialogue: 0,0:06:48.48,0:06:49.13,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Nagmamadali
+Dialogue: 0,0:06:49.13,0:06:49.78,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}lang ako."
+Dialogue: 0,0:06:50.11,0:06:50.43,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Biglang
+Dialogue: 0,0:06:50.43,0:06:51.07,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}humigpit ang
+Dialogue: 0,0:06:51.07,0:06:51.89,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}hawak ni Lola
+Dialogue: 0,0:06:51.89,0:06:52.40,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Pasing sa
+Dialogue: 0,0:06:52.40,0:06:53.19,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}wheelchair.
+Dialogue: 0,0:06:53.79,0:06:54.66,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Iyan."
+Dialogue: 0,0:06:55.10,0:06:55.73,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Lumingon ang
+Dialogue: 0,0:06:55.73,0:06:56.24,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}lahat.
+Dialogue: 0,0:06:56.52,0:06:57.20,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Iyan ang
+Dialogue: 0,0:06:57.20,0:06:57.95,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}boses.
+Dialogue: 0,0:06:57.95,0:06:59.64,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Nakahiga ako sa
+Dialogue: 0,0:06:59.64,0:07:00.35,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}kalsada.
+Dialogue: 0,0:07:00.35,0:07:01.41,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Humihingi ako
+Dialogue: 0,0:07:01.41,0:07:01.99,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ng tulong.
+Dialogue: 0,0:07:01.99,0:07:02.68,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}At iyan ang
+Dialogue: 0,0:07:02.68,0:07:03.46,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}sinabi niya
+Dialogue: 0,0:07:03.46,0:07:04.42,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}bago niya ako
+Dialogue: 0,0:07:04.42,0:07:05.03,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}iniwan.
+Dialogue: 0,0:07:05.03,0:07:06.58,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Pasensya na.
+Dialogue: 0,0:07:06.58,0:07:07.40,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Nagmamadali
+Dialogue: 0,0:07:07.40,0:07:08.17,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}lang ako."
+Dialogue: 0,0:07:08.63,0:07:09.79,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Walang gumalaw.
+Dialogue: 0,0:07:09.79,0:07:10.49,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Pinakapkapan
+Dialogue: 0,0:07:10.49,0:07:10.98,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}siya ng
+Dialogue: 0,0:07:10.98,0:07:11.59,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}sarhento.
+Dialogue: 0,0:07:11.59,0:07:12.77,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Sa bulsa niya,
+Dialogue: 0,0:07:12.77,0:07:13.63,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}may susi.
+Dialogue: 0,0:07:13.63,0:07:14.76,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Kapareho ng
+Dialogue: 0,0:07:14.76,0:07:15.70,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}susi ko.
+Dialogue: 0,0:07:16.26,0:07:16.60,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Rolly,"
+Dialogue: 0,0:07:16.60,0:07:18.55,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}sabi ni Nanay.
+Dialogue: 0,0:07:18.55,0:07:19.43,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Mahina lang.
+Dialogue: 0,0:07:19.91,0:07:20.74,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Pamilya tayo,
+Dialogue: 0,0:07:20.74,0:07:21.34,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}'di ba?"
+Dialogue: 0,0:07:21.82,0:07:22.38,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Sa unang
+Dialogue: 0,0:07:22.38,0:07:23.18,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}pagkakataon,
+Dialogue: 0,0:07:23.18,0:07:24.19,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}walang naisagot
+Dialogue: 0,0:07:24.19,0:07:25.38,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}si Tito Rolly.
+Dialogue: 0,0:07:25.38,0:07:26.06,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Hinarap niya
+Dialogue: 0,0:07:26.06,0:07:26.72,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ang kaso.
+Dialogue: 0,0:07:26.72,0:07:27.21,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Siya ang
+Dialogue: 0,0:07:27.21,0:07:27.83,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}nagbayad ng
+Dialogue: 0,0:07:27.83,0:07:28.40,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ospital.
+Dialogue: 0,0:07:28.40,0:07:28.94,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Siya ang
+Dialogue: 0,0:07:28.94,0:07:29.76,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}nagpagawa ng
+Dialogue: 0,0:07:29.76,0:07:30.37,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}kariton.
+Dialogue: 0,0:07:30.37,0:07:31.14,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Pati ang motor
+Dialogue: 0,0:07:31.14,0:07:31.53,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ko.
+Dialogue: 0,0:07:31.53,0:07:32.14,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}At may isa
+Dialogue: 0,0:07:32.14,0:07:32.76,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}pang hiling si
+Dialogue: 0,0:07:32.76,0:07:33.50,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Lola Pasing.
+Dialogue: 0,0:07:33.50,0:07:34.20,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Habang hindi
+Dialogue: 0,0:07:34.20,0:07:34.76,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}pa ako
+Dialogue: 0,0:07:34.76,0:07:35.56,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}nakakalakad,
+Dialogue: 0,0:07:35.56,0:07:36.11,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}siya ang
+Dialogue: 0,0:07:36.11,0:07:36.81,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}magtinda ng
+Dialogue: 0,0:07:36.81,0:07:37.64,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}balut ko."
+Dialogue: 0,0:07:37.64,0:07:38.57,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Kaya gabi-gabi,
+Dialogue: 0,0:07:38.57,0:07:39.56,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}makikita mo si
+Dialogue: 0,0:07:39.56,0:07:40.26,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Tito Rolly sa
+Dialogue: 0,0:07:40.26,0:07:40.93,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}kalsada.
+Dialogue: 0,0:07:40.93,0:07:42.03,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Walang motor.
+Dialogue: 0,0:07:42.03,0:07:43.22,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Walang makintab
+Dialogue: 0,0:07:43.22,0:07:44.45,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}na sapatos.
+Dialogue: 0,0:07:44.45,0:07:45.11,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Naglalakad.
+Dialogue: 0,0:07:45.11,0:07:45.67,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Tulak ang
+Dialogue: 0,0:07:45.67,0:07:46.29,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}kariton.
+Dialogue: 0,0:07:46.29,0:07:48.16,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Baluuut!"
+Dialogue: 0,0:07:48.16,0:07:48.91,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Ibinalik ako sa
+Dialogue: 0,0:07:48.91,0:07:49.49,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}group chat.
+Dialogue: 0,0:07:49.49,0:07:50.17,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Apatnapu't
+Dialogue: 0,0:07:50.17,0:07:50.75,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}pitong sorry
+Dialogue: 0,0:07:50.75,0:07:51.48,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ang natanggap
+Dialogue: 0,0:07:51.48,0:07:51.94,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ko.
+Dialogue: 0,0:07:51.94,0:07:52.55,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Sinagot ko
+Dialogue: 0,0:07:52.55,0:07:53.33,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}silang lahat ng
+Dialogue: 0,0:07:53.33,0:07:53.86,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}thumbs up.
+Dialogue: 0,0:07:53.86,0:07:54.62,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Nakabalik ako
+Dialogue: 0,0:07:54.62,0:07:55.42,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}sa biyahe.
+Dialogue: 0,0:07:55.42,0:07:56.08,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}At sa susi
+Dialogue: 0,0:07:56.08,0:07:56.57,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ng Pulang
+Dialogue: 0,0:07:56.57,0:07:57.01,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Kabayo,
+Dialogue: 0,0:07:57.01,0:07:57.75,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}may nakasabit
+Dialogue: 0,0:07:57.75,0:07:58.55,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}nang maliit na
+Dialogue: 0,0:07:58.55,0:07:59.53,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}karatula.
+Dialogue: 0,0:07:59.53,0:08:00.33,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Hindi ito
+Dialogue: 0,0:08:00.33,0:08:01.28,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}pampamilya."
+Dialogue: 0,0:08:01.74,0:08:02.50,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Isang gabi,
+Dialogue: 0,0:08:02.50,0:08:03.64,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}umuulan.
+Dialogue: 0,0:08:03.64,0:08:04.44,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Nadaanan ko si
+Dialogue: 0,0:08:04.44,0:08:05.26,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Tito Rolly.
+Dialogue: 0,0:08:05.26,0:08:06.62,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Basang-basa.
+Dialogue: 0,0:08:06.62,0:08:07.20,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Tulak pa rin
+Dialogue: 0,0:08:07.20,0:08:07.93,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ang kariton.
+Dialogue: 0,0:08:08.26,0:08:09.14,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Huminto ako.
+Dialogue: 0,0:08:09.40,0:08:09.98,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Tumingin siya
+Dialogue: 0,0:08:09.98,0:08:10.55,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}sa motor.
+Dialogue: 0,0:08:10.89,0:08:11.97,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Tapos yumuko.
+Dialogue: 0,0:08:12.43,0:08:13.04,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Pamangkin,
+Dialogue: 0,0:08:13.04,0:08:14.13,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}hindi na ako
+Dialogue: 0,0:08:14.13,0:08:15.32,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}manghihiram."
+Dialogue: 0,0:08:15.32,0:08:15.96,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Inabot ko sa
+Dialogue: 0,0:08:15.96,0:08:16.60,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}kanya ang isang
+Dialogue: 0,0:08:16.60,0:08:17.05,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}helmet.
+Dialogue: 0,0:08:17.38,0:08:17.97,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Hindi ko po
+Dialogue: 0,0:08:17.97,0:08:18.59,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ipapahiram,
+Dialogue: 0,0:08:18.59,0:08:18.86,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Tito.
+Dialogue: 0,0:08:18.86,0:08:19.87,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Pero ihahatid
+Dialogue: 0,0:08:19.87,0:08:20.62,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ko kayo."
+Dialogue: 0,0:08:21.05,0:08:22.12,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Umangkas siya.
+Dialogue: 0,0:08:22.12,0:08:22.84,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Tahimik.
+Dialogue: 0,0:08:23.13,0:08:23.81,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Sa gitna ng
+Dialogue: 0,0:08:23.81,0:08:24.13,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}daan,
+Dialogue: 0,0:08:24.13,0:08:24.90,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}naramdaman kong
+Dialogue: 0,0:08:24.90,0:08:25.68,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}may isiniksik
+Dialogue: 0,0:08:25.68,0:08:26.49,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}siya sa bulsa
+Dialogue: 0,0:08:26.49,0:08:27.09,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ko.
+Dialogue: 0,0:08:27.09,0:08:28.30,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Singkwenta
+Dialogue: 0,0:08:28.30,0:08:29.34,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}pesos.
+Dialogue: 0,0:08:29.34,0:08:30.50,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"Panggasolina,"
+Dialogue: 0,0:08:30.50,0:08:31.71,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}sabi niya.
+Dialogue: 0,0:08:32.25,0:08:33.26,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Ako si Andoy
+Dialogue: 0,0:08:33.26,0:08:34.14,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Salonga.
+Dialogue: 0,0:08:34.14,0:08:35.18,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Natutunan ko na
+Dialogue: 0,0:08:35.18,0:08:35.88,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ang pagtulong
+Dialogue: 0,0:08:35.88,0:08:36.77,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}sa pamilya ay
+Dialogue: 0,0:08:36.77,0:08:37.61,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}pagmamahal.
+Dialogue: 0,0:08:37.88,0:08:38.40,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Pero ang
+Dialogue: 0,0:08:38.40,0:08:39.19,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}pamilyang puro
+Dialogue: 0,0:08:39.19,0:08:40.03,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}kuha at walang
+Dialogue: 0,0:08:40.03,0:08:40.36,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}balik,
+Dialogue: 0,0:08:40.36,0:08:40.68,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}hindi
+Dialogue: 0,0:08:40.68,0:08:41.47,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}pagmamahal ang
+Dialogue: 0,0:08:41.47,0:08:42.46,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}tawag doon.
+Dialogue: 0,0:08:42.46,0:08:43.66,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Kaya matuto
+Dialogue: 0,0:08:43.66,0:08:44.79,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}kang tumanggi.
+Dialogue: 0,0:08:44.79,0:08:45.63,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Ang tunay na
+Dialogue: 0,0:08:45.63,0:08:46.19,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}pamilya,
+Dialogue: 0,0:08:46.19,0:08:47.31,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}hindi magagalit
+Dialogue: 0,0:08:47.31,0:08:48.10,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}sa salitang
+Dialogue: 0,0:08:48.10,0:08:48.69,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}"hindi."
+Dialogue: 0,0:08:49.03,0:08:49.38,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Ikaw,
+Dialogue: 0,0:08:49.38,0:08:50.12,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}kung ikaw si
+Dialogue: 0,0:08:50.12,0:08:50.46,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Andoy,
+Dialogue: 0,0:08:50.46,0:08:51.50,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ihahatid mo pa
+Dialogue: 0,0:08:51.50,0:08:52.24,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ba si Tito
+Dialogue: 0,0:08:52.24,0:08:52.74,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}Rolly?
+Dialogue: 0,0:08:52.74,0:08:53.43,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}I-comment mo sa
+Dialogue: 0,0:08:53.43,0:08:53.81,Cap,,0,0,0,,{\pos(540,1420)\fscx88\fscy88\t(0,80,\fscx100\fscy100)}ibaba.

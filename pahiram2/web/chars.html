@@ -1,0 +1,7 @@
+<body style="margin:0;background:#8fd070"><canvas id=c width=2400 height=1800></canvas><script type=module>
+import {OUT,drawChar,ARM} from './cast.js';
+const C=document.getElementById('c').getContext('2d');const A=ARM;
+const L=[['andoy','smile',{}],['andoyHome','shock',{facing:1,sweat:.3}],['nanay','cry',{tears:.3,armR:A.face}],['rolly','smug',{armL:A.hip}],['rollyPoor','sad',{}],['pasing','angry',{}],['sarhento','stern',{armR:A.point}],['lola','gasp',{}],['tita1','glare',{armL:A.hip}],['tita2','laugh',{}],['tita3','sly',{propR:'phone',armR:A.holdHi}],['andoy','grin',{helmet:'#2f6fc0',armR:A.bars,armL:A.bars,mode:'sit'}],
+['rolly','angry',{talk:2,vein:1,facing:-1,armL:A.point}],['andoyHome','worried',{talk:3}],['rolly','laugh',{}],['andoy','relief',{mode:'stroll',phase:.1,facing:1}],['andoyHome','firm',{fever:1}],['nanay','tender',{facing:1}],['rollyBare','sob',{tears:.5}],['sarhento','neutral',{talk:2}]];
+L.forEach(([n,e,o],i)=>{const k=document.createElement('canvas');k.width=480;k.height=800;drawChar(k.getContext('2d'),{who:OUT[n],name:n,expr:e,mode:'stand',armL:A.hang,armR:A.hang,...o});C.drawImage(k,(i%7)*340-60,Math.floor(i/7)*600,360,600)});document.title='ok';
+</script>

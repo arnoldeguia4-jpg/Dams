@@ -1,0 +1,3812 @@
+{
+"duration": 534.099592,
+"frames": 16023,
+"phrases": [
+{
+"i": 0,
+"line": 0,
+"text": "Hiniram niya ang motor ko.",
+"start": 0.0,
+"end": 1.619,
+"est": 0.0,
+"words": [
+"hiniram",
+"niya",
+"ang",
+"motor",
+"ko"
+]
+},
+{
+"i": 1,
+"line": 0,
+"text": "Isang beses.",
+"start": 2.116,
+"end": 3.115,
+"est": 2.1,
+"words": [
+"isang",
+"beses"
+]
+},
+{
+"i": 2,
+"line": 0,
+"text": "Lima.",
+"start": 3.596,
+"end": 4.323,
+"est": 3.9,
+"words": [
+"lima"
+]
+},
+{
+"i": 3,
+"line": 0,
+"text": "Labing-siyam.",
+"start": 4.895,
+"end": 5.947,
+"est": 5.5,
+"words": [
+"labingsiyam"
+]
+},
+{
+"i": 4,
+"line": 1,
+"text": "Nang tumanggi na ako, pinagbintangan niya akong nanagasa ng matanda.",
+"start": 6.553,
+"end": 10.068,
+"est": 6.6,
+"words": [
+"nang",
+"tumanggi",
+"na",
+"ako",
+"pinagbintangan",
+"niya",
+"akong",
+"nanagasa",
+"ng",
+"matanda"
+]
+},
+{
+"i": 5,
+"line": 2,
+"text": "Pero may isang bagay siyang naiwan sa ilalim ng upuan.",
+"start": 10.941,
+"end": 13.909,
+"est": 10.9,
+"words": [
+"pero",
+"may",
+"isang",
+"bagay",
+"siyang",
+"naiwan",
+"sa",
+"ilalim",
+"ng",
+"upuan"
+]
+},
+{
+"i": 6,
+"line": 2,
+"text": "Isang pirasong papel.",
+"start": 14.678,
+"end": 16.094,
+"est": 14.9,
+"words": [
+"isang",
+"pirasong",
+"papel"
+]
+},
+{
+"i": 7,
+"line": 2,
+"text": "Singkwenta pesos lang ang halaga.",
+"start": 16.826,
+"end": 18.419,
+"est": 16.92,
+"words": [
+"singkwenta",
+"pesos",
+"lang",
+"ang",
+"halaga"
+]
+},
+{
+"i": 8,
+"line": 4,
+"text": "Ako si Andoy Salonga, dalawampu't tatlong taong gulang.",
+"start": 19.175,
+"end": 22.256,
+"est": 19.4,
+"words": [
+"ako",
+"si",
+"andoy",
+"salonga",
+"dalawamput",
+"tatlong",
+"taong",
+"gulang"
+]
+},
+{
+"i": 9,
+"line": 4,
+"text": "Delivery rider.",
+"start": 22.394,
+"end": 23.503,
+"est": 22.7,
+"words": [
+"delivery",
+"rider"
+]
+},
+{
+"i": 10,
+"line": 5,
+"text": "Tatlong taon akong nag-deliver gamit ang bisikleta.",
+"start": 23.683,
+"end": 26.501,
+"est": 23.9,
+"words": [
+"tatlong",
+"taon",
+"akong",
+"nagdeliver",
+"gamit",
+"ang",
+"bisikleta"
+]
+},
+{
+"i": 11,
+"line": 5,
+"text": "Umulan, umaraw, padyak.",
+"start": 26.625,
+"end": 29.39,
+"est": 26.5,
+"words": [
+"umulan",
+"umaraw",
+"padyak"
+]
+},
+{
+"i": 12,
+"line": 6,
+"text": "Bawat kita, may hulog sa lata ng biskwit.",
+"start": 29.39,
+"end": 31.762,
+"est": 29.4,
+"words": [
+"bawat",
+"kita",
+"may",
+"hulog",
+"sa",
+"lata",
+"ng",
+"biskwit"
+]
+},
+{
+"i": 13,
+"line": 6,
+"text": "Isa lang ang pangarap ko.",
+"start": 32.223,
+"end": 33.48,
+"est": 32.4,
+"words": [
+"isa",
+"lang",
+"ang",
+"pangarap",
+"ko"
+]
+},
+{
+"i": 14,
+"line": 6,
+"text": "Ang magkaroon ng sariling motor.",
+"start": 33.48,
+"end": 35.502,
+"est": 33.6,
+"words": [
+"ang",
+"magkaroon",
+"ng",
+"sariling",
+"motor"
+]
+},
+{
+"i": 15,
+"line": 7,
+"text": "Si Nanay, labandera.",
+"start": 35.86,
+"end": 37.586,
+"est": 35.5,
+"words": [
+"si",
+"nanay",
+"labandera"
+]
+},
+{
+"i": 16,
+"line": 7,
+"text": "Tuwing gabi, palihim din siyang naghuhulog sa lata ko.",
+"start": 37.697,
+"end": 40.698,
+"est": 38.0,
+"words": [
+"tuwing",
+"gabi",
+"palihim",
+"din",
+"siyang",
+"naghuhulog",
+"sa",
+"lata",
+"ko"
+]
+},
+{
+"i": 17,
+"line": 7,
+"text": "Akala niya, hindi ko alam.",
+"start": 40.923,
+"end": 43.004,
+"est": 41.5,
+"words": [
+"akala",
+"niya",
+"hindi",
+"ko",
+"alam"
+]
+},
+{
+"i": 18,
+"line": 8,
+"text": "Kaya noong Marso, nabili ko rin siya.",
+"start": 43.152,
+"end": 45.344,
+"est": 43.7,
+"words": [
+"kaya",
+"noong",
+"marso",
+"nabili",
+"ko",
+"rin",
+"siya"
+]
+},
+{
+"i": 19,
+"line": 8,
+"text": "Segunda mano.",
+"start": 45.631,
+"end": 46.619,
+"est": 45.7,
+"words": [
+"segunda",
+"mano"
+]
+},
+{
+"i": 20,
+"line": 8,
+"text": "Pula.",
+"start": 46.94,
+"end": 47.324,
+"est": 47.0,
+"words": [
+"pula"
+]
+},
+{
+"i": 21,
+"line": 8,
+"text": "May gasgas sa gilid.",
+"start": 47.459,
+"end": 48.943,
+"est": 47.7,
+"words": [
+"may",
+"gasgas",
+"sa",
+"gilid"
+]
+},
+{
+"i": 22,
+"line": 8,
+"text": "Pero akin.",
+"start": 49.058,
+"end": 49.896,
+"est": 49.2,
+"words": [
+"pero",
+"akin"
+]
+},
+{
+"i": 23,
+"line": 9,
+"text": "Pinangalanan ko siyang Pulang Kabayo.",
+"start": 50.074,
+"end": 52.273,
+"est": 50.4,
+"words": [
+"pinangalanan",
+"ko",
+"siyang",
+"pulang",
+"kabayo"
+]
+},
+{
+"i": 24,
+"line": 9,
+"text": "Umiyak si Nanay.",
+"start": 52.66,
+"end": 53.763,
+"est": 52.7,
+"words": [
+"umiyak",
+"si",
+"nanay"
+]
+},
+{
+"i": 25,
+"line": 9,
+"text": "Ako rin.",
+"start": 54.137,
+"end": 55.15,
+"est": 54.0,
+"words": [
+"ako",
+"rin"
+]
+},
+{
+"i": 26,
+"line": 9,
+"text": "Konti lang.",
+"start": 55.15,
+"end": 56.2,
+"est": 55.2,
+"words": [
+"konti",
+"lang"
+]
+},
+{
+"i": 27,
+"line": 11,
+"text": "Dumoble ang kita ko.",
+"start": 56.2,
+"end": 57.347,
+"est": 56.4,
+"words": [
+"dumoble",
+"ang",
+"kita",
+"ko"
+]
+},
+{
+"i": 28,
+"line": 11,
+"text": "Nakakabili na kami ng ulam na hindi sardinas.",
+"start": 57.458,
+"end": 60.397,
+"est": 57.7,
+"words": [
+"nakakabili",
+"na",
+"kami",
+"ng",
+"ulam",
+"na",
+"hindi",
+"sardinas"
+]
+},
+{
+"i": 29,
+"line": 12,
+"text": "Hanggang sa dumating si Tito Rolly.",
+"start": 60.737,
+"end": 62.536,
+"est": 60.6,
+"words": [
+"hanggang",
+"sa",
+"dumating",
+"si",
+"tito",
+"rolly"
+]
+},
+{
+"i": 30,
+"line": 13,
+"text": "Kapatid siya ni Nanay.",
+"start": 62.852,
+"end": 63.976,
+"est": 63.1,
+"words": [
+"kapatid",
+"siya",
+"ni",
+"nanay"
+]
+},
+{
+"i": 31,
+"line": 13,
+"text": "Malaki ang tiyan, makintab ang sapatos, at laging may toothpick sa bibig.",
+"start": 64.176,
+"end": 68.57,
+"est": 64.45,
+"words": [
+"malaki",
+"ang",
+"tiyan",
+"makintab",
+"ang",
+"sapatos",
+"at",
+"laging",
+"may",
+"toothpick",
+"sa",
+"bibig"
+]
+},
+{
+"i": 32,
+"line": 14,
+"text": "\"Pamangkin!",
+"start": 68.934,
+"end": 69.749,
+"est": 69.1,
+"words": [
+"pamangkin"
+]
+},
+{
+"i": 33,
+"line": 14,
+"text": "Ang ganda naman ng motor mo!",
+"start": 69.99,
+"end": 71.4,
+"est": 69.75,
+"words": [
+"ang",
+"ganda",
+"naman",
+"ng",
+"motor",
+"mo"
+]
+},
+{
+"i": 34,
+"line": 14,
+"text": "Pahiram nga.",
+"start": 71.69,
+"end": 72.502,
+"est": 71.4,
+"words": [
+"pahiram",
+"nga"
+]
+},
+{
+"i": 35,
+"line": 14,
+"text": "Diyan lang sa kanto.\"",
+"start": 72.626,
+"end": 73.659,
+"est": 72.42,
+"words": [
+"diyan",
+"lang",
+"sa",
+"kanto"
+]
+},
+{
+"i": 36,
+"line": 15,
+"text": "Nag-alangan ako.",
+"start": 74.246,
+"end": 75.025,
+"est": 74.3,
+"words": [
+"nagalangan",
+"ako"
+]
+},
+{
+"i": 37,
+"line": 15,
+"text": "Pero ngumiti siya, sabay akbay.",
+"start": 75.455,
+"end": 77.187,
+"est": 75.33,
+"words": [
+"pero",
+"ngumiti",
+"siya",
+"sabay",
+"akbay"
+]
+},
+{
+"i": 38,
+"line": 16,
+"text": "\"Pamilya naman tayo, 'di ba?\"",
+"start": 77.48,
+"end": 79.399,
+"est": 77.6,
+"words": [
+"pamilya",
+"naman",
+"tayo",
+"di",
+"ba"
+]
+},
+{
+"i": 39,
+"line": 17,
+"text": "Ibinigay ko ang susi.",
+"start": 79.747,
+"end": 81.322,
+"est": 80.3,
+"words": [
+"ibinigay",
+"ko",
+"ang",
+"susi"
+]
+},
+{
+"i": 40,
+"line": 18,
+"text": "Ang kanto pala niya, nasa kabilang bayan.",
+"start": 81.746,
+"end": 84.28,
+"est": 82.0,
+"words": [
+"ang",
+"kanto",
+"pala",
+"niya",
+"nasa",
+"kabilang",
+"bayan"
+]
+},
+{
+"i": 41,
+"line": 18,
+"text": "Gabi na siya bumalik.",
+"start": 84.28,
+"end": 85.478,
+"est": 84.4,
+"words": [
+"gabi",
+"na",
+"siya",
+"bumalik"
+]
+},
+{
+"i": 42,
+"line": 18,
+"text": "Ubos ang gasolina.",
+"start": 85.756,
+"end": 86.814,
+"est": 85.91,
+"words": [
+"ubos",
+"ang",
+"gasolina"
+]
+},
+{
+"i": 43,
+"line": 19,
+"text": "\"Pasensya na, pamangkin.",
+"start": 87.026,
+"end": 88.6,
+"est": 87.2,
+"words": [
+"pasensya",
+"na",
+"pamangkin"
+]
+},
+{
+"i": 44,
+"line": 19,
+"text": "Nagmamadali lang ako!\"",
+"start": 88.6,
+"end": 89.633,
+"est": 88.82,
+"words": [
+"nagmamadali",
+"lang",
+"ako"
+]
+},
+{
+"i": 45,
+"line": 21,
+"text": "Akala ko, isang beses lang iyon.",
+"start": 90.219,
+"end": 92.236,
+"est": 90.3,
+"words": [
+"akala",
+"ko",
+"isang",
+"beses",
+"lang",
+"iyon"
+]
+},
+{
+"i": 46,
+"line": 21,
+"text": "Nagkamali ako.",
+"start": 92.674,
+"end": 93.556,
+"est": 92.6,
+"words": [
+"nagkamali",
+"ako"
+]
+},
+{
+"i": 47,
+"line": 22,
+"text": "Kinabukasan, pahiram ulit.",
+"start": 94.161,
+"end": 95.865,
+"est": 94.2,
+"words": [
+"kinabukasan",
+"pahiram",
+"ulit"
+]
+},
+{
+"i": 48,
+"line": 22,
+"text": "May lamay daw.",
+"start": 96.166,
+"end": 97.044,
+"est": 96.5,
+"words": [
+"may",
+"lamay",
+"daw"
+]
+},
+{
+"i": 49,
+"line": 23,
+"text": "Sa ikatlong araw, may binyag.",
+"start": 97.412,
+"end": 99.386,
+"est": 97.7,
+"words": [
+"sa",
+"ikatlong",
+"araw",
+"may",
+"binyag"
+]
+},
+{
+"i": 50,
+"line": 24,
+"text": "Sa ikaapat, may lamay ulit.",
+"start": 99.732,
+"end": 101.646,
+"est": 99.9,
+"words": [
+"sa",
+"ikaapat",
+"may",
+"lamay",
+"ulit"
+]
+},
+{
+"i": 51,
+"line": 24,
+"text": "Iyong namatay, siya rin iyong namatay noong una.",
+"start": 101.802,
+"end": 104.119,
+"est": 102.2,
+"words": [
+"iyong",
+"namatay",
+"siya",
+"rin",
+"iyong",
+"namatay",
+"noong",
+"una"
+]
+},
+{
+"i": 52,
+"line": 25,
+"text": "Minsan, ibinalik niya ang motor na puno ng balahibo ng manok.",
+"start": 104.664,
+"end": 107.936,
+"est": 104.9,
+"words": [
+"minsan",
+"ibinalik",
+"niya",
+"ang",
+"motor",
+"na",
+"puno",
+"ng",
+"balahibo",
+"ng",
+"manok"
+]
+},
+{
+"i": 53,
+"line": 25,
+"text": "Galing pala sa sabong.",
+"start": 108.256,
+"end": 109.688,
+"est": 108.8,
+"words": [
+"galing",
+"pala",
+"sa",
+"sabong"
+]
+},
+{
+"i": 54,
+"line": 26,
+"text": "Minsan, may gasgas na bago.",
+"start": 109.833,
+"end": 111.668,
+"est": 110.0,
+"words": [
+"minsan",
+"may",
+"gasgas",
+"na",
+"bago"
+]
+},
+{
+"i": 55,
+"line": 26,
+"text": "\"Dati na iyan,\" sabi niya.",
+"start": 111.993,
+"end": 113.614,
+"est": 112.1,
+"words": [
+"dati",
+"na",
+"iyan",
+"sabi",
+"niya"
+]
+},
+{
+"i": 56,
+"line": 27,
+"text": "At sa labing-siyam na beses na hiniram niya, ni isang patak ng gasolina, hindi siya nagpakarga.",
+"start": 113.803,
+"end": 119.685,
+"est": 114.1,
+"words": [
+"at",
+"sa",
+"labingsiyam",
+"na",
+"beses",
+"na",
+"hiniram",
+"niya",
+"ni",
+"isang",
+"patak",
+"ng",
+"gasolina",
+"hindi",
+"siya",
+"nagpakarga"
+]
+},
+{
+"i": 57,
+"line": 28,
+"text": "Tuwing sisingilin ko siya, iisa lang ang sagot niya.",
+"start": 120.032,
+"end": 122.882,
+"est": 120.0,
+"words": [
+"tuwing",
+"sisingilin",
+"ko",
+"siya",
+"iisa",
+"lang",
+"ang",
+"sagot",
+"niya"
+]
+},
+{
+"i": 58,
+"line": 29,
+"text": "\"Pamilya naman tayo, 'di ba?\"",
+"start": 123.022,
+"end": 124.589,
+"est": 123.1,
+"words": [
+"pamilya",
+"naman",
+"tayo",
+"di",
+"ba"
+]
+},
+{
+"i": 59,
+"line": 31,
+"text": "Isang hapon, ibinalik niya ang motor na basag ang ilaw sa harap.",
+"start": 125.137,
+"end": 128.523,
+"est": 125.4,
+"words": [
+"isang",
+"hapon",
+"ibinalik",
+"niya",
+"ang",
+"motor",
+"na",
+"basag",
+"ang",
+"ilaw",
+"sa",
+"harap"
+]
+},
+{
+"i": 60,
+"line": 32,
+"text": "Dalawang libo't limang daan ang pagawa.",
+"start": 128.636,
+"end": 130.655,
+"est": 128.9,
+"words": [
+"dalawang",
+"libot",
+"limang",
+"daan",
+"ang",
+"pagawa"
+]
+},
+{
+"i": 61,
+"line": 32,
+"text": "Tatlong araw akong hindi nakabiyahe.",
+"start": 131.089,
+"end": 133.5,
+"est": 131.2,
+"words": [
+"tatlong",
+"araw",
+"akong",
+"hindi",
+"nakabiyahe"
+]
+},
+{
+"i": 62,
+"line": 32,
+"text": "Tatlong araw, sardinas ulit.",
+"start": 133.664,
+"end": 137.335,
+"est": 134.3,
+"words": [
+"tatlong",
+"araw",
+"sardinas",
+"ulit"
+]
+},
+{
+"i": 63,
+"line": 33,
+"text": "Kaya noong Linggo, habang kumakain ang buong pamilya, hinanda ko na ang sarili ko.",
+"start": 137.537,
+"end": 142.483,
+"est": 137.7,
+"words": [
+"kaya",
+"noong",
+"linggo",
+"habang",
+"kumakain",
+"ang",
+"buong",
+"pamilya",
+"hinanda",
+"ko",
+"na",
+"ang",
+"sarili",
+"ko"
+]
+},
+{
+"i": 64,
+"line": 34,
+"text": "\"Pamangkin, pahiram ng motor.\"",
+"start": 142.767,
+"end": 144.563,
+"est": 142.9,
+"words": [
+"pamangkin",
+"pahiram",
+"ng",
+"motor"
+]
+},
+{
+"i": 65,
+"line": 35,
+"text": "Huminga ako nang malalim.",
+"start": 145.552,
+"end": 146.95,
+"est": 145.5,
+"words": [
+"huminga",
+"ako",
+"nang",
+"malalim"
+]
+},
+{
+"i": 66,
+"line": 36,
+"text": "\"Tito, pasensya na po.",
+"start": 147.483,
+"end": 149.296,
+"est": 147.7,
+"words": [
+"tito",
+"pasensya",
+"na",
+"po"
+]
+},
+{
+"i": 67,
+"line": 36,
+"text": "Hindi na po puwede.",
+"start": 149.778,
+"end": 150.837,
+"est": 149.8,
+"words": [
+"hindi",
+"na",
+"po",
+"puwede"
+]
+},
+{
+"i": 68,
+"line": 36,
+"text": "Iyon po ang hanapbuhay ko.\"",
+"start": 151.26,
+"end": 152.613,
+"est": 151.2,
+"words": [
+"iyon",
+"po",
+"ang",
+"hanapbuhay",
+"ko"
+]
+},
+{
+"i": 69,
+"line": 37,
+"text": "Tumigil ang lahat.",
+"start": 153.34,
+"end": 154.461,
+"est": 153.4,
+"words": [
+"tumigil",
+"ang",
+"lahat"
+]
+},
+{
+"i": 70,
+"line": 37,
+"text": "Pati ang kutsara ni Lola, nakabitin sa hangin.",
+"start": 154.692,
+"end": 157.559,
+"est": 154.9,
+"words": [
+"pati",
+"ang",
+"kutsara",
+"ni",
+"lola",
+"nakabitin",
+"sa",
+"hangin"
+]
+},
+{
+"i": 71,
+"line": 38,
+"text": "Tapos tumawa si Tito Rolly.",
+"start": 158.16,
+"end": 160.643,
+"est": 158.2,
+"words": [
+"tapos",
+"tumawa",
+"si",
+"tito",
+"rolly"
+]
+},
+{
+"i": 72,
+"line": 38,
+"text": "Malakas.",
+"start": 160.868,
+"end": 162.37,
+"est": 159.5,
+"words": [
+"malakas"
+]
+},
+{
+"i": 73,
+"line": 39,
+"text": "\"Aba!",
+"start": 162.37,
+"end": 163.64,
+"est": 162.5,
+"words": [
+"aba"
+]
+},
+{
+"i": 74,
+"line": 39,
+"text": "Nagkamotor lang, lumaki na ang ulo!",
+"start": 163.64,
+"end": 165.859,
+"est": 163.6,
+"words": [
+"nagkamotor",
+"lang",
+"lumaki",
+"na",
+"ang",
+"ulo"
+]
+},
+{
+"i": 75,
+"line": 39,
+"text": "Noong sanggol ka, sino ang bumibili ng gatas mo?\"",
+"start": 166.164,
+"end": 168.607,
+"est": 166.3,
+"words": [
+"noong",
+"sanggol",
+"ka",
+"sino",
+"ang",
+"bumibili",
+"ng",
+"gatas",
+"mo"
+]
+},
+{
+"i": 76,
+"line": 40,
+"text": "Tumingin ako kay Nanay.",
+"start": 169.233,
+"end": 170.262,
+"est": 169.1,
+"words": [
+"tumingin",
+"ako",
+"kay",
+"nanay"
+]
+},
+{
+"i": 77,
+"line": 40,
+"text": "Umiling siya.",
+"start": 170.732,
+"end": 171.345,
+"est": 170.4,
+"words": [
+"umiling",
+"siya"
+]
+},
+{
+"i": 78,
+"line": 40,
+"text": "Hindi raw si Tito.",
+"start": 171.861,
+"end": 172.828,
+"est": 172.0,
+"words": [
+"hindi",
+"raw",
+"si",
+"tito"
+]
+},
+{
+"i": 79,
+"line": 41,
+"text": "Pero nakatingin na sa akin ang lahat ng tiyahin ko.",
+"start": 173.5,
+"end": 175.755,
+"est": 173.4,
+"words": [
+"pero",
+"nakatingin",
+"na",
+"sa",
+"akin",
+"ang",
+"lahat",
+"ng",
+"tiyahin",
+"ko"
+]
+},
+{
+"i": 80,
+"line": 41,
+"text": "May umirap.",
+"start": 176.141,
+"end": 176.9,
+"est": 176.1,
+"words": [
+"may",
+"umirap"
+]
+},
+{
+"i": 81,
+"line": 41,
+"text": "May bumulong.",
+"start": 176.9,
+"end": 177.855,
+"est": 177.03,
+"words": [
+"may",
+"bumulong"
+]
+},
+{
+"i": 82,
+"line": 42,
+"text": "\"Ang damot naman.\"",
+"start": 178.288,
+"end": 179.475,
+"est": 178.2,
+"words": [
+"ang",
+"damot",
+"naman"
+]
+},
+{
+"i": 83,
+"line": 43,
+"text": "Umalis si Tito Rolly.",
+"start": 180.191,
+"end": 181.186,
+"est": 180.0,
+"words": [
+"umalis",
+"si",
+"tito",
+"rolly"
+]
+},
+{
+"i": 84,
+"line": 43,
+"text": "Pero bago siya lumabas, tumingin siya sa motor ko.",
+"start": 181.565,
+"end": 184.315,
+"est": 181.28,
+"words": [
+"pero",
+"bago",
+"siya",
+"lumabas",
+"tumingin",
+"siya",
+"sa",
+"motor",
+"ko"
+]
+},
+{
+"i": 85,
+"line": 43,
+"text": "Matagal.",
+"start": 184.824,
+"end": 185.542,
+"est": 185.1,
+"words": [
+"matagal"
+]
+},
+{
+"i": 86,
+"line": 44,
+"text": "Hindi ko alam, noong isang linggo pa pala, nagpagawa na siya ng sariling susi.",
+"start": 186.117,
+"end": 191.267,
+"est": 186.5,
+"words": [
+"hindi",
+"ko",
+"alam",
+"noong",
+"isang",
+"linggo",
+"pa",
+"pala",
+"nagpagawa",
+"na",
+"siya",
+"ng",
+"sariling",
+"susi"
+]
+},
+{
+"i": 87,
+"line": 46,
+"text": "Dumating ang Sabado.",
+"start": 191.616,
+"end": 192.661,
+"est": 191.7,
+"words": [
+"dumating",
+"ang",
+"sabado"
+]
+},
+{
+"i": 88,
+"line": 46,
+"text": "Nilagnat ako.",
+"start": 192.95,
+"end": 193.973,
+"est": 193.0,
+"words": [
+"nilagnat",
+"ako"
+]
+},
+{
+"i": 89,
+"line": 46,
+"text": "Maaga akong natulog.",
+"start": 194.138,
+"end": 195.11,
+"est": 194.3,
+"words": [
+"maaga",
+"akong",
+"natulog"
+]
+},
+{
+"i": 90,
+"line": 47,
+"text": "Halos wala nang gasolina ang motor ko.",
+"start": 195.606,
+"end": 197.406,
+"est": 195.8,
+"words": [
+"halos",
+"wala",
+"nang",
+"gasolina",
+"ang",
+"motor",
+"ko"
+]
+},
+{
+"i": 91,
+"line": 47,
+"text": "Sabi ko, bukas na lang.",
+"start": 197.87,
+"end": 199.37,
+"est": 197.7,
+"words": [
+"sabi",
+"ko",
+"bukas",
+"na",
+"lang"
+]
+},
+{
+"i": 92,
+"line": 48,
+"text": "Kinaumagahan, nandoon pa rin siya sa harap ng bahay.",
+"start": 200.017,
+"end": 202.827,
+"est": 199.9,
+"words": [
+"kinaumagahan",
+"nandoon",
+"pa",
+"rin",
+"siya",
+"sa",
+"harap",
+"ng",
+"bahay"
+]
+},
+{
+"i": 93,
+"line": 48,
+"text": "Pero may mali.",
+"start": 203.39,
+"end": 204.095,
+"est": 203.7,
+"words": [
+"pero",
+"may",
+"mali"
+]
+},
+{
+"i": 94,
+"line": 49,
+"text": "Baluktot ang manibela.",
+"start": 204.449,
+"end": 205.781,
+"est": 204.4,
+"words": [
+"baluktot",
+"ang",
+"manibela"
+]
+},
+{
+"i": 95,
+"line": 49,
+"text": "At sa gulong, may mga nakadikit na balat ng itlog.",
+"start": 206.119,
+"end": 209.04,
+"est": 206.4,
+"words": [
+"at",
+"sa",
+"gulong",
+"may",
+"mga",
+"nakadikit",
+"na",
+"balat",
+"ng",
+"itlog"
+]
+},
+{
+"i": 96,
+"line": 50,
+"text": "Hinawakan ko ang isa.",
+"start": 209.607,
+"end": 210.698,
+"est": 209.8,
+"words": [
+"hinawakan",
+"ko",
+"ang",
+"isa"
+]
+},
+{
+"i": 97,
+"line": 50,
+"text": "Balut.",
+"start": 211.23,
+"end": 211.947,
+"est": 211.4,
+"words": [
+"balut"
+]
+},
+{
+"i": 98,
+"line": 51,
+"text": "Bago pa ako makapag-isip, may humintong sasakyan ng pulis sa harap namin.",
+"start": 212.33,
+"end": 216.14,
+"est": 212.4,
+"words": [
+"bago",
+"pa",
+"ako",
+"makapagisip",
+"may",
+"humintong",
+"sasakyan",
+"ng",
+"pulis",
+"sa",
+"harap",
+"namin"
+]
+},
+{
+"i": 99,
+"line": 52,
+"text": "\"Ikaw ba ang may-ari ng motor na ito?\"",
+"start": 216.14,
+"end": 218.14,
+"est": 216.1,
+"words": [
+"ikaw",
+"ba",
+"ang",
+"mayari",
+"ng",
+"motor",
+"na",
+"ito"
+]
+},
+{
+"i": 100,
+"line": 53,
+"text": "\"Opo.",
+"start": 218.14,
+"end": 218.94,
+"est": 218.2,
+"words": [
+"opo"
+]
+},
+{
+"i": 101,
+"line": 53,
+"text": "Bakit po?\"",
+"start": 218.94,
+"end": 219.99,
+"est": 218.9,
+"words": [
+"bakit",
+"po"
+]
+},
+{
+"i": 102,
+"line": 54,
+"text": "\"Kagabi, alas onse y kinse, may nasagasaang matanda sa kanto ng palengke.",
+"start": 219.99,
+"end": 224.23,
+"est": 220.0,
+"words": [
+"kagabi",
+"alas",
+"onse",
+"y",
+"kinse",
+"may",
+"nasagasaang",
+"matanda",
+"sa",
+"kanto",
+"ng",
+"palengke"
+]
+},
+{
+"i": 103,
+"line": 54,
+"text": "Tinakbuhan.",
+"start": 224.23,
+"end": 225.34,
+"est": 224.2,
+"words": [
+"tinakbuhan"
+]
+},
+{
+"i": 104,
+"line": 54,
+"text": "Motor mo ang nakita.\"",
+"start": 225.34,
+"end": 226.94,
+"est": 225.3,
+"words": [
+"motor",
+"mo",
+"ang",
+"nakita"
+]
+},
+{
+"i": 105,
+"line": 55,
+"text": "Nanlamig ako.",
+"start": 226.94,
+"end": 227.98,
+"est": 227.1,
+"words": [
+"nanlamig",
+"ako"
+]
+},
+{
+"i": 106,
+"line": 56,
+"text": "Si Lola Pasing.",
+"start": 227.98,
+"end": 229.28,
+"est": 228.0,
+"words": [
+"si",
+"lola",
+"pasing"
+]
+},
+{
+"i": 107,
+"line": 56,
+"text": "Pitumpu't isang taong gulang.",
+"start": 229.28,
+"end": 230.96,
+"est": 229.4,
+"words": [
+"pitumput",
+"isang",
+"taong",
+"gulang"
+]
+},
+{
+"i": 108,
+"line": 56,
+"text": "Nagtitinda ng balut gabi-gabi.",
+"start": 230.96,
+"end": 232.83,
+"est": 230.9,
+"words": [
+"nagtitinda",
+"ng",
+"balut",
+"gabigabi"
+]
+},
+{
+"i": 109,
+"line": 56,
+"text": "Bali ang binti niya.",
+"start": 232.83,
+"end": 234.18,
+"est": 232.8,
+"words": [
+"bali",
+"ang",
+"binti",
+"niya"
+]
+},
+{
+"i": 110,
+"line": 56,
+"text": "Wasak ang kariton.",
+"start": 234.18,
+"end": 235.91,
+"est": 234.1,
+"words": [
+"wasak",
+"ang",
+"kariton"
+]
+},
+{
+"i": 111,
+"line": 57,
+"text": "Suki ako ni Lola Pasing.",
+"start": 235.91,
+"end": 237.94,
+"est": 235.9,
+"words": [
+"suki",
+"ako",
+"ni",
+"lola",
+"pasing"
+]
+},
+{
+"i": 112,
+"line": 59,
+"text": "Dinala nila ang motor ko sa presinto.",
+"start": 237.94,
+"end": 239.76,
+"est": 238.1,
+"words": [
+"dinala",
+"nila",
+"ang",
+"motor",
+"ko",
+"sa",
+"presinto"
+]
+},
+{
+"i": 113,
+"line": 59,
+"text": "Sinabi ko ang totoo.",
+"start": 239.76,
+"end": 240.83,
+"est": 239.8,
+"words": [
+"sinabi",
+"ko",
+"ang",
+"totoo"
+]
+},
+{
+"i": 114,
+"line": 59,
+"text": "May sakit ako.",
+"start": 240.83,
+"end": 241.87,
+"est": 241.0,
+"words": [
+"may",
+"sakit",
+"ako"
+]
+},
+{
+"i": 115,
+"line": 59,
+"text": "Tulog ako.",
+"start": 241.87,
+"end": 242.62,
+"est": 241.93,
+"words": [
+"tulog",
+"ako"
+]
+},
+{
+"i": 116,
+"line": 59,
+"text": "Si Nanay lang ang saksi ko.",
+"start": 242.62,
+"end": 243.986,
+"est": 242.6,
+"words": [
+"si",
+"nanay",
+"lang",
+"ang",
+"saksi",
+"ko"
+]
+},
+{
+"i": 117,
+"line": 60,
+"text": "\"May iba bang gumagamit ng motor mo?\"",
+"start": 244.489,
+"end": 245.978,
+"est": 244.4,
+"words": [
+"may",
+"iba",
+"bang",
+"gumagamit",
+"ng",
+"motor",
+"mo"
+]
+},
+{
+"i": 118,
+"line": 61,
+"text": "\"Si Tito Rolly po.\"",
+"start": 246.491,
+"end": 247.782,
+"est": 246.6,
+"words": [
+"si",
+"tito",
+"rolly",
+"po"
+]
+},
+{
+"i": 119,
+"line": 62,
+"text": "Tinawagan nila si Tito.",
+"start": 248.24,
+"end": 249.328,
+"est": 247.9,
+"words": [
+"tinawagan",
+"nila",
+"si",
+"tito"
+]
+},
+{
+"i": 120,
+"line": 62,
+"text": "Dumating siya, bagong ligo, may toothpick.",
+"start": 249.557,
+"end": 252.405,
+"est": 249.3,
+"words": [
+"dumating",
+"siya",
+"bagong",
+"ligo",
+"may",
+"toothpick"
+]
+},
+{
+"i": 121,
+"line": 63,
+"text": "\"Ako?",
+"start": 252.678,
+"end": 253.21,
+"est": 252.7,
+"words": [
+"ako"
+]
+},
+{
+"i": 122,
+"line": 63,
+"text": "Naku, Sarhento, hindi ko na hinihiram iyan.",
+"start": 253.539,
+"end": 256.38,
+"est": 253.3,
+"words": [
+"naku",
+"sarhento",
+"hindi",
+"ko",
+"na",
+"hinihiram",
+"iyan"
+]
+},
+{
+"i": 123,
+"line": 63,
+"text": "Ayaw na ngang magpahiram ng batang iyan!",
+"start": 256.38,
+"end": 258.189,
+"est": 256.3,
+"words": [
+"ayaw",
+"na",
+"ngang",
+"magpahiram",
+"ng",
+"batang",
+"iyan"
+]
+},
+{
+"i": 124,
+"line": 63,
+"text": "Tanungin ninyo ang buong pamilya!\"",
+"start": 258.374,
+"end": 259.725,
+"est": 258.2,
+"words": [
+"tanungin",
+"ninyo",
+"ang",
+"buong",
+"pamilya"
+]
+},
+{
+"i": 125,
+"line": 64,
+"text": "At totoo iyon.",
+"start": 260.231,
+"end": 261.035,
+"est": 260.1,
+"words": [
+"at",
+"totoo",
+"iyon"
+]
+},
+{
+"i": 126,
+"line": 64,
+"text": "Nandoon silang lahat noong tumanggi ako.",
+"start": 261.292,
+"end": 263.304,
+"est": 261.4,
+"words": [
+"nandoon",
+"silang",
+"lahat",
+"noong",
+"tumanggi",
+"ako"
+]
+},
+{
+"i": 127,
+"line": 65,
+"text": "Ang sarili kong pagtanggi, iyon pa ang ginamit niya laban sa akin.",
+"start": 263.554,
+"end": 267.695,
+"est": 263.6,
+"words": [
+"ang",
+"sarili",
+"kong",
+"pagtanggi",
+"iyon",
+"pa",
+"ang",
+"ginamit",
+"niya",
+"laban",
+"sa",
+"akin"
+]
+},
+{
+"i": 128,
+"line": 67,
+"text": "Noong gabing iyon, tumunog ang group chat ng pamilya.",
+"start": 268.276,
+"end": 271.73,
+"est": 268.1,
+"words": [
+"noong",
+"gabing",
+"iyon",
+"tumunog",
+"ang",
+"group",
+"chat",
+"ng",
+"pamilya"
+]
+},
+{
+"i": 129,
+"line": 67,
+"text": "Apatnapu't pitong miyembro.",
+"start": 271.73,
+"end": 273.808,
+"est": 271.7,
+"words": [
+"apatnaput",
+"pitong",
+"miyembro"
+]
+},
+{
+"i": 130,
+"line": 68,
+"text": "Si Tito Rolly ang unang nag-post.",
+"start": 273.99,
+"end": 275.731,
+"est": 274.2,
+"words": [
+"si",
+"tito",
+"rolly",
+"ang",
+"unang",
+"nagpost"
+]
+},
+{
+"i": 131,
+"line": 69,
+"text": "\"Ipagdasal natin si Andoy.",
+"start": 276.143,
+"end": 278.06,
+"est": 276.1,
+"words": [
+"ipagdasal",
+"natin",
+"si",
+"andoy"
+]
+},
+{
+"i": 132,
+"line": 69,
+"text": "Nakasagasa ng matanda, tapos ako pa ang itinuturo.\"",
+"start": 278.06,
+"end": 281.299,
+"est": 278.12,
+"words": [
+"nakasagasa",
+"ng",
+"matanda",
+"tapos",
+"ako",
+"pa",
+"ang",
+"itinuturo"
+]
+},
+{
+"i": 133,
+"line": 70,
+"text": "Sunod-sunod ang mensahe.",
+"start": 281.882,
+"end": 283.205,
+"est": 282.2,
+"words": [
+"sunodsunod",
+"ang",
+"mensahe"
+]
+},
+{
+"i": 134,
+"line": 71,
+"text": "\"Nakakahiya.\"",
+"start": 283.662,
+"end": 284.53,
+"est": 283.7,
+"words": [
+"nakakahiya"
+]
+},
+{
+"i": 135,
+"line": 72,
+"text": "\"Kaya pala ayaw magpahiram.\"",
+"start": 284.876,
+"end": 286.354,
+"est": 285.0,
+"words": [
+"kaya",
+"pala",
+"ayaw",
+"magpahiram"
+]
+},
+{
+"i": 136,
+"line": 73,
+"text": "\"Tanggalin na iyan dito.\"",
+"start": 286.66,
+"end": 287.789,
+"est": 286.7,
+"words": [
+"tanggalin",
+"na",
+"iyan",
+"dito"
+]
+},
+{
+"i": 137,
+"line": 74,
+"text": "At tinanggal nga nila ako.",
+"start": 288.435,
+"end": 289.647,
+"est": 288.7,
+"words": [
+"at",
+"tinanggal",
+"nga",
+"nila",
+"ako"
+]
+},
+{
+"i": 138,
+"line": 74,
+"text": "Pati si Nanay.",
+"start": 290.3,
+"end": 291.189,
+"est": 290.5,
+"words": [
+"pati",
+"si",
+"nanay"
+]
+},
+{
+"i": 139,
+"line": 75,
+"text": "Kinabukasan, sinuspinde ako sa trabaho.",
+"start": 291.952,
+"end": 294.535,
+"est": 292.0,
+"words": [
+"kinabukasan",
+"sinuspinde",
+"ako",
+"sa",
+"trabaho"
+]
+},
+{
+"i": 140,
+"line": 76,
+"text": "Tatlong taon akong pumadyak.",
+"start": 295.26,
+"end": 297.115,
+"est": 295.5,
+"words": [
+"tatlong",
+"taon",
+"akong",
+"pumadyak"
+]
+},
+{
+"i": 141,
+"line": 76,
+"text": "Isang gabi lang, nawala.",
+"start": 297.645,
+"end": 299.705,
+"est": 297.7,
+"words": [
+"isang",
+"gabi",
+"lang",
+"nawala"
+]
+},
+{
+"i": 142,
+"line": 77,
+"text": "Narinig ko si Nanay, naglalaba sa dilim.",
+"start": 300.507,
+"end": 302.835,
+"est": 300.0,
+"words": [
+"narinig",
+"ko",
+"si",
+"nanay",
+"naglalaba",
+"sa",
+"dilim"
+]
+},
+{
+"i": 143,
+"line": 77,
+"text": "Umiiyak.",
+"start": 303.324,
+"end": 304.124,
+"est": 303.2,
+"words": [
+"umiiyak"
+]
+},
+{
+"i": 144,
+"line": 78,
+"text": "\"Anak, baka akuin na lang natin.",
+"start": 304.601,
+"end": 307.51,
+"est": 304.9,
+"words": [
+"anak",
+"baka",
+"akuin",
+"na",
+"lang",
+"natin"
+]
+},
+{
+"i": 145,
+"line": 78,
+"text": "Kapatid ko siya.\"",
+"start": 307.51,
+"end": 308.576,
+"est": 307.4,
+"words": [
+"kapatid",
+"ko",
+"siya"
+]
+},
+{
+"i": 146,
+"line": 79,
+"text": "Hinawakan ko ang kamay niyang puno ng sabon.",
+"start": 309.143,
+"end": 311.17,
+"est": 309.1,
+"words": [
+"hinawakan",
+"ko",
+"ang",
+"kamay",
+"niyang",
+"puno",
+"ng",
+"sabon"
+]
+},
+{
+"i": 147,
+"line": 80,
+"text": "\"Nay, kapatid mo siya.",
+"start": 311.69,
+"end": 313.479,
+"est": 311.7,
+"words": [
+"nay",
+"kapatid",
+"mo",
+"siya"
+]
+},
+{
+"i": 148,
+"line": 80,
+"text": "Pero anak mo ako.\"",
+"start": 313.88,
+"end": 314.875,
+"est": 313.9,
+"words": [
+"pero",
+"anak",
+"mo",
+"ako"
+]
+},
+{
+"i": 149,
+"line": 82,
+"text": "Kinabukasan, pinayagan nila akong kunin ang mga gamit ko sa motor.",
+"start": 315.351,
+"end": 318.968,
+"est": 315.5,
+"words": [
+"kinabukasan",
+"pinayagan",
+"nila",
+"akong",
+"kunin",
+"ang",
+"mga",
+"gamit",
+"ko",
+"sa",
+"motor"
+]
+},
+{
+"i": 150,
+"line": 83,
+"text": "Binuksan ko ang ilalim ng upuan.",
+"start": 319.403,
+"end": 320.964,
+"est": 319.5,
+"words": [
+"binuksan",
+"ko",
+"ang",
+"ilalim",
+"ng",
+"upuan"
+]
+},
+{
+"i": 151,
+"line": 83,
+"text": "Kapote.",
+"start": 321.297,
+"end": 322.051,
+"est": 321.4,
+"words": [
+"kapote"
+]
+},
+{
+"i": 152,
+"line": 83,
+"text": "Basahan.",
+"start": 322.241,
+"end": 323.28,
+"est": 322.0,
+"words": [
+"basahan"
+]
+},
+{
+"i": 153,
+"line": 83,
+"text": "Lumang guwantes.",
+"start": 323.399,
+"end": 324.421,
+"est": 322.67,
+"words": [
+"lumang",
+"guwantes"
+]
+},
+{
+"i": 154,
+"line": 84,
+"text": "At isang maliit na papel na hindi sa akin.",
+"start": 324.713,
+"end": 327.596,
+"est": 324.03,
+"words": [
+"at",
+"isang",
+"maliit",
+"na",
+"papel",
+"na",
+"hindi",
+"sa",
+"akin"
+]
+},
+{
+"i": 155,
+"line": 85,
+"text": "Resibo ng gasolinahan.",
+"start": 328.1,
+"end": 329.409,
+"est": 328.1,
+"words": [
+"resibo",
+"ng",
+"gasolinahan"
+]
+},
+{
+"i": 156,
+"line": 86,
+"text": "Binasa ko ang petsa.",
+"start": 329.907,
+"end": 330.916,
+"est": 329.8,
+"words": [
+"binasa",
+"ko",
+"ang",
+"petsa"
+]
+},
+{
+"i": 157,
+"line": 86,
+"text": "Sabado.",
+"start": 331.373,
+"end": 331.969,
+"est": 331.5,
+"words": [
+"sabado"
+]
+},
+{
+"i": 158,
+"line": 87,
+"text": "Binasa ko ang oras.",
+"start": 332.378,
+"end": 333.88,
+"est": 332.4,
+"words": [
+"binasa",
+"ko",
+"ang",
+"oras"
+]
+},
+{
+"i": 159,
+"line": 87,
+"text": "Alas diyes singkwenta'y dos ng gabi.",
+"start": 333.88,
+"end": 335.88,
+"est": 334.01,
+"words": [
+"alas",
+"diyes",
+"singkwentay",
+"dos",
+"ng",
+"gabi"
+]
+},
+{
+"i": 160,
+"line": 88,
+"text": "Singkwenta pesos na gasolina.",
+"start": 335.88,
+"end": 338.167,
+"est": 335.98,
+"words": [
+"singkwenta",
+"pesos",
+"na",
+"gasolina"
+]
+},
+{
+"i": 161,
+"line": 89,
+"text": "At sa pinakailalim, may nakasulat.",
+"start": 338.297,
+"end": 340.681,
+"est": 338.78,
+"words": [
+"at",
+"sa",
+"pinakailalim",
+"may",
+"nakasulat"
+]
+},
+{
+"i": 162,
+"line": 89,
+"text": "Points card.",
+"start": 341.187,
+"end": 341.995,
+"est": 341.3,
+"words": [
+"points",
+"card"
+]
+},
+{
+"i": 163,
+"line": 89,
+"text": "Rolando Dimaano.",
+"start": 342.368,
+"end": 343.849,
+"est": 342.32,
+"words": [
+"rolando",
+"dimaano"
+]
+},
+{
+"i": 164,
+"line": 89,
+"text": "Dalawang puntos.",
+"start": 344.307,
+"end": 345.5,
+"est": 343.76,
+"words": [
+"dalawang",
+"puntos"
+]
+},
+{
+"i": 165,
+"line": 90,
+"text": "Nanginig ang kamay ko.",
+"start": 345.619,
+"end": 347.09,
+"est": 345.9,
+"words": [
+"nanginig",
+"ang",
+"kamay",
+"ko"
+]
+},
+{
+"i": 166,
+"line": 91,
+"text": "Labing-siyam na beses niyang hiniram ang motor ko.",
+"start": 347.09,
+"end": 349.55,
+"est": 347.29,
+"words": [
+"labingsiyam",
+"na",
+"beses",
+"niyang",
+"hiniram",
+"ang",
+"motor",
+"ko"
+]
+},
+{
+"i": 167,
+"line": 91,
+"text": "Hindi siya nagpakarga kahit kailan.",
+"start": 349.55,
+"end": 351.625,
+"est": 349.4,
+"words": [
+"hindi",
+"siya",
+"nagpakarga",
+"kahit",
+"kailan"
+]
+},
+{
+"i": 168,
+"line": 92,
+"text": "Ang nag-iisang beses na nagbayad siya, ginamit pa niya ang sarili niyang card.",
+"start": 351.8,
+"end": 356.57,
+"est": 352.1,
+"words": [
+"ang",
+"nagiisang",
+"beses",
+"na",
+"nagbayad",
+"siya",
+"ginamit",
+"pa",
+"niya",
+"ang",
+"sarili",
+"niyang",
+"card"
+]
+},
+{
+"i": 169,
+"line": 92,
+"text": "Para lang sa dalawang puntos.",
+"start": 356.57,
+"end": 358.035,
+"est": 356.5,
+"words": [
+"para",
+"lang",
+"sa",
+"dalawang",
+"puntos"
+]
+},
+{
+"i": 170,
+"line": 94,
+"text": "Ipinatawag kaming lahat sa presinto.",
+"start": 358.488,
+"end": 360.022,
+"est": 358.7,
+"words": [
+"ipinatawag",
+"kaming",
+"lahat",
+"sa",
+"presinto"
+]
+},
+{
+"i": 171,
+"line": 95,
+"text": "Nandoon ang mga tiyahin ko.",
+"start": 360.299,
+"end": 361.671,
+"est": 360.23,
+"words": [
+"nandoon",
+"ang",
+"mga",
+"tiyahin",
+"ko"
+]
+},
+{
+"i": 172,
+"line": 95,
+"text": "Nandoon si Lola Pasing, naka-wheelchair, may benda ang binti.",
+"start": 361.819,
+"end": 365.284,
+"est": 361.0,
+"words": [
+"nandoon",
+"si",
+"lola",
+"pasing",
+"nakawheelchair",
+"may",
+"benda",
+"ang",
+"binti"
+]
+},
+{
+"i": 173,
+"line": 96,
+"text": "Si Tito Rolly ang unang nagsalita.",
+"start": 365.696,
+"end": 367.176,
+"est": 365.0,
+"words": [
+"si",
+"tito",
+"rolly",
+"ang",
+"unang",
+"nagsalita"
+]
+},
+{
+"i": 174,
+"line": 97,
+"text": "\"Sarhento, tapusin na natin ito.",
+"start": 367.612,
+"end": 369.691,
+"est": 367.0,
+"words": [
+"sarhento",
+"tapusin",
+"na",
+"natin",
+"ito"
+]
+},
+{
+"i": 175,
+"line": 97,
+"text": "Bata pa siya.",
+"start": 369.83,
+"end": 370.38,
+"est": 369.5,
+"words": [
+"bata",
+"pa",
+"siya"
+]
+},
+{
+"i": 176,
+"line": 97,
+"text": "Patatawarin ko siya.\"",
+"start": 370.38,
+"end": 372.158,
+"est": 370.5,
+"words": [
+"patatawarin",
+"ko",
+"siya"
+]
+},
+{
+"i": 177,
+"line": 98,
+"text": "Patatawarin.",
+"start": 372.605,
+"end": 373.614,
+"est": 372.3,
+"words": [
+"patatawarin"
+]
+},
+{
+"i": 178,
+"line": 98,
+"text": "Ako.",
+"start": 373.825,
+"end": 374.306,
+"est": 373.8,
+"words": [
+"ako"
+]
+},
+{
+"i": 179,
+"line": 99,
+"text": "Tumingin sa akin ang sarhento.",
+"start": 374.845,
+"end": 376.049,
+"est": 374.7,
+"words": [
+"tumingin",
+"sa",
+"akin",
+"ang",
+"sarhento"
+]
+},
+{
+"i": 180,
+"line": 99,
+"text": "\"Andoy, ano ang masasabi mo?\"",
+"start": 376.473,
+"end": 378.172,
+"est": 376.6,
+"words": [
+"andoy",
+"ano",
+"ang",
+"masasabi",
+"mo"
+]
+},
+{
+"i": 181,
+"line": 100,
+"text": "Hindi ako nagsalita.",
+"start": 378.699,
+"end": 379.515,
+"est": 378.4,
+"words": [
+"hindi",
+"ako",
+"nagsalita"
+]
+},
+{
+"i": 182,
+"line": 100,
+"text": "Inilapag ko lang ang resibo sa mesa.",
+"start": 379.932,
+"end": 381.618,
+"est": 380.0,
+"words": [
+"inilapag",
+"ko",
+"lang",
+"ang",
+"resibo",
+"sa",
+"mesa"
+]
+},
+{
+"i": 183,
+"line": 101,
+"text": "Tahimik ang buong presinto.",
+"start": 382.14,
+"end": 383.527,
+"est": 382.1,
+"words": [
+"tahimik",
+"ang",
+"buong",
+"presinto"
+]
+},
+{
+"i": 184,
+"line": 101,
+"text": "Bentilador lang ang maririnig.",
+"start": 383.884,
+"end": 385.342,
+"est": 384.0,
+"words": [
+"bentilador",
+"lang",
+"ang",
+"maririnig"
+]
+},
+{
+"i": 185,
+"line": 102,
+"text": "Binasa ng sarhento.",
+"start": 385.698,
+"end": 386.833,
+"est": 385.5,
+"words": [
+"binasa",
+"ng",
+"sarhento"
+]
+},
+{
+"i": 186,
+"line": 102,
+"text": "Dahan-dahan.",
+"start": 387.18,
+"end": 388.31,
+"est": 387.12,
+"words": [
+"dahandahan"
+]
+},
+{
+"i": 187,
+"line": 103,
+"text": "\"Sabado.",
+"start": 389.18,
+"end": 390.19,
+"est": 389.0,
+"words": [
+"sabado"
+]
+},
+{
+"i": 188,
+"line": 103,
+"text": "Alas diyes singkwenta'y dos.",
+"start": 390.85,
+"end": 393.18,
+"est": 389.2,
+"words": [
+"alas",
+"diyes",
+"singkwentay",
+"dos"
+]
+},
+{
+"i": 189,
+"line": 103,
+"text": "Rolando Dimaano.\"",
+"start": 393.76,
+"end": 395.7,
+"est": 390.02,
+"words": [
+"rolando",
+"dimaano"
+]
+},
+{
+"i": 190,
+"line": 104,
+"text": "Nahulog ang toothpick ni Tito Rolly.",
+"start": 396.464,
+"end": 398.388,
+"est": 396.5,
+"words": [
+"nahulog",
+"ang",
+"toothpick",
+"ni",
+"tito",
+"rolly"
+]
+},
+{
+"i": 191,
+"line": 105,
+"text": "\"Peke iyan!",
+"start": 398.529,
+"end": 399.64,
+"est": 398.7,
+"words": [
+"peke",
+"iyan"
+]
+},
+{
+"i": 192,
+"line": 105,
+"text": "Nawala ang card ko!",
+"start": 399.64,
+"end": 400.95,
+"est": 399.5,
+"words": [
+"nawala",
+"ang",
+"card",
+"ko"
+]
+},
+{
+"i": 193,
+"line": 105,
+"text": "Kahit sino, puwedeng gumamit niyan!\"",
+"start": 400.95,
+"end": 402.823,
+"est": 400.8,
+"words": [
+"kahit",
+"sino",
+"puwedeng",
+"gumamit",
+"niyan"
+]
+},
+{
+"i": 194,
+"line": 106,
+"text": "Tumayo siya.",
+"start": 403.266,
+"end": 403.93,
+"est": 403.1,
+"words": [
+"tumayo",
+"siya"
+]
+},
+{
+"i": 195,
+"line": 106,
+"text": "Pinagpapawisan.",
+"start": 403.93,
+"end": 405.27,
+"est": 404.08,
+"words": [
+"pinagpapawisan"
+]
+},
+{
+"i": 196,
+"line": 106,
+"text": "Kinuha niya ang sumbrero niya.",
+"start": 405.27,
+"end": 406.43,
+"est": 405.3,
+"words": [
+"kinuha",
+"niya",
+"ang",
+"sumbrero",
+"niya"
+]
+},
+{
+"i": 197,
+"line": 107,
+"text": "\"Aalis na ako.",
+"start": 406.43,
+"end": 407.3,
+"est": 406.4,
+"words": [
+"aalis",
+"na",
+"ako"
+]
+},
+{
+"i": 198,
+"line": 107,
+"text": "Pasensya na.",
+"start": 407.63,
+"end": 408.48,
+"est": 407.3,
+"words": [
+"pasensya",
+"na"
+]
+},
+{
+"i": 199,
+"line": 107,
+"text": "Nagmamadali lang ako.\"",
+"start": 408.48,
+"end": 409.576,
+"est": 408.3,
+"words": [
+"nagmamadali",
+"lang",
+"ako"
+]
+},
+{
+"i": 200,
+"line": 108,
+"text": "Biglang humigpit ang hawak ni Lola Pasing sa wheelchair.",
+"start": 410.11,
+"end": 412.989,
+"est": 410.0,
+"words": [
+"biglang",
+"humigpit",
+"ang",
+"hawak",
+"ni",
+"lola",
+"pasing",
+"sa",
+"wheelchair"
+]
+},
+{
+"i": 201,
+"line": 109,
+"text": "\"Iyan.\"",
+"start": 413.789,
+"end": 414.465,
+"est": 413.9,
+"words": [
+"iyan"
+]
+},
+{
+"i": 202,
+"line": 110,
+"text": "Lumingon ang lahat.",
+"start": 415.1,
+"end": 416.042,
+"est": 414.32,
+"words": [
+"lumingon",
+"ang",
+"lahat"
+]
+},
+{
+"i": 203,
+"line": 111,
+"text": "\"Iyan ang boses.",
+"start": 416.525,
+"end": 417.625,
+"est": 416.5,
+"words": [
+"iyan",
+"ang",
+"boses"
+]
+},
+{
+"i": 204,
+"line": 111,
+"text": "Nakahiga ako sa kalsada.",
+"start": 417.95,
+"end": 420.35,
+"est": 417.62,
+"words": [
+"nakahiga",
+"ako",
+"sa",
+"kalsada"
+]
+},
+{
+"i": 205,
+"line": 111,
+"text": "Humihingi ako ng tulong.",
+"start": 420.35,
+"end": 421.99,
+"est": 420.32,
+"words": [
+"humihingi",
+"ako",
+"ng",
+"tulong"
+]
+},
+{
+"i": 206,
+"line": 111,
+"text": "At iyan ang sinabi niya bago niya ako iniwan.",
+"start": 421.99,
+"end": 424.883,
+"est": 422.0,
+"words": [
+"at",
+"iyan",
+"ang",
+"sinabi",
+"niya",
+"bago",
+"niya",
+"ako",
+"iniwan"
+]
+},
+{
+"i": 207,
+"line": 111,
+"text": "Pasensya na.",
+"start": 425.03,
+"end": 426.58,
+"est": 425.15,
+"words": [
+"pasensya",
+"na"
+]
+},
+{
+"i": 208,
+"line": 111,
+"text": "Nagmamadali lang ako.\"",
+"start": 426.58,
+"end": 427.971,
+"est": 426.66,
+"words": [
+"nagmamadali",
+"lang",
+"ako"
+]
+},
+{
+"i": 209,
+"line": 112,
+"text": "Walang gumalaw.",
+"start": 428.626,
+"end": 429.497,
+"est": 428.77,
+"words": [
+"walang",
+"gumalaw"
+]
+},
+{
+"i": 210,
+"line": 113,
+"text": "Pinakapkapan siya ng sarhento.",
+"start": 429.787,
+"end": 431.415,
+"est": 429.91,
+"words": [
+"pinakapkapan",
+"siya",
+"ng",
+"sarhento"
+]
+},
+{
+"i": 211,
+"line": 113,
+"text": "Sa bulsa niya, may susi.",
+"start": 431.586,
+"end": 433.492,
+"est": 431.8,
+"words": [
+"sa",
+"bulsa",
+"niya",
+"may",
+"susi"
+]
+},
+{
+"i": 212,
+"line": 113,
+"text": "Kapareho ng susi ko.",
+"start": 433.626,
+"end": 435.502,
+"est": 433.76,
+"words": [
+"kapareho",
+"ng",
+"susi",
+"ko"
+]
+},
+{
+"i": 213,
+"line": 114,
+"text": "\"Rolly,\" sabi ni Nanay.",
+"start": 436.258,
+"end": 438.136,
+"est": 436.89,
+"words": [
+"rolly",
+"sabi",
+"ni",
+"nanay"
+]
+},
+{
+"i": 214,
+"line": 114,
+"text": "Mahina lang.",
+"start": 438.549,
+"end": 439.233,
+"est": 438.91,
+"words": [
+"mahina",
+"lang"
+]
+},
+{
+"i": 215,
+"line": 114,
+"text": "\"Pamilya tayo, 'di ba?\"",
+"start": 439.906,
+"end": 441.141,
+"est": 439.86,
+"words": [
+"pamilya",
+"tayo",
+"di",
+"ba"
+]
+},
+{
+"i": 216,
+"line": 115,
+"text": "Sa unang pagkakataon, walang naisagot si Tito Rolly.",
+"start": 441.82,
+"end": 444.954,
+"est": 441.84,
+"words": [
+"sa",
+"unang",
+"pagkakataon",
+"walang",
+"naisagot",
+"si",
+"tito",
+"rolly"
+]
+},
+{
+"i": 217,
+"line": 117,
+"text": "Hinarap niya ang kaso.",
+"start": 445.383,
+"end": 446.504,
+"est": 445.43,
+"words": [
+"hinarap",
+"niya",
+"ang",
+"kaso"
+]
+},
+{
+"i": 218,
+"line": 117,
+"text": "Siya ang nagbayad ng ospital.",
+"start": 446.719,
+"end": 448.27,
+"est": 447.09,
+"words": [
+"siya",
+"ang",
+"nagbayad",
+"ng",
+"ospital"
+]
+},
+{
+"i": 219,
+"line": 117,
+"text": "Siya ang nagpagawa ng kariton.",
+"start": 448.403,
+"end": 450.247,
+"est": 448.86,
+"words": [
+"siya",
+"ang",
+"nagpagawa",
+"ng",
+"kariton"
+]
+},
+{
+"i": 220,
+"line": 117,
+"text": "Pati ang motor ko.",
+"start": 450.373,
+"end": 451.306,
+"est": 450.69,
+"words": [
+"pati",
+"ang",
+"motor",
+"ko"
+]
+},
+{
+"i": 221,
+"line": 118,
+"text": "At may isa pang hiling si Lola Pasing.",
+"start": 451.526,
+"end": 453.333,
+"est": 451.78,
+"words": [
+"at",
+"may",
+"isa",
+"pang",
+"hiling",
+"si",
+"lola",
+"pasing"
+]
+},
+{
+"i": 222,
+"line": 119,
+"text": "\"Habang hindi pa ako nakakalakad, siya ang magtinda ng balut ko.\"",
+"start": 453.5,
+"end": 457.366,
+"est": 453.45,
+"words": [
+"habang",
+"hindi",
+"pa",
+"ako",
+"nakakalakad",
+"siya",
+"ang",
+"magtinda",
+"ng",
+"balut",
+"ko"
+]
+},
+{
+"i": 223,
+"line": 120,
+"text": "Kaya gabi-gabi, makikita mo si Tito Rolly sa kalsada.",
+"start": 457.637,
+"end": 460.729,
+"est": 457.77,
+"words": [
+"kaya",
+"gabigabi",
+"makikita",
+"mo",
+"si",
+"tito",
+"rolly",
+"sa",
+"kalsada"
+]
+},
+{
+"i": 224,
+"line": 120,
+"text": "Walang motor.",
+"start": 460.925,
+"end": 462.03,
+"est": 461.25,
+"words": [
+"walang",
+"motor"
+]
+},
+{
+"i": 225,
+"line": 120,
+"text": "Walang makintab na sapatos.",
+"start": 462.03,
+"end": 464.203,
+"est": 462.21,
+"words": [
+"walang",
+"makintab",
+"na",
+"sapatos"
+]
+},
+{
+"i": 226,
+"line": 120,
+"text": "Naglalakad.",
+"start": 464.45,
+"end": 464.901,
+"est": 464.2,
+"words": [
+"naglalakad"
+]
+},
+{
+"i": 227,
+"line": 120,
+"text": "Tulak ang kariton.",
+"start": 465.105,
+"end": 466.178,
+"est": 465.03,
+"words": [
+"tulak",
+"ang",
+"kariton"
+]
+},
+{
+"i": 228,
+"line": 121,
+"text": "\"Baluuut!\"",
+"start": 466.29,
+"end": 467.735,
+"est": 466.39,
+"words": [
+"baluuut"
+]
+},
+{
+"i": 229,
+"line": 123,
+"text": "Ibinalik ako sa group chat.",
+"start": 468.161,
+"end": 469.255,
+"est": 467.9,
+"words": [
+"ibinalik",
+"ako",
+"sa",
+"group",
+"chat"
+]
+},
+{
+"i": 230,
+"line": 123,
+"text": "Apatnapu't pitong sorry ang natanggap ko.",
+"start": 469.494,
+"end": 471.689,
+"est": 469.6,
+"words": [
+"apatnaput",
+"pitong",
+"sorry",
+"ang",
+"natanggap",
+"ko"
+]
+},
+{
+"i": 231,
+"line": 124,
+"text": "Sinagot ko silang lahat ng thumbs up.",
+"start": 471.94,
+"end": 473.677,
+"est": 472.41,
+"words": [
+"sinagot",
+"ko",
+"silang",
+"lahat",
+"ng",
+"thumbs",
+"up"
+]
+},
+{
+"i": 232,
+"line": 125,
+"text": "Nakabalik ako sa biyahe.",
+"start": 473.862,
+"end": 475.145,
+"est": 474.26,
+"words": [
+"nakabalik",
+"ako",
+"sa",
+"biyahe"
+]
+},
+{
+"i": 233,
+"line": 125,
+"text": "At sa susi ng Pulang Kabayo, may nakasabit nang maliit na karatula.",
+"start": 475.416,
+"end": 479.121,
+"est": 475.67,
+"words": [
+"at",
+"sa",
+"susi",
+"ng",
+"pulang",
+"kabayo",
+"may",
+"nakasabit",
+"nang",
+"maliit",
+"na",
+"karatula"
+]
+},
+{
+"i": 234,
+"line": 126,
+"text": "\"Hindi ito pampamilya.\"",
+"start": 479.529,
+"end": 481.076,
+"est": 479.6,
+"words": [
+"hindi",
+"ito",
+"pampamilya"
+]
+},
+{
+"i": 235,
+"line": 128,
+"text": "Isang gabi, umuulan.",
+"start": 481.739,
+"end": 483.198,
+"est": 481.77,
+"words": [
+"isang",
+"gabi",
+"umuulan"
+]
+},
+{
+"i": 236,
+"line": 128,
+"text": "Nadaanan ko si Tito Rolly.",
+"start": 483.639,
+"end": 484.864,
+"est": 483.21,
+"words": [
+"nadaanan",
+"ko",
+"si",
+"tito",
+"rolly"
+]
+},
+{
+"i": 237,
+"line": 128,
+"text": "Basang-basa.",
+"start": 485.265,
+"end": 486.175,
+"est": 485.0,
+"words": [
+"basangbasa"
+]
+},
+{
+"i": 238,
+"line": 128,
+"text": "Tulak pa rin ang kariton.",
+"start": 486.623,
+"end": 487.73,
+"est": 486.2,
+"words": [
+"tulak",
+"pa",
+"rin",
+"ang",
+"kariton"
+]
+},
+{
+"i": 239,
+"line": 129,
+"text": "Huminto ako.",
+"start": 488.265,
+"end": 488.945,
+"est": 488.07,
+"words": [
+"huminto",
+"ako"
+]
+},
+{
+"i": 240,
+"line": 129,
+"text": "Tumingin siya sa motor.",
+"start": 489.405,
+"end": 490.348,
+"est": 489.31,
+"words": [
+"tumingin",
+"siya",
+"sa",
+"motor"
+]
+},
+{
+"i": 241,
+"line": 129,
+"text": "Tapos yumuko.",
+"start": 490.886,
+"end": 491.768,
+"est": 490.6,
+"words": [
+"tapos",
+"yumuko"
+]
+},
+{
+"i": 242,
+"line": 130,
+"text": "\"Pamangkin, hindi na ako manghihiram.\"",
+"start": 492.434,
+"end": 494.92,
+"est": 492.19,
+"words": [
+"pamangkin",
+"hindi",
+"na",
+"ako",
+"manghihiram"
+]
+},
+{
+"i": 243,
+"line": 131,
+"text": "Inabot ko sa kanya ang isang helmet.",
+"start": 495.321,
+"end": 496.854,
+"est": 495.18,
+"words": [
+"inabot",
+"ko",
+"sa",
+"kanya",
+"ang",
+"isang",
+"helmet"
+]
+},
+{
+"i": 244,
+"line": 132,
+"text": "\"Hindi ko po ipapahiram, Tito.",
+"start": 497.382,
+"end": 498.86,
+"est": 497.07,
+"words": [
+"hindi",
+"ko",
+"po",
+"ipapahiram",
+"tito"
+]
+},
+{
+"i": 245,
+"line": 132,
+"text": "Pero ihahatid ko kayo.\"",
+"start": 498.86,
+"end": 500.424,
+"est": 498.9,
+"words": [
+"pero",
+"ihahatid",
+"ko",
+"kayo"
+]
+},
+{
+"i": 246,
+"line": 133,
+"text": "Umangkas siya.",
+"start": 501.051,
+"end": 501.684,
+"est": 500.92,
+"words": [
+"umangkas",
+"siya"
+]
+},
+{
+"i": 247,
+"line": 133,
+"text": "Tahimik.",
+"start": 502.117,
+"end": 502.643,
+"est": 502.1,
+"words": [
+"tahimik"
+]
+},
+{
+"i": 248,
+"line": 133,
+"text": "Sa gitna ng daan, naramdaman kong may isiniksik siya sa bulsa ko.",
+"start": 503.131,
+"end": 506.677,
+"est": 503.01,
+"words": [
+"sa",
+"gitna",
+"ng",
+"daan",
+"naramdaman",
+"kong",
+"may",
+"isiniksik",
+"siya",
+"sa",
+"bulsa",
+"ko"
+]
+},
+{
+"i": 249,
+"line": 134,
+"text": "Singkwenta pesos.",
+"start": 507.088,
+"end": 509.154,
+"est": 508.07,
+"words": [
+"singkwenta",
+"pesos"
+]
+},
+{
+"i": 250,
+"line": 135,
+"text": "\"Panggasolina,\" sabi niya.",
+"start": 509.34,
+"end": 511.511,
+"est": 509.44,
+"words": [
+"panggasolina",
+"sabi",
+"niya"
+]
+},
+{
+"i": 251,
+"line": 137,
+"text": "Ako si Andoy Salonga.",
+"start": 512.248,
+"end": 513.828,
+"est": 512.41,
+"words": [
+"ako",
+"si",
+"andoy",
+"salonga"
+]
+},
+{
+"i": 252,
+"line": 137,
+"text": "Natutunan ko na ang pagtulong sa pamilya ay pagmamahal.",
+"start": 514.139,
+"end": 517.415,
+"est": 514.11,
+"words": [
+"natutunan",
+"ko",
+"na",
+"ang",
+"pagtulong",
+"sa",
+"pamilya",
+"ay",
+"pagmamahal"
+]
+},
+{
+"i": 253,
+"line": 137,
+"text": "Pero ang pamilyang puro kuha at walang balik, hindi pagmamahal ang tawag doon.",
+"start": 517.885,
+"end": 522.127,
+"est": 517.91,
+"words": [
+"pero",
+"ang",
+"pamilyang",
+"puro",
+"kuha",
+"at",
+"walang",
+"balik",
+"hindi",
+"pagmamahal",
+"ang",
+"tawag",
+"doon"
+]
+},
+{
+"i": 254,
+"line": 138,
+"text": "Kaya matuto kang tumanggi.",
+"start": 522.462,
+"end": 524.645,
+"est": 522.51,
+"words": [
+"kaya",
+"matuto",
+"kang",
+"tumanggi"
+]
+},
+{
+"i": 255,
+"line": 138,
+"text": "Ang tunay na pamilya, hindi magagalit sa salitang \"hindi.\"",
+"start": 524.79,
+"end": 528.493,
+"est": 524.61,
+"words": [
+"ang",
+"tunay",
+"na",
+"pamilya",
+"hindi",
+"magagalit",
+"sa",
+"salitang",
+"hindi"
+]
+},
+{
+"i": 256,
+"line": 139,
+"text": "Ikaw, kung ikaw si Andoy, ihahatid mo pa ba si Tito Rolly?",
+"start": 529.031,
+"end": 532.436,
+"est": 529.01,
+"words": [
+"ikaw",
+"kung",
+"ikaw",
+"si",
+"andoy",
+"ihahatid",
+"mo",
+"pa",
+"ba",
+"si",
+"tito",
+"rolly"
+]
+},
+{
+"i": 257,
+"line": 139,
+"text": "I-comment mo sa ibaba.",
+"start": 532.739,
+"end": 533.813,
+"est": 532.81,
+"words": [
+"icomment",
+"mo",
+"sa",
+"ibaba"
+]
+}
+]
+}
