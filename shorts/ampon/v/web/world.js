@@ -2,6 +2,7 @@
 import { THREE, scene, toon, unlit, tbox, cyl, sph, cone, plane, group } from './engine.js';
 import { buildLu, luUpdate } from './luto_world.js';
 import { buildHm, hmUpdate } from './himig_world.js';
+import { buildAp, buildAp2, apUpdate } from './ampon_world.js';
 
 const ctex = (w, h, draw, rep = null) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); draw(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; } return t; };
 const noise = (g, w, h, n, cols, sz = 3) => { for (let i = 0; i < n; i++) { g.fillStyle = cols[i % cols.length]; g.fillRect(Math.random() * w, Math.random() * h, sz, sz); } };
@@ -2885,6 +2886,7 @@ export const build = () => {
     H.kySign = G; G.visible = false; }
   buildLu(H, root, X);
   buildHm(H, root, X);
+  buildAp(H, root, X); buildAp2(H, root, X);
   H.update = (w) => { H.kkUpdate(w);
     if (H.kySign) H.kySign.visible = !!(w.ky && w.ky.sign); if (H.hospStool && w.ky && w.ky.stool) H.hospStool.visible = true;
     if (H.sbUpdate) H.sbUpdate(w);
@@ -3051,6 +3053,7 @@ export const build = () => {
     if (H.hrUpdate) H.hrUpdate(w);
     luUpdate(H, w);
     hmUpdate(H, w);
+    apUpdate(H, w);
   };
   return H;
 };

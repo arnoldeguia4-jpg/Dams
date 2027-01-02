@@ -1030,3 +1030,13 @@ const hmLetterK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#14100c');
 const hmUSK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#0e0c12'); const k = 0.92 + 0.08 * backE(ss(t * 4)); g.translate(W / 2, Hh / 2 - 60); g.scale(k * 1.5, k * 1.5); g.rotate(-0.03);
   g.fillStyle = '#fbfbf8'; g.fillRect(-290, -250, 580, 540); hmUS(g, -270, -230, 540, 440); plain(g, 'Agosto • 9 linggo', 0, 255, 30, '#3a3a44', 520, 'center', 'italic bold'); g.restore(); };
 Object.assign(KIND, { hmLetter: hmLetterK, hmUSc: hmUSK });
+// ===== "Ampon" inserts =====
+// the hospital bracelet Papa kept in his wallet: a pink band with the name tag, on a worn leather wallet
+const apBandK = (g, o, t, tl) => { g.save(); insertBg(g, o, t, tl, '#120e12'); const k = 0.94 + 0.06 * backE(ss(t * 4)), z = 1 + 0.03 * ss(t); g.translate(W / 2, Hh / 2); g.scale(k * z, k * z); g.rotate(-0.04);
+  g.fillStyle = '#4a2e1e'; rr(g, -400, -330, 800, 660, 30); g.fill(); g.strokeStyle = '#6a4630'; g.lineWidth = 8; g.setLineDash([16, 10]); rr(g, -370, -300, 740, 600, 22); g.stroke(); g.setLineDash([]);
+  g.strokeStyle = '#f6b8cc'; g.lineWidth = 38; g.lineCap = 'round'; g.beginPath(); g.ellipse(0, 20, 300, 150, 0, 0.2, Math.PI * 2 - 0.2); g.stroke(); g.strokeStyle = '#fbd6e2'; g.lineWidth = 10; g.beginPath(); g.ellipse(0, 20, 300, 150, 0, 0.3, Math.PI * 2 - 0.3); g.stroke();
+  g.fillStyle = 'rgba(0,0,0,0.35)'; rr(g, -250, -86, 520, 190, 16); g.fill(); g.fillStyle = '#fbfbf6'; rr(g, -260, -100, 520, 190, 16); g.fill(); g.strokeStyle = '#e8a0b8'; g.lineWidth = 6; rr(g, -260, -100, 520, 190, 16); g.stroke();
+  plain(g, 'BABY GIRL SANTOS', 0, -40, 50, '#2a2a3a', 470, 'center', 'bold'); plain(g, 'Ina: Carmen Santos', 0, 20, 30, '#5a5a6a', 470, 'center', 'bold'); plain(g, 'Ama: Ramon Santos', 0, 60, 30, '#5a5a6a', 470, 'center', 'bold');
+  const kk = ss((t - 0.35) * 4); if (kk > 0) { g.globalAlpha *= kk; plain(g, 'Dala ni Papa mula noon', 0, 250, 40, '#f2d8a8', 700, 'center', 'italic bold'); }
+  g.restore(); };
+Object.assign(KIND, { apBand: apBandK });
