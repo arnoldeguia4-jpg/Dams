@@ -1,0 +1,408 @@
+[
+{
+"id": 1,
+"spk": "TITA",
+"text": "Wala kang silbi! Alam mo kung bakit ka ganyan? Kasi hindi ka anak ng tatay mo. Ampon ka lang!"
+},
+{
+"id": 2,
+"spk": "DIANNE",
+"text": "Labimpitong taon ako nang marinig ko 'yan. Sa kusina ng bahay na akala ko, amin."
+},
+{
+"id": 3,
+"spk": "DIANNE",
+"text": "Labindalawang taon makalipas, kumatok sa opisina ko ang babaeng nagsabi niyan. Payat na, luma na ang tsinelas, at may hawak na sobre galing sa bangko."
+},
+{
+"id": 4,
+"spk": "TITA",
+"text": "Dianne… anak… nasabi ko lang 'yon noon para tumapang ka. Tingnan mo naman, nagtagumpay ka."
+},
+{
+"id": 5,
+"spk": "DIANNE",
+"text": "Pero may isang tanong na dinala ko nang labindalawang taon. Ampon ba talaga ako?"
+},
+{
+"id": 6,
+"spk": "DIANNE",
+"text": "Seaman ang papa ko. Siyam na buwan sa barko, tatlong buwan sa bahay. Namatay si Mama noong apat na taon pa lang ako."
+},
+{
+"id": 7,
+"spk": "PAPA",
+"text": "Anak, si Tita Bebang muna ang bahala sa'yo, ha? Mag-aral kang mabuti. Pagbalik ko, ikaw naman ang magkukwento sa akin."
+},
+{
+"id": 8,
+"spk": "DIANNE",
+"text": "Lumipat sa bahay si Tita Bebang, ang ate ni Papa, kasama ang anak niyang si Joy. Simula noon, ako na ang naglalaba, nagluluto, at nagtitinda ng kakanin ni Tita sa kanto."
+},
+{
+"id": 9,
+"spk": "JOY",
+"text": "Dianne, plantsahin mo 'yung blouse ko. 'Yung puti, ha? May lakad ako mamaya."
+},
+{
+"id": 10,
+"spk": "TITA",
+"text": "At pagkatapos, ihatid mo 'tong bilao kina Aling Sion. Huwag kang babagal-bagal."
+},
+{
+"id": 11,
+"spk": "DIANNE",
+"text": "Ang hindi nila alam, tuwing gabi, pagkatapos ng lahat ng gawain, nag-aaral ako sa ilalim ng poste sa labas. Para sa isang scholarship exam na ako lang ang nakakaalam."
+},
+{
+"id": 12,
+"spk": "DIANNE",
+"text": "Isang daang tanong. Isang pagkakataon. Kaya mo 'to, Dianne."
+},
+{
+"id": 13,
+"spk": "TITA",
+"text": "Bukas ng alas-tres, ihatid mo 'yung limampung puto sa binyagan sa kabilang barangay. Bayad na 'yon, kaya huwag kang papalya."
+},
+{
+"id": 14,
+"spk": "DIANNE",
+"text": "Tita, may lakad po ako bukas ng hapon… pwede po bang si Joy muna?"
+},
+{
+"id": 15,
+"spk": "JOY",
+"text": "Ako? Maghahatid ng puto? Ano ako, katulong?"
+},
+{
+"id": 16,
+"spk": "TITA",
+"text": "Ikaw ang maghahatid. Tapos ang usapan."
+},
+{
+"id": 17,
+"spk": "DIANNE",
+"text": "Kinabukasan, alas-dos ang exam ko. Tatlong oras. Nang lumabas ako ng silid, alas-singko na."
+},
+{
+"id": 18,
+"spk": "DIANNE",
+"text": "Tumakbo ako pauwi. Pero huli na ang lahat."
+},
+{
+"id": 19,
+"spk": "TITA",
+"text": "Saan ka nanggaling?! Tumawag si Mareng Sion, galit na galit! Ibinalik ko ang bayad! Ipinahiya mo ako sa buong barangay!"
+},
+{
+"id": 20,
+"spk": "DIANNE",
+"text": "Tita, may exam po ako. Para po sa scholarship—"
+},
+{
+"id": 21,
+"spk": "TITA",
+"text": "Scholarship? Ikaw? Eh hindi ka nga makapaghatid ng puto!"
+},
+{
+"id": 22,
+"spk": "JOY",
+"text": "Nagdadahilan na naman 'yan, Ma."
+},
+{
+"id": 100,
+"spk": "TITA",
+"text": "Wala kang silbi! Alam mo kung bakit ka ganyan? Kasi hindi ka anak ng tatay mo. Ampon ka lang!",
+"replay": 1
+},
+{
+"id": 23,
+"spk": "DIANNE",
+"text": "Totoo po ba 'yon, Tita?"
+},
+{
+"id": 24,
+"spk": "TITA",
+"text": "Tanungin mo ang papa mong nasa gitna ng dagat."
+},
+{
+"id": 25,
+"spk": "DIANNE",
+"text": "Tinawagan ko si Papa. Walang signal. Tatlong beses. Apat. Wala."
+},
+{
+"id": 26,
+"spk": "DIANNE",
+"text": "Nang gabing 'yon, isinilid ko sa bag ang tatlong uniporme, ang mga libro ko, at ang litrato ni Mama. At umalis ako sa bahay ng papa ko."
+},
+{
+"id": 27,
+"spk": "DIANNE",
+"text": "Makalipas ang isang linggo, nakita ko ang pangalan ko sa listahan. Pumasa ako. Pero kalahati lang ng tuition ang sagot ng scholarship. Kailangan kong magtrabaho."
+},
+{
+"id": 28,
+"spk": "ELI",
+"text": "Miss, sarado pa kami. Pero mukhang kailangan mo ng mainit na sabaw. Upo ka."
+},
+{
+"id": 29,
+"spk": "DIANNE",
+"text": "Kuya… naghahanap po ba kayo ng tagahugas? Kahit ano po. Working student po ako."
+},
+{
+"id": 30,
+"spk": "ELI",
+"text": "Ako si Eli. Alas-singko ng umaga kami nagbubukas, alas-diyes ng gabi nagsasara. May maliit na kwarto sa itaas. Kaya mo?"
+},
+{
+"id": 31,
+"spk": "DIANNE",
+"text": "Kaya ko po."
+},
+{
+"id": 32,
+"spk": "DIANNE",
+"text": "Umaga, klase. Hapon, klase. Gabi, hugas, linis, serve. Pagdating ng hatinggabi, saka pa lang ako nakakapagbasa."
+},
+{
+"id": 33,
+"spk": "DIANNE",
+"text": "Isang gabi, nakatulog ako sa tabi ng lababo, nakabukas pa ang libro sa ibabaw ng mga plato."
+},
+{
+"id": 34,
+"spk": "ELI",
+"text": "Dianne. Simula bukas, hindi ka na maghuhugas."
+},
+{
+"id": 35,
+"spk": "DIANNE",
+"text": "Kuya Eli, huwag n'yo po akong paalisin, wala po akong ibang mapupuntahan—"
+},
+{
+"id": 36,
+"spk": "ELI",
+"text": "Hindi kita pinapaalis. Mag-aral ka lang. Ako na ang bahala sa tuition mo."
+},
+{
+"id": 37,
+"spk": "DIANNE",
+"text": "Pero paano ko po kayo babayaran?"
+},
+{
+"id": 38,
+"spk": "ELI",
+"text": "Bayaran mo ako ng diploma. 'Yun lang ang gusto kong makita."
+},
+{
+"id": 39,
+"spk": "DIANNE",
+"text": "Tinupad ni Eli ang pangako niya. Siya ang nagbayad ng tuition ko, ng libro, pati ng pamasahe. Ako, aral lang. 'Yun lang daw ang trabaho ko."
+},
+{
+"id": 40,
+"spk": "DIANNE",
+"text": "Noong ikatlong taon, kailangan ko ng pera para sa thesis. Kinabukasan, wala na ang motor ni Eli."
+},
+{
+"id": 41,
+"spk": "DIANNE",
+"text": "Eli, ibinenta mo ang motor mo? 'Yun lang ang gamit mo papuntang palengke!"
+},
+{
+"id": 42,
+"spk": "ELI",
+"text": "Malakas pa naman ang tuhod ko. Ang thesis mo, hindi makakapaghintay."
+},
+{
+"id": 43,
+"spk": "DIANNE",
+"text": "Hindi ko namalayan kung kailan. Pero isang gabi, habang pinapanood ko siyang nagsasara ng tindahan, alam ko na. Mahal ko na siya."
+},
+{
+"id": 44,
+"spk": "DIANNE",
+"text": "Eli… kapag nakatapos ako… pwede bang ikaw ang unang makakita ng diploma ko?"
+},
+{
+"id": 45,
+"spk": "ELI",
+"text": "Dianne, matagal na kitang hinihintay. Hindi ang diploma. Ikaw."
+},
+{
+"id": 46,
+"spk": "JOY",
+"text": "Magna cum laude, Bachelor of Science in Accountancy… Dianne Santos!"
+},
+{
+"id": 47,
+"spk": "DIANNE",
+"text": "Walang Papa sa hanay ng mga magulang. Walang Tita. Pero sa pinakalikod, may lalaking nakatayo sa upuan at sumisigaw."
+},
+{
+"id": 48,
+"spk": "ELI",
+"text": "'Yan! 'Yan ang magiging asawa ko!"
+},
+{
+"id": 49,
+"spk": "DIANNE",
+"text": "Anim na buwan makalipas, pumasa ako sa board exam. Ikatlo sa buong bansa. At ikinasal kami ni Eli sa maliit na kapilya, sa harap ng mga suki ng tapsilugan."
+},
+{
+"id": 50,
+"spk": "DIANNE",
+"text": "Lumipas ang mga taon. Nagtayo ako ng sariling accounting firm. Ang tapsilugan ni Eli, lima na ang sangay, at ako ang humahawak ng libro nila."
+},
+{
+"id": 51,
+"spk": "DIANNE",
+"text": "Pero tuwing Pasko, tinitingnan ko pa rin ang litrato ni Mama. At nandoon pa rin ang tanong. Kung hindi ako anak ni Papa… sino ako?"
+},
+{
+"id": 52,
+"spk": "ELI",
+"text": "Bakit hindi mo na lang puntahan ang papa mo?"
+},
+{
+"id": 53,
+"spk": "DIANNE",
+"text": "Labindalawang taon siyang hindi naghanap, Eli. Baka nga totoo."
+},
+{
+"id": 54,
+"spk": "JOY",
+"text": "Ma'am Dianne, may naghahanap po sa inyo. Bebang daw po. Tita n'yo raw."
+},
+{
+"id": 55,
+"spk": "DIANNE",
+"text": "Hindi ko siya agad nakilala. Ang dating matapang na boses, ngayon ay nanginginig."
+},
+{
+"id": 56,
+"spk": "TITA",
+"text": "Dianne… na-stroke ang papa mo sa barko. Pinauwi na siya. Nasa ospital siya ngayon."
+},
+{
+"id": 57,
+"spk": "TITA",
+"text": "At ang bahay… isinangla ko sa bangko para sa negosyo ni Joy. Nalugi. Umalis si Joy, nasa abroad na. Sa susunod na buwan, kukunin na ng bangko ang bahay."
+},
+{
+"id": 58,
+"spk": "DIANNE",
+"text": "At ngayon, lumapit kayo sa ampon."
+},
+{
+"id": 59,
+"spk": "TITA",
+"text": "Binabawi ko na 'yon! Nasabi ko lang 'yon para tumapang ka, para magsikap ka! Tingnan mo, tama ako, 'di ba? Dahil sa akin, nagtagumpay ka!"
+},
+{
+"id": 60,
+"spk": "DIANNE",
+"text": "Hindi, Tita. Nagtagumpay ako kahit sinabi n'yo 'yon. Hindi dahil doon."
+},
+{
+"id": 61,
+"spk": "DIANNE",
+"text": "Isang tanong lang po. Ampon po ba talaga ako?"
+},
+{
+"id": 62,
+"spk": "TITA",
+"text": "…Tanungin mo ang papa mo."
+},
+{
+"id": 63,
+"spk": "DIANNE",
+"text": "Labindalawang taon kong hindi nakita ang papa ko. Mas maliit na siya sa alaala ko."
+},
+{
+"id": 64,
+"spk": "PAPA",
+"text": "Dianne… anak… ikaw ba 'yan?"
+},
+{
+"id": 65,
+"spk": "DIANNE",
+"text": "Pa… totoo po ba? Ampon lang po ba ako?"
+},
+{
+"id": 66,
+"spk": "PAPA",
+"text": "Sino'ng nagsabi sa'yo niyan?"
+},
+{
+"id": 67,
+"spk": "PAPA",
+"text": "Tingnan mo 'to, anak. Ang bracelet mo sa ospital noong ipinanganak ka. \"Baby Girl Santos.\" Dala-dala ko 'yan sa pitaka ko mula noon."
+},
+{
+"id": 68,
+"spk": "PAPA",
+"text": "Ako ang unang humawak sa'yo. Ako ang unang nagpatulog sa'yo. Anak kita. Anak kita."
+},
+{
+"id": 69,
+"spk": "PAPA",
+"text": "Pag-uwi ko noon, sabi ni Ate, sumama ka raw sa lalaki. Hinanap kita sa bawat terminal. Akala ko, ayaw mo na sa akin."
+},
+{
+"id": 70,
+"spk": "DIANNE",
+"text": "Sa pinto, umiiyak si Tita Bebang. At doon, sa wakas, sinabi niya ang totoo."
+},
+{
+"id": 71,
+"spk": "TITA",
+"text": "Hindi ko sinabi 'yon para tumapang ka. Nasabi ko 'yon dahil ako ang ampon. Ampon ako ni Nanay. Buong buhay kong naramdaman na hindi ako kasama."
+},
+{
+"id": 72,
+"spk": "TITA",
+"text": "At ikaw… ikaw ang mahal na mahal ng kapatid ko. Nainggit ako sa isang batang walang kasalanan. Patawarin mo ako, Dianne."
+},
+{
+"id": 73,
+"spk": "DIANNE",
+"text": "Binayaran ko ang ospital ni Papa. Tinubos ko ang bahay sa bangko at doon ko siya iniuwi. Sa dati kong kwarto, isinabit ko ang diploma ko, sa tabi ng litrato ni Mama."
+},
+{
+"id": 74,
+"spk": "DIANNE",
+"text": "Tita, hindi ko po kayo bibigyan ng pera. Pero may bakanteng pwesto sa tapsilugan ni Eli. Doon n'yo ibenta ang kakanin n'yo. At kayo na po ang maghahatid."
+},
+{
+"id": 75,
+"spk": "TITA",
+"text": "Ako na ang maghahatid. Kahit isang daang bilao pa."
+},
+{
+"id": 76,
+"spk": "DIANNE",
+"text": "Tuwing Linggo, sabay-sabay kaming kumakain sa bahay ni Papa. Si Eli ang nagluluto. Si Tita ang may dalang puto. At ako… anak na ulit."
+},
+{
+"id": 77,
+"spk": "PAPA",
+"text": "Anak ko 'yan. Narinig n'yo? Anak ko 'yan."
+},
+{
+"id": 78,
+"spk": "DIANNE",
+"text": "Labindalawang taon akong naniwalang wala akong pamilya. Ang totoo, dalawa pala. Ang pamilyang pinagmulan ko… at ang lalaking pumili sa akin sa isang tapsilugan, noong wala akong kahit ano."
+},
+{
+"id": 79,
+"spk": "ELI",
+"text": "Pero hanggang ngayon, hindi mo pa rin ako binabayaran ng diploma. Kay Papa mo isinabit, eh."
+},
+{
+"id": 80,
+"spk": "DIANNE",
+"text": "Binayaran na kita, Eli. Habambuhay."
+}
+]
